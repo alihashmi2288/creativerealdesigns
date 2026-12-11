@@ -1,15 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { Check } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 
 export default function NewsletterForm() {
   const [subscribed, setSubscribed] = useState(false);
 
   if (subscribed) {
     return (
-      <div className="bg-[#22222a] border border-[#33333d] p-3 rounded-lg w-full flex items-center justify-center gap-2 text-xs text-[#edfce9] font-medium animate-in fade-in-0 zoom-in-95 duration-200 ease-[var(--ease-out)]">
-        <Check size={14} className="text-[#edfce9] animate-in zoom-in-90 duration-250 ease-[var(--ease-out)]" />
+      <div className="bg-white/[0.06] border border-white/15 p-3 rounded-[4px] w-full flex items-center justify-center gap-2 text-xs text-[#edfce9] font-normal animate-in fade-in-0 zoom-in-95 duration-200 ease-[var(--ease-out)]">
+        <Check size={14} className="text-[#edfce9]" aria-hidden="true" />
         <span>Thank you! You are subscribed.</span>
       </div>
     );
@@ -26,14 +26,14 @@ export default function NewsletterForm() {
           required
           autoComplete="email"
           placeholder="your.email@company.com" 
-          className="w-full h-[52px] bg-[#22222a] border border-[#33333d] rounded-full pl-4 pr-24 text-xs text-white placeholder-[#75758a] focus:outline-none focus:border-[#ff7759] focus:ring-1 focus:ring-[#ff7759] transition-[border-color,box-shadow] duration-150 ease-[var(--ease-out)]" 
+          className="w-full h-[48px] bg-white/[0.06] border border-white/15 rounded-[4px] pl-4 pr-14 text-xs text-white placeholder-[#93939f] focus:outline-none focus:border-[#9b60aa] focus:ring-1 focus:ring-[#9b60aa] transition-[border-color,box-shadow] duration-150 ease-[var(--ease-out)]" 
         />
         <button 
           type="submit" 
           aria-label="Join: Subscribe to newsletter"
-          className="absolute right-1 top-1 bottom-1 px-5 min-h-[44px] bg-white text-[#17171c] hover:bg-[#eeece7] rounded-full text-xs font-semibold transition-[background-color,transform] duration-150 ease-[var(--ease-out)] active:scale-95 cursor-pointer flex items-center justify-center"
+          className="absolute right-1 top-1 bottom-1 w-10 min-h-[40px] bg-white text-[#17171c] hover:bg-[#eeece7] rounded-[4px] text-xs font-medium transition-[background-color,transform] duration-150 ease-[var(--ease-out)] active:scale-95 cursor-pointer flex items-center justify-center"
         >
-          <span>Join</span>
+          <ArrowRight size={15} aria-hidden="true" />
         </button>
       </div>
     </form>

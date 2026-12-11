@@ -82,14 +82,13 @@ const testimonialsRow2: Testimonial[] = [
 
 function TestimonialCard({ item }: { item: Testimonial }) {
   return (
-    <div className="relative w-[340px] sm:w-[420px] shrink-0 rounded-[16px] bg-[#eeece7] border border-[#e5e7eb] p-7 flex flex-col justify-between transition-[border-color,box-shadow] duration-200 ease-[var(--ease-out)] hover:border-[#d9d9dd] group">
+    <div className="relative w-[340px] sm:w-[420px] shrink-0 rounded-[8px] bg-[#eeece7] border border-[#d9d9dd] p-7 flex flex-col justify-between transition-[border-color] duration-200 ease-[var(--ease-out)] hover:border-[#17171c] group">
       <div>
         <div className="flex items-center justify-between gap-2 mb-4">
-          <span className="text-xs font-mono font-medium uppercase tracking-wider text-[#17171c]">
+          <span className="mono-label text-xs text-[#616161]">
             {item.service}
           </span>
-          <span className="inline-flex items-center text-xs font-mono font-medium py-1 px-2.5 rounded-full bg-[#edfce9] text-[#003c33] border border-[#c3eec0]">
-            {item.metricIcon === "zap" && <span className="size-1.5 rounded-full bg-[#003c33] mr-1.5 inline-block" aria-hidden="true" />}
+          <span className="inline-flex items-center text-xs font-mono font-normal py-1 px-2.5 rounded-[4px] bg-[#edfce9] text-[#003c33] border border-[#d9d9dd]">
             {item.metricIcon === "trend" && <TrendingUp className="w-3 h-3 mr-1 inline" aria-hidden="true" />}
             {item.metricIcon === "shield" && <ShieldCheck className="w-3 h-3 mr-1 inline" aria-hidden="true" />}
             {item.metric}
@@ -102,20 +101,20 @@ function TestimonialCard({ item }: { item: Testimonial }) {
           ))}
         </div>
 
-        <p className="text-[#212121] text-xs sm:text-sm font-sans leading-relaxed mb-6">
+        <p className="text-[#212121] text-sm font-sans leading-relaxed mb-6">
           &ldquo;{item.text}&rdquo;
         </p>
       </div>
 
       <div className="pt-4 border-t border-[#d9d9dd] flex items-center gap-3">
         <div 
-          className="size-9 rounded-full bg-[#17171c] text-white flex items-center justify-center font-bold text-xs shrink-0" 
+          className="size-9 rounded-full bg-[#17171c] text-white flex items-center justify-center font-medium text-xs shrink-0" 
           aria-hidden="true"
         >
           {item.name.charAt(0)}
         </div>
         <div>
-          <div className="text-[#17171c] font-bold text-xs tracking-tight">
+          <div className="text-[#17171c] font-medium text-sm tracking-tight">
             {item.name}
           </div>
           <div className="text-[#616161] text-xs">

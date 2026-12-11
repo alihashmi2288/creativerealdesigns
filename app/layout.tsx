@@ -254,8 +254,8 @@ export default function RootLayout({
         </a>
 
         {/* Global Announcement Bar */}
-        <aside className="announcement-bar px-3 sm:px-4 text-center z-50 text-xs text-white bg-black" aria-label="Announcement">
-          <p className="flex items-center justify-center gap-2 whitespace-nowrap">
+        <aside className="announcement-bar px-3 sm:px-4 text-center z-50 text-[11px] sm:text-xs text-white bg-black" aria-label="Announcement">
+          <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5">
             <span className="sm:hidden">Web, CMS &amp; Mobile App slots open.</span>
             <span className="hidden sm:inline">Now accepting select custom web, CMS (WordPress, Shopify, Wix) &amp; mobile app projects.</span>
             <Link href="/contact" className="underline underline-offset-2 hover:text-[#ff7759] transition-colors font-medium shrink-0">

@@ -84,18 +84,18 @@ export default function PortfolioPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(portfolioSchema) }}
       />
-      <div className="py-12 sm:py-20 md:py-24 px-5 sm:px-10 md:px-20 bg-white">
+      <div className="py-12 sm:py-20 md:py-24 px-4 sm:px-10 md:px-20 bg-white">
         <div className="max-w-7xl mx-auto">
           <header className="mb-14 sm:mb-20">
             <div className="max-w-3xl">
-              <span className="text-[#003c33] font-mono text-xs uppercase tracking-widest mb-3 block font-semibold">
+              <span className="mono-label text-[#003c33] mb-3 block">
                 Verified Client Outcomes
               </span>
-              <h1 className="text-4xl sm:text-6xl md:text-7xl font-normal font-display text-[#17171c] tracking-tight leading-tight mb-6">
+              <h1 className="product-display text-[#17171c] mb-6">
                 Verified Case Studies &amp; <br />
                 <span className="text-[#003c33]">Proven Commercial Results</span>
               </h1>
-              <p className="text-[#616161] text-base md:text-lg font-sans leading-relaxed">
+              <p className="body-large text-[#616161]">
                 Explore how custom design, sub-second speed, and targeted Google search optimization helped growing businesses replace slow, outdated websites with platforms that consistently generate qualified inquiries.
               </p>
             </div>
@@ -104,10 +104,10 @@ export default function PortfolioPage() {
           {/* Client Interactive Filter & Grid */}
           <section aria-labelledby="portfolio-cases-heading" className="mb-8">
             <div className="mb-8 sm:mb-10">
-              <span className="text-[#003c33] font-mono text-xs uppercase tracking-widest mb-2 block font-semibold">
+              <span className="mono-label text-[#003c33] mb-2 block">
                 Industry Track Record
               </span>
-              <h2 id="portfolio-cases-heading" className="text-2xl sm:text-4xl font-normal font-display text-[#17171c] tracking-tight">
+              <h2 id="portfolio-cases-heading" className="section-heading text-[#17171c]">
                 Proven Results Across High-Stakes Industries
               </h2>
               <p className="text-[#616161] text-sm sm:text-base font-sans mt-2 max-w-2xl leading-relaxed">
@@ -119,16 +119,16 @@ export default function PortfolioPage() {
           </section>
 
           {/* Agency Performance Standards */}
-          <section className="mt-20 sm:mt-28 py-14 sm:py-20 border-y border-[#e5e7eb] cv-auto" aria-labelledby="standards-heading">
+          <section className="mt-20 sm:mt-28 py-14 sm:py-20 border-y border-[#d9d9dd] cv-auto" aria-labelledby="standards-heading">
             <div className="text-center mb-12">
-              <span className="text-[#003c33] font-mono text-xs uppercase tracking-widest block mb-2 font-semibold">
+              <span className="mono-label text-[#003c33] block mb-2">
                 Contractual Performance Standards
               </span>
-              <h2 id="standards-heading" className="text-2xl sm:text-4xl font-normal font-display tracking-tight text-[#17171c]">
+              <h2 id="standards-heading" className="section-heading text-[#17171c]">
                 Every Website We Build Delivers These Standards
               </h2>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-12 text-center">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 text-center">
               {[
                 {
                   title: "98+ Google PageSpeed",
@@ -146,10 +146,10 @@ export default function PortfolioPage() {
                   desc: "Full transfer of all design files, source code, and assets upon completion. No recurring licensing fees or vendor lock-in.",
                 },
               ].map((stat) => (
-                <div key={stat.title} className="p-8 rounded-[16px] bg-[#eeece7] border border-[#e5e7eb] text-center">
-                  <div className="text-5xl font-bold font-display text-[#17171c] mb-2">{stat.value}</div>
-                  <h3 className="text-[#17171c] font-sans text-sm font-bold mb-1.5">{stat.title}</h3>
-                  <p className="text-[#616161] text-xs font-sans leading-relaxed">{stat.desc}</p>
+                <div key={stat.title} className="p-8 rounded-[8px] bg-[#eeece7] border border-[#d9d9dd] text-center">
+                  <div className="text-5xl font-normal font-display tracking-tight text-[#17171c] mb-2 tabular-nums">{stat.value}</div>
+                  <h3 className="text-[#17171c] font-display text-base font-normal mb-2">{stat.title}</h3>
+                  <p className="text-[#616161] text-sm font-sans leading-relaxed">{stat.desc}</p>
                 </div>
               ))}
             </div>
@@ -158,19 +158,19 @@ export default function PortfolioPage() {
           {/* Quote-Ready FAQ Section */}
           <section className="mt-20 sm:mt-28 max-w-4xl mx-auto cv-auto" aria-labelledby="portfolio-faq-heading">
             <div className="text-center mb-12">
-              <span className="text-[#003c33] font-mono text-xs uppercase tracking-widest mb-2 block font-semibold">
+              <span className="mono-label text-[#003c33] mb-2 block">
                 Evidence &amp; Verification
               </span>
-              <h2 id="portfolio-faq-heading" className="text-3xl sm:text-4xl font-normal font-display text-[#17171c] tracking-tight">
+              <h2 id="portfolio-faq-heading" className="section-heading text-[#17171c]">
                 Frequently Asked Questions About Our Case Studies
               </h2>
             </div>
 
             <div className="space-y-4">
               {caseStudyFaqs.map((faq, i) => (
-                <details key={i} className="group rounded-[12px] border border-[#e5e7eb] bg-white transition-all">
-                  <summary className="p-6 cursor-pointer flex justify-between items-center list-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#17171c] rounded-[12px]">
-                    <h3 className="text-[#17171c] font-bold font-display text-sm sm:text-base tracking-tight pr-4">
+                <details key={i} className="group rounded-[8px] border border-[#d9d9dd] bg-white transition-colors">
+                  <summary className="p-6 cursor-pointer flex justify-between items-center list-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4c6ee6] rounded-[8px]">
+                    <h3 className="text-[#17171c] font-normal font-display text-base sm:text-lg tracking-tight pr-4">
                       {faq.q}
                     </h3>
                     <div className="size-7 rounded-full bg-[#eeece7] flex items-center justify-center flex-shrink-0 group-open:rotate-45 transition-transform" aria-hidden="true">
@@ -179,7 +179,7 @@ export default function PortfolioPage() {
                       </svg>
                     </div>
                   </summary>
-                  <div className="px-6 pb-6 text-[#616161] text-sm font-sans leading-relaxed border-t border-[#f0f0f0] pt-4">
+                  <div className="px-6 pb-6 text-[#616161] text-sm sm:text-base font-sans leading-relaxed border-t border-[#e5e7eb] pt-4">
                     {faq.a}
                   </div>
                 </details>
@@ -190,10 +190,10 @@ export default function PortfolioPage() {
           {/* Deep Green CTA Band */}
           <section className="mt-20 sm:mt-28 py-16 sm:py-24 text-center relative overflow-hidden rounded-[22px] bg-[#003c33] text-white cv-auto" aria-labelledby="portfolio-cta-heading">
             <div className="relative z-10 max-w-3xl mx-auto px-6">
-              <span className="text-[#ffad9b] font-mono text-xs uppercase tracking-widest mb-3 block font-semibold">
+              <span className="mono-label text-[#ffad9b] mb-3 block">
                 Start Your Project
               </span>
-              <h2 id="portfolio-cta-heading" className="text-4xl md:text-6xl font-normal font-display text-white tracking-tight mb-6">
+              <h2 id="portfolio-cta-heading" className="section-display text-white mb-6">
                 Ready to Turn Visitors Into <br />
                 <span className="text-[#ffad9b]">Qualified Client Inquiries?</span>
               </h2>

@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils"
 import { Slot } from "radix-ui"
 
 const badgeVariants = cva(
-  "inline-flex w-fit shrink-0 items-center justify-center gap-1.5 overflow-hidden rounded-full font-medium font-sans uppercase tracking-wider text-xs whitespace-nowrap transition-colors [&>svg]:pointer-events-none [&>svg]:size-3",
+  "inline-flex w-fit max-w-full items-center justify-center gap-1.5 overflow-hidden rounded-[30px] font-normal font-mono uppercase tracking-[0.02em] text-xs whitespace-normal text-center leading-snug sm:whitespace-nowrap sm:shrink-0 transition-colors [&>svg]:pointer-events-none [&>svg]:size-3",
   {
     variants: {
       variant: {
@@ -13,7 +13,7 @@ const badgeVariants = cva(
         secondary:
           "bg-[#eeece7] text-[#212121] border border-[#d9d9dd]",
         destructive:
-          "bg-[#fff0f0] text-[#b30000] border border-[#f5c2c2]",
+          "bg-white text-[#b30000] border border-[#b30000]",
         outline:
           "border border-[#d9d9dd] text-[#212121] bg-white",
         ghost: "hover:bg-[#f2f2f2] text-[#212121]",
@@ -21,11 +21,11 @@ const badgeVariants = cva(
         violet:
           "bg-[#17171c] text-white border border-[#17171c]",
         peach:
-          "bg-[#fff1ee] text-[#ff7759] border border-[#ffad9b]",
+          "bg-white text-[#ff7759] border border-[#ffad9b]",
         emerald:
-          "bg-[#edfce9] text-[#003c33] border border-[#c3eec0]",
+          "bg-[#edfce9] text-[#003c33] border border-[#d9d9dd]",
         coral:
-          "bg-[#ff7759] text-white border border-[#ff7759]",
+          "bg-[#ff7759] text-[#17171c] border border-[#ff7759]",
       },
     },
     defaultVariants: {

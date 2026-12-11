@@ -25,7 +25,7 @@ function Tabs({
 }
 
 const tabsListVariants = cva(
-  "group/tabs-list inline-flex w-fit items-center justify-center rounded-full p-1 text-[#616161] bg-[#fafaf9] border border-[#e5e7eb]",
+  "group/tabs-list inline-flex w-fit items-center justify-center rounded-full p-1 text-[#616161] bg-[#eeece7] border border-[#d9d9dd]",
   {
     variants: {
       variant: {
@@ -63,9 +63,9 @@ function TabsTrigger({
     <TabsPrimitive.Trigger
       data-slot="tabs-trigger"
       className={cn(
-        "relative inline-flex min-h-[40px] items-center justify-center gap-2 rounded-full px-5 py-2 text-xs font-semibold font-display whitespace-nowrap text-[#616161] transition-[background-color,color,transform] duration-150 ease-[var(--ease-out)] active:scale-[0.97] cursor-pointer select-none",
-        "hover:text-[#17171c] hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#17171c] disabled:pointer-events-none disabled:opacity-50",
-        "data-[state=active]:bg-[#17171c] data-[state=active]:text-white data-[state=active]:shadow-xs",
+        "relative inline-flex min-h-[40px] items-center justify-center gap-2 rounded-full px-5 py-2 text-xs font-medium font-sans whitespace-nowrap text-[#616161] transition-[background-color,color,transform] duration-150 ease-[var(--ease-out)] active:scale-[0.97] cursor-pointer select-none",
+        "hover:text-[#17171c] hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4c6ee6] disabled:pointer-events-none disabled:opacity-50",
+        "data-[state=active]:bg-[#17171c] data-[state=active]:text-white",
         className
       )}
       {...props}

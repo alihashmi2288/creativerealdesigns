@@ -20,18 +20,16 @@ export default function PortfolioFilter({ projects, categories }: PortfolioFilte
 
   return (
     <div>
-      {/* Category Filter Chips */}
-      <div className="flex flex-wrap gap-2 p-1 rounded-full bg-[#fafaf9] border border-[#e5e7eb] mb-12 sm:mb-16 w-fit" aria-label="Filter case studies by category">
+      {/* Category Filter Chips (DESIGN.md coral taxonomy chips) */}
+      <div className="flex flex-wrap gap-2.5 mb-12 sm:mb-16 max-w-full" aria-label="Filter case studies by category">
         {categories.map((cat) => (
           <button
             key={cat}
             type="button"
             aria-pressed={activeCategory === cat}
             onClick={() => setActiveCategory(cat)}
-            className={`min-h-[44px] px-5 py-2.5 rounded-full flex items-center justify-center transition-[background-color,color,border-color,transform] duration-160 ease-[var(--ease-out)] active:scale-[0.97] font-medium font-sans text-xs cursor-pointer border ${
-              activeCategory === cat
-                ? "bg-[#17171c] text-white border-[#17171c]"
-                : "bg-transparent text-[#616161] border-transparent hover:text-[#17171c] hover:bg-white"
+            className={`blog-filter-chip min-h-[44px] px-4 py-2 text-sm cursor-pointer ${
+              activeCategory === cat ? "active font-medium" : ""
             }`}
           >
             {cat}
@@ -40,8 +38,8 @@ export default function PortfolioFilter({ projects, categories }: PortfolioFilte
       </div>
 
       {filteredProjects.length === 0 ? (
-        <div className="text-center py-20 px-6 rounded-[22px] bg-[#eeece7] border border-[#e5e7eb] max-w-xl mx-auto my-12 animate-in fade-in-0 zoom-in-95 duration-250 ease-[var(--ease-out)]">
-          <h3 className="text-2xl font-bold font-display text-[#17171c] tracking-tight mb-3">
+        <div className="text-center py-20 px-6 rounded-[8px] bg-[#eeece7] border border-[#d9d9dd] max-w-xl mx-auto my-12 animate-in fade-in-0 zoom-in-95 duration-250 ease-[var(--ease-out)]">
+          <h3 className="card-heading text-2xl text-[#17171c] mb-3">
             No Projects in &ldquo;{activeCategory}&rdquo;
           </h3>
           <p className="text-[#616161] font-sans text-sm mb-6 leading-relaxed">
@@ -64,7 +62,7 @@ export default function PortfolioFilter({ projects, categories }: PortfolioFilte
               aria-labelledby={`project-title-${project.id}`}
             >
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                <div className="lg:col-span-7 overflow-hidden rounded-[22px] relative aspect-[16/10] bg-[#eeece7] border border-[#d9d9dd] p-3 shadow-sm">
+                <div className="lg:col-span-7 overflow-hidden rounded-[22px] relative aspect-[16/10] bg-[#eeece7] border border-[#d9d9dd] p-3">
                   <div className="relative w-full h-full overflow-hidden rounded-[16px]">
                     <Image
                       src={project.image}
@@ -79,7 +77,7 @@ export default function PortfolioFilter({ projects, categories }: PortfolioFilte
                       aria-label={`View ${project.title} case study and performance breakdown`}
                       className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-250 ease-[var(--ease-out)] flex items-center justify-center backdrop-blur-xs rounded-[16px]"
                     >
-                      <div className="w-16 h-16 rounded-full bg-white text-[#17171c] flex items-center justify-center scale-90 group-hover:scale-100 transition-transform duration-250 ease-[var(--ease-out)] shadow-lg" aria-hidden="true">
+                      <div className="w-16 h-16 rounded-full bg-white text-[#17171c] flex items-center justify-center scale-90 group-hover:scale-100 transition-transform duration-250 ease-[var(--ease-out)] border border-[#d9d9dd]" aria-hidden="true">
                         <ArrowUpRight size={32} />
                       </div>
                     </Link>
@@ -87,15 +85,15 @@ export default function PortfolioFilter({ projects, categories }: PortfolioFilte
                 </div>
 
                 <div className="lg:col-span-5">
-                  <div className="flex items-center gap-3 mb-4">
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#edfce9] border border-[#c3eec0] text-[#003c33] font-mono text-xs font-semibold uppercase tracking-wider">
+                  <div className="flex flex-wrap items-center gap-3 mb-4">
+                    <span className="px-2.5 py-0.5 rounded-[4px] bg-[#edfce9] border border-[#d9d9dd] text-[#003c33] mono-label text-xs">
                       {project.category}
                     </span>
                     <span className="text-[#93939f] text-xs" aria-hidden="true">•</span>
-                    <span className="text-[#555562] font-mono text-xs uppercase tracking-wider">{project.clientIndustry}</span>
+                    <span className="mono-label text-xs text-[#75758a]">{project.clientIndustry}</span>
                   </div>
 
-                  <h3 id={`project-title-${project.id}`} className="text-3xl md:text-5xl font-bold font-display text-[#17171c] tracking-tight mb-4 group-hover:text-[#003c33] transition-colors">
+                  <h3 id={`project-title-${project.id}`} className="section-heading text-3xl md:text-5xl text-[#17171c] mb-4 group-hover:text-[#003c33] transition-colors">
                     <Link href={`/portfolio/${project.slug}`} className="hover:underline">
                       {project.title}
                     </Link>
@@ -105,18 +103,18 @@ export default function PortfolioFilter({ projects, categories }: PortfolioFilte
                     {project.description}
                   </p>
 
-                  <div className="grid grid-cols-2 gap-3 mb-8 p-5 rounded-[12px] bg-[#eeece7] border border-[#e5e7eb]">
+                  <div className="grid grid-cols-2 gap-3 mb-8 p-5 rounded-[8px] bg-[#eeece7] border border-[#d9d9dd]">
                     {project.metrics.slice(0, 2).map((m) => (
                       <div key={m.label}>
-                        <div className="text-2xl font-bold font-display text-[#17171c]">{m.value}</div>
-                        <div className="text-[#52525b] text-xs font-mono uppercase tracking-wider">{m.label}</div>
+                        <div className="text-2xl font-normal font-display text-[#17171c] tabular-nums">{m.value}</div>
+                        <div className="mono-label text-[#75758a] text-xs">{m.label}</div>
                       </div>
                     ))}
                   </div>
 
                   <div className="flex flex-wrap gap-2 mb-8">
                     {project.tags.map((tag) => (
-                      <span key={tag} className="px-2.5 py-1 rounded-full bg-white border border-[#d9d9dd] text-[#212121] text-xs font-mono">{tag}</span>
+                      <span key={tag} className="px-3 py-1 rounded-[30px] bg-white border border-[#d9d9dd] text-[#212121] text-xs font-mono">{tag}</span>
                     ))}
                   </div>
 

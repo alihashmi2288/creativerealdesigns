@@ -25,7 +25,7 @@ export default function CurrencySwitcher({
       {!compact && (
         <label
           htmlFor={selectId}
-          className="text-xs font-mono text-[#616161] font-medium whitespace-nowrap"
+          className="mono-label text-xs text-[#616161] whitespace-nowrap"
         >
           Currency
         </label>
@@ -40,7 +40,7 @@ export default function CurrencySwitcher({
               setCurrency(e.target.value);
             }
           }}
-          className="appearance-none min-h-[44px] pl-3.5 pr-9 py-2 rounded-[10px] bg-white border border-[#d9d9dd] hover:border-[#17171c] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#17171c] text-xs font-mono font-semibold text-[#17171c] cursor-pointer transition-colors"
+          className="appearance-none min-h-[44px] pl-3.5 pr-9 py-2 rounded-[4px] bg-white border border-[#d9d9dd] hover:border-[#17171c] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4c6ee6] text-xs font-mono font-normal text-[#17171c] cursor-pointer transition-colors"
         >
           {CURRENCY_OPTIONS.map((opt) => (
             <option key={opt.code} value={opt.code}>

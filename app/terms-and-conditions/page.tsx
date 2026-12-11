@@ -1,19 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { RegionalPrice } from "@/components/RegionalPrice";
-import { 
-  FileText, 
-  Mail, 
-  ArrowLeft, 
-  CheckCircle2, 
-  ShieldCheck, 
-  Code2, 
-  Layers, 
-  Cpu, 
-  AlertCircle,
-  HelpCircle,
-  Clock
-} from "lucide-react";
+import { ArrowLeft, CheckCircle2, Code2 } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Terms and Conditions",
@@ -120,7 +108,7 @@ export default function TermsAndConditionsPage() {
               <li>
                 <Link 
                   href="/" 
-                  className="hover:text-[#17171c] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#17171c] rounded-sm"
+                  className="hover:text-[#17171c] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4c6ee6] rounded-sm"
                 >
                   Home
                 </Link>
@@ -132,46 +120,42 @@ export default function TermsAndConditionsPage() {
 
           {/* Document Header */}
           <header className="mb-12 sm:mb-16">
-            <div className="flex items-center gap-2 mb-3">
-              <span className="px-2.5 py-1 rounded-full bg-[#17171c] text-white font-mono text-xs font-bold uppercase tracking-wider">
-                Specification
-              </span>
-              <span className="text-[#003c33] font-mono text-xs uppercase tracking-widest font-semibold">
-                Document // CRD-TERMS-2026-V1
+            <div className="flex flex-wrap items-center gap-3 mb-3">
+              <span className="mono-label text-[#003c33]">
+                Specification // CRD-TERMS-2026-V1
               </span>
             </div>
 
-            <h1 className="text-4xl sm:text-6xl md:text-7xl font-normal font-display text-[#17171c] tracking-tight leading-tight mb-6">
+            <h1 className="product-display text-[#17171c] mb-6">
               Terms &amp; Conditions &amp; <br />
               <span className="text-[#003c33]">Commercial Client Agreement</span>
             </h1>
 
-            <p className="text-[#616161] text-base sm:text-lg font-sans leading-relaxed max-w-3xl mb-8">
+            <p className="body-large text-[#616161] max-w-3xl mb-8">
               Commercial terms of service, intellectual property ownership transfer standards, milestone billing policies, and technical service parameters for Creative Realm Designs.
             </p>
 
-            {/* Telemetry HUD Box */}
-            <div className="p-5 sm:p-6 rounded-[16px] bg-[#fafaf9] border border-[#e5e7eb] grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs font-mono">
-              <div>
+            {/* Document Metadata Box */}
+            <div className="p-4 sm:p-6 rounded-[8px] bg-[#eeece7] border border-[#d9d9dd] grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 text-xs font-mono">
+              <div className="min-w-0">
                 <span className="text-[#75758a] block uppercase mb-1">Effective Date</span>
-                <time dateTime="2026-10-27" className="text-[#17171c] font-semibold">October 27, 2026</time>
+                <time dateTime="2026-10-27" className="text-[#17171c] font-medium">October 27, 2026</time>
               </div>
-              <div>
+              <div className="min-w-0">
                 <span className="text-[#75758a] block uppercase mb-1">Version</span>
-                <span className="text-[#003c33] font-semibold flex items-center gap-1.5">
-                  <span className="size-1.5 rounded-full bg-[#003c33]" aria-hidden="true" />
+                <span className="text-[#003c33] font-medium block">
                   Production · v1.0.0
                 </span>
               </div>
-              <div>
+              <div className="min-w-0">
                 <span className="text-[#75758a] block uppercase mb-1">Engagement Type</span>
-                <span className="text-[#17171c] font-semibold">Statement of Work (SOW)</span>
+                <span className="text-[#17171c] font-medium">Statement of Work (SOW)</span>
               </div>
-              <div>
+              <div className="min-w-0">
                 <span className="text-[#75758a] block uppercase mb-1">Legal Contact</span>
                 <a 
                   href="mailto:creativerealmdesignstudio@gmail.com" 
-                  className="text-[#003c33] hover:text-[#ff7759] font-semibold transition-colors truncate block"
+                  className="text-[#003c33] hover:text-[#ff7759] font-medium transition-colors break-words block"
                 >
                   Direct Legal Desk ↗
                 </a>
@@ -180,14 +164,11 @@ export default function TermsAndConditionsPage() {
           </header>
 
           {/* Executive Summary / "Plain English" TL;DR Strip */}
-          <div className="mb-14 p-6 sm:p-8 rounded-[16px] bg-[#eeece7] border border-[#e5e7eb]">
-            <div className="flex items-center gap-2 mb-3">
-              <div className="size-2 rounded-full bg-[#003c33]" aria-hidden="true" />
-              <span className="text-[#003c33] font-mono text-xs uppercase tracking-widest font-semibold">
-                Executive Summary • Plain English
-              </span>
-            </div>
-            <h2 className="text-xl sm:text-2xl font-bold font-display text-[#17171c] tracking-tight mb-4">
+          <div className="mb-14 p-6 sm:p-8 rounded-[16px] bg-[#eeece7] border border-[#d9d9dd]">
+            <span className="mono-label text-[#003c33] block mb-3">
+              Executive Summary • Plain English
+            </span>
+            <h2 className="card-heading text-[#17171c] mb-4">
               Core Commercial Commitments at a Glance
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm font-sans text-[#212121]">
@@ -214,12 +195,12 @@ export default function TermsAndConditionsPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
             {/* Left Column: Sticky Command Table of Contents */}
             <aside className="lg:col-span-4 hidden lg:block">
-              <div className="sticky top-32 p-6 rounded-[16px] bg-[#fafaf9] border border-[#e5e7eb] space-y-6">
-                <div className="border-b border-[#e5e7eb] pb-3">
-                  <span className="text-[#003c33] font-mono text-xs uppercase tracking-widest font-semibold block mb-1">
+              <div className="sticky top-32 p-6 rounded-[8px] bg-[#eeece7] border border-[#d9d9dd] space-y-6">
+                <div className="border-b border-[#d9d9dd] pb-3">
+                  <span className="mono-label text-[#003c33] text-xs block mb-1">
                     Index &amp; Navigation
                   </span>
-                  <h3 className="text-base font-bold font-display text-[#17171c] tracking-tight">
+                  <h3 className="text-lg font-normal font-display text-[#17171c] tracking-tight">
                     Document Sections
                   </h3>
                 </div>
@@ -229,7 +210,7 @@ export default function TermsAndConditionsPage() {
                     <a
                       key={sec.id}
                       href={`#${sec.id}`}
-                      className="group flex items-center justify-between px-3 py-2 rounded-[8px] text-xs font-sans text-[#616161] hover:text-[#17171c] hover:bg-[#eeece7] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#17171c]"
+                      className="group flex items-center justify-between px-3 py-2 rounded-[8px] text-xs font-sans text-[#616161] hover:text-[#17171c] hover:bg-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4c6ee6]"
                     >
                       <span className="flex items-center gap-2 truncate">
                         <span className="font-mono text-[10px] text-[#75758a] group-hover:text-[#003c33]">
@@ -244,9 +225,9 @@ export default function TermsAndConditionsPage() {
                   ))}
                 </nav>
 
-                <div className="pt-4 border-t border-[#e5e7eb] space-y-2.5">
-                  <div className="p-3.5 rounded-[12px] bg-white border border-[#e5e7eb] text-xs text-[#616161]">
-                    <span className="font-mono text-[10px] text-[#003c33] uppercase font-semibold block mb-1">Binding Agreement</span>
+                <div className="pt-4 border-t border-[#d9d9dd] space-y-2.5">
+                  <div className="p-3.5 rounded-[8px] bg-white border border-[#d9d9dd] text-xs text-[#616161]">
+                    <span className="font-mono text-[10px] text-[#003c33] uppercase block mb-1">Binding Agreement</span>
                     Statements of Work (SOWs) govern individual project milestones and deliverables.
                   </div>
                   <a
@@ -269,7 +250,7 @@ export default function TermsAndConditionsPage() {
                     Section // 01
                   </span>
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-bold font-display text-[#17171c] tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-normal font-display text-[#17171c] tracking-tight">
                   1. Introduction, Acceptance &amp; Governance Scope
                 </h2>
                 <p className="text-[#616161]">
@@ -290,7 +271,7 @@ export default function TermsAndConditionsPage() {
                     Section // 02
                   </span>
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-bold font-display text-[#17171c] tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-normal font-display text-[#17171c] tracking-tight">
                   2. Studio Services &amp; Delivery Model
                 </h2>
                 <p className="text-[#616161]">
@@ -314,7 +295,7 @@ export default function TermsAndConditionsPage() {
                     Section // 03
                   </span>
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-bold font-display text-[#17171c] tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-normal font-display text-[#17171c] tracking-tight">
                   3. Project Proposals, Estimates &amp; Tiered Packages
                 </h2>
                 <p className="text-[#616161]">
@@ -322,23 +303,23 @@ export default function TermsAndConditionsPage() {
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 my-4">
-                  <div className="p-4 rounded-[12px] bg-[#fafaf9] border border-[#e5e7eb]">
-                    <span className="font-mono text-xs text-[#003c33] font-semibold uppercase block mb-1">Starter Package</span>
-                    <div className="text-lg font-bold font-display text-[#17171c] mb-1 tabular-nums">
+                  <div className="p-4 rounded-[8px] bg-[#eeece7] border border-[#d9d9dd]">
+                    <span className="font-mono text-xs text-[#003c33] uppercase block mb-1">Starter Package</span>
+                    <div className="text-lg font-normal font-display text-[#17171c] mb-1 tabular-nums">
                       <RegionalPrice priceKey="pkg-starter" />
                     </div>
                     <p className="text-xs text-[#616161]">Custom 5-page business site, sub-800ms speed, 30-day technical warranty.</p>
                   </div>
-                  <div className="p-4 rounded-[12px] bg-[#eeece7] border border-[#d9d9dd]">
-                    <span className="font-mono text-xs text-[#003c33] font-semibold uppercase block mb-1">Growth Engine</span>
-                    <div className="text-lg font-bold font-display text-[#17171c] mb-1 tabular-nums">
+                  <div className="p-4 rounded-[8px] bg-[#edfce9] border border-[#003c33]/20">
+                    <span className="font-mono text-xs text-[#003c33] uppercase block mb-1">Growth Engine</span>
+                    <div className="text-lg font-normal font-display text-[#17171c] mb-1 tabular-nums">
                       <RegionalPrice priceKey="pkg-growth" />
                     </div>
                     <p className="text-xs text-[#616161]">10-page flagship platform, regional SEO, micro-animations, 90-day warranty.</p>
                   </div>
-                  <div className="p-4 rounded-[12px] bg-[#fafaf9] border border-[#e5e7eb]">
-                    <span className="font-mono text-xs text-[#003c33] font-semibold uppercase block mb-1">Custom / Store Build</span>
-                    <div className="text-lg font-bold font-display text-[#17171c] mb-1 tabular-nums">
+                  <div className="p-4 rounded-[8px] bg-[#eeece7] border border-[#d9d9dd]">
+                    <span className="font-mono text-xs text-[#003c33] uppercase block mb-1">Custom / Store Build</span>
+                    <div className="text-lg font-normal font-display text-[#17171c] mb-1 tabular-nums">
                       <RegionalPrice priceKey="pkg-scale" />
                     </div>
                     <p className="text-xs text-[#616161]">Bespoke e-commerce/web app, third-party APIs, 6-month dedicated support.</p>
@@ -357,7 +338,7 @@ export default function TermsAndConditionsPage() {
                     Section // 04
                   </span>
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-bold font-display text-[#17171c] tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-normal font-display text-[#17171c] tracking-tight">
                   4. Milestone Billing, Payment Schedules &amp; Invoicing
                 </h2>
                 <p className="text-[#616161]">
@@ -378,7 +359,7 @@ export default function TermsAndConditionsPage() {
                     Section // 05
                   </span>
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-bold font-display text-[#17171c] tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-normal font-display text-[#17171c] tracking-tight">
                   5. Client Responsibilities &amp; Feedback Schedules
                 </h2>
                 <p className="text-[#616161]">
@@ -399,7 +380,7 @@ export default function TermsAndConditionsPage() {
                     Section // 06
                   </span>
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-bold font-display text-[#17171c] tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-normal font-display text-[#17171c] tracking-tight">
                   6. Design Revisions &amp; Scope Change Orders
                 </h2>
                 <p className="text-[#616161]">
@@ -417,7 +398,7 @@ export default function TermsAndConditionsPage() {
                     Section // 07
                   </span>
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-bold font-display text-[#17171c] tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-normal font-display text-[#17171c] tracking-tight">
                   7. 100% Intellectual Property &amp; Code Ownership Assignment
                 </h2>
 
@@ -427,7 +408,7 @@ export default function TermsAndConditionsPage() {
                     <Code2 className="w-4 h-4 text-[#edfce9]" aria-hidden="true" />
                     <span>Irrevocable Legal Standard</span>
                   </div>
-                  <h3 className="text-xl font-bold font-display text-white tracking-tight">
+                  <h3 className="text-xl font-normal font-display text-white tracking-tight">
                     Full Code &amp; Asset Ownership Transfer
                   </h3>
                   <p className="text-[#d9d9dd] text-xs sm:text-sm font-sans leading-relaxed">
@@ -436,8 +417,8 @@ export default function TermsAndConditionsPage() {
                 </div>
 
                 <div className="space-y-4 mt-4">
-                  <div className="p-4 rounded-[12px] bg-[#fafaf9] border border-[#e5e7eb]">
-                    <h3 className="font-display font-bold text-sm text-[#17171c] mb-1">
+                  <div className="p-4 rounded-[8px] bg-[#eeece7] border border-[#d9d9dd]">
+                    <h3 className="font-display font-normal text-sm text-[#17171c] mb-1">
                       7.1 Timing of Transfer (The Paid-in-Full Rule)
                     </h3>
                     <p className="text-xs sm:text-sm text-[#616161] leading-relaxed">
@@ -445,8 +426,8 @@ export default function TermsAndConditionsPage() {
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-[12px] bg-[#fafaf9] border border-[#e5e7eb]">
-                    <h3 className="font-display font-bold text-sm text-[#17171c] mb-1">
+                  <div className="p-4 rounded-[8px] bg-[#eeece7] border border-[#d9d9dd]">
+                    <h3 className="font-display font-normal text-sm text-[#17171c] mb-1">
                       7.2 Agency Background IP &amp; Scaffolding
                     </h3>
                     <p className="text-xs sm:text-sm text-[#616161] leading-relaxed">
@@ -454,8 +435,8 @@ export default function TermsAndConditionsPage() {
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-[12px] bg-[#fafaf9] border border-[#e5e7eb]">
-                    <h3 className="font-display font-bold text-sm text-[#17171c] mb-1">
+                  <div className="p-4 rounded-[8px] bg-[#eeece7] border border-[#d9d9dd]">
+                    <h3 className="font-display font-normal text-sm text-[#17171c] mb-1">
                       7.3 Open-Source Software Components
                     </h3>
                     <p className="text-xs sm:text-sm text-[#616161] leading-relaxed">
@@ -463,8 +444,8 @@ export default function TermsAndConditionsPage() {
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-[12px] bg-[#fafaf9] border border-[#e5e7eb]">
-                    <h3 className="font-display font-bold text-sm text-[#17171c] mb-1">
+                  <div className="p-4 rounded-[8px] bg-[#eeece7] border border-[#d9d9dd]">
+                    <h3 className="font-display font-normal text-sm text-[#17171c] mb-1">
                       7.4 Client Asset Warranties &amp; Portfolio Rights
                     </h3>
                     <p className="text-xs sm:text-sm text-[#616161] leading-relaxed">
@@ -481,7 +462,7 @@ export default function TermsAndConditionsPage() {
                     Section // 08
                   </span>
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-bold font-display text-[#17171c] tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-normal font-display text-[#17171c] tracking-tight">
                   8. Confidentiality &amp; Mutual Non-Disclosure
                 </h2>
                 <p className="text-[#616161]">
@@ -499,7 +480,7 @@ export default function TermsAndConditionsPage() {
                     Section // 09
                   </span>
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-bold font-display text-[#17171c] tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-normal font-display text-[#17171c] tracking-tight">
                   9. Technical Warranty &amp; Ongoing Care Retainers
                 </h2>
                 <p className="text-[#616161]">
@@ -520,7 +501,7 @@ export default function TermsAndConditionsPage() {
                     Section // 10
                   </span>
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-bold font-display text-[#17171c] tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-normal font-display text-[#17171c] tracking-tight">
                   10. Third-Party Infrastructure, Hosting &amp; API Disclaimers
                 </h2>
                 <p className="text-[#616161]">
@@ -539,7 +520,7 @@ export default function TermsAndConditionsPage() {
                     Section // 11
                   </span>
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-bold font-display text-[#17171c] tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-normal font-display text-[#17171c] tracking-tight">
                   11. Speed Benchmarks &amp; Google SEO Ranking Disclaimers
                 </h2>
                 <p className="text-[#616161]">
@@ -557,7 +538,7 @@ export default function TermsAndConditionsPage() {
                     Section // 12
                   </span>
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-bold font-display text-[#17171c] tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-normal font-display text-[#17171c] tracking-tight">
                   12. Generative AI &amp; Modern Engineering Tooling Disclosure
                 </h2>
                 <p className="text-[#616161]">
@@ -575,7 +556,7 @@ export default function TermsAndConditionsPage() {
                     Section // 13
                   </span>
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-bold font-display text-[#17171c] tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-normal font-display text-[#17171c] tracking-tight">
                   13. Limitation of Liability
                 </h2>
                 <p className="text-[#616161]">
@@ -594,7 +575,7 @@ export default function TermsAndConditionsPage() {
                     Section // 14
                   </span>
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-bold font-display text-[#17171c] tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-normal font-display text-[#17171c] tracking-tight">
                   14. Client Indemnification
                 </h2>
                 <p className="text-[#616161]">
@@ -609,7 +590,7 @@ export default function TermsAndConditionsPage() {
                     Section // 15
                   </span>
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-bold font-display text-[#17171c] tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-normal font-display text-[#17171c] tracking-tight">
                   15. Project Suspension, Termination &amp; Cancellation
                 </h2>
                 <p className="text-[#616161]">
@@ -627,13 +608,13 @@ export default function TermsAndConditionsPage() {
                     Section // 16
                   </span>
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-bold font-display text-[#17171c] tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-normal font-display text-[#17171c] tracking-tight">
                   16. Dispute Resolution, Governing Law &amp; Severability
                 </h2>
                 <p className="text-[#616161]">
                   In the event of any controversy or dispute arising out of this Agreement, the parties agree to first engage in good-faith executive negotiations for a minimum of thirty (30) calendar days prior to initiating formal legal proceedings.
                 </p>
-                <div className="p-4 rounded-[12px] bg-[#fafaf9] border border-[#e5e7eb] text-xs font-mono text-[#616161] space-y-1 my-3">
+                <div className="p-4 rounded-[8px] bg-[#eeece7] border border-[#d9d9dd] text-xs font-mono text-[#616161] space-y-1 my-3">
                   <div><strong>Operating Agency:</strong> Creative Realm Designs [Company Registration Number: Provided upon formal client engagement]</div>
                   <div><strong>Governing Jurisdiction:</strong> [Governing Law: Courts of England and Wales / State of Delaware — to be finalized by Business Owner]</div>
                   <div><strong>Primary Language:</strong> English</div>
@@ -650,7 +631,7 @@ export default function TermsAndConditionsPage() {
                     Section // 17
                   </span>
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-bold font-display text-[#17171c] tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-normal font-display text-[#17171c] tracking-tight">
                   17. Legal Notices &amp; Commercial Inquiries
                 </h2>
                 <p className="text-[#616161]">
@@ -658,13 +639,13 @@ export default function TermsAndConditionsPage() {
                 </p>
 
                 {/* Direct Contact Panel */}
-                <div className="p-8 sm:p-10 rounded-[22px] bg-[#eeece7] border border-[#e5e7eb] mt-8">
+                <div className="p-5 sm:p-10 rounded-[22px] bg-[#eeece7] border border-[#e5e7eb] mt-8">
                   <div className="flex items-center gap-2 mb-2">
                     <span className="text-[#003c33] font-mono text-xs uppercase tracking-widest font-semibold">
                       Legal Desk
                     </span>
                   </div>
-                  <h3 className="text-xl sm:text-2xl font-bold font-display text-[#17171c] tracking-tight mb-3">
+                  <h3 className="text-xl sm:text-2xl font-normal font-display text-[#17171c] tracking-tight mb-3">
                     Contract Inquiries &amp; SOW Execution
                   </h3>
                   <p className="text-[#616161] text-xs sm:text-sm font-sans leading-relaxed max-w-2xl mb-6">
@@ -672,18 +653,18 @@ export default function TermsAndConditionsPage() {
                   </p>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-sans">
-                    <address className="not-italic p-4 rounded-[12px] bg-white border border-[#e5e7eb]">
+                    <address className="not-italic p-4 rounded-[8px] bg-white border border-[#e5e7eb] min-w-0">
                       <span className="text-[#75758a] font-mono uppercase block mb-1">Direct Commercial Desk</span>
                       <a 
                         href="mailto:creativerealmdesignstudio@gmail.com" 
-                        className="text-[#17171c] hover:text-[#ff7759] font-medium text-sm transition-colors block"
+                        className="text-[#17171c] hover:text-[#ff7759] font-medium text-sm transition-colors break-all block"
                       >
                         creativerealmdesignstudio@gmail.com
                       </a>
                       <p className="text-[#616161] mt-1 text-[11px]">Guaranteed response within 24 hours Mon–Fri.</p>
                     </address>
 
-                    <div className="p-4 rounded-[12px] bg-white border border-[#e5e7eb]">
+                    <div className="p-4 rounded-[8px] bg-white border border-[#e5e7eb] min-w-0">
                       <span className="text-[#75758a] font-mono uppercase block mb-1">Operating Agency</span>
                       <span className="text-[#17171c] font-medium text-sm block">Creative Realm Designs Studio</span>
                       <p className="text-[#616161] mt-1 text-[11px]">Serving United Kingdom · United States · Canada · Australia</p>
@@ -692,10 +673,10 @@ export default function TermsAndConditionsPage() {
                 </div>
 
                 {/* Back to Home Link */}
-                <div className="pt-8 flex items-center justify-between">
+                <div className="pt-8 flex flex-wrap items-center justify-between gap-4">
                   <Link 
                     href="/" 
-                    className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#003c33] font-semibold hover:text-[#ff7759] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#17171c] rounded-sm"
+                    className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#003c33] font-semibold hover:text-[#ff7759] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4c6ee6] rounded-sm"
                   >
                     <ArrowLeft size={14} aria-hidden="true" />
                     <span>Return to Studio Home</span>
@@ -703,7 +684,7 @@ export default function TermsAndConditionsPage() {
 
                   <Link 
                     href="/privacy-policy" 
-                    className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#17171c] font-semibold hover:text-[#ff7759] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#17171c] rounded-sm"
+                    className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#17171c] font-semibold hover:text-[#ff7759] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4c6ee6] rounded-sm"
                   >
                     <span>Read Privacy Policy</span>
                     <span aria-hidden="true">&rarr;</span>

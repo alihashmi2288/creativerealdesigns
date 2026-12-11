@@ -49,7 +49,7 @@ export default function ServicesCatalog() {
         <div
           role="tablist"
           aria-label="Filter services by discipline"
-          className="inline-flex flex-wrap justify-center gap-1.5 p-1.5 rounded-[14px] bg-[#eeece7] border border-[#e5e7eb]"
+          className="max-w-full inline-flex flex-wrap justify-center gap-1.5 p-1.5 rounded-[8px] bg-[#eeece7] border border-[#d9d9dd]"
         >
           {serviceCategories.map((cat) => {
             const isSelected = activeCategory === cat.id;
@@ -61,10 +61,10 @@ export default function ServicesCatalog() {
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => setActiveCategory(cat.id)}
-                className={`px-4 sm:px-5 py-2.5 min-h-[42px] rounded-[10px] text-xs font-medium font-sans whitespace-nowrap shrink-0 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#17171c] ${
+                className={`px-3 sm:px-5 py-2.5 min-h-[42px] rounded-[4px] text-xs font-medium font-sans whitespace-nowrap shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4c6ee6] ${
                   isSelected
-                    ? "bg-[#17171c] text-white shadow-sm"
-                    : "text-[#616161] hover:text-[#17171c] hover:bg-white/70"
+                    ? "bg-[#17171c] text-white"
+                    : "text-[#616161] hover:text-[#17171c] hover:bg-white"
                 }`}
               >
                 <span>{cat.label}</span>
@@ -82,22 +82,22 @@ export default function ServicesCatalog() {
       </div>
 
       {/* Services Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
         {visibleServices.map((service) => {
           const IconComponent = iconMap[service.icon];
           return (
             <div
               key={service.id}
               id={service.id}
-              className="p-8 sm:p-9 group relative flex flex-col justify-between rounded-[16px] bg-white border border-[#d9d9dd] hover:border-[#17171c] transition-all scroll-mt-28"
+              className="p-6 sm:p-7 min-w-0 group relative flex flex-col justify-between rounded-[8px] bg-white border border-[#d9d9dd] hover:border-[#17171c] transition-colors scroll-mt-28"
             >
-              <div>
-                <div className="flex items-start justify-between gap-4 mb-6">
-                  <div className="size-12 rounded-[8px] bg-[#eeece7] border border-[#e5e7eb] flex items-center justify-center text-[#17171c] shrink-0">
-                    <IconComponent className="w-6 h-6" aria-hidden="true" />
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-start justify-between gap-3 mb-5">
+                  <div className="size-11 rounded-[4px] bg-[#eeece7] border border-[#d9d9dd] flex items-center justify-center text-[#17171c] shrink-0">
+                    <IconComponent className="w-5 h-5" aria-hidden="true" />
                   </div>
-                  <div className="text-right font-mono text-xs tabular-nums">
-                    <div className="font-semibold text-[#17171c]">
+                  <div className="text-right font-mono text-xs tabular-nums ml-auto">
+                    <div className="font-medium text-[#17171c]">
                       {SERVICE_ID_TO_PRICE_KEY[service.id]
                         ? formatPriceKey(SERVICE_ID_TO_PRICE_KEY[service.id])
                         : service.startingPrice}
@@ -108,21 +108,21 @@ export default function ServicesCatalog() {
                   </div>
                 </div>
 
-                <span className="text-[#003c33] text-xs font-mono font-medium tracking-wider block mb-1.5">
+                <span className="mono-label text-xs text-[#003c33] block mb-1.5">
                   {service.subtitle}
                 </span>
-                <h3 className="text-2xl font-bold font-display text-[#17171c] tracking-tight mb-3">
+                <h3 className="feature-heading text-2xl text-[#17171c] mb-2.5">
                   {service.title}
                 </h3>
-                <p className="text-[#616161] text-sm leading-relaxed font-sans mb-5">
+                <p className="text-[#616161] text-sm leading-relaxed font-sans mb-4">
                   {service.desc}
                 </p>
 
                 {service.platforms && service.platforms.length > 0 && (
-                  <div className="mb-5 text-xs font-mono text-[#616161] flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <div className="mb-4 text-xs font-mono text-[#616161] flex flex-wrap items-center gap-x-2 gap-y-1">
                     {service.platforms.map((platform, idx) => (
                       <span key={platform} className="inline-flex items-center gap-2">
-                        <span className="text-[#17171c] font-medium">{platform}</span>
+                        <span className="text-[#17171c]">{platform}</span>
                         {idx < service.platforms!.length - 1 && (
                           <span className="text-[#93939f]" aria-hidden="true">
                             ·
@@ -133,9 +133,9 @@ export default function ServicesCatalog() {
                   </div>
                 )}
 
-                <div className="pt-4 border-t border-[#e5e7eb] mb-8">
-                  <div className="text-xs font-mono font-semibold text-[#616161] mb-2.5">
-                    Key Deliverables
+                <div className="pt-4 border-t border-[#e5e7eb] mb-6">
+                  <div className="mono-label text-xs text-[#75758a] mb-2.5">
+                    What&apos;s Included
                   </div>
                   <ul className="space-y-2">
                     {service.deliverables.map((item) => (

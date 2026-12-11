@@ -51,12 +51,12 @@ export default function Navbar() {
     >
       <nav 
         aria-label="Main Navigation" 
-        className="pointer-events-auto max-w-6xl mx-auto px-5 sm:px-7 h-16 sm:h-18 flex justify-between items-center rounded-full bg-white/95 backdrop-blur-xl border border-[#e5e7eb] shadow-[0_2px_12px_rgba(0,0,0,0.06)] transition-[background-color,border-color,box-shadow] duration-250 ease-[var(--ease-out)]"
+        className="pointer-events-auto max-w-6xl mx-auto px-5 sm:px-7 h-16 sm:h-18 flex justify-between items-center rounded-[32px] bg-white/95 backdrop-blur-md border border-[#d9d9dd] transition-[background-color,border-color] duration-200 ease-[var(--ease-out)]"
       >
         <Link 
           href="/" 
           prefetch={false}
-          className="flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#17171c] rounded-full px-1 py-1 transition-opacity duration-150 hover:opacity-85"
+          className="flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4c6ee6] rounded-full px-1 py-1 transition-opacity duration-150 hover:opacity-85"
           aria-label="Creative Realm Homepage"
         >
           <BrandLogo variant="default" size="md" />
@@ -71,10 +71,10 @@ export default function Navbar() {
                 href={link.href}
                 prefetch={false}
                 aria-current={isActive ? "page" : undefined}
-                className={`relative px-3 lg:px-4 py-2 rounded-full font-sans text-xs font-medium transition-[background-color,color] duration-150 ease-[var(--ease-out)] flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#17171c] ${
+                className={`relative px-3 lg:px-4 py-2 rounded-[30px] font-sans text-xs transition-[background-color,color] duration-150 ease-[var(--ease-out)] flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4c6ee6] ${
                   isActive 
-                    ? "bg-[#eeece7] text-[#17171c] font-semibold" 
-                    : "text-[#616161] hover:text-[#17171c] hover:bg-[#f5f5f5]"
+                    ? "bg-[#eeece7] text-[#17171c] font-medium" 
+                    : "text-[#616161] font-normal hover:text-[#17171c] hover:bg-[#f2f2f2]"
                 }`}
               >
                 {link.name}
@@ -97,14 +97,14 @@ export default function Navbar() {
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
             <SheetTrigger asChild>
               <button 
-                className="md:hidden text-[#17171c] p-2.5 size-11 min-h-[44px] min-w-[44px] rounded-full bg-[#f4f4f4] border border-[#e5e7eb] flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#17171c] transition-[background-color,transform] duration-150 ease-[var(--ease-out)] active:scale-95 cursor-pointer"
+                className="md:hidden text-[#17171c] p-2.5 size-11 min-h-[44px] min-w-[44px] rounded-full bg-[#eeece7] border border-[#d9d9dd] flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4c6ee6] transition-[background-color,transform] duration-150 ease-[var(--ease-out)] active:scale-95 cursor-pointer"
                 aria-label="Open navigation menu"
               >
                 <Menu size={20} aria-hidden="true" />
               </button>
             </SheetTrigger>
 
-            <SheetContent side="right" className="bg-white border-l border-[#e5e7eb] text-[#212121] w-full sm:max-w-md p-8 flex flex-col justify-between">
+            <SheetContent side="right" className="bg-white border-l border-[#d9d9dd] text-[#212121] w-full sm:max-w-md p-8 flex flex-col justify-between">
               <div className="flex flex-col gap-8 pt-8">
                 <SheetHeader className="text-left">
                   <SheetTitle className="sr-only">
@@ -115,7 +115,7 @@ export default function Navbar() {
                   </Link>
                 </SheetHeader>
 
-                <nav aria-label="Mobile Navigation" className="flex flex-col gap-4 mt-2">
+                <nav aria-label="Mobile Navigation" className="flex flex-col gap-3 mt-2">
                   {navLinks.map((link) => {
                     const isActive = pathname === link.href;
                     return (
@@ -125,8 +125,8 @@ export default function Navbar() {
                         prefetch={false}
                         onClick={() => setIsOpen(false)}
                         aria-current={isActive ? "page" : undefined}
-                        className={`text-xl font-medium font-display tracking-tight transition-colors py-1.5 border-b border-[#f0f0f0] ${
-                          isActive ? "text-[#ff7759] font-semibold" : "text-[#212121] hover:text-[#ff7759]"
+                        className={`text-2xl font-normal font-display tracking-[-0.01em] transition-colors py-2 border-b border-[#f2f2f2] ${
+                          isActive ? "text-[#ff7759]" : "text-[#212121] hover:text-[#ff7759]"
                         }`}
                       >
                         {link.name}
@@ -136,7 +136,7 @@ export default function Navbar() {
                 </nav>
               </div>
 
-              <div className="pt-8 border-t border-[#e5e7eb] flex flex-col gap-4">
+              <div className="pt-8 border-t border-[#d9d9dd] flex flex-col gap-4">
                 <ProposalDialog triggerClassName="w-full text-center text-xs font-medium block">
                   <button 
                     type="button" 
@@ -153,12 +153,12 @@ export default function Navbar() {
                 </div>
 
                 <div className="pt-2">
-                  <div className="text-[11px] font-mono text-[#75758a] uppercase tracking-wider mb-2.5">
+                  <div className="mono-label text-[11px] text-[#75758a] mb-2.5">
                     Official Studio Channels
                   </div>
                   <SocialIconButtonRow 
                     className="flex gap-2.5" 
-                    buttonClassName="size-10 min-h-[40px] min-w-[40px] rounded-full bg-[#fafaf9] border border-[#e5e7eb] flex items-center justify-center text-[#17171c] hover:border-[#ff7759] hover:text-[#ff7759] hover:bg-white transition-all active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759]"
+                    buttonClassName="size-10 min-h-[40px] min-w-[40px] rounded-full bg-[#eeece7] border border-[#d9d9dd] flex items-center justify-center text-[#17171c] hover:border-[#ff7759] hover:text-[#ff7759] hover:bg-white transition-all active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4c6ee6]"
                   />
                 </div>
               </div>

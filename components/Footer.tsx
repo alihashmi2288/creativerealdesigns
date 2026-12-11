@@ -5,17 +5,17 @@ import { SocialIconButtonRow } from "@/components/SocialIcons";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-[#2a2a32] bg-[#17171c] text-white py-14 sm:py-20 relative overflow-hidden" role="contentinfo">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 relative z-10">
+    <footer className="border-t border-white/15 bg-[#17171c] text-white py-14 sm:py-20 relative overflow-hidden" role="contentinfo">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 mb-14 sm:mb-16">
           <div className="lg:col-span-4">
-            <div className="text-xs tracking-wider text-[#ff7759] font-mono font-medium mb-3">
+            <div className="mono-label text-xs text-[#ff7759] mb-3">
               Creative Realm Designs
             </div>
             <Link 
               href="/" 
               prefetch={false} 
-              className="inline-block mb-4 transition-opacity hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] rounded-sm"
+              className="inline-block mb-4 transition-opacity hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4c6ee6] rounded-[4px]"
               aria-label="Creative Realm Homepage"
             >
               <BrandLogo variant="inverted" size="lg" />
@@ -27,7 +27,7 @@ export default function Footer() {
           </div>
           
           <div className="lg:col-span-2 lg:ml-auto">
-            <h3 className="text-white text-xs font-semibold uppercase tracking-wider mb-5">Navigation</h3>
+            <h3 className="text-white text-xs font-medium uppercase tracking-[0.04em] mb-5">Navigation</h3>
             <ul className="space-y-3 text-sm text-[#93939f]">
               <li><Link href="/" prefetch={false} className="hover:text-white transition-colors focus-visible:outline-none focus-visible:underline">Home</Link></li>
               <li><Link href="/about" prefetch={false} className="hover:text-white transition-colors focus-visible:outline-none focus-visible:underline">About Agency</Link></li>
@@ -40,14 +40,14 @@ export default function Footer() {
               <li><a href="/brand/brand-book.html" target="_blank" rel="noopener noreferrer" className="hover:text-[#ff7759] transition-colors focus-visible:outline-none focus-visible:underline flex items-center gap-1">Brand Kit &amp; Specs <span className="text-xs text-[#ff7759]">↗</span></a></li>
               <li className="flex items-center gap-2 text-xs font-mono pt-1">
                 <a href="/llms.txt" className="hover:text-[#ff7759] transition-colors focus-visible:outline-none focus-visible:underline">llms.txt</a>
-                <span className="text-[#4a4a55]" aria-hidden="true">·</span>
+                <span className="text-[#75758a]" aria-hidden="true">·</span>
                 <a href="/pricing.md" className="hover:text-[#ff7759] transition-colors focus-visible:outline-none focus-visible:underline">pricing.md</a>
               </li>
             </ul>
           </div>
 
           <div className="lg:col-span-3">
-            <h3 className="text-white text-xs font-semibold uppercase tracking-wider mb-5">Core Capabilities</h3>
+            <h3 className="text-white text-xs font-medium uppercase tracking-[0.04em] mb-5">Core Capabilities</h3>
             <ul className="space-y-3 text-sm text-[#93939f]">
               <li><Link href="/services#cms-platforms" prefetch={false} className="hover:text-white transition-colors">CMS Websites (WordPress · Shopify · Wix)</Link></li>
               <li><Link href="/services#mobile-apps" prefetch={false} className="hover:text-white transition-colors">Mobile App UI/UX Design</Link></li>
@@ -58,10 +58,10 @@ export default function Footer() {
           </div>
 
           <div className="lg:col-span-3">
-            <div className="text-xs uppercase tracking-widest text-[#ff7759] font-mono font-medium mb-2">
+            <div className="mono-label text-xs text-[#ff7759] mb-2">
               STRATEGY BRIEFING
             </div>
-            <h3 className="text-white text-base font-semibold mb-2">Stay Ahead in Digital</h3>
+            <h3 className="text-white text-lg font-normal mb-2">Stay Ahead in Digital</h3>
             <p className="text-[#93939f] text-xs leading-relaxed mb-4">
               Get monthly actionable insights on website conversions, Core Web Vitals, and search rankings.
             </p>
@@ -69,21 +69,21 @@ export default function Footer() {
           </div>
         </div>
         
-        <div className="pt-8 border-t border-[#2a2a32] flex flex-col lg:flex-row justify-between items-center gap-4 text-xs text-[#93939f]">
+        <div className="pt-8 border-t border-white/15 flex flex-col lg:flex-row justify-between items-center gap-4 text-xs text-[#93939f]">
           <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-3 gap-y-1.5 text-center lg:text-left">
             <p suppressHydrationWarning>© {new Date().getFullYear()} Creative Realm Designs. All rights reserved.</p>
-            <span className="hidden sm:inline text-[#4a4a55]" aria-hidden="true">•</span>
+            <span className="hidden sm:inline text-[#75758a]" aria-hidden="true">•</span>
             <p>Engineered for Speed &amp; Conversions.</p>
-            <span className="hidden sm:inline text-[#4a4a55]" aria-hidden="true">•</span>
+            <span className="hidden sm:inline text-[#75758a]" aria-hidden="true">•</span>
             <Link href="/privacy-policy" prefetch={false} className="hover:text-white transition-colors focus-visible:outline-none focus-visible:underline whitespace-nowrap">
               Privacy Policy
             </Link>
-            <span className="hidden sm:inline text-[#4a4a55]" aria-hidden="true">•</span>
+            <span className="hidden sm:inline text-[#75758a]" aria-hidden="true">•</span>
             <Link href="/terms-and-conditions" prefetch={false} className="hover:text-white transition-colors focus-visible:outline-none focus-visible:underline whitespace-nowrap">
               Terms &amp; Conditions
             </Link>
           </div>
-          <div className="flex items-center gap-5 shrink-0">
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 lg:shrink-0">
             <Link href="/contact" prefetch={false} className="hover:text-white transition-colors whitespace-nowrap">Start Project</Link>
             <Link href="/packages" prefetch={false} className="hover:text-white transition-colors whitespace-nowrap">Packages</Link>
             <Link href="/portfolio" prefetch={false} className="hover:text-white transition-colors whitespace-nowrap">Case Studies</Link>

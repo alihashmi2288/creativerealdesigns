@@ -1,17 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { 
-  ShieldCheck, 
-  Mail, 
-  ArrowLeft, 
-  CheckCircle2, 
-  Lock, 
-  Globe2, 
-  FileCheck2, 
-  Clock, 
-  ExternalLink,
-  Printer
-} from "lucide-react";
+import { ArrowLeft, CheckCircle2, Lock } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -114,7 +103,7 @@ export default function PrivacyPolicyPage() {
               <li>
                 <Link 
                   href="/" 
-                  className="hover:text-[#17171c] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#17171c] rounded-sm"
+                  className="hover:text-[#17171c] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4c6ee6] rounded-sm"
                 >
                   Home
                 </Link>
@@ -126,46 +115,42 @@ export default function PrivacyPolicyPage() {
 
           {/* Document Header */}
           <header className="mb-12 sm:mb-16">
-            <div className="flex items-center gap-2 mb-3">
-              <span className="px-2.5 py-1 rounded-full bg-[#17171c] text-white font-mono text-xs font-bold uppercase tracking-wider">
-                Specification
-              </span>
-              <span className="text-[#003c33] font-mono text-xs uppercase tracking-widest font-semibold">
-                Document // CRD-PRIV-2026-V1
+            <div className="flex flex-wrap items-center gap-3 mb-3">
+              <span className="mono-label text-[#003c33]">
+                Specification // CRD-PRIV-2026-V1
               </span>
             </div>
 
-            <h1 className="text-4xl sm:text-6xl md:text-7xl font-normal font-display text-[#17171c] tracking-tight leading-tight mb-6">
+            <h1 className="product-display text-[#17171c] mb-6">
               Privacy Policy &amp; <br />
               <span className="text-[#003c33]">Data Governance Standard</span>
             </h1>
 
-            <p className="text-[#616161] text-base sm:text-lg font-sans leading-relaxed max-w-3xl mb-8">
+            <p className="body-large text-[#616161] max-w-3xl mb-8">
               How Creative Realm Designs collects, processes, and protects your commercial intelligence, personal data, and proprietary project assets under UK GDPR, EU GDPR, California CCPA/CPRA, and international privacy regulations.
             </p>
 
-            {/* Telemetry HUD Box */}
-            <div className="p-5 sm:p-6 rounded-[16px] bg-[#fafaf9] border border-[#e5e7eb] grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs font-mono">
-              <div>
+            {/* Document Metadata Box */}
+            <div className="p-4 sm:p-6 rounded-[8px] bg-[#eeece7] border border-[#d9d9dd] grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 text-xs font-mono">
+              <div className="min-w-0">
                 <span className="text-[#75758a] block uppercase mb-1">Effective Date</span>
-                <time dateTime="2026-10-27" className="text-[#17171c] font-semibold">October 27, 2026</time>
+                <time dateTime="2026-10-27" className="text-[#17171c] font-medium">October 27, 2026</time>
               </div>
-              <div>
+              <div className="min-w-0">
                 <span className="text-[#75758a] block uppercase mb-1">Governance Status</span>
-                <span className="text-[#003c33] font-semibold flex items-center gap-1.5">
-                  <span className="size-1.5 rounded-full bg-[#003c33]" aria-hidden="true" />
+                <span className="text-[#003c33] font-medium block">
                   Active · v1.0.0
                 </span>
               </div>
-              <div>
+              <div className="min-w-0">
                 <span className="text-[#75758a] block uppercase mb-1">Primary Geos</span>
-                <span className="text-[#17171c] font-semibold">UK · US · CA · AU</span>
+                <span className="text-[#17171c] font-medium">UK · US · CA · AU</span>
               </div>
-              <div>
+              <div className="min-w-0">
                 <span className="text-[#75758a] block uppercase mb-1">Data Controller</span>
                 <a 
                   href="mailto:creativerealmdesignstudio@gmail.com" 
-                  className="text-[#003c33] hover:text-[#ff7759] font-semibold transition-colors truncate block"
+                  className="text-[#003c33] hover:text-[#ff7759] font-medium transition-colors break-words block"
                 >
                   Direct Email Desk ↗
                 </a>
@@ -174,14 +159,11 @@ export default function PrivacyPolicyPage() {
           </header>
 
           {/* Executive Summary / "Plain English" TL;DR Strip */}
-          <div className="mb-14 p-6 sm:p-8 rounded-[16px] bg-[#eeece7] border border-[#e5e7eb]">
-            <div className="flex items-center gap-2 mb-3">
-              <div className="size-2 rounded-full bg-[#003c33]" aria-hidden="true" />
-              <span className="text-[#003c33] font-mono text-xs uppercase tracking-widest font-semibold">
-                Executive Summary • Plain English
-              </span>
-            </div>
-            <h2 className="text-xl sm:text-2xl font-bold font-display text-[#17171c] tracking-tight mb-4">
+          <div className="mb-14 p-6 sm:p-8 rounded-[16px] bg-[#eeece7] border border-[#d9d9dd]">
+            <span className="mono-label text-[#003c33] block mb-3">
+              Executive Summary • Plain English
+            </span>
+            <h2 className="card-heading text-[#17171c] mb-4">
               Core Data Commitments at a Glance
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm font-sans text-[#212121]">
@@ -208,12 +190,12 @@ export default function PrivacyPolicyPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
             {/* Left Column: Sticky Command Table of Contents */}
             <aside className="lg:col-span-4 hidden lg:block">
-              <div className="sticky top-32 p-6 rounded-[16px] bg-[#fafaf9] border border-[#e5e7eb] space-y-6">
-                <div className="border-b border-[#e5e7eb] pb-3">
-                  <span className="text-[#003c33] font-mono text-xs uppercase tracking-widest font-semibold block mb-1">
+              <div className="sticky top-32 p-6 rounded-[8px] bg-[#eeece7] border border-[#d9d9dd] space-y-6">
+                <div className="border-b border-[#d9d9dd] pb-3">
+                  <span className="mono-label text-[#003c33] text-xs block mb-1">
                     Index &amp; Navigation
                   </span>
-                  <h3 className="text-base font-bold font-display text-[#17171c] tracking-tight">
+                  <h3 className="text-lg font-normal font-display text-[#17171c] tracking-tight">
                     Document Sections
                   </h3>
                 </div>
@@ -223,7 +205,7 @@ export default function PrivacyPolicyPage() {
                     <a
                       key={sec.id}
                       href={`#${sec.id}`}
-                      className="group flex items-center justify-between px-3 py-2 rounded-[8px] text-xs font-sans text-[#616161] hover:text-[#17171c] hover:bg-[#eeece7] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#17171c]"
+                      className="group flex items-center justify-between px-3 py-2 rounded-[8px] text-xs font-sans text-[#616161] hover:text-[#17171c] hover:bg-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4c6ee6]"
                     >
                       <span className="flex items-center gap-2 truncate">
                         <span className="font-mono text-[10px] text-[#75758a] group-hover:text-[#003c33]">
@@ -238,9 +220,9 @@ export default function PrivacyPolicyPage() {
                   ))}
                 </nav>
 
-                <div className="pt-4 border-t border-[#e5e7eb] space-y-2.5">
-                  <div className="p-3.5 rounded-[12px] bg-white border border-[#e5e7eb] text-xs text-[#616161]">
-                    <span className="font-mono text-[10px] text-[#003c33] uppercase font-semibold block mb-1">Guaranteed SLA</span>
+                <div className="pt-4 border-t border-[#d9d9dd] space-y-2.5">
+                  <div className="p-3.5 rounded-[8px] bg-white border border-[#d9d9dd] text-xs text-[#616161]">
+                    <span className="font-mono text-[10px] text-[#003c33] uppercase block mb-1">Guaranteed SLA</span>
                     24-hour response window on business days (Mon–Fri 09:00–18:00).
                   </div>
                   <a
@@ -263,7 +245,7 @@ export default function PrivacyPolicyPage() {
                     Section // 01
                   </span>
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-bold font-display text-[#17171c] tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-normal font-display text-[#17171c] tracking-tight">
                   1. Business Identity, Scope &amp; Applicability
                 </h2>
                 <p className="text-[#616161]">
@@ -275,7 +257,7 @@ export default function PrivacyPolicyPage() {
                 <p className="text-[#616161]">
                   This policy applies to all prospective and existing clients, website visitors, newsletter subscribers, and business partners communicating with us via our contact interfaces, direct emails, and project scoping tools. For individual bespoke client engagements, project-specific data requirements are governed by a signed Statement of Work (SOW) or Mutual Non-Disclosure Agreement (NDA).
                 </p>
-                <div className="p-4 rounded-[12px] bg-[#fafaf9] border border-[#e5e7eb] text-xs font-mono text-[#616161] space-y-1">
+                <div className="p-4 rounded-[8px] bg-[#eeece7] border border-[#d9d9dd] text-xs font-mono text-[#616161] space-y-1">
                   <div><strong>Operating Entity:</strong> Creative Realm Designs [Company Registration Number: Provided upon formal client engagement]</div>
                   <div><strong>Physical Notice Address:</strong> [Registered Studio Address: To be inserted by Business Owner / Provided upon formal contract execution]</div>
                   <div><strong>Official Communication Desk:</strong> creativerealmdesignstudio@gmail.com</div>
@@ -289,7 +271,7 @@ export default function PrivacyPolicyPage() {
                     Section // 02
                   </span>
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-bold font-display text-[#17171c] tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-normal font-display text-[#17171c] tracking-tight">
                   2. Cross-Border Regulatory Governance
                 </h2>
                 <p className="text-[#616161]">
@@ -311,7 +293,7 @@ export default function PrivacyPolicyPage() {
                     Section // 03
                   </span>
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-bold font-display text-[#17171c] tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-normal font-display text-[#17171c] tracking-tight">
                   3. Categories of Information We Collect
                 </h2>
                 <p className="text-[#616161]">
@@ -319,8 +301,8 @@ export default function PrivacyPolicyPage() {
                 </p>
                 
                 <div className="space-y-4 mt-4">
-                  <div className="p-5 rounded-[16px] bg-[#fafaf9] border border-[#e5e7eb]">
-                    <h3 className="font-display font-bold text-base text-[#17171c] mb-1.5">
+                  <div className="p-5 rounded-[16px] bg-[#eeece7] border border-[#d9d9dd]">
+                    <h3 className="font-display font-normal text-base text-[#17171c] mb-1.5">
                       A. Strategy Call &amp; Project Inquiry Submissions
                     </h3>
                     <p className="text-[#616161] text-xs sm:text-sm mb-2">
@@ -337,8 +319,8 @@ export default function PrivacyPolicyPage() {
                     </ul>
                   </div>
 
-                  <div className="p-5 rounded-[16px] bg-[#fafaf9] border border-[#e5e7eb]">
-                    <h3 className="font-display font-bold text-base text-[#17171c] mb-1.5">
+                  <div className="p-5 rounded-[16px] bg-[#eeece7] border border-[#d9d9dd]">
+                    <h3 className="font-display font-normal text-base text-[#17171c] mb-1.5">
                       B. Strategy Briefing Newsletter Subscription
                     </h3>
                     <p className="text-[#616161] text-xs sm:text-sm">
@@ -346,8 +328,8 @@ export default function PrivacyPolicyPage() {
                     </p>
                   </div>
 
-                  <div className="p-5 rounded-[16px] bg-[#fafaf9] border border-[#e5e7eb]">
-                    <h3 className="font-display font-bold text-base text-[#17171c] mb-1.5">
+                  <div className="p-5 rounded-[16px] bg-[#eeece7] border border-[#d9d9dd]">
+                    <h3 className="font-display font-normal text-base text-[#17171c] mb-1.5">
                       C. Edge Infrastructure &amp; Technical Server Logs
                     </h3>
                     <p className="text-[#616161] text-xs sm:text-sm">
@@ -364,14 +346,14 @@ export default function PrivacyPolicyPage() {
                     Section // 04
                   </span>
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-bold font-display text-[#17171c] tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-normal font-display text-[#17171c] tracking-tight">
                   4. Lawful Bases for Processing &amp; Purpose Matrix
                 </h2>
                 <p className="text-[#616161]">
                   Under UK GDPR and EU GDPR (Article 6), every processing activity must have an established lawful basis. We map our specific operations below:
                 </p>
 
-                <div className="overflow-x-auto rounded-[12px] border border-[#d9d9dd] bg-white my-4">
+                <div className="overflow-x-auto rounded-[8px] border border-[#d9d9dd] bg-white my-4">
                   <table className="w-full text-left border-collapse text-xs font-sans">
                     <thead>
                       <tr className="bg-[#eeece7] border-b border-[#d9d9dd] font-mono uppercase text-[#17171c]">
@@ -381,27 +363,27 @@ export default function PrivacyPolicyPage() {
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[#e5e7eb]">
-                      <tr className="hover:bg-[#fafaf9]">
+                      <tr className="hover:bg-[#eeece7]/50">
                         <td className="p-3 font-medium text-[#17171c]">Evaluating inquiries &amp; delivering tailored proposals</td>
                         <td className="p-3 text-[#616161]">Name, email, company URL, budget, project brief</td>
                         <td className="p-3 text-[#003c33] font-mono">Contractual Necessity (Art. 6(1)(b)) &amp; Legitimate Interests</td>
                       </tr>
-                      <tr className="hover:bg-[#fafaf9]">
+                      <tr className="hover:bg-[#eeece7]/50">
                         <td className="p-3 font-medium text-[#17171c]">Executing client contracts &amp; code deliverables</td>
                         <td className="p-3 text-[#616161]">Billing address, invoice metadata, project specifications</td>
                         <td className="p-3 text-[#003c33] font-mono">Performance of Contract (Art. 6(1)(b))</td>
                       </tr>
-                      <tr className="hover:bg-[#fafaf9]">
+                      <tr className="hover:bg-[#eeece7]/50">
                         <td className="p-3 font-medium text-[#17171c]">Monthly &quot;Stay Ahead in Digital&quot; strategy briefing</td>
                         <td className="p-3 text-[#616161]">Email address</td>
                         <td className="p-3 text-[#003c33] font-mono">Consent (Art. 6(1)(a))</td>
                       </tr>
-                      <tr className="hover:bg-[#fafaf9]">
+                      <tr className="hover:bg-[#eeece7]/50">
                         <td className="p-3 font-medium text-[#17171c]">Accounting, statutory audits &amp; tax compliance</td>
                         <td className="p-3 text-[#616161]">Invoices, payment records, contract receipts</td>
                         <td className="p-3 text-[#003c33] font-mono">Legal Obligation (Art. 6(1)(c))</td>
                       </tr>
-                      <tr className="hover:bg-[#fafaf9]">
+                      <tr className="hover:bg-[#eeece7]/50">
                         <td className="p-3 font-medium text-[#17171c]">Edge network security &amp; DDoS prevention</td>
                         <td className="p-3 text-[#616161]">Server request logs, anonymized IP</td>
                         <td className="p-3 text-[#003c33] font-mono">Legitimate Interests (Art. 6(1)(f))</td>
@@ -418,7 +400,7 @@ export default function PrivacyPolicyPage() {
                     Section // 05
                   </span>
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-bold font-display text-[#17171c] tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-normal font-display text-[#17171c] tracking-tight">
                   5. Zero Non-Essential Cookies &amp; Tracking Technology Policy
                 </h2>
                 
@@ -428,7 +410,7 @@ export default function PrivacyPolicyPage() {
                     <Lock className="w-4 h-4 text-[#edfce9]" aria-hidden="true" />
                     <span>Architectural Guarantee</span>
                   </div>
-                  <h3 className="text-lg sm:text-xl font-bold font-display text-white tracking-tight">
+                  <h3 className="text-lg sm:text-xl font-normal font-display text-white tracking-tight">
                     Privacy-First, Zero-Bloat Engineering
                   </h3>
                   <p className="text-[#d9d9dd] text-xs sm:text-sm font-sans leading-relaxed">
@@ -451,7 +433,7 @@ export default function PrivacyPolicyPage() {
                     Section // 06
                   </span>
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-bold font-display text-[#17171c] tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-normal font-display text-[#17171c] tracking-tight">
                   6. Commercial Communications &amp; Anti-Spam Compliance
                 </h2>
                 <p className="text-[#616161]">
@@ -472,7 +454,7 @@ export default function PrivacyPolicyPage() {
                     Section // 07
                   </span>
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-bold font-display text-[#17171c] tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-normal font-display text-[#17171c] tracking-tight">
                   7. Data Retention &amp; Permanent Purging Schedules
                 </h2>
                 <p className="text-[#616161]">
@@ -493,26 +475,26 @@ export default function PrivacyPolicyPage() {
                     Section // 08
                   </span>
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-bold font-display text-[#17171c] tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-normal font-display text-[#17171c] tracking-tight">
                   8. Technical Data Security &amp; Trade Secret Safeguards
                 </h2>
                 <p className="text-[#616161]">
                   We implement robust technical and organizational security measures (Article 32 GDPR) engineered to protect personal data and client trade secrets from unauthorized access, alteration, disclosure, or destruction:
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-4">
-                  <div className="p-4 rounded-[12px] bg-[#fafaf9] border border-[#e5e7eb]">
+                  <div className="p-4 rounded-[8px] bg-[#eeece7] border border-[#d9d9dd]">
                     <span className="font-mono text-xs text-[#003c33] font-semibold uppercase block mb-1">Transit Security</span>
                     <p className="text-xs text-[#616161]">All web traffic and API endpoints are encrypted in transit using Transport Layer Security (TLS 1.3 / HTTPS) with HSTS headers.</p>
                   </div>
-                  <div className="p-4 rounded-[12px] bg-[#fafaf9] border border-[#e5e7eb]">
+                  <div className="p-4 rounded-[8px] bg-[#eeece7] border border-[#d9d9dd]">
                     <span className="font-mono text-xs text-[#003c33] font-semibold uppercase block mb-1">Access Control</span>
                     <p className="text-xs text-[#616161]">Strict role-based least-privilege access controls with mandatory multi-factor authentication (MFA) across all studio development environments.</p>
                   </div>
-                  <div className="p-4 rounded-[12px] bg-[#fafaf9] border border-[#e5e7eb]">
+                  <div className="p-4 rounded-[8px] bg-[#eeece7] border border-[#d9d9dd]">
                     <span className="font-mono text-xs text-[#003c33] font-semibold uppercase block mb-1">AI Tooling Confidentiality</span>
                     <p className="text-xs text-[#616161]">Client proprietary logic, code repositories, and personal data are strictly isolated and never fed into unvetted public generative AI training sets.</p>
                   </div>
-                  <div className="p-4 rounded-[12px] bg-[#fafaf9] border border-[#e5e7eb]">
+                  <div className="p-4 rounded-[8px] bg-[#eeece7] border border-[#d9d9dd]">
                     <span className="font-mono text-xs text-[#003c33] font-semibold uppercase block mb-1">Mutual NDA Protection</span>
                     <p className="text-xs text-[#616161]">We sign mutual non-disclosure agreements prior to reviewing unreleased platforms, pre-launch codebases, or proprietary trade secrets.</p>
                   </div>
@@ -526,7 +508,7 @@ export default function PrivacyPolicyPage() {
                     Section // 09
                   </span>
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-bold font-display text-[#17171c] tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-normal font-display text-[#17171c] tracking-tight">
                   9. Third-Party Sub-Processors &amp; Service Providers
                 </h2>
                 <p className="text-[#616161]">
@@ -549,7 +531,7 @@ export default function PrivacyPolicyPage() {
                     Section // 10
                   </span>
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-bold font-display text-[#17171c] tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-normal font-display text-[#17171c] tracking-tight">
                   10. International Data Transfers &amp; Transfer Mechanisms
                 </h2>
                 <p className="text-[#616161]">
@@ -572,7 +554,7 @@ export default function PrivacyPolicyPage() {
                     Section // 11
                   </span>
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-bold font-display text-[#17171c] tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-normal font-display text-[#17171c] tracking-tight">
                   11. Your Statutory Privacy Rights
                 </h2>
                 <p className="text-[#616161]">
@@ -580,8 +562,8 @@ export default function PrivacyPolicyPage() {
                 </p>
 
                 <div className="space-y-4 mt-4">
-                  <div className="p-4 rounded-[12px] bg-[#fafaf9] border border-[#e5e7eb]">
-                    <h3 className="font-display font-bold text-sm text-[#17171c] mb-1">
+                  <div className="p-4 rounded-[8px] bg-[#eeece7] border border-[#d9d9dd]">
+                    <h3 className="font-display font-normal text-sm text-[#17171c] mb-1">
                       United Kingdom &amp; European Union (UK &amp; EU GDPR)
                     </h3>
                     <p className="text-xs sm:text-sm text-[#616161] leading-relaxed">
@@ -589,8 +571,8 @@ export default function PrivacyPolicyPage() {
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-[12px] bg-[#fafaf9] border border-[#e5e7eb]">
-                    <h3 className="font-display font-bold text-sm text-[#17171c] mb-1">
+                  <div className="p-4 rounded-[8px] bg-[#eeece7] border border-[#d9d9dd]">
+                    <h3 className="font-display font-normal text-sm text-[#17171c] mb-1">
                       California Residents (CCPA &amp; CPRA)
                     </h3>
                     <p className="text-xs sm:text-sm text-[#616161] leading-relaxed">
@@ -598,8 +580,8 @@ export default function PrivacyPolicyPage() {
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-[12px] bg-[#fafaf9] border border-[#e5e7eb]">
-                    <h3 className="font-display font-bold text-sm text-[#17171c] mb-1">
+                  <div className="p-4 rounded-[8px] bg-[#eeece7] border border-[#d9d9dd]">
+                    <h3 className="font-display font-normal text-sm text-[#17171c] mb-1">
                       Canada (PIPEDA) &amp; Australia (Privacy Act 1988)
                     </h3>
                     <p className="text-xs sm:text-sm text-[#616161] leading-relaxed">
@@ -609,7 +591,7 @@ export default function PrivacyPolicyPage() {
                 </div>
 
                 <p className="text-[#616161] text-xs sm:text-sm pt-2">
-                  To exercise any of these rights, email us at <a href="mailto:creativerealmdesignstudio@gmail.com" className="font-medium text-[#17171c] underline hover:text-[#ff7759]">creativerealmdesignstudio@gmail.com</a> with the subject line &quot;Data Rights Request&quot;. We verify all identity requests securely and respond within 30 calendar days (or sooner where mandated by local statutes).
+                  To exercise any of these rights, email us at <a href="mailto:creativerealmdesignstudio@gmail.com" className="font-medium text-[#17171c] underline hover:text-[#ff7759] break-all">creativerealmdesignstudio@gmail.com</a> with the subject line &quot;Data Rights Request&quot;. We verify all identity requests securely and respond within 30 calendar days (or sooner where mandated by local statutes).
                 </p>
               </section>
 
@@ -620,7 +602,7 @@ export default function PrivacyPolicyPage() {
                     Section // 12
                   </span>
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-bold font-display text-[#17171c] tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-normal font-display text-[#17171c] tracking-tight">
                   12. Children&apos;s Privacy Protection
                 </h2>
                 <p className="text-[#616161]">
@@ -635,7 +617,7 @@ export default function PrivacyPolicyPage() {
                     Section // 13
                   </span>
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-bold font-display text-[#17171c] tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-normal font-display text-[#17171c] tracking-tight">
                   13. Revisions, Updates &amp; Privacy Officer Contact
                 </h2>
                 <p className="text-[#616161]">
@@ -643,13 +625,13 @@ export default function PrivacyPolicyPage() {
                 </p>
 
                 {/* Direct Contact Panel */}
-                <div className="p-8 sm:p-10 rounded-[22px] bg-[#eeece7] border border-[#e5e7eb] mt-8">
+                <div className="p-5 sm:p-10 rounded-[22px] bg-[#eeece7] border border-[#e5e7eb] mt-8">
                   <div className="flex items-center gap-2 mb-2">
                     <span className="text-[#003c33] font-mono text-xs uppercase tracking-widest font-semibold">
                       Legal Compliance Desk
                     </span>
                   </div>
-                  <h3 className="text-xl sm:text-2xl font-bold font-display text-[#17171c] tracking-tight mb-3">
+                  <h3 className="text-xl sm:text-2xl font-normal font-display text-[#17171c] tracking-tight mb-3">
                     Privacy Inquiries &amp; Data Rights Requests
                   </h3>
                   <p className="text-[#616161] text-xs sm:text-sm font-sans leading-relaxed max-w-2xl mb-6">
@@ -657,18 +639,18 @@ export default function PrivacyPolicyPage() {
                   </p>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-sans">
-                    <address className="not-italic p-4 rounded-[12px] bg-white border border-[#e5e7eb]">
+                    <address className="not-italic p-4 rounded-[8px] bg-white border border-[#e5e7eb] min-w-0">
                       <span className="text-[#75758a] font-mono uppercase block mb-1">Direct Privacy Officer</span>
                       <a 
                         href="mailto:creativerealmdesignstudio@gmail.com" 
-                        className="text-[#17171c] hover:text-[#ff7759] font-medium text-sm transition-colors block"
+                        className="text-[#17171c] hover:text-[#ff7759] font-medium text-sm transition-colors break-all block"
                       >
                         creativerealmdesignstudio@gmail.com
                       </a>
                       <p className="text-[#616161] mt-1 text-[11px]">Guaranteed response within 24 hours Mon–Fri.</p>
                     </address>
 
-                    <div className="p-4 rounded-[12px] bg-white border border-[#e5e7eb]">
+                    <div className="p-4 rounded-[8px] bg-white border border-[#e5e7eb] min-w-0">
                       <span className="text-[#75758a] font-mono uppercase block mb-1">Operating Agency</span>
                       <span className="text-[#17171c] font-medium text-sm block">Creative Realm Designs Studio</span>
                       <p className="text-[#616161] mt-1 text-[11px]">Serving United Kingdom · United States · Canada · Australia</p>
@@ -677,10 +659,10 @@ export default function PrivacyPolicyPage() {
                 </div>
 
                 {/* Back to Home Link */}
-                <div className="pt-8 flex items-center justify-between">
+                <div className="pt-8 flex flex-wrap items-center justify-between gap-4">
                   <Link 
                     href="/" 
-                    className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#003c33] font-semibold hover:text-[#ff7759] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#17171c] rounded-sm"
+                    className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#003c33] font-semibold hover:text-[#ff7759] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4c6ee6] rounded-sm"
                   >
                     <ArrowLeft size={14} aria-hidden="true" />
                     <span>Return to Studio Home</span>
@@ -688,7 +670,7 @@ export default function PrivacyPolicyPage() {
 
                   <Link 
                     href="/terms-and-conditions" 
-                    className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#17171c] font-semibold hover:text-[#ff7759] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#17171c] rounded-sm"
+                    className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#17171c] font-semibold hover:text-[#ff7759] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4c6ee6] rounded-sm"
                   >
                     <span>Read Terms &amp; Conditions</span>
                     <span aria-hidden="true">&rarr;</span>

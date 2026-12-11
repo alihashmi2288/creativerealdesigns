@@ -70,12 +70,12 @@ export default function ProposalDialog({
         )}
       </DialogTrigger>
 
-      <DialogContent className="sm:max-w-xl bg-white border-[#d9d9dd] text-[#212121] shadow-xl p-6 sm:p-8 rounded-[22px]">
+      <DialogContent className="sm:max-w-xl bg-white border border-[#d9d9dd] text-[#212121] p-6 sm:p-8 rounded-[22px]">
         <DialogHeader className="text-left space-y-2">
-          <div className="text-xs font-mono font-semibold text-[#003c33] tracking-wider">
+          <div className="mono-label text-xs text-[#003c33]">
             Direct Proposal Request
           </div>
-          <DialogTitle className="text-2xl sm:text-3xl font-bold font-display tracking-tight text-[#17171c] text-balance">
+          <DialogTitle className="card-heading text-2xl sm:text-3xl text-[#17171c] text-balance">
             Start Your Project
           </DialogTitle>
           <DialogDescription className="text-sm text-[#616161]">
@@ -89,21 +89,21 @@ export default function ProposalDialog({
             role="status"
             aria-live="polite"
           >
-            <div className="size-14 rounded-full bg-[#edfce9] border border-[#c3eec0] flex items-center justify-center text-[#003c33] animate-in zoom-in-90 duration-300 ease-[var(--ease-out)]">
+            <div className="size-14 rounded-full bg-[#edfce9] border border-[#d9d9dd] flex items-center justify-center text-[#003c33] animate-in zoom-in-90 duration-300 ease-[var(--ease-out)]">
               <CheckCircle2 className="w-7 h-7" aria-hidden="true" />
             </div>
-            <h3 className="text-xl font-bold font-display tracking-tight text-[#17171c]">
+            <h3 className="feature-heading text-2xl text-[#17171c]">
               Proposal Request Received
             </h3>
             <p className="text-sm text-[#616161] max-w-sm">
-              Thank you, <strong className="text-[#17171c]">{formData.name}</strong>. Our senior team will review your{" "}
-              <strong className="text-[#17171c]">{localizeCopy(formData.selectedService)}</strong> inquiry and follow up at{" "}
-              <strong className="text-[#17171c]">{formData.email}</strong>.
+              Thank you, <strong className="font-medium text-[#17171c]">{formData.name}</strong>. Our senior team will review your{" "}
+              <strong className="font-medium text-[#17171c]">{localizeCopy(formData.selectedService)}</strong> inquiry and follow up at{" "}
+              <strong className="font-medium text-[#17171c]">{formData.email}</strong>.
             </p>
             <Button
               type="button"
               onClick={() => setOpen(false)}
-              className="btn-secondary min-h-[44px] px-8 text-xs font-semibold mt-4"
+              className="btn-secondary min-h-[44px] px-8 text-sm mt-4"
             >
               Close Window
             </Button>

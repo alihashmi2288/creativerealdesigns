@@ -19,7 +19,7 @@ function AccordionItem({
     <AccordionPrimitive.Item
       data-slot="accordion-item"
       className={cn(
-        "rounded-2xl mb-4 p-5 sm:p-6 bg-white border border-[#e5e7eb] shadow-xs hover:border-[#17171c] transition-[border-color,box-shadow] duration-200 ease-[var(--ease-out)]",
+        "rounded-[8px] mb-4 p-5 sm:p-6 bg-white border border-[#d9d9dd] hover:border-[#17171c] transition-colors duration-200 ease-[var(--ease-out)]",
         className
       )}
       {...props}
@@ -37,13 +37,13 @@ function AccordionTrigger({
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={cn(
-          "flex flex-1 items-center justify-between gap-4 text-left font-bold font-display tracking-tight text-[#17171c] text-base sm:text-lg transition-[color,opacity] duration-150 ease-[var(--ease-out)] outline-none focus-visible:ring-2 focus-visible:ring-[#17171c] rounded-xl cursor-pointer [&[data-state=open]>div>svg]:rotate-180",
+          "flex flex-1 items-center justify-between gap-4 text-left font-normal font-display tracking-tight text-[#17171c] text-base sm:text-lg transition-[color,opacity] duration-150 ease-[var(--ease-out)] outline-none focus-visible:ring-2 focus-visible:ring-[#4c6ee6] rounded-[8px] cursor-pointer [&[data-state=open]>div>svg]:rotate-180",
           className
         )}
         {...props}
       >
         <span>{children}</span>
-        <div className="size-8 rounded-full bg-[#eeece7] border border-[#e5e7eb] flex items-center justify-center text-[#17171c] flex-shrink-0">
+        <div className="size-8 rounded-full bg-[#eeece7] border border-[#d9d9dd] flex items-center justify-center text-[#17171c] flex-shrink-0">
           <ChevronDownIcon className="pointer-events-none size-4 transition-transform duration-200 ease-[var(--ease-out)]" />
         </div>
       </AccordionPrimitive.Trigger>

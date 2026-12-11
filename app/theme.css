@@ -69,14 +69,81 @@
   h1, h2, h3, h4, h5, h6 {
     text-wrap: balance;
     color: #212121;
+    font-weight: 400;
   }
 
   p {
     text-wrap: pretty;
   }
+
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible,
+  select:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid #4c6ee6;
+    outline-offset: 2px;
+  }
 }
 
 @layer components {
+  /* DESIGN.md Typographic Roles (Regular 400 weight, tight display tracking) */
+  .hero-display {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 6vw, 5.25rem);
+    font-weight: 400;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+  }
+
+  .product-display {
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 5vw, 4.25rem);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  .section-display {
+    font-family: var(--font-sans);
+    font-size: clamp(2.125rem, 4.5vw, 4rem);
+    font-weight: 400;
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+  }
+
+  .section-heading {
+    font-family: var(--font-sans);
+    font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+    font-weight: 400;
+    line-height: 1.18;
+    letter-spacing: -0.015em;
+  }
+
+  .card-heading {
+    font-family: var(--font-sans);
+    font-size: clamp(1.5rem, 2.2vw, 2rem);
+    font-weight: 400;
+    line-height: 1.22;
+    letter-spacing: -0.01em;
+  }
+
+  .feature-heading {
+    font-family: var(--font-sans);
+    font-size: clamp(1.25rem, 1.6vw, 1.375rem);
+    font-weight: 400;
+    line-height: 1.3;
+    letter-spacing: 0;
+  }
+
+  .body-large {
+    font-family: var(--font-sans);
+    font-size: clamp(1rem, 1.25vw, 1.125rem);
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: 0;
+  }
+
   /* Primary Pill Button: Near-black #17171c, pill radius 32px, 12px 24px padding, Unica77 14px weight 500 */
   .btn-primary,
   .cr-btn-primary {
@@ -86,7 +153,7 @@
     background-color: #17171c;
     color: #ffffff;
     padding: 12px 24px;
-    border-radius: 9999px;
+    border-radius: 32px;
     font-size: 14px;
     font-weight: 500;
     line-height: 1.71;
@@ -123,8 +190,8 @@
     color: #212121;
     padding: 8px 0;
     border-radius: 4px;
-    font-size: 15px;
-    font-weight: 500;
+    font-size: 16px;
+    font-weight: 400;
     line-height: 1.5;
     letter-spacing: 0;
     border: none;
@@ -146,7 +213,7 @@
     text-decoration-color: #000000;
   }
 
-  /* Pill Outline: transparent fill, 1px hairline border, 30px pill radius */
+  /* Pill Outline: transparent fill, 1px hairline border, 30px radius */
   .btn-pill-outline,
   .cr-btn-pill-outline {
     display: inline-flex;
@@ -156,11 +223,11 @@
     background-color: transparent;
     color: #17171c;
     border: 1px solid #d9d9dd;
-    border-radius: 9999px;
-    padding: 8px 16px;
+    border-radius: 30px;
+    padding: 6px 14px;
     font-size: 14px;
     font-weight: 500;
-    line-height: 1.4;
+    line-height: 1.71;
     cursor: pointer;
     transition: border-color 0.2s var(--ease-out), background-color 0.2s var(--ease-out), color 0.2s var(--ease-out), transform 0.16s var(--ease-out);
     text-decoration: none;
@@ -170,7 +237,7 @@
     .btn-pill-outline:hover,
     .cr-btn-pill-outline:hover {
       border-color: #17171c;
-      background-color: #f8f8f8;
+      background-color: #eeece7;
     }
   }
 
@@ -187,7 +254,7 @@
     background-color: #ffffff;
     color: #17171c;
     padding: 12px 24px;
-    border-radius: 9999px;
+    border-radius: 32px;
     font-size: 14px;
     font-weight: 500;
     line-height: 1.71;
@@ -199,7 +266,7 @@
 
   @media (hover: hover) and (pointer: fine) {
     .btn-white-pill:hover {
-      background-color: #f2f2f2;
+      background-color: #eeece7;
       transform: translateY(-1px);
       color: #000000;
     }
@@ -216,33 +283,41 @@
     font-size: 12px;
     font-weight: 400;
     line-height: 1.4;
-    height: 36px;
+    min-height: 36px;
+    padding-block: 6px;
     display: flex;
     align-items: center;
     justify-content: center;
     width: 100%;
   }
 
-  /* Creative Realm Surface Primitives */
+  /* Creative Realm Surface Primitives — Strictly Flat per DESIGN.md */
   .cr-card {
     background-color: #ffffff;
-    border: 1px solid #e5e7eb;
-    border-radius: 16px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-    transition: border-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+    border: 1px solid #d9d9dd;
+    border-radius: 8px;
+    transition: border-color 0.2s var(--ease-out);
   }
 
   .cr-card:hover {
-    border-color: #d9d9dd;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border-color: #17171c;
   }
 
-  /* Product Card: Soft Stone #eeece7, 8px-16px radius, generous padding */
+  /* Capability Card: White canvas, top hairline rule, 4px radius, 24px padding */
+  .capability-card {
+    background-color: #ffffff;
+    color: #212121;
+    border-top: 1px solid #d9d9dd;
+    border-radius: 4px;
+    padding: 24px;
+  }
+
+  /* Product Card: Soft Stone #eeece7, 8px radius, 32px padding, flat */
   .product-card {
     background-color: #eeece7;
     color: #212121;
-    border-radius: 16px;
-    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    border: 1px solid #d9d9dd;
     padding: 32px;
   }
 
@@ -253,21 +328,20 @@
     border-radius: 22px;
   }
 
-  /* Dark Navy Band: #071829, white text */
+  /* Dark Navy Band: #071829, white text, 22px radius */
   .dark-navy-band {
     background-color: #071829;
     color: #ffffff;
     border-radius: 22px;
   }
 
-  /* Contact Form Card: White #ffffff, 22px radius, 1px #d9d9dd border */
+  /* Contact Form Card: White #ffffff, 22px radius, 1px #d9d9dd border, flat */
   .contact-form-card {
     background-color: #ffffff;
     color: #212121;
     border-radius: 22px;
     border: 1px solid #d9d9dd;
     padding: 32px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
   }
 
   /* Agent Console Card: Near-black #17171c, white text, 8px radius */
@@ -275,7 +349,7 @@
     background-color: #17171c;
     color: #ffffff;
     border-radius: 8px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.15);
     padding: 24px;
   }
 
@@ -283,22 +357,22 @@
   .hero-photo-card {
     background-color: #ffffff;
     border-radius: 22px;
-    border: 1px solid #e5e7eb;
+    border: 1px solid #d9d9dd;
     overflow: hidden;
   }
 
-  /* Blog / Category Filter Chip: Coral taxonomy chip */
+  /* Blog / Category Filter Chip: Coral taxonomy chip (DESIGN.md exact) */
   .blog-filter-chip {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     background-color: transparent;
     color: #ff7759;
-    border: 1px solid #ff7759;
+    border: 1px solid #ffad9b;
     border-radius: 8px;
-    padding: 8px 16px;
-    font-size: 13px;
-    font-weight: 500;
+    padding: 8px 14px;
+    font-size: 14px;
+    font-weight: 400;
     transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), transform 0.16s var(--ease-out);
     cursor: pointer;
   }
@@ -310,24 +384,25 @@
   .blog-filter-chip.active,
   .blog-filter-chip:hover {
     background-color: #ff7759;
-    color: #ffffff;
+    border-color: #ff7759;
+    color: #17171c;
   }
 
-  /* Creative Realm Badge System */
+  /* Creative Realm Badge System (strictly 23-color palette) */
   .clay-badge,
   .cr-badge {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    border-radius: 9999px;
+    border-radius: 30px;
     padding: 4px 12px;
     font-size: 12px;
-    font-weight: 500;
+    font-weight: 400;
     background-color: #eeece7;
     color: #212121;
     border: 1px solid #d9d9dd;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.02em;
   }
 
   .clay-badge-violet,
@@ -339,7 +414,7 @@
 
   .clay-badge-peach,
   .cr-badge-coral {
-    background-color: #fff1ee;
+    background-color: #ffffff;
     color: #ff7759;
     border: 1px solid #ffad9b;
   }
@@ -348,14 +423,14 @@
   .cr-badge-green {
     background-color: #edfce9;
     color: #003c33;
-    border: 1px solid #c3eec0;
+    border: 1px solid #d9d9dd;
   }
 
   /* Inset / Recessed Track: Flat soft stone surface with hairline border */
   .clay-inset {
-    background-color: #f7f7f8;
-    border-radius: 12px;
-    border: 1px solid #e5e7eb;
+    background-color: #eeece7;
+    border-radius: 8px;
+    border: 1px solid #d9d9dd;
   }
 
   /* Typography Text Accents */
@@ -376,12 +451,12 @@
     text-transform: uppercase;
   }
 
-  /* Form Elements: Rectangular/subtle rounded with 1px #d9d9dd border */
+  /* Form Elements: Rectangular with 1px #d9d9dd border, 4px radius, #9b60aa focus */
   .form-input {
     width: 100%;
     background-color: #ffffff;
     border: 1px solid #d9d9dd;
-    border-radius: 6px;
+    border-radius: 4px;
     padding: 12px 16px;
     font-size: 15px;
     color: #212121;
@@ -391,7 +466,7 @@
 
   .form-input:focus {
     border-color: #9b60aa;
-    box-shadow: 0 0 0 3px rgba(155, 96, 170, 0.15);
+    box-shadow: 0 0 0 2px rgba(155, 96, 170, 0.2);
   }
 
   .form-input::placeholder {

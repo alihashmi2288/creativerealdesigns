@@ -62,7 +62,7 @@ function DialogContent({
         data-slot="dialog-content"
         className={cn(
           "fixed top-[50%] left-[50%] z-[200] grid w-full max-w-[calc(100%-2rem)] max-h-[calc(100dvh-2rem)] overflow-y-auto translate-x-[-50%] translate-y-[-50%] gap-4 rounded-[22px] bg-white p-6 sm:p-8 duration-200 outline-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 sm:max-w-xl text-[#212121]",
-          "shadow-2xl border border-[#d9d9dd]",
+          "border border-[#d9d9dd]",
           className
         )}
         {...props}
@@ -71,7 +71,7 @@ function DialogContent({
         {showCloseButton && (
           <DialogPrimitive.Close
             data-slot="dialog-close"
-            className="absolute top-4 right-4 size-11 min-h-[44px] min-w-[44px] rounded-full bg-[#f4f4f4] border border-[#e5e7eb] flex items-center justify-center text-[#75758a] hover:text-[#17171c] hover:bg-[#eeece7] transition-[background-color,color,border-color,transform] duration-150 ease-[var(--ease-out)] cursor-pointer active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#17171c]"
+            className="absolute top-4 right-4 size-11 min-h-[44px] min-w-[44px] rounded-full bg-[#eeece7] border border-[#d9d9dd] flex items-center justify-center text-[#75758a] hover:text-[#17171c] hover:bg-[#f2f2f2] transition-[background-color,color,border-color,transform] duration-150 ease-[var(--ease-out)] cursor-pointer active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4c6ee6]"
           >
             <XIcon className="size-4" />
             <span className="sr-only">Close</span>
