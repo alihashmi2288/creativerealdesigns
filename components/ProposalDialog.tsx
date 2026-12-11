@@ -10,8 +10,12 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { CheckCircle2, Send } from "lucide-react";
+import {
+  proposalOptionGroups,
+  resolveProposalOption,
+} from "@/lib/proposal-options";
+import { useCurrency } from "@/src/context/CurrencyContext";
 
 interface ProposalDialogProps {
   children?: React.ReactNode;
@@ -21,16 +25,16 @@ interface ProposalDialogProps {
 
 export default function ProposalDialog({
   children,
-  defaultPackage = "Growth Engine",
+  defaultPackage = "Growth Engine ($1,500)",
   triggerClassName = "",
 }: ProposalDialogProps) {
+  const { localizeCopy } = useCurrency();
   const [open, setOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    selectedService: defaultPackage,
-    budget: "$3,000 - $6,000",
+    selectedService: resolveProposalOption(defaultPackage),
     message: "",
   });
 
@@ -42,7 +46,10 @@ export default function ProposalDialog({
   const handleOpenChange = (nextOpen: boolean) => {
     setOpen(nextOpen);
     if (nextOpen) {
-      setFormData((prev) => ({ ...prev, selectedService: defaultPackage }));
+      setFormData((prev) => ({
+        ...prev,
+        selectedService: resolveProposalOption(defaultPackage),
+      }));
     } else {
       setTimeout(() => setSubmitted(false), 300);
     }
@@ -65,28 +72,33 @@ export default function ProposalDialog({
 
       <DialogContent className="sm:max-w-xl bg-white border-[#d9d9dd] text-[#212121] shadow-xl p-6 sm:p-8 rounded-[22px]">
         <DialogHeader className="text-left space-y-2">
-          <div className="flex items-center gap-2">
-            <Badge variant="secondary" className="text-xs font-mono font-medium tracking-wider">
-              <span className="size-1.5 rounded-full bg-[#ff7759] mr-1.5 inline-block" aria-hidden="true" />
-              DIRECT PROPOSAL REQUEST
-            </Badge>
+          <div className="text-xs font-mono font-semibold text-[#003c33] tracking-wider">
+            Direct Proposal Request
           </div>
           <DialogTitle className="text-2xl sm:text-3xl font-bold font-display tracking-tight text-[#17171c] text-balance">
             Start Your Project
           </DialogTitle>
           <DialogDescription className="text-sm text-[#616161]">
-            Tell us about your timeline and objectives. You&apos;ll receive an architectural scope outline and firm estimate within 24 business hours.
+            Tell us about your website, CMS platform, or mobile app goals. You&apos;ll receive a tailored scope outline and transparent quote within 24 business hours.
           </DialogDescription>
         </DialogHeader>
 
         {submitted ? (
-          <div className="py-8 text-center flex flex-col items-center justify-center space-y-4 animate-in fade-in-0 zoom-in-95 duration-250 ease-[var(--ease-out)]" role="status" aria-live="polite">
+          <div
+            className="py-8 text-center flex flex-col items-center justify-center space-y-4 animate-in fade-in-0 zoom-in-95 duration-250 ease-[var(--ease-out)]"
+            role="status"
+            aria-live="polite"
+          >
             <div className="size-14 rounded-full bg-[#edfce9] border border-[#c3eec0] flex items-center justify-center text-[#003c33] animate-in zoom-in-90 duration-300 ease-[var(--ease-out)]">
               <CheckCircle2 className="w-7 h-7" aria-hidden="true" />
             </div>
-            <h3 className="text-xl font-bold font-display tracking-tight text-[#17171c]">Proposal Request Received</h3>
+            <h3 className="text-xl font-bold font-display tracking-tight text-[#17171c]">
+              Proposal Request Received
+            </h3>
             <p className="text-sm text-[#616161] max-w-sm">
-              Thank you, <strong className="text-[#17171c]">{formData.name}</strong>. Our team will review your project requirements and follow up at <strong className="text-[#17171c]">{formData.email}</strong>.
+              Thank you, <strong className="text-[#17171c]">{formData.name}</strong>. Our senior team will review your{" "}
+              <strong className="text-[#17171c]">{localizeCopy(formData.selectedService)}</strong> inquiry and follow up at{" "}
+              <strong className="text-[#17171c]">{formData.email}</strong>.
             </p>
             <Button
               type="button"
@@ -136,23 +148,30 @@ export default function ProposalDialog({
               <select
                 id="proposal-service"
                 value={formData.selectedService}
-                onChange={(e) => setFormData({ ...formData, selectedService: e.target.value })}
+                onChange={(e) =>
+                  setFormData({ ...formData, selectedService: e.target.value })
+                }
                 className="form-input cursor-pointer"
               >
-                <option value="Launchpad Architecture">Starter Package ($3,200)</option>
-                <option value="Growth Engine">Business Growth Package ($5,800)</option>
-                <option value="Enterprise Platform">Custom / Store Build ($11,500)</option>
-                <option value="Technical SEO & Speed Audit">SEO Services &amp; Speed Optimization</option>
+                {proposalOptionGroups.map((group) => (
+                  <optgroup key={group.label} label={group.label}>
+                    {group.options.map((opt) => (
+                      <option key={opt.value} value={opt.value}>
+                        {localizeCopy(opt.label)}
+                      </option>
+                    ))}
+                  </optgroup>
+                ))}
               </select>
             </div>
 
             <div className="flex flex-col gap-1.5 text-left">
               <label htmlFor="proposal-notes" className="text-xs font-semibold text-[#212121]">
-                Current Website or Project Brief (Optional)
+                Current Website, CMS Platform or App Idea (Optional)
               </label>
               <input
                 id="proposal-notes"
-                placeholder="https://example.com or brief requirements..."
+                placeholder="e.g. Shopify store redesign, WordPress site, or iOS/Android app brief..."
                 value={formData.message}
                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                 className="form-input"

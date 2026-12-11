@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { RegionalPrice } from "@/components/RegionalPrice";
 import { 
   FileText, 
   Mail, 
@@ -323,17 +324,23 @@ export default function TermsAndConditionsPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 my-4">
                   <div className="p-4 rounded-[12px] bg-[#fafaf9] border border-[#e5e7eb]">
                     <span className="font-mono text-xs text-[#003c33] font-semibold uppercase block mb-1">Starter Package</span>
-                    <div className="text-lg font-bold font-display text-[#17171c] mb-1">$3,200</div>
+                    <div className="text-lg font-bold font-display text-[#17171c] mb-1 tabular-nums">
+                      <RegionalPrice priceKey="pkg-starter" />
+                    </div>
                     <p className="text-xs text-[#616161]">Custom 5-page business site, sub-800ms speed, 30-day technical warranty.</p>
                   </div>
                   <div className="p-4 rounded-[12px] bg-[#eeece7] border border-[#d9d9dd]">
                     <span className="font-mono text-xs text-[#003c33] font-semibold uppercase block mb-1">Growth Engine</span>
-                    <div className="text-lg font-bold font-display text-[#17171c] mb-1">$5,800</div>
+                    <div className="text-lg font-bold font-display text-[#17171c] mb-1 tabular-nums">
+                      <RegionalPrice priceKey="pkg-growth" />
+                    </div>
                     <p className="text-xs text-[#616161]">10-page flagship platform, regional SEO, micro-animations, 90-day warranty.</p>
                   </div>
                   <div className="p-4 rounded-[12px] bg-[#fafaf9] border border-[#e5e7eb]">
                     <span className="font-mono text-xs text-[#003c33] font-semibold uppercase block mb-1">Custom / Store Build</span>
-                    <div className="text-lg font-bold font-display text-[#17171c] mb-1">$11,500+</div>
+                    <div className="text-lg font-bold font-display text-[#17171c] mb-1 tabular-nums">
+                      <RegionalPrice priceKey="pkg-scale" />
+                    </div>
                     <p className="text-xs text-[#616161]">Bespoke e-commerce/web app, third-party APIs, 6-month dedicated support.</p>
                   </div>
                 </div>
@@ -357,8 +364,8 @@ export default function TermsAndConditionsPage() {
                   To align incentives and ensure transparent delivery, all client projects are executed against clear milestone payment schedules:
                 </p>
                 <ul className="list-disc pl-6 space-y-2 text-[#616161]">
-                  <li><strong>Standard Engagements (under $10,000):</strong> 50% upfront deposit invoiced upon contract execution to secure studio calendar reservation and initiate discovery/design sprints; 50% final balance invoiced upon client approval of the staging site prior to production domain DNS deployment.</li>
-                  <li><strong>Enterprise Engagements ($10,000 and above):</strong> Billed across a 40/30/30 milestone structure: 40% kickoff deposit, 30% upon approval of the interactive Figma prototype and core engineering architecture, and 30% upon final pre-launch staging verification.</li>
+                  <li><strong>Standard Engagements (under <RegionalPrice priceKey="threshold-enterprise" />):</strong> 50% upfront deposit invoiced upon contract execution to secure studio calendar reservation and initiate discovery/design sprints; 50% final balance invoiced upon client approval of the staging site prior to production domain DNS deployment.</li>
+                  <li><strong>Enterprise Engagements (<RegionalPrice priceKey="threshold-enterprise" /> and above):</strong> Billed across a 40/30/30 milestone structure: 40% kickoff deposit, 30% upon approval of the interactive Figma prototype and core engineering architecture, and 30% upon final pre-launch staging verification.</li>
                   <li><strong>Accepted Currencies &amp; Methods:</strong> Invoices are denominated in US Dollars (USD) or British Pounds (GBP). Payments are accepted via direct wire transfer (ACH / BACS / SWIFT) or verified corporate credit card processing.</li>
                   <li><strong>Payment Due Dates &amp; Suspension:</strong> Invoices are payable within seven (7) calendar days of receipt. In the event of an overdue balance exceeding 14 calendar days, Creative Realm Designs reserves the right to pause ongoing development and withhold production deployment until the outstanding balance is reconciled.</li>
                 </ul>
@@ -502,7 +509,7 @@ export default function TermsAndConditionsPage() {
                   <li><strong>Warranty Durations:</strong> Starter Package (30 calendar days); Growth Engine (90 calendar days); Custom / Store Build (6 months).</li>
                   <li><strong>Warranty Scope:</strong> Remediation of reproducible bugs, script errors, broken links, or responsive layout misalignments in the code as originally delivered, across modern evergreen desktop and mobile browsers (Google Chrome, Apple Safari, Microsoft Edge, Mozilla Firefox).</li>
                   <li><strong>Warranty Exclusions:</strong> This warranty does not cover defects resulting from post-launch code modifications by the client or third parties, browser updates deprecating obsolete standards, third-party hosting outages, or changes to external APIs.</li>
-                  <li><strong>Optional Ongoing Care Retainer:</strong> Following warranty expiration, clients may engage our Growth &amp; Care Retainer ($450/month) for continuous dependency patching, monthly Core Web Vitals audits, and reserved engineering hours. Retainers operate month-to-month and are cancellable upon thirty (30) days written notice.</li>
+                  <li><strong>Optional Ongoing Care Retainer:</strong> Following warranty expiration, clients may engage our Growth &amp; Care Retainer (<RegionalPrice priceKey="addon-care-retainer" suffix="/month" />) for continuous dependency patching, monthly Core Web Vitals audits, and reserved engineering hours. Retainers operate month-to-month and are cancellable upon thirty (30) days written notice.</li>
                 </ul>
               </section>
 

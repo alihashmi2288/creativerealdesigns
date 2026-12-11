@@ -7,6 +7,7 @@ import CustomCursor from "@/components/CustomCursor";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Link from "next/link";
 import { SOCIAL_URLS } from "@/lib/socials";
+import { CurrencyProvider } from "@/src/context/CurrencyContext";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -38,20 +39,21 @@ const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://creativerealmdesign
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: {
-    default: "Creative Realm Designs | Custom Fast Websites & Google SEO",
+    default: "Creative Realm Designs | Custom Websites, CMS (WordPress, Shopify, Wix) & Mobile Apps",
     template: "%s | Creative Realm Designs",
   },
-  description: "We build custom, high-speed websites and Google SEO systems that turn visitors into booked client inquiries. Sub-second load times and 100% code ownership.",
+  description: "We design and build custom high-speed websites, CMS sites (WordPress, Shopify, Wix, Webflow & more), mobile app UI/UX & iOS/Android apps, and Google SEO systems.",
   keywords: [
     "custom website design",
+    "WordPress website design",
+    "Shopify store design",
+    "Wix Studio web design",
+    "CMS website development",
+    "mobile app UI UX design",
+    "mobile app development",
     "high speed web development",
     "Google SEO agency",
-    "bespoke web design",
-    "conversion web design",
-    "mobile speed optimization",
-    "Figma design studio",
-    "organic search rankings",
-    "fast business websites"
+    "Figma design studio"
   ],
   authors: [{ name: "Creative Realm Designs", url: baseUrl }],
   creator: "Creative Realm Designs",
@@ -124,7 +126,7 @@ const agencySchema = {
       "url": baseUrl,
       "logo": `${baseUrl}/brand/creative-realm-logo.svg`,
       "image": `${baseUrl}/clean-design.png`,
-      "description": "We build custom, high-speed websites and Google SEO systems that turn search visitors into booked client inquiries. Sub-second mobile load times and 100% full code ownership.",
+      "description": "We design and build custom high-speed websites, CMS platforms (WordPress, Shopify, Wix, Webflow & more), iOS & Android mobile apps, and Google SEO systems.",
       "email": "creativerealmdesignstudio@gmail.com",
       "sameAs": SOCIAL_URLS,
       "openingHoursSpecification": {
@@ -139,8 +141,8 @@ const agencySchema = {
         "email": "creativerealmdesignstudio@gmail.com",
         "availableLanguage": ["English"]
       },
-      "priceRange": "$3,200 - $11,500",
-      "currenciesAccepted": "USD, GBP",
+      "priceRange": "$500 - $4,000+",
+      "currenciesAccepted": "USD, PKR, AED, CAD, GBP, EUR, SAR, AUD, INR",
       "paymentAccepted": "Bank Transfer, Credit Card",
       "areaServed": [
         { "@type": "Country", "name": "United Kingdom" },
@@ -150,44 +152,78 @@ const agencySchema = {
       ],
       "knowsAbout": [
         "Custom Website Design",
+        "WordPress Website Design & Development",
+        "Shopify E-Commerce Store Design",
+        "Wix & Wix Studio Website Design",
+        "Webflow, Squarespace & Headless CMS",
+        "Mobile App UI/UX Design",
+        "iOS & Android Mobile App Development",
         "High-Speed Web Development",
         "Google Search Engine Optimization",
-        "Core Web Vitals Optimization",
-        "Conversion Rate Optimization",
         "Figma UI/UX Design Systems"
       ],
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
-        "name": "Website Design & Google SEO Packages",
+        "name": "Website, CMS & Mobile App Packages",
         "itemListElement": [
           {
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Starter Website Package",
-              "description": "Custom 5-page business website designed to load under 800ms on mobile and convert visitors into qualified inquiries."
+              "name": "CMS Launch (WordPress, Wix, Squarespace, Webflow)",
+              "description": "Custom 5-page branded CMS website with easy self-editing, mobile speed optimization, and on-page Google SEO."
             },
-            "price": "3200",
+            "price": "500",
             "priceCurrency": "USD"
           },
           {
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Business Growth Package",
-              "description": "Flagship 10-page custom website build with regional Google search optimization, interactive lead capture, and polished micro-animations."
+              "name": "Shopify & Growth CMS Storefront",
+              "description": "Custom Shopify store or multi-page WordPress / Webflow build with conversion-focused checkout and technical SEO."
             },
-            "price": "5800",
+            "price": "1500",
             "priceCurrency": "USD"
           },
           {
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Custom / Store Package",
-              "description": "Bespoke e-commerce store or web platform with custom checkout, third-party integrations, and 90 days of dedicated post-launch support."
+              "name": "Starter Custom Website Package",
+              "description": "Custom 5-page hand-coded website designed to load under 800ms on mobile and convert visitors into qualified inquiries."
             },
-            "price": "11500",
+            "price": "500",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Growth Engine Custom Website Package",
+              "description": "Flagship 10-page custom website build with regional Google search optimization and interactive lead capture."
+            },
+            "price": "1500",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Mobile App UI/UX Design Sprint",
+              "description": "Complete iOS and Android UI/UX design in Figma with interactive clickable phone prototype and developer-ready design system."
+            },
+            "price": "700",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "MVP Mobile App Build (iOS & Android)",
+              "description": "End-to-end iOS and Android mobile app design, React Native / Flutter engineering, backend APIs, and App Store & Google Play launch."
+            },
+            "price": "2000",
             "priceCurrency": "USD"
           }
         ]
@@ -218,23 +254,27 @@ export default function RootLayout({
         </a>
 
         {/* Global Announcement Bar */}
-        <aside className="announcement-bar px-4 text-center z-50 text-xs text-white bg-black" aria-label="Announcement">
-          <p className="flex items-center justify-center gap-2">
-            <span>Now accepting select website design &amp; Google SEO projects for this quarter.</span>
-            <Link href="/contact" className="underline underline-offset-2 hover:text-[#ff7759] transition-colors font-medium">
-              Book a 20-min strategy call &rarr;
+        <aside className="announcement-bar px-3 sm:px-4 text-center z-50 text-xs text-white bg-black" aria-label="Announcement">
+          <p className="flex items-center justify-center gap-2 whitespace-nowrap">
+            <span className="sm:hidden">Web, CMS &amp; Mobile App slots open.</span>
+            <span className="hidden sm:inline">Now accepting select custom web, CMS (WordPress, Shopify, Wix) &amp; mobile app projects.</span>
+            <Link href="/contact" className="underline underline-offset-2 hover:text-[#ff7759] transition-colors font-medium shrink-0">
+              <span className="sm:hidden">Book a call &rarr;</span>
+              <span className="hidden sm:inline">Book a 20-min strategy call &rarr;</span>
             </Link>
           </p>
         </aside>
 
         <CustomCursor />
-        <TooltipProvider>
-          <Navbar />
-          <main id="main-content" className="flex-grow pt-20">
-            {children}
-          </main>
-          <Footer />
-        </TooltipProvider>
+        <CurrencyProvider>
+          <TooltipProvider>
+            <Navbar />
+            <main id="main-content" className="flex-grow pt-20">
+              {children}
+            </main>
+            <Footer />
+          </TooltipProvider>
+        </CurrencyProvider>
       </body>
     </html>
   );

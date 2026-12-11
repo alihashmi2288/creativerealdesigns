@@ -5,6 +5,9 @@ import {
   Palette, 
   Code2, 
   Search, 
+  Layers,
+  Smartphone,
+  Cpu,
   ArrowRight, 
   CheckCircle2, 
   Gauge, 
@@ -16,18 +19,20 @@ import HeroBackground from "@/components/HeroBackground";
 import BlurText from "@/components/react-bits/BlurText";
 import CountUp from "@/components/react-bits/CountUp";
 import ProposalDialog from "@/components/ProposalDialog";
+import PackagesShowcase from "@/components/PackagesShowcase";
+import { LocalizedPriceText } from "@/components/RegionalPrice";
 import TestimonialMarquee from "@/components/TestimonialMarquee";
 import { Badge } from "@/components/ui/badge";
 
 export const metadata: Metadata = {
-  title: "Custom High-Speed Websites & SEO | Creative Realm Designs",
-  description: "We build custom websites that load in under a second and rank at the top of Google. Turn search visitors into booked client inquiries. 100% code ownership.",
+  title: "Custom Websites, CMS & Mobile Apps | Creative Realm Designs",
+  description: "We design and build high-speed custom websites, tailored CMS platforms (WordPress, Shopify, Wix & more), and iOS & Android mobile apps engineered to rank on Google and win clients.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "Custom High-Speed Websites & SEO | Creative Realm Designs",
-    description: "We build custom websites that load in under a second and rank at the top of Google. Turn search visitors into booked client inquiries. 100% code ownership.",
+    title: "Custom Websites, CMS & Mobile Apps | Creative Realm Designs",
+    description: "We design and build high-speed custom websites, tailored CMS platforms (WordPress, Shopify, Wix & more), and iOS & Android mobile apps engineered to rank on Google and win clients.",
     url: "/",
     type: "website",
     images: [
@@ -43,28 +48,28 @@ export const metadata: Metadata = {
 
 const homeFaqs = [
   {
-    q: "How much does a custom website cost?",
-    a: "Creative Realm Designs provides web design packages typically starting between $3,200 and $11,500 USD with zero hidden fees. The Starter package is generally around $3,200, our Growth Engine around $5,800, and enterprise projects start from $11,500. These figures are standard baseline prices rather than rigid or fixed rates. Customers can talk with us to discuss and decide on pricing and deliverables tailored to your specific requirements and budget.",
+    q: "How much does a website or mobile app cost?",
+    a: "Our transparent baseline packages cover every stage: custom websites and CMS websites (WordPress, Shopify, Wix, Squarespace, Webflow) start at $500 for Starter / CMS Launch, $1,500 for Growth Engine & Shopify stores, and $3,000+ for Scale & Enterprise platforms. Mobile app packages start at $700 for UI/UX Design Sprints, $2,000 for MVP iOS & Android builds, and $4,000+ for Full-Scale Mobile Products. All figures are flexible guidelines—we discuss your exact requirements and tailor pricing and deliverables together.",
   },
   {
-    q: "How long does it take to design and launch a custom website?",
-    a: "Most custom websites launch within two to five weeks. Our Starter Showcase takes two to three weeks, our flagship Growth Engine takes three to five weeks, and complex platforms take six to eight weeks. We share weekly working previews and guarantee agreed launch dates in your written project scope.",
+    q: "Which CMS platforms do you design and build websites on?",
+    a: "We design and build custom-branded websites across WordPress (including WooCommerce), Shopify & Shopify Plus, Wix & Wix Studio, Webflow, Squarespace, Framer, and Headless CMS platforms (Sanity, Strapi, Contentful). Every CMS site is crafted from scratch for your brand, kept lean for fast mobile loading, and handed over with easy video editing guides.",
   },
   {
-    q: "Do we own 100% of our website code and design assets?",
-    a: "Yes. You hold complete legal ownership of your website code, custom Figma designs, and brand graphics immediately upon final payment. We never charge monthly software licensing fees, proprietary hosting markups, or lock you into closed platforms. Your company owns all code outright and can host it anywhere.",
+    q: "Do you offer both Mobile App UI/UX Design and Mobile App Development?",
+    a: "Yes. We provide standalone Mobile App UI/UX Design Sprints ($700) delivering interactive Figma prototypes and Apple HIG / Material 3 design systems, as well as full end-to-end iOS & Android Mobile App Development ($2,000 for MVP builds and $4,000+ for Full-Scale products) using React Native, Flutter, or native Swift/Kotlin—including backend APIs and App Store & Google Play launch.",
   },
   {
-    q: "How do you guarantee sub-second mobile loading speed?",
-    a: "We guarantee page loads under 800 milliseconds on mobile phones by writing hand-crafted code without slow WordPress plugins, heavy themes, or bloated page builders. We optimize images automatically and test every page with Google Lighthouse to verify green 98+ speed scores before your site goes live.",
+    q: "How long does it take to launch a website or mobile app?",
+    a: "WordPress, Wix, and Squarespace launches take 1 to 2 weeks; Shopify stores and multi-page CMS sites take 2 to 4 weeks; custom hand-coded websites launch in 2 to 5 weeks. Mobile App UI/UX Design Sprints finish in 2 to 3 weeks, and full iOS & Android MVP apps launch in 5 to 8 weeks with weekly working builds.",
+  },
+  {
+    q: "Do we own 100% of our code, CMS accounts, and design assets?",
+    a: "Yes. You hold complete legal ownership of your custom web or mobile source code, Figma design files, brand graphics, and full super-admin control of your WordPress, Shopify, Wix, and app store accounts immediately upon final payment. We never lock clients into proprietary agencies.",
   },
   {
     q: "How does Creative Realm help our website rank on Google?",
-    a: "We build search engine optimization directly into your website before launch. We add verified Google structured data, clear heading hierarchies, and submit search sitemaps directly to Google Search Console. Most client pages index within 72 hours, building organic search ranking momentum within four to eight weeks.",
-  },
-  {
-    q: "Why choose custom web development over WordPress or Webflow?",
-    a: "WordPress and Webflow websites rely on third-party plugins and heavy visual builders that slow page loading, break during updates, and cost recurring monthly subscriptions. Our custom-built websites load in under a second, eliminate security vulnerabilities, convert more visitors into client inquiries, and run forever with zero platform subscriptions.",
+    a: "Whether we build on custom code, WordPress, Shopify, or Wix, we embed technical SEO directly before launch—structured Schema.org markup, clean semantic headings, Core Web Vitals speed tuning, XML sitemaps, and Google Search Console verification so your highest-margin pages start gaining visibility quickly.",
   },
 ];
 
@@ -86,9 +91,9 @@ const featuredProjects = [
     title: "Lumina Studio Online Store",
     category: "High-Speed E-Commerce Storefront",
     tag: "+42% Mobile Orders",
-    problem: "Sluggish 4.6-second WordPress WooCommerce template caused high cart abandonment and lost sales on mobile phones.",
-    solution: "Engineered a custom, instant-loading digital storefront with a streamlined 1-tap checkout flow and clean product browsing.",
-    result: "Achieved a 620ms mobile load time, dropped checkout drop-off by 35%, and increased completed mobile orders by +42% within 30 days.",
+    problem: "Slow 4.6s WordPress store drove high mobile cart abandonment and lost sales.",
+    solution: "Built a custom, instant-loading storefront with clean browsing and a 1-tap checkout.",
+    result: "620ms mobile load, 35% lower checkout drop-off, and +42% mobile orders in 30 days.",
     image: "/projects/ecommerce.png",
     slug: "lumina-e-commerce",
   },
@@ -96,9 +101,9 @@ const featuredProjects = [
     title: "Vantage Analytics Software Platform",
     category: "Corporate Web Platform & UI Design",
     tag: "Sub-0.8s Global Load",
-    problem: "Complex analytics platform struggled to explain its business value, resulting in low demo booking rates from enterprise visitors.",
-    solution: "Designed a clean visual hierarchy in Figma and hand-coded a high-speed web application with interactive product previews.",
-    result: "Sub-0.8s global load time and a 115% increase in qualified inbound enterprise demo requests within eight weeks of rollout.",
+    problem: "Complex messaging hid product value, stalling enterprise demo bookings from qualified visitors.",
+    solution: "Redesigned the hierarchy in Figma and hand-coded a fast site with live previews.",
+    result: "Sub-0.8s global load and +115% qualified enterprise demo requests within 8 weeks.",
     image: "/projects/saas.png",
     slug: "vantage-saas",
   },
@@ -106,9 +111,9 @@ const featuredProjects = [
     title: "Apex Architectural Group Portfolio",
     category: "Bespoke Portfolio & Technical Google SEO",
     tag: "48+ Top 3 Google Rankings",
-    problem: "Zero organic search visibility for commercial architecture searches in their primary metropolitan service area.",
-    solution: "Built a high-performance visual portfolio with structured local business schemas, semantic headings, and instant mobile loading.",
-    result: "Captured 48 top-3 Google rankings for regional commercial search terms and drove 28 high-value project inquiries in the first quarter.",
+    problem: "No organic Google visibility for commercial architecture searches in their city.",
+    solution: "Built an instant-loading visual portfolio with local business schema and semantic SEO.",
+    result: "48+ top-3 local Google rankings and 28 high-value inquiries in Q1.",
     image: "/projects/portfolio.png",
     slug: "creative-folio",
   },
@@ -131,14 +136,13 @@ export default function HomePage() {
           <div>
             <div className="inline-flex items-center gap-2 mb-6">
               <Badge variant="emerald" className="px-3.5 py-1 text-xs uppercase tracking-widest font-mono font-medium">
-                <span className="size-1.5 rounded-full bg-[#003c33] mr-2 inline-block" aria-hidden="true" />
-                <span>HIGH-SPEED WEBSITES &amp; GOOGLE SEO</span>
+                <span>CUSTOM WEB · CMS (WORDPRESS, SHOPIFY, WIX) · MOBILE APPS</span>
               </Badge>
             </div>
 
             <h1 id="hero-title" className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-normal font-display text-[#17171c] leading-[1.05] tracking-tight mb-8">
               <BlurText 
-                text="Custom Websites" 
+                text="Websites &amp; Apps" 
                 delay={50} 
                 className="justify-center"
                 as="span"
@@ -162,7 +166,7 @@ export default function HomePage() {
             </h1>
             
             <p className="text-base sm:text-lg md:text-xl text-[#616161] max-w-2xl mx-auto mb-10 font-normal leading-relaxed font-sans">
-              We design and build custom websites that open in under a second on mobile phones, rank on page 1 of Google, and turn search visitors into booked client calls. You get complete code ownership with zero monthly platform fees.
+              We design and build high-speed custom websites, tailored CMS platforms (WordPress, Shopify, Wix &amp; more), and iOS &amp; Android mobile apps engineered to rank on Google and turn visitors into paying clients.
             </p>
             
             <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-5">
@@ -175,19 +179,10 @@ export default function HomePage() {
                   <span>Book a 20-Minute Strategy Call</span>
                 </button>
               </ProposalDialog>
-              <ProposalDialog>
-                <button
-                  type="button"
-                  className="btn-secondary text-sm px-7 py-3.5 cursor-pointer font-medium"
-                  aria-label="Request a Proposal: Get a tailored project quote"
-                >
-                  <span>Request a Proposal</span>
-                </button>
-              </ProposalDialog>
               <Link 
                 href="/portfolio" 
                 prefetch={false}
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#17171c] hover:text-[#003c33] underline underline-offset-4 px-3 py-2 transition-colors"
+                className="btn-secondary text-sm px-7 py-3.5 inline-flex items-center gap-1.5 font-medium"
                 aria-label="View Verified Case Studies: Client outcomes and performance data"
               >
                 <span>View Verified Case Studies</span>
@@ -295,20 +290,64 @@ export default function HomePage() {
               Core Disciplines
             </span>
             <h2 id="disciplines-heading" className="text-3xl md:text-5xl font-normal font-display text-[#17171c] tracking-tight mb-4">
-              Custom Design, High-Speed Development &amp; Google Search Built as One System
+              Custom Web, CMS Platforms, Mobile Apps &amp; Google SEO Under One Roof
             </h2>
-            <p className="text-[#616161] font-sans text-base max-w-xl mx-auto">
-              We integrate bespoke visual design, high-speed code, and technical search ranking to turn search visitors into paying client inquiries.
+            <p className="text-[#616161] font-sans text-base max-w-2xl mx-auto">
+              Whether you need a hand-coded website, a custom WordPress, Shopify, or Wix site, or an iOS &amp; Android mobile app, our senior specialists design and build every layer around measurable growth.
             </p>
           </div>
           
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
             {[
               {
+                title: "CMS Websites (WP · Shopify · Wix)",
+                icon: Layers,
+                highlight: "Custom Branded · Easy Self-Editing",
+                desc: "Bespoke websites designed cleanly on WordPress, Shopify, Wix Studio, Webflow, Squarespace, or Headless CMS—built for conversions and effortless content or store management.",
+                href: "/services#cms-platforms",
+                cta: "Explore CMS Services",
+                features: [
+                  "WordPress, WooCommerce & lean block themes",
+                  "Shopify & Shopify Plus conversion storefronts",
+                  "Wix Studio, Webflow, Squarespace & Headless CMS",
+                  "Speed tuning, on-page SEO & video handover guides"
+                ]
+              },
+              {
+                title: "Mobile App UI/UX Design",
+                icon: Smartphone,
+                highlight: "iOS & Android Product Design",
+                desc: "Intuitive, thumb-friendly mobile product experiences crafted in Figma—complete with interactive phone prototypes and Apple HIG / Material Design 3 component systems.",
+                href: "/services#mobile-apps",
+                cta: "See Mobile App Design",
+                features: [
+                  "User journeys, wireframes & onboarding flows",
+                  "Up to 25+ custom iOS & Android UI screens",
+                  "Clickable phone prototype for testing & pitches",
+                  "Developer-ready design system & asset handoff"
+                ]
+              },
+              {
+                title: "Mobile App Development",
+                icon: Cpu,
+                highlight: "iOS, Android & Cross-Platform",
+                desc: "Smooth 60fps iOS and Android apps built with React Native, Flutter, or native Swift/Kotlin—covering authentication, backend APIs, payments, and App Store & Google Play launch.",
+                href: "/services#mobile-apps",
+                cta: "See App Development",
+                features: [
+                  "Cross-platform React Native / Flutter or native builds",
+                  "Secure auth, push notifications & cloud APIs",
+                  "In-app payments, bookings & web admin portals",
+                  "End-to-end App Store & Google Play submission"
+                ]
+              },
+              {
                 title: "Custom Interface Design",
                 icon: Palette,
                 highlight: "Turn Visitors Into Inquiries",
                 desc: "We design custom, brand-tailored layouts in Figma that build instant credibility. Every screen guides visitors toward booking a call or requesting a quote, with clear typography and zero template clutter.",
+                href: "/services#website-design",
+                cta: "See Design Services",
                 features: [
                   "Custom Figma designs built for your exact audience",
                   "Mobile-first layouts tested for effortless thumb navigation",
@@ -320,10 +359,12 @@ export default function HomePage() {
                 title: "High-Speed Web Development",
                 icon: Code2,
                 highlight: "Sub-Second Mobile Load Times",
-                desc: "We hand-code every page with clean, modern web standards. Your website opens in under a second on mobile networks, never crashes from plugin conflicts, and stays secure without constant maintenance headaches.",
+                desc: "We hand-code custom web applications and flagship websites with modern web standards—loading in under 800ms with 100% code ownership and zero recurring platform lock-in.",
+                href: "/services#web-development",
+                cta: "See Development Services",
                 features: [
                   "Loads in under 800ms so mobile visitors never bounce",
-                  "Zero third-party plugin bloat or vulnerability risks",
+                  "Clean hand-written code with zero fragile bloat",
                   "Rock-solid reliability during high traffic spikes",
                   "100% full code ownership with zero platform lock-in"
                 ]
@@ -332,12 +373,14 @@ export default function HomePage() {
                 title: "Technical Google SEO",
                 icon: Search,
                 highlight: "First-Page Search Visibility",
-                desc: "We structure your website so Google immediately understands what you do and where you operate. Your pages get indexed properly to attract high-intent searchers looking to hire your services.",
+                desc: "We structure your custom or CMS website so Google immediately understands what you do and where you operate—attracting high-intent searchers ready to hire your business.",
+                href: "/services#seo-services",
+                cta: "See Google SEO Services",
                 features: [
-                  "Rich business data schema for Google & AI search",
+                  "Rich business & product schema for Google & AI search",
                   "Clean heading hierarchy targeted for buyer searches",
                   "Instant Day-1 Google Search Console verification",
-                  "Top-tier speed scores that Google rewards in rankings"
+                  "Core Web Vitals speed tuning across mobile & desktop"
                 ]
               }
             ].map((feature) => (
@@ -361,8 +404,8 @@ export default function HomePage() {
                   
                   <ul className="space-y-2.5 pt-4 border-t border-[#e5e7eb] mb-8">
                     {feature.features.map(f => (
-                      <li key={f} className="flex items-center gap-2.5 text-xs text-[#212121] font-sans">
-                        <CheckCircle2 size={14} className="text-[#003c33] flex-shrink-0" aria-hidden="true" />
+                      <li key={f} className="flex items-start gap-2.5 text-xs text-[#212121] font-sans">
+                        <CheckCircle2 size={14} className="text-[#003c33] flex-shrink-0 mt-0.5" aria-hidden="true" />
                         <span>{f}</span>
                       </li>
                     ))}
@@ -370,12 +413,12 @@ export default function HomePage() {
                 </div>
 
                 <Link 
-                  href="/services" 
+                  href={feature.href} 
                   prefetch={false}
                   className="btn-secondary text-xs inline-flex items-center gap-1.5 font-medium"
                   aria-label={`Explore Details: ${feature.title}`}
                 >
-                  <span>{feature.title === "Custom Interface Design" ? "See Design Services" : feature.title === "High-Speed Web Development" ? "See Development Services" : "See Google SEO Services"}</span>
+                  <span>{feature.cta}</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
                 </Link>
               </div>
@@ -467,120 +510,25 @@ export default function HomePage() {
             ))}
           </div>
 
-          {/* Quick Package Selector */}
+          {/* Quick Package Selector (Interactive across Custom Web, CMS & Mobile Apps) */}
           <div className="p-6 sm:p-10 rounded-[22px] bg-white text-[#212121] border border-[#e5e7eb] shadow-xl">
             <div className="text-center mb-8">
               <span className="text-[#003c33] font-mono text-xs uppercase tracking-widest mb-2 block font-semibold">
                 Transparent Packages
               </span>
               <h3 className="text-2xl sm:text-3xl font-bold font-display text-[#17171c] tracking-tight mb-2">
-                Flexible Packages. Tailored Deliverables.
+                Flexible Packages Across Web, CMS &amp; Mobile Apps
               </h3>
-              <p className="text-[#616161] text-xs sm:text-sm font-sans max-w-lg mx-auto">
-                These prices serve as standard baseline guidelines. We can talk through your specific needs and agree on pricing and scope that fit your exact goals.
+              <p className="text-[#616161] text-xs sm:text-sm font-sans max-w-xl mx-auto">
+                Switch tabs to explore baseline pricing for Custom Coded Websites, CMS Websites (WordPress, Shopify, Wix &amp; more), and Mobile App Design &amp; Development. All prices are flexible guidelines we tailor to your scope.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {[
-                {
-                  name: "Starter Website",
-                  price: "$3,200",
-                  tagline: "Built for independent practices, consultancies, and local businesses that need immediate credibility and inbound inquiries.",
-                  features: [
-                    "Up to 5 Custom-Designed Web Pages",
-                    "Sub-800ms Mobile Load Guarantee",
-                    "Google Search Console & Indexing Setup",
-                    "Inquiry Form with Spam Defense",
-                    "100% Code & Asset Ownership"
-                  ],
-                  recommended: false,
-                  cta: "Choose Starter ($3,200)"
-                },
-                {
-                  name: "Business Growth",
-                  price: "$5,800",
-                  tagline: "Our flagship build for established companies competing to win top organic Google rankings and high-value leads.",
-                  features: [
-                    "Up to 10 Custom-Designed Web Pages",
-                    "Full Regional Google Search SEO",
-                    "Interactive Lead Capture & Booking Flow",
-                    "Custom Micro-Animations & Polished UI",
-                    "Priority Launch Verification"
-                  ],
-                  recommended: true,
-                  cta: "Choose Business Growth ($5,800)"
-                },
-                {
-                  name: "Custom / Store",
-                  price: "$11,500",
-                  tagline: "For scaling brands requiring online e-commerce stores, client portals, or custom third-party integrations.",
-                  features: [
-                    "Bespoke E-Commerce Store or Portal",
-                    "Unlimited Scalable Architecture",
-                    "Custom Payment Gateway & API Sync",
-                    "Dedicated 90-Day Post-Launch Support",
-                    "Full Team Training & Documentation"
-                  ],
-                  recommended: false,
-                  cta: "Choose Custom / Store ($11,500)"
-                }
-              ].map((pkg) => (
-                <div 
-                  key={pkg.name}
-                  className={`p-6 sm:p-8 rounded-[16px] flex flex-col justify-between transition-all ${
-                    pkg.recommended 
-                      ? "bg-[#eeece7] border-2 border-[#17171c]" 
-                      : "bg-[#fafaf9] border border-[#e5e7eb]"
-                  }`}
-                >
-                  <div>
-                    <h4 className="text-xl font-bold font-display text-[#17171c] mb-1">
-                      {pkg.name}
-                    </h4>
-                    <div className="text-3xl font-bold font-display text-[#17171c] mb-3">
-                      {pkg.price}
-                    </div>
-                    <p className="text-[#616161] text-xs font-sans mb-6 leading-relaxed">
-                      {pkg.tagline}
-                    </p>
-                    <ul className="space-y-2 mb-6 pt-4 border-t border-[#d9d9dd]">
-                      {pkg.features.map((f) => (
-                        <li key={f} className="flex items-center gap-2 text-xs text-[#212121] font-sans">
-                          <CheckCircle2 size={13} className="text-[#003c33] flex-shrink-0" aria-hidden="true" />
-                          <span>{f}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <ProposalDialog defaultPackage={pkg.name}>
-                    <button
-                      type="button"
-                      className={`w-full py-3 px-4 rounded-full font-sans text-xs font-medium cursor-pointer min-h-[44px] transition-all ${
-                        pkg.recommended 
-                          ? "btn-primary" 
-                          : "btn-pill-outline"
-                      }`}
-                      aria-label={`Choose ${pkg.name}: Select package`}
-                    >
-                      {pkg.cta}
-                    </button>
-                  </ProposalDialog>
-                </div>
-              ))}
-            </div>
-
-            <div className="text-center mt-8">
-              <Link
-                href="/packages"
-                prefetch={false}
-                className="btn-secondary text-xs inline-flex items-center gap-2 font-medium"
-              >
-                <span>View Full Feature Comparison &amp; Add-Ons</span>
-                <ArrowRight size={14} aria-hidden="true" />
-              </Link>
-            </div>
+            <PackagesShowcase
+              initialCategory="custom-web"
+              showComparison={false}
+              compactDeliverables={true}
+            />
           </div>
         </div>
       </section>
@@ -772,7 +720,7 @@ export default function HomePage() {
                   </div>
                 </summary>
                 <div className="px-6 pb-6 text-[#616161] text-sm font-sans leading-relaxed border-t border-[#f0f0f0] pt-4">
-                  {faq.a}
+                  <LocalizedPriceText text={faq.a} />
                 </div>
               </details>
             ))}

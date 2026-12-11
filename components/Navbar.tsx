@@ -27,14 +27,28 @@ const navLinks = [
 export default function Navbar() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
 
   // Close menu when route changes
   useEffect(() => {
     setIsOpen(false);
   }, [pathname]);
 
+  useEffect(() => {
+    const onScroll = () => {
+      setIsScrolled(window.scrollY > 24);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <header className="fixed top-9 sm:top-9 inset-x-0 w-full z-[100] px-4 sm:px-8 pointer-events-none">
+    <header
+      className={`fixed inset-x-0 w-full z-[100] px-4 sm:px-8 pointer-events-none transition-[top] duration-200 ease-[var(--ease-out)] ${
+        isScrolled ? "top-3" : "top-11"
+      }`}
+    >
       <nav 
         aria-label="Main Navigation" 
         className="pointer-events-auto max-w-6xl mx-auto px-5 sm:px-7 h-16 sm:h-18 flex justify-between items-center rounded-full bg-white/95 backdrop-blur-xl border border-[#e5e7eb] shadow-[0_2px_12px_rgba(0,0,0,0.06)] transition-[background-color,border-color,box-shadow] duration-250 ease-[var(--ease-out)]"

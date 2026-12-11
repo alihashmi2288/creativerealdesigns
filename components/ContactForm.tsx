@@ -1,9 +1,11 @@
 "use client";
 
 import { useState, useId } from "react";
-import { CheckCircle, Clock, ShieldCheck, CheckCircle2 } from "lucide-react";
+import { CheckCircle, Clock, ShieldCheck, CheckCircle2, AlertCircle } from "lucide-react";
+import { useCurrency } from "@/src/context/CurrencyContext";
 
 export default function ContactForm() {
+  const { formatPriceKey } = useCurrency();
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -95,7 +97,7 @@ export default function ContactForm() {
             className="form-input"
           />
           <div id={nameErrorId} className="field-error" aria-live="polite">
-            <span aria-hidden="true">❌</span>
+            <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true" />
             <span>Please enter your name (minimum 2 characters).</span>
           </div>
         </div>
@@ -118,7 +120,7 @@ export default function ContactForm() {
             className="form-input"
           />
           <div id={emailErrorId} className="field-error" aria-live="polite">
-            <span aria-hidden="true">❌</span>
+            <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true" />
             <span>Please provide a valid work email address.</span>
           </div>
         </div>
@@ -153,10 +155,14 @@ export default function ContactForm() {
             defaultValue="Full Design, Build & SEO Package"
             className="form-input cursor-pointer"
           >
-            <option value="Bespoke Website Design">Bespoke Website Design (Figma UI/UX)</option>
-            <option value="Custom High-Speed Web Development">Custom High-Speed Web Development (Sub-Second Speed)</option>
+            <option value="CMS Website Design (WordPress)">WordPress Website Design &amp; Development</option>
+            <option value="Shopify Store Design & Build">Shopify / E-Commerce Store Design &amp; Build</option>
+            <option value="Wix & Wix Studio Website">Wix &amp; Wix Studio Website Design</option>
+            <option value="Other CMS (Webflow, Squarespace, Headless)">Other CMS Website (Webflow, Squarespace, Headless)</option>
+            <option value="Mobile App UI/UX Design">Mobile App UI/UX Design (iOS &amp; Android Figma)</option>
+            <option value="Mobile App Development">Mobile App Development (iOS &amp; Android)</option>
+            <option value="Full Design, Build & SEO Package">Custom High-Speed Website &amp; Google SEO</option>
             <option value="Google Search & SEO Growth">Google Search &amp; Organic SEO Growth</option>
-            <option value="Full Design, Build & SEO Package">Full Design, Build &amp; Google SEO Package</option>
             <option value="Website Speed & Conversion Review">Website Speed &amp; Conversion Review</option>
           </select>
         </div>
@@ -171,12 +177,21 @@ export default function ContactForm() {
           <select
             id="contact-budget"
             name="budget"
-            defaultValue="$5,000 - $10,000"
+            defaultValue="$1,500 - $3,000"
             className="form-input cursor-pointer"
           >
-            <option value="$3,000 - $5,000">$3,000 – $5,000 (Starter Showcase)</option>
-            <option value="$5,000 - $10,000">$5,000 – $10,000 (Growth Engine)</option>
-            <option value="$10,000+">$10,000+ (Scale &amp; Custom Platform)</option>
+            <option value="$500 - $1,500">
+              {formatPriceKey("budget-tier-1-min")} – {formatPriceKey("budget-tier-1-max")} (Starter / CMS Launch / App UI/UX)
+            </option>
+            <option value="$1,500 - $3,000">
+              {formatPriceKey("budget-tier-1-max")} – {formatPriceKey("budget-tier-2-max")} (Growth Engine / Shopify Store / MVP Mobile App)
+            </option>
+            <option value="$3,000 - $4,000">
+              {formatPriceKey("budget-tier-2-max")} – {formatPriceKey("budget-tier-3-max")} (Scale Platform / Enterprise CMS / Mobile App)
+            </option>
+            <option value="$4,000+">
+              {formatPriceKey("budget-tier-3-max", { suffix: "+" })} (Full-Scale Mobile Product / Custom Enterprise)
+            </option>
             <option value="Undecided">Need Advice During Strategy Call</option>
           </select>
         </div>
@@ -217,7 +232,7 @@ export default function ContactForm() {
           className="form-input resize-none"
         />
         <div id={messageErrorId} className="field-error" aria-live="polite">
-          <span aria-hidden="true">❌</span>
+          <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true" />
           <span>Please provide a brief description (at least 10 characters).</span>
         </div>
       </div>

@@ -26,12 +26,12 @@ export default function NewsletterForm() {
           required
           autoComplete="email"
           placeholder="your.email@company.com" 
-          className="w-full bg-[#22222a] border border-[#33333d] rounded-full pl-4 pr-24 py-3.5 text-xs text-white placeholder-[#75758a] focus:outline-none focus:border-[#ff7759] focus:ring-1 focus:ring-[#ff7759] transition-[border-color,box-shadow] duration-150 ease-[var(--ease-out)]" 
+          className="w-full h-[52px] bg-[#22222a] border border-[#33333d] rounded-full pl-4 pr-24 text-xs text-white placeholder-[#75758a] focus:outline-none focus:border-[#ff7759] focus:ring-1 focus:ring-[#ff7759] transition-[border-color,box-shadow] duration-150 ease-[var(--ease-out)]" 
         />
         <button 
           type="submit" 
           aria-label="Join: Subscribe to newsletter"
-          className="absolute right-1.5 top-1.5 bottom-1.5 px-4 min-h-[44px] bg-white text-[#17171c] hover:bg-[#eeece7] rounded-full text-xs font-semibold transition-[background-color,transform] duration-150 ease-[var(--ease-out)] active:scale-95 cursor-pointer flex items-center justify-center"
+          className="absolute right-1 top-1 bottom-1 px-5 min-h-[44px] bg-white text-[#17171c] hover:bg-[#eeece7] rounded-full text-xs font-semibold transition-[background-color,transform] duration-150 ease-[var(--ease-out)] active:scale-95 cursor-pointer flex items-center justify-center"
         >
           <span>Join</span>
         </button>

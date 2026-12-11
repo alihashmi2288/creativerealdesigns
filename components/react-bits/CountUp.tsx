@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
 
 interface CountUpProps {
@@ -26,42 +25,79 @@ export default function CountUp({
   className = "",
 }: CountUpProps) {
   const [count, setCount] = useState(from);
-  const ref = useRef<HTMLSpanElement>(null);
   const [hasStarted, setHasStarted] = useState(false);
-  const prefersReducedMotion = useReducedMotion();
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const ref = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    if (prefersReducedMotion) {
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (mediaQuery.matches) {
+      setReducedMotion(true);
       setCount(to);
+      setHasStarted(true);
       return;
     }
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !hasStarted) {
-          setHasStarted(true);
-        }
-      },
-      { threshold: 0.2 }
-    );
+    const triggerStart = () => {
+      setHasStarted(true);
+    };
 
-    if (ref.current) {
+    const isElementInViewport = () => {
+      const el = ref.current;
+      if (!el) return false;
+      const rect = el.getBoundingClientRect();
+      const viewHeight =
+        window.innerHeight || document.documentElement.clientHeight;
+      return rect.width > 0 && rect.height > 0 && rect.top < viewHeight * 0.98 && rect.bottom > 0;
+    };
+
+    // Trigger immediately if already visible on mount
+    if (isElementInViewport()) {
+      triggerStart();
+      return;
+    }
+
+    let observer: IntersectionObserver | null = null;
+    if (typeof IntersectionObserver !== "undefined" && ref.current) {
+      observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            triggerStart();
+            observer?.disconnect();
+          }
+        },
+        { threshold: 0.05, rootMargin: "0px 0px -20px 0px" }
+      );
       observer.observe(ref.current);
     }
 
-    return () => observer.disconnect();
-  }, [hasStarted, prefersReducedMotion, to]);
+    // Passive scroll fallback in case iframe scroll/observer timing misses
+    const onScroll = () => {
+      if (isElementInViewport()) {
+        triggerStart();
+        observer?.disconnect();
+        window.removeEventListener("scroll", onScroll);
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [to]);
 
   useEffect(() => {
-    if (!hasStarted || prefersReducedMotion) return;
+    if (!hasStarted || reducedMotion) return;
 
     let startTime: number | null = null;
-    let animationFrameId: number;
+    let animationFrameId = 0;
 
     const animate = (timestamp: number) => {
-      if (!startTime) startTime = timestamp;
+      if (startTime === null) startTime = timestamp;
       const progress = Math.min((timestamp - startTime) / (duration * 1000), 1);
-      
+
       // Smooth ease-out cubic
       const easeOutProgress = 1 - Math.pow(1 - progress, 3);
       const currentVal = from + (to - from) * easeOutProgress;
@@ -76,15 +112,23 @@ export default function CountUp({
 
     animationFrameId = requestAnimationFrame(animate);
     return () => cancelAnimationFrame(animationFrameId);
-  }, [hasStarted, from, to, duration, prefersReducedMotion]);
+  }, [hasStarted, from, to, duration, reducedMotion]);
 
-  const formattedNumber = count.toLocaleString("en-US", {
-    minimumFractionDigits: decimals,
-    maximumFractionDigits: decimals,
-  }).replace(/,/g, separator);
+  const formattedNumber = count
+    .toLocaleString("en-US", {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals,
+    })
+    .replace(/,/g, separator);
 
   return (
-    <span ref={ref} className={cn("inline-block font-display", className ? className : "font-black")}>
+    <span
+      ref={ref}
+      className={cn(
+        "inline-block font-display tabular-nums",
+        className ? className : "font-black"
+      )}
+    >
       {prefix}
       {formattedNumber}
       {suffix}

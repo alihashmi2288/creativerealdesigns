@@ -43,12 +43,12 @@ const aboutFaqs = [
     a: "Yes. We work remotely with ambitious founders and business owners across the United Kingdom, North America, Europe, and Australia with scheduled milestone reviews and transparent updates.",
   },
   {
-    q: "Why do you write custom code rather than using WordPress or Webflow templates?",
-    a: "Custom-built websites load in under a second, never suffer from bloated or vulnerable third-party plugins, pass Google Core Web Vitals automatically, and give you 100% ownership of your codebase with zero platform fees.",
+    q: "Do you build CMS websites (WordPress, Shopify, Wix) as well as custom-coded sites and mobile apps?",
+    a: "Yes. We recommend the right architecture for your goals: bespoke CMS builds on WordPress, Shopify, Wix Studio, Webflow, Squarespace, or Headless CMS when fast self-editing or e-commerce operations matter most; custom hand-coded websites when sub-800ms speed and bespoke web portals are essential; and end-to-end iOS & Android mobile app design and development.",
   },
   {
-    q: "What is your policy on code and design ownership?",
-    a: "You own 100% of all intellectual property, Figma design files, source code, and assets the moment final payment is complete. We never charge monthly licensing fees, hosting markups, or lock you into proprietary tools.",
+    q: "What is your policy on code, CMS account, and design ownership?",
+    a: "You own 100% of all intellectual property, Figma design files, web or mobile source code, and full admin control of your WordPress, Shopify, Wix, and app store accounts the moment final payment is complete.",
   },
 ];
 
