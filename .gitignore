@@ -7,3 +7,17 @@ coverage/
 *.log
 .env*
 !.env.example
+*.tsbuildinfo
+
+# Local AI / Agent tooling & audits
+.agents/
+.21st/
+antislop-2026/
+skills-lock.json
+
+# Local renders & unused brand/banner exports
+renders/
+public/brands/
+public/banner/
+final linkedin.png
+final-linkedin.png
