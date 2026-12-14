@@ -79,7 +79,7 @@ export function SocialIconButtonRow({
           rel="noopener noreferrer"
           className={
             buttonClassName ||
-            "size-11 min-h-[44px] min-w-[44px] rounded-full bg-white/[0.06] border border-white/15 flex items-center justify-center text-white hover:border-[#ff7759] hover:text-[#ff7759] transition-[border-color,color,background-color,transform] duration-150 ease-[var(--ease-out)] active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4c6ee6]"
+            "size-11 min-h-[44px] min-w-[44px] rounded-full bg-[#212128] border border-[#2f2f38] flex items-center justify-center text-white hover:border-[#ff7759] hover:text-[#ff7759] transition-colors duration-150 ease-[var(--ease-out)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759]"
           }
         >
           <SocialIcon id={item.id} className="size-4" />
@@ -106,15 +106,15 @@ export function SocialCardGrid({
           target="_blank"
           rel="noopener noreferrer"
           aria-label={item.ariaLabel}
-          className="group flex items-center justify-between p-4 rounded-[8px] bg-[#eeece7] border border-[#d9d9dd] hover:border-[#ff7759] hover:bg-white transition-all duration-150 ease-[var(--ease-out)] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4c6ee6]"
+          className="group flex items-center justify-between p-4 rounded-[8px] bg-[#eeece7] border border-[#d9d9dd] hover:border-[#17171c] hover:bg-white transition-colors duration-150 ease-[var(--ease-out)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759]"
         >
           <div className="flex items-center gap-3 min-w-0">
-            <div className="size-10 rounded-[4px] bg-white border border-[#d9d9dd] flex items-center justify-center text-[#17171c] group-hover:text-[#ff7759] group-hover:border-[#ffad9b] flex-shrink-0 transition-colors">
+            <div className="size-10 rounded-[8px] bg-white border border-[#d9d9dd] flex items-center justify-center text-[#212121] group-hover:text-[#003c33] group-hover:border-[#17171c] flex-shrink-0 transition-colors">
               <SocialIcon id={item.id} className="size-4" />
             </div>
             <div className="min-w-0 text-left">
               <div className="flex items-center gap-1.5">
-                <span className="text-[#17171c] font-medium font-sans text-sm truncate">
+                <span className="text-[#212121] font-medium font-sans text-sm truncate">
                   {item.name}
                 </span>
               </div>
@@ -124,7 +124,7 @@ export function SocialCardGrid({
             </div>
           </div>
           <span
-            className="text-xs text-[#93939f] group-hover:text-[#ff7759] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all font-mono pl-2"
+            className="text-xs text-[#93939f] group-hover:text-[#17171c] transition-colors font-mono pl-2"
             aria-hidden="true"
           >
             ↗

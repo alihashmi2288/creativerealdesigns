@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
 import type { Metadata } from "next";
 import {
   Code2,
@@ -12,10 +11,14 @@ import {
   ShieldCheck,
   TrendingUp,
   Clock,
+  Plus,
 } from "lucide-react";
 import HeroBackground from "@/components/HeroBackground";
 import ProposalDialog from "@/components/ProposalDialog";
 import PackagesShowcase from "@/components/PackagesShowcase";
+import DeliveryProcessSteps from "@/components/DeliveryProcessSteps";
+import CaseStudyMockup from "@/components/CaseStudyMockup";
+import PreFooterCta from "@/components/PreFooterCta";
 import { RegionalPrice, LocalizedPriceText } from "@/components/RegionalPrice";
 import TestimonialMarquee from "@/components/TestimonialMarquee";
 import type { RegionalPriceKey } from "@/src/config/regionalPricing";
@@ -97,7 +100,7 @@ const coreServices: {
       "Loads in under 1 second on phones & desktop",
       "100% yours with zero monthly builder fees",
     ],
-    href: "/services#web-development",
+    href: "/services#comparison",
     cta: "Explore Custom Websites",
   },
   {
@@ -139,12 +142,21 @@ const coreServices: {
       "Fix slow pages that make phone visitors leave",
       "Structured around what real customers search",
     ],
-    href: "/services#seo-services",
+    href: "/packages",
     cta: "Explore Google SEO",
   },
 ];
 
-const featuredProjects = [
+const featuredProjects: {
+  title: string;
+  category: string;
+  tag: string;
+  problem: string;
+  solution: string;
+  result: string;
+  mockupVariant: "ecommerce" | "saas" | "portfolio";
+  slug: string;
+}[] = [
   {
     title: "Lumina Studio Online Store",
     category: "Fast Online Storefront",
@@ -155,7 +167,7 @@ const featuredProjects = [
       "Built a custom, instant-loading storefront with clean browsing and a 1-tap checkout.",
     result:
       "620ms mobile load, 35% lower checkout drop-off, and +42% mobile orders in 30 days.",
-    image: "/projects/ecommerce.png",
+    mockupVariant: "ecommerce",
     slug: "lumina-e-commerce",
   },
   {
@@ -168,7 +180,7 @@ const featuredProjects = [
       "Redesigned the layout cleanly and built a fast website with interactive product previews.",
     result:
       "Under 0.8s load time and +115% qualified demo requests within 8 weeks.",
-    image: "/projects/saas.png",
+    mockupVariant: "saas",
     slug: "vantage-saas",
   },
   {
@@ -181,44 +193,8 @@ const featuredProjects = [
       "Built an instant-loading visual portfolio with local Google search optimization.",
     result:
       "48+ top-3 local Google rankings and 28 high-value inquiries in Q1.",
-    image: "/projects/portfolio.png",
+    mockupVariant: "portfolio",
     slug: "creative-folio",
-  },
-];
-
-const processSteps = [
-  {
-    step: "Step 01",
-    timeline: "Week 1",
-    title: "Plan & Clear Quote",
-    desc: "We hop on a free 20-minute call, learn your business goals, and agree on a clear plan, timeline, and price.",
-    deliverables: [
-      "Free 20-minute strategy call",
-      "Clear page or app screen plan",
-      "Fixed scope, timeline & transparent quote",
-    ],
-  },
-  {
-    step: "Step 02",
-    timeline: "Weeks 2–3",
-    title: "Design & Build",
-    desc: "You review visual previews before anything is built, share feedback each week, and watch your project come together.",
-    deliverables: [
-      "Visual previews approved by you first",
-      "Clean, fast website or app build",
-      "Tested on real iPhone & Android devices",
-    ],
-  },
-  {
-    step: "Step 03",
-    timeline: "Launch Week",
-    title: "Go Live & Handover",
-    desc: "We connect your domain and Google tools, verify fast mobile speed, hand over 100% ownership, and support you post-launch.",
-    deliverables: [
-      "Under-1-second mobile speed check",
-      "Connected to Google & analytics",
-      "100% ownership + video editing guides",
-    ],
   },
 ];
 
@@ -230,23 +206,23 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
-      {/* 1. Hero Section — Monumental Display over Stark Canvas White (#ffffff) */}
+      {/* 1. Hero Section — Pure White Canvas with Space Grotesk 400 & Coral Accent */}
       <section
-        className="relative flex items-center justify-center text-center px-4 sm:px-12 md:px-20 overflow-hidden pt-10 pb-14 sm:pt-16 sm:pb-20 bg-white"
+        className="relative flex items-center justify-center text-center px-4 sm:px-12 md:px-20 overflow-hidden py-20 bg-white"
         aria-labelledby="hero-title"
       >
         <HeroBackground />
 
         <div className="w-full max-w-5xl min-w-0 z-10 px-1 sm:px-4">
           <div className="mb-5">
-            <span className="mono-label text-[11px] sm:text-xs text-[#003c33]">
+            <span className="mono-label text-[#ff7759]">
               Websites · WordPress, Shopify &amp; Wix · Mobile Apps
             </span>
           </div>
 
           <h1
             id="hero-title"
-            className="hero-display text-[2.25rem] sm:text-6xl md:text-7xl lg:text-[5.25rem] xl:text-[6rem] text-[#17171c] mb-6 sm:mb-7"
+            className="hero-display text-[2.5rem] sm:text-6xl md:text-7xl lg:text-[5.25rem] xl:text-[6rem] text-[#212121] mb-6 sm:mb-7"
           >
             Websites &amp; Apps
             <br />
@@ -255,7 +231,7 @@ export default function HomePage() {
             and Win More Clients
           </h1>
 
-          <p className="text-base sm:text-lg md:text-[18px] text-[#616161] max-w-2xl mx-auto mb-8 sm:mb-10 font-normal leading-[1.4] font-sans">
+          <p className="text-base sm:text-lg md:text-[18px] text-[#616161] max-w-2xl mx-auto mb-8 sm:mb-10 font-normal leading-[1.5] font-sans">
             We design and build fast custom websites, easy-to-edit WordPress,
             Shopify &amp; Wix sites, and iPhone &amp; Android apps that show up
             on Google and turn visitors into paying customers.
@@ -266,9 +242,9 @@ export default function HomePage() {
               <button
                 type="button"
                 className="btn-primary w-full sm:w-auto text-sm px-7 sm:px-8 py-3 cursor-pointer font-medium"
-                aria-label="Book a 20-Minute Strategy Call: Free consultation with Creative Realm"
+                aria-label="Book a Free Strategy Call with Creative Realm"
               >
-                <span>Book a 20-Minute Strategy Call</span>
+                <span>Book a Free Strategy Call</span>
               </button>
             </ProposalDialog>
             <Link
@@ -282,41 +258,41 @@ export default function HomePage() {
             </Link>
           </div>
 
-          {/* Quiet Monochrome Trust Strip per DESIGN.md trust-logo-strip (no boxy pill clutter) */}
-          <div className="mt-12 sm:mt-16 pt-8 border-t border-[#d9d9dd] grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-8 max-w-4xl mx-auto">
-            <div className="flex items-center justify-center gap-2 text-[#212121] min-w-0">
+          {/* High-Contrast Trust Strip (#616161 text + #003c33 icons) */}
+          <div className="mt-14 sm:mt-16 pt-8 border-t border-[#d9d9dd] grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-8 max-w-4xl mx-auto">
+            <div className="flex items-center justify-center gap-2 text-[#616161] min-w-0">
               <Gauge
                 className="text-[#003c33] w-4 h-4 flex-shrink-0"
                 aria-hidden="true"
               />
-              <span className="text-xs font-mono uppercase tracking-[0.02em] sm:whitespace-nowrap">
+              <span className="text-xs font-mono font-normal uppercase tracking-[0.02em] sm:whitespace-nowrap text-[#616161]">
                 Under-1s Load
               </span>
             </div>
-            <div className="flex items-center justify-center gap-2 text-[#212121] min-w-0">
+            <div className="flex items-center justify-center gap-2 text-[#616161] min-w-0">
               <TrendingUp
                 className="text-[#003c33] w-4 h-4 flex-shrink-0"
                 aria-hidden="true"
               />
-              <span className="text-xs font-mono uppercase tracking-[0.02em] sm:whitespace-nowrap">
+              <span className="text-xs font-mono font-normal uppercase tracking-[0.02em] sm:whitespace-nowrap text-[#616161]">
                 Ranks on Google
               </span>
             </div>
-            <div className="flex items-center justify-center gap-2 text-[#212121] min-w-0">
+            <div className="flex items-center justify-center gap-2 text-[#616161] min-w-0">
               <ShieldCheck
                 className="text-[#003c33] w-4 h-4 flex-shrink-0"
                 aria-hidden="true"
               />
-              <span className="text-xs font-mono uppercase tracking-[0.02em] sm:whitespace-nowrap">
+              <span className="text-xs font-mono font-normal uppercase tracking-[0.02em] sm:whitespace-nowrap text-[#616161]">
                 100% Ownership
               </span>
             </div>
-            <div className="flex items-center justify-center gap-2 text-[#212121] min-w-0">
+            <div className="flex items-center justify-center gap-2 text-[#616161] min-w-0">
               <Clock
                 className="text-[#003c33] w-4 h-4 flex-shrink-0"
                 aria-hidden="true"
               />
-              <span className="text-xs font-mono uppercase tracking-[0.02em] sm:whitespace-nowrap">
+              <span className="text-xs font-mono font-normal uppercase tracking-[0.02em] sm:whitespace-nowrap text-[#616161]">
                 Fixed Timelines
               </span>
             </div>
@@ -324,19 +300,19 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. What We Build — Stark White Canvas with Flat Capability Cards + Soft Stone Speed Proof */}
+      {/* 2. What We Build — Pure White Canvas with Soft Stone Speed Proof */}
       <section
-        className="py-16 sm:py-20 px-4 sm:px-10 md:px-20 bg-white border-t border-[#d9d9dd] cv-auto"
+        className="py-20 px-4 sm:px-10 md:px-20 bg-white border-t border-[#d9d9dd] cv-auto"
         aria-labelledby="disciplines-heading"
       >
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-14">
-            <span className="mono-label text-[14px] text-[#ff7759] mb-3 block">
+            <span className="mono-label text-[#ff7759] mb-3 block">
               What We Build
             </span>
             <h2
               id="disciplines-heading"
-              className="section-display text-3xl md:text-5xl text-[#17171c] mb-4"
+              className="section-display text-3xl md:text-5xl text-[#212121] mb-4"
             >
               Everything You Need to Win Customers Online
             </h2>
@@ -354,25 +330,25 @@ export default function HomePage() {
               >
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-                    <div className="size-11 rounded-[4px] bg-[#eeece7] border border-[#d9d9dd] flex items-center justify-center text-[#17171c] shrink-0">
+                    <div className="size-11 rounded-[8px] bg-[#eeece7] border border-[#d9d9dd] flex items-center justify-center text-[#212121] shrink-0">
                       <service.icon className="w-5 h-5" aria-hidden="true" />
                     </div>
-                    <span className="mono-label text-xs text-[#003c33] bg-[#edfce9] border border-[#d9d9dd] px-3 py-1 rounded-[4px] tabular-nums max-w-full">
+                    <span className="font-mono text-xs uppercase tracking-[0.02em] text-[#212121] bg-[#eeece7] border border-[#d9d9dd] px-3 py-1 rounded-[8px] tabular-nums max-w-full">
                       <RegionalPrice priceKey={service.priceKey} />
                     </span>
                   </div>
 
-                  <span className="mono-label text-xs text-[#75758a] block mb-1.5">
+                  <span className="font-mono text-xs uppercase tracking-[0.02em] text-[#616161] block mb-1.5">
                     {service.subtitle}
                   </span>
-                  <h3 className="card-heading text-2xl sm:text-[28px] text-[#17171c] mb-3">
+                  <h3 className="card-heading text-2xl sm:text-[28px] text-[#212121] mb-3">
                     {service.title}
                   </h3>
                   <p className="text-[#616161] text-sm sm:text-base leading-relaxed font-sans mb-5">
                     {service.desc}
                   </p>
 
-                  <ul className="space-y-2.5 pt-4 border-t border-[#e5e7eb] mb-6">
+                  <ul className="space-y-2.5 pt-4 border-t border-[#d9d9dd] mb-6">
                     {service.bullets.map((bullet) => (
                       <li
                         key={bullet}
@@ -405,13 +381,13 @@ export default function HomePage() {
             ))}
           </div>
 
-          {/* Mobile Speed Proof Strip — Soft Stone Surface Block per DESIGN.md */}
+          {/* Mobile Speed Proof Strip — Soft Stone (#eeece7) 22px Band */}
           <div className="p-6 sm:p-10 rounded-[22px] bg-[#eeece7] border border-[#d9d9dd] grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
             <div className="lg:col-span-7">
-              <span className="mono-label text-xs text-[#003c33] mb-2 block">
+              <span className="mono-label text-[#ff7759] mb-2 block">
                 Why Speed Matters on Mobile
               </span>
-              <h3 className="card-heading text-2xl sm:text-[32px] text-[#17171c] mb-3">
+              <h3 className="card-heading text-2xl sm:text-[32px] text-[#212121] mb-3">
                 Slow Websites Lose Half Your Mobile Visitors Before They Read a Word.
               </h3>
               <p className="text-[#616161] text-sm sm:text-base font-sans leading-relaxed">
@@ -432,7 +408,7 @@ export default function HomePage() {
                 </div>
               </div>
               <div className="p-3 sm:p-4 rounded-[8px] bg-white border border-[#d9d9dd] text-center min-w-0">
-                <div className="text-xl sm:text-3xl font-normal font-display text-[#17171c] mb-1 tabular-nums">
+                <div className="text-xl sm:text-3xl font-normal font-display text-[#212121] mb-1 tabular-nums">
                   &lt;0.8s
                 </div>
                 <div className="text-[10px] sm:text-[11px] uppercase tracking-[0.02em] text-[#616161] font-mono leading-tight">
@@ -440,7 +416,7 @@ export default function HomePage() {
                 </div>
               </div>
               <div className="p-3 sm:p-4 rounded-[8px] bg-white border border-[#d9d9dd] text-center min-w-0">
-                <div className="text-xl sm:text-3xl font-normal font-display text-[#17171c] mb-1">
+                <div className="text-xl sm:text-3xl font-normal font-display text-[#212121] mb-1">
                   Day 1
                 </div>
                 <div className="text-[10px] sm:text-[11px] uppercase tracking-[0.02em] text-[#616161] font-mono leading-tight">
@@ -450,7 +426,7 @@ export default function HomePage() {
               <div className="col-span-3 px-4 py-2.5 rounded-[8px] bg-white border border-[#d9d9dd] flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-xs font-sans">
                 <span className="text-[#616161]">
                   Typical slow template:{" "}
-                  <strong className="font-medium text-[#17171c]">4.2s</strong>
+                  <strong className="font-medium text-[#212121]">4.2s</strong>
                 </span>
                 <span className="font-mono text-[#003c33]">
                   Our builds: &lt;0.8s
@@ -461,135 +437,85 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. How It Works + Transparent Pricing in Full-Width Deep Enterprise Green Band (#003c33) */}
+      {/* 3. How It Works + Transparent Pricing in Deep Green Band (#003c33) */}
       <section
-        className="py-16 sm:py-20 px-4 sm:px-10 md:px-20 bg-[#003c33] text-white cv-auto"
+        className="py-20 px-4 sm:px-10 md:px-20 bg-[#003c33] text-white cv-auto"
         aria-labelledby="milestones-heading"
       >
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <span className="mono-label text-[14px] text-[#ffad9b] pl-0 ml-0 mt-0 mb-[10px] block">
-              How It Works
-            </span>
-            <h2
-              id="milestones-heading"
-              className="section-display text-3xl md:text-5xl text-white mb-4"
-            >
-              From First Call to Live Launch in Three Simple Steps
-            </h2>
-            <p className="text-[#d9d9dd] font-sans text-base max-w-xl mx-auto">
-              No guesswork and no surprise bills—you review working progress
-              every week until launch.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 mb-14">
-            {processSteps.map((item) => (
-              <div
-                key={item.step}
-                className="p-6 sm:p-8 flex flex-col justify-between rounded-[8px] bg-black/20 border border-white/15 text-white transition-colors duration-200 hover:border-white/30"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-5 pb-4 border-b border-white/15">
-                    <span className="mono-label text-xs text-[#edfce9]">
-                      {item.step}
-                    </span>
-                    <span className="text-xs font-mono text-[#d9d9dd] py-1 px-2.5 rounded-[30px] bg-white/[0.06] border border-white/15">
-                      {item.timeline}
-                    </span>
-                  </div>
-                  <h3 className="feature-heading text-2xl text-white mb-3">
-                    {item.title}
-                  </h3>
-                  <p className="text-[#d9d9dd] text-sm leading-relaxed font-sans mb-5">
-                    {item.desc}
-                  </p>
-                  <ul className="space-y-2 pt-4 border-t border-white/15">
-                    {item.deliverables.map((deliv) => (
-                      <li
-                        key={deliv}
-                        className="flex items-center gap-2 text-xs text-[#edfce9] font-sans"
-                      >
-                        <CheckCircle2
-                          size={13}
-                          className="text-[#edfce9] flex-shrink-0"
-                          aria-hidden="true"
-                        />
-                        <span>{deliv}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Flat White Pricing Container Inside the Same Deep Green Canvas */}
-          <div
-            className="p-5 sm:p-10 rounded-[22px] bg-white text-[#212121] border border-[#d9d9dd]"
-            aria-labelledby="pricing-heading"
+          <DeliveryProcessSteps
+            headingId="milestones-heading"
+            eyebrow="How It Works"
+            heading="From First Call to Live Launch in Three Simple Steps"
+            description="No guesswork and no surprise bills—you review working progress every week until launch."
+            className="!p-0 !border-0 !rounded-none"
           >
-            <div className="text-center mb-8">
-              <span className="mono-label text-[14px] text-[#ff7759] mb-2 block">
-                Transparent Pricing
-              </span>
-              <h3
-                id="pricing-heading"
-                className="section-heading text-2xl sm:text-4xl text-[#17171c] mb-2"
-              >
-                Clear Starting Prices—Tailored to Your Goals
-              </h3>
-              <p className="text-[#616161] font-sans text-sm max-w-xl mx-auto">
-                Not sure which option fits? Pick your goal below or switch tabs
-                to compare starting prices in your local currency.
-              </p>
-            </div>
+            {/* Flat White Pricing Container Inside Deep Green Band */}
+            <div
+              className="p-6 sm:p-10 rounded-[22px] bg-white text-[#212121] border border-[#195d52]"
+              aria-labelledby="pricing-heading"
+            >
+              <div className="text-center mb-8">
+                <span className="mono-label text-[#ff7759] mb-2 block">
+                  Transparent Pricing
+                </span>
+                <h3
+                  id="pricing-heading"
+                  className="section-heading text-2xl sm:text-4xl text-[#212121] mb-2"
+                >
+                  Clear Starting Prices—Tailored to Your Goals
+                </h3>
+                <p className="text-[#616161] font-sans text-sm max-w-xl mx-auto">
+                  Switch tabs below to compare transparent starting prices across
+                  custom websites, CMS stores, and mobile apps in your local currency.
+                </p>
+              </div>
 
-            <PackagesShowcase
-              initialCategory="custom-web"
-              showComparison={false}
-              compactDeliverables={true}
-              showCategoryHeader={false}
-              showQuickGuide={true}
-              comparisonLinkLabelClassName="text-[#ff7759]"
-            />
+              <PackagesShowcase
+                initialCategory="custom-web"
+                showComparison={false}
+                compactDeliverables={true}
+                showCategoryHeader={false}
+                comparisonLinkLabelClassName="text-[#212121]"
+              />
 
-            <div className="mt-8 pt-6 border-t border-[#e5e7eb] flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-sans text-[#616161]">
-              <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 size={14} className="text-[#003c33]" aria-hidden="true" />
-                Under-1-second mobile speed
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 size={14} className="text-[#003c33]" aria-hidden="true" />
-                Ready for Google on launch day
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 size={14} className="text-[#003c33]" aria-hidden="true" />
-                100% ownership of files &amp; accounts
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2 size={14} className="text-[#003c33]" aria-hidden="true" />
-                Fixed timelines agreed upfront
-              </span>
+              <div className="mt-8 pt-6 border-t border-[#d9d9dd] flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-sans text-[#616161]">
+                <span className="inline-flex items-center gap-1.5">
+                  <CheckCircle2 size={14} className="text-[#003c33]" aria-hidden="true" />
+                  Under-1-second mobile speed
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <CheckCircle2 size={14} className="text-[#003c33]" aria-hidden="true" />
+                  Ready for Google on launch day
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <CheckCircle2 size={14} className="text-[#003c33]" aria-hidden="true" />
+                  100% ownership of files &amp; accounts
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <CheckCircle2 size={14} className="text-[#003c33]" aria-hidden="true" />
+                  Fixed timelines agreed upfront
+                </span>
+              </div>
             </div>
-          </div>
+          </DeliveryProcessSteps>
         </div>
       </section>
 
-      {/* 4. Real Client Results & Reviews — Stark White Canvas with 22px Media Cards */}
+      {/* 4. Real Client Results & Static 3-Column Reviews Grid */}
       <section
-        className="py-16 sm:py-20 px-4 sm:px-10 md:px-20 bg-white border-b border-[#d9d9dd] cv-auto text-[16px]"
+        className="py-20 px-4 sm:px-10 md:px-20 bg-white border-b border-[#d9d9dd] cv-auto"
         aria-labelledby="portfolio-teaser-heading"
       >
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">
             <div className="max-w-xl">
-              <span className="mono-label text-[14px] text-[#ff7759] mb-2.5 block">
+              <span className="mono-label text-[#ff7759] mb-2.5 block">
                 Proven Work
               </span>
               <h2
                 id="portfolio-teaser-heading"
-                className="section-display text-3xl md:text-5xl text-[#17171c]"
+                className="section-display text-3xl md:text-5xl text-[#212121]"
               >
                 Real Results for Real Businesses
               </h2>
@@ -605,52 +531,45 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-16">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-20">
             {featuredProjects.map((project) => (
               <div
                 key={project.title}
-                className="p-6 flex flex-col justify-between rounded-[22px] bg-white border border-[#d9d9dd] hover:border-[#17171c] transition-colors duration-200"
+                className="p-6 flex flex-col justify-between rounded-[22px] bg-[#eeece7] border border-[#d9d9dd] hover:border-[#17171c] transition-colors duration-200"
               >
                 <div>
-                  <div className="relative aspect-[16/10] rounded-[16px] overflow-hidden mb-5 bg-[#eeece7] border border-[#e5e7eb]">
-                    <Image
-                      src={project.image}
-                      alt={`Preview of ${project.title}`}
-                      fill
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      className="object-cover"
-                      loading="lazy"
-                    />
+                  <div className="relative aspect-[16/10] rounded-[14px] overflow-hidden mb-5 bg-white border border-[#d9d9dd]">
+                    <CaseStudyMockup variant={project.mockupVariant} />
                     <div className="absolute top-3 right-3">
-                      <span className="mono-label text-[11px] px-2.5 py-1 rounded-[4px] bg-[#17171c] text-white">
+                      <span className="font-mono text-[11px] uppercase tracking-[0.02em] px-2.5 py-1 rounded-[8px] bg-white text-[#212121] border border-[#ffad9b]">
                         {project.tag}
                       </span>
                     </div>
                   </div>
 
-                  <span className="mono-label text-xs text-[#003c33] block mb-1.5">
+                  <span className="font-mono text-xs uppercase tracking-[0.02em] text-[#ff7759] block mb-1.5">
                     {project.category}
                   </span>
-                  <h3 className="feature-heading text-2xl text-[#17171c] mb-3">
+                  <h3 className="feature-heading text-2xl text-[#212121] mb-3">
                     {project.title}
                   </h3>
 
                   <div className="space-y-2 mb-5 text-xs font-sans leading-relaxed">
                     <div>
-                      <span className="font-medium text-[#17171c]">
+                      <span className="font-medium text-[#212121]">
                         Problem:{" "}
                       </span>
                       <span className="text-[#616161]">{project.problem}</span>
                     </div>
                     <div>
-                      <span className="font-medium text-[#17171c]">
+                      <span className="font-medium text-[#212121]">
                         Solution:{" "}
                       </span>
                       <span className="text-[#616161]">{project.solution}</span>
                     </div>
-                    <div className="pt-2 border-t border-[#f2f2f2]">
+                    <div className="pt-2 border-t border-[#d9d9dd]">
                       <span className="font-medium text-[#003c33]">Result: </span>
-                      <span className="text-[#17171c]">
+                      <span className="text-[#212121]">
                         {project.result}
                       </span>
                     </div>
@@ -670,33 +589,35 @@ export default function HomePage() {
             ))}
           </div>
 
-          <div className="pt-12 border-t border-[#d9d9dd]">
+          <div className="pt-16 border-t border-[#d9d9dd]">
             <div className="text-center mb-10">
-              <span className="mono-label text-[14px] text-[#ff7759] mb-2 block">
+              <span className="mono-label text-[#ff7759] mb-2 block">
                 Client Reviews
               </span>
-              <h3 className="section-heading text-2xl md:text-4xl text-[#17171c]">
+              <h3 className="section-heading text-2xl md:text-4xl text-[#212121]">
                 What Our Clients Say
               </h3>
             </div>
-            <TestimonialMarquee />
+            <div className="-mx-4 sm:-mx-8">
+              <TestimonialMarquee />
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 5. Top 4 FAQs + Flat Deep Green Final Call-to-Action */}
+      {/* 5. Top 4 FAQs */}
       <section
-        className="py-16 sm:py-20 px-4 sm:px-10 md:px-20 bg-white cv-auto"
+        className="py-20 px-4 sm:px-10 md:px-20 bg-white cv-auto"
         aria-labelledby="home-faq-heading"
       >
-        <div className="max-w-4xl mx-auto mb-16 sm:mb-20">
-          <div className="text-center mb-10">
-            <span className="mono-label text-[14px] text-[#ff7759] mb-2 block">
+        <div className="max-w-4xl mx-auto">
+          <div className="text-center mb-12">
+            <span className="mono-label text-[#ff7759] mb-2 block">
               Quick Answers
             </span>
             <h2
               id="home-faq-heading"
-              className="section-heading text-3xl sm:text-5xl text-[#17171c]"
+              className="section-heading text-3xl sm:text-5xl text-[#212121]"
             >
               Common Questions Before Getting Started
             </h2>
@@ -706,81 +627,38 @@ export default function HomePage() {
             {homeFaqs.map((faq, i) => (
               <details
                 key={i}
-                className="group rounded-[8px] border border-[#d9d9dd] bg-white transition-colors"
+                className="group rounded-[8px] border border-[#d9d9dd] hover:border-[#17171c] bg-white transition-colors"
               >
-                <summary className="p-5 sm:p-6 cursor-pointer flex justify-between items-center list-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4c6ee6] rounded-[8px]">
-                  <h3 className="text-[#17171c] font-normal font-sans text-base sm:text-lg pr-4">
+                <summary className="p-5 sm:p-6 cursor-pointer flex justify-between items-center list-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] rounded-[8px]">
+                  <h3 className="text-[#212121] font-medium font-sans text-base sm:text-lg pr-4">
                     {faq.q}
                   </h3>
                   <div
-                    className="size-7 rounded-full bg-[#eeece7] flex items-center justify-center flex-shrink-0 group-open:rotate-45 transition-transform"
+                    className="size-7 rounded-full bg-[#eeece7] border border-[#d9d9dd] text-[#212121] group-open:bg-[#17171c] group-open:border-[#17171c] group-open:text-white flex items-center justify-center flex-shrink-0 transition-colors"
                     aria-hidden="true"
                   >
-                    <svg
-                      className="w-3.5 h-3.5 text-[#17171c]"
-                      fill="none"
-                      stroke="currentColor"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth="2"
-                        d="M12 4v16m8-8H4"
-                      />
-                    </svg>
+                    <Plus className="size-3.5 text-current group-open:rotate-45 transition-transform duration-200" />
                   </div>
                 </summary>
-                <div className="px-5 sm:px-6 pb-5 sm:pb-6 text-[#616161] text-sm font-sans leading-relaxed border-t border-[#f2f2f2] pt-4">
+                <div className="px-5 sm:px-6 pb-5 sm:pb-6 text-[#616161] text-sm font-sans leading-relaxed border-t border-[#d9d9dd] pt-4">
                   <LocalizedPriceText text={faq.a} />
                 </div>
               </details>
             ))}
           </div>
         </div>
-
-        {/* Final Call to Action Banner — Flat Deep Green Band */}
-        <div
-          className="relative z-10 max-w-5xl mx-auto rounded-[22px] bg-[#003c33] text-white p-8 sm:p-14 text-center"
-          aria-labelledby="cta-heading"
-        >
-          <span className="mono-label text-[14px] text-[#d7eed7] mb-3 block">
-            Start Your Project
-          </span>
-          <h2
-            id="cta-heading"
-            className="section-heading text-3xl sm:text-5xl text-white mb-6"
-          >
-            Ready for a Website or App{" "}
-            <span className="text-[#ffad9b] block sm:inline">
-              That Brings In More Customers?
-            </span>
-          </h2>
-          <p className="text-[#d9d9dd] text-base md:text-lg mb-9 max-w-xl mx-auto font-sans leading-relaxed">
-            Book a free 20-minute strategy call. We&apos;ll listen to your
-            goals and map out the clearest, fastest path to launch.
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-5">
-            <ProposalDialog>
-              <button
-                type="button"
-                className="btn-white-pill text-sm px-9 py-3.5 cursor-pointer font-medium"
-                aria-label="Book a 20-minute strategy call: Free consultation with Creative Realm"
-              >
-                Book a 20-Minute Strategy Call
-              </button>
-            </ProposalDialog>
-            <Link
-              href="/packages"
-              prefetch={false}
-              className="text-white hover:text-[#edfce9] text-sm underline underline-offset-4 transition-colors font-normal px-2 py-2"
-              aria-label="Compare all packages and pricing"
-            >
-              Compare All Packages &rarr;
-            </Link>
-          </div>
-        </div>
       </section>
+
+      {/* 6. Unified Deep Green Pre-Footer CTA */}
+      <PreFooterCta
+        headingId="cta-heading"
+        eyebrow="Start Your Project"
+        headlineStart="Ready for a Website or App "
+        headlineAccent="That Brings In More Customers?"
+        description="Book a free strategy call. We'll listen to your goals and map out the clearest, fastest path to launch with a transparent fixed quote."
+        secondaryHref="/packages"
+        secondaryLabel="Compare All Packages"
+      />
     </div>
   );
 }

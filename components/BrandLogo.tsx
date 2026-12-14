@@ -75,7 +75,7 @@ export default function BrandLogo({
     <div className={`inline-flex items-center gap-2.5 sm:gap-3 ${className}`} {...props}>
       {symbolSvg}
       <span className={`font-display select-none leading-none ${textColor} ${textClassName || sizeConfig.text}`}>
-        Creative <span className={accentClassName || (isInverted ? "text-[#ff7759]" : "text-[#003c33]")}>Realm</span>
+        Creative <span className={accentClassName || "text-[#ff7759]"}>Realm</span>
       </span>
     </div>
   );

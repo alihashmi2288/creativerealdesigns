@@ -51,7 +51,7 @@ export default function SpotlightCard({
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       className={cn(
-        "relative overflow-hidden rounded-[16px] bg-white border border-[#e5e7eb] p-7 transition-[border-color,box-shadow] duration-200 ease-[var(--ease-out)] group hover:border-[#d9d9dd] hover:shadow-sm",
+        "relative overflow-hidden rounded-[8px] bg-white border border-[#d9d9dd] p-7 transition-colors duration-200 ease-[var(--ease-out)] group hover:border-[#17171c]",
         className
       )}
       style={{

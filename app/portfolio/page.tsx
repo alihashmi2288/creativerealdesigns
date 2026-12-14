@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Plus } from "lucide-react";
 import PortfolioFilter from "@/components/PortfolioFilter";
+import PreFooterCta from "@/components/PreFooterCta";
 import { projects, categories } from "@/lib/projects";
 
 export const metadata: Metadata = {
@@ -35,7 +36,7 @@ const caseStudyFaqs = [
   },
   {
     q: "Can I review live examples and client references before hiring you?",
-    a: "Yes. During our free 20-minute strategy call, we share live client sites, review Google search ranking proof, and explain exactly how each project was planned and delivered.",
+    a: "Yes. During our free strategy call, we share live client sites, review Google search ranking proof, and explain exactly how each project was planned and delivered.",
   },
   {
     q: "How quickly do new websites begin ranking on Google after launch?",
@@ -84,155 +85,120 @@ export default function PortfolioPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(portfolioSchema) }}
       />
-      <div className="py-12 sm:py-20 md:py-24 px-4 sm:px-10 md:px-20 bg-white">
-        <div className="max-w-7xl mx-auto">
-          <header className="mb-14 sm:mb-20">
-            <div className="max-w-3xl">
-              <span className="mono-label text-[#003c33] mb-3 block">
-                Verified Client Outcomes
-              </span>
-              <h1 className="product-display text-[#17171c] mb-6">
-                Verified Case Studies &amp; <br />
-                <span className="text-[#003c33]">Proven Commercial Results</span>
-              </h1>
-              <p className="body-large text-[#616161]">
-                Explore how custom design, sub-second speed, and targeted Google search optimization helped growing businesses replace slow, outdated websites with platforms that consistently generate qualified inquiries.
-              </p>
-            </div>
-          </header>
+      <div className="bg-white">
+        <div className="py-20 px-4 sm:px-10 md:px-20">
+          <div className="max-w-7xl mx-auto">
+            <header className="mb-16">
+              <div className="max-w-3xl">
+                <span className="mono-label text-[#ff7759] mb-3 block">
+                  Verified Client Outcomes
+                </span>
+                <h1 className="product-display text-[#212121] mb-6">
+                  Verified Case Studies &amp; <br />
+                  <span className="text-[#ff7759]">Proven Commercial Results</span>
+                </h1>
+                <p className="body-large text-[#616161]">
+                  Explore how custom design, sub-second speed, and targeted Google search optimization helped growing businesses replace slow, outdated websites with platforms that consistently generate qualified inquiries.
+                </p>
+              </div>
+            </header>
 
-          {/* Client Interactive Filter & Grid */}
-          <section aria-labelledby="portfolio-cases-heading" className="mb-8">
-            <div className="mb-8 sm:mb-10">
-              <span className="mono-label text-[#003c33] mb-2 block">
-                Industry Track Record
-              </span>
-              <h2 id="portfolio-cases-heading" className="section-heading text-[#17171c]">
-                Proven Results Across High-Stakes Industries
-              </h2>
-              <p className="text-[#616161] text-sm sm:text-base font-sans mt-2 max-w-2xl leading-relaxed">
-                Filter by service discipline to inspect real client challenges, our custom solutions, and audited commercial metrics.
-              </p>
-            </div>
+            {/* Client Interactive Filter & Grid */}
+            <section aria-labelledby="portfolio-cases-heading" className="mb-8">
+              <div className="mb-8 sm:mb-10">
+                <span className="mono-label text-[#ff7759] mb-2 block">
+                  Industry Track Record
+                </span>
+                <h2 id="portfolio-cases-heading" className="section-heading text-[#212121]">
+                  Proven Results Across High-Stakes Industries
+                </h2>
+                <p className="text-[#616161] text-sm sm:text-base font-sans mt-2 max-w-2xl leading-relaxed">
+                  Filter by service discipline to inspect real client challenges, our custom solutions, and audited commercial metrics.
+                </p>
+              </div>
 
-            <PortfolioFilter projects={projects} categories={categories} />
-          </section>
+              <PortfolioFilter projects={projects} categories={categories} />
+            </section>
 
-          {/* Agency Performance Standards */}
-          <section className="mt-20 sm:mt-28 py-14 sm:py-20 border-y border-[#d9d9dd] cv-auto" aria-labelledby="standards-heading">
-            <div className="text-center mb-12">
-              <span className="mono-label text-[#003c33] block mb-2">
-                Contractual Performance Standards
-              </span>
-              <h2 id="standards-heading" className="section-heading text-[#17171c]">
-                Every Website We Build Delivers These Standards
-              </h2>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 text-center">
-              {[
-                {
-                  title: "98+ Google PageSpeed",
-                  value: "98+",
-                  desc: "Sub-second load times on mobile devices so visitors never bounce while waiting for pages to open.",
-                },
-                {
-                  title: "Day 1 Organic Search Architecture",
-                  value: "Day 1",
-                  desc: "Built from day one with structured search blueprints and automated site maps so Google indexes your pages immediately.",
-                },
-                {
-                  title: "100% Code Ownership",
-                  value: "100%",
-                  desc: "Full transfer of all design files, source code, and assets upon completion. No recurring licensing fees or vendor lock-in.",
-                },
-              ].map((stat) => (
-                <div key={stat.title} className="p-8 rounded-[8px] bg-[#eeece7] border border-[#d9d9dd] text-center">
-                  <div className="text-5xl font-normal font-display tracking-tight text-[#17171c] mb-2 tabular-nums">{stat.value}</div>
-                  <h3 className="text-[#17171c] font-display text-base font-normal mb-2">{stat.title}</h3>
-                  <p className="text-[#616161] text-sm font-sans leading-relaxed">{stat.desc}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* Quote-Ready FAQ Section */}
-          <section className="mt-20 sm:mt-28 max-w-4xl mx-auto cv-auto" aria-labelledby="portfolio-faq-heading">
-            <div className="text-center mb-12">
-              <span className="mono-label text-[#003c33] mb-2 block">
-                Evidence &amp; Verification
-              </span>
-              <h2 id="portfolio-faq-heading" className="section-heading text-[#17171c]">
-                Frequently Asked Questions About Our Case Studies
-              </h2>
-            </div>
-
-            <div className="space-y-4">
-              {caseStudyFaqs.map((faq, i) => (
-                <details key={i} className="group rounded-[8px] border border-[#d9d9dd] bg-white transition-colors">
-                  <summary className="p-6 cursor-pointer flex justify-between items-center list-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4c6ee6] rounded-[8px]">
-                    <h3 className="text-[#17171c] font-normal font-display text-base sm:text-lg tracking-tight pr-4">
-                      {faq.q}
-                    </h3>
-                    <div className="size-7 rounded-full bg-[#eeece7] flex items-center justify-center flex-shrink-0 group-open:rotate-45 transition-transform" aria-hidden="true">
-                      <svg className="w-3.5 h-3.5 text-[#17171c]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 4v16m8-8H4" />
-                      </svg>
-                    </div>
-                  </summary>
-                  <div className="px-6 pb-6 text-[#616161] text-sm sm:text-base font-sans leading-relaxed border-t border-[#e5e7eb] pt-4">
-                    {faq.a}
+            {/* Agency Performance Standards */}
+            <section className="mt-20 py-20 border-y border-[#d9d9dd] cv-auto" aria-labelledby="standards-heading">
+              <div className="text-center mb-12">
+                <span className="mono-label text-[#ff7759] block mb-2">
+                  Contractual Performance Standards
+                </span>
+                <h2 id="standards-heading" className="section-heading text-[#212121]">
+                  Every Website We Build Delivers These Standards
+                </h2>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 text-center">
+                {[
+                  {
+                    title: "98+ Google PageSpeed",
+                    value: "98+",
+                    desc: "Sub-second load times on mobile devices so visitors never bounce while waiting for pages to open.",
+                  },
+                  {
+                    title: "Day 1 Organic Search Architecture",
+                    value: "Day 1",
+                    desc: "Built from day one with structured search blueprints and automated site maps so Google indexes your pages immediately.",
+                  },
+                  {
+                    title: "100% Code Ownership",
+                    value: "100%",
+                    desc: "Full transfer of all design files, source code, and assets upon completion. No recurring licensing fees or vendor lock-in.",
+                  },
+                ].map((stat) => (
+                  <div key={stat.title} className="p-8 rounded-[8px] bg-[#eeece7] border border-[#d9d9dd] text-center">
+                    <div className="text-5xl font-normal font-display tracking-tight text-[#003c33] mb-2 tabular-nums">{stat.value}</div>
+                    <h3 className="text-[#212121] font-sans font-medium text-base mb-2">{stat.title}</h3>
+                    <p className="text-[#616161] text-sm font-sans leading-relaxed">{stat.desc}</p>
                   </div>
-                </details>
-              ))}
-            </div>
-          </section>
+                ))}
+              </div>
+            </section>
 
-          {/* Deep Green CTA Band */}
-          <section className="mt-20 sm:mt-28 py-16 sm:py-24 text-center relative overflow-hidden rounded-[22px] bg-[#003c33] text-white cv-auto" aria-labelledby="portfolio-cta-heading">
-            <div className="relative z-10 max-w-3xl mx-auto px-6">
-              <span className="mono-label text-[#ffad9b] mb-3 block">
-                Start Your Project
-              </span>
-              <h2 id="portfolio-cta-heading" className="section-display text-white mb-6">
-                Ready to Turn Visitors Into <br />
-                <span className="text-[#ffad9b]">Qualified Client Inquiries?</span>
-              </h2>
-              <p className="text-[#d9d9dd] text-base md:text-lg font-sans mb-10 leading-relaxed max-w-2xl mx-auto">
-                Schedule a free 20-minute strategy call with our senior team. We will review your current website speed, analyze competitor search rankings in your industry, and deliver a clear, tailored proposal.
-              </p>
-              <div className="flex flex-wrap justify-center gap-4 items-center">
-                <Link
-                  href="/contact"
-                  className="btn-white-pill text-sm px-9 py-3.5 font-medium inline-block"
-                  aria-label="Schedule free strategy call with Creative Realm"
-                >
-                  Schedule Free Strategy Call
-                </Link>
-                <Link
-                  href="/packages"
-                  className="btn-pill-outline border-white/30 text-white hover:bg-white/10 text-sm px-8 py-3.5 font-medium inline-block"
-                  aria-label="View transparent project packages and pricing"
-                >
-                  View Packages &amp; Pricing
-                </Link>
+            {/* Quote-Ready FAQ Section */}
+            <section className="mt-20 max-w-4xl mx-auto cv-auto" aria-labelledby="portfolio-faq-heading">
+              <div className="text-center mb-12">
+                <span className="mono-label text-[#ff7759] mb-2 block">
+                  Evidence &amp; Verification
+                </span>
+                <h2 id="portfolio-faq-heading" className="section-heading text-[#212121]">
+                  Frequently Asked Questions About Our Case Studies
+                </h2>
               </div>
-              <div className="mt-8 flex flex-wrap items-center justify-center gap-6 text-xs text-[#d9d9dd] font-sans">
-                <span className="flex items-center gap-1.5">
-                  <span className="text-[#ffad9b]" aria-hidden="true">✓</span>
-                  24-Hour Guaranteed Reply
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <span className="text-[#ffad9b]" aria-hidden="true">✓</span>
-                  Mutual NDA Available
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <span className="text-[#ffad9b]" aria-hidden="true">✓</span>
-                  Direct Senior Access
-                </span>
+
+              <div className="space-y-3.5">
+                {caseStudyFaqs.map((faq, i) => (
+                  <details key={i} className="group rounded-[8px] border border-[#d9d9dd] hover:border-[#17171c] bg-white transition-colors">
+                    <summary className="p-5 sm:p-6 cursor-pointer flex justify-between items-center list-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] rounded-[8px]">
+                      <h3 className="text-[#212121] font-medium font-sans text-base sm:text-lg tracking-tight pr-4">
+                        {faq.q}
+                      </h3>
+                      <div className="size-7 rounded-full bg-[#eeece7] border border-[#d9d9dd] text-[#212121] group-open:bg-[#17171c] group-open:border-[#17171c] group-open:text-white flex items-center justify-center flex-shrink-0 transition-colors" aria-hidden="true">
+                        <Plus className="size-3.5 text-current group-open:rotate-45 transition-transform duration-200" />
+                      </div>
+                    </summary>
+                    <div className="px-5 sm:px-6 pb-5 sm:pb-6 text-[#616161] text-sm sm:text-base font-sans leading-relaxed border-t border-[#d9d9dd] pt-4">
+                      {faq.a}
+                    </div>
+                  </details>
+                ))}
               </div>
-            </div>
-          </section>
+            </section>
+          </div>
         </div>
+
+        {/* Unified Deep Green Pre-Footer CTA */}
+        <PreFooterCta
+          headingId="portfolio-cta-heading"
+          eyebrow="Start Your Project"
+          headlineStart="Ready to Turn Visitors Into "
+          headlineAccent="Qualified Client Inquiries?"
+          description="Book a free strategy call with our senior team. We will review your current website or app goals and deliver a clear, tailored proposal."
+          secondaryHref="/packages"
+          secondaryLabel="View Packages & Pricing"
+        />
       </div>
     </>
   );

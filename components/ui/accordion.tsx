@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { cn } from "@/lib/utils"
-import { ChevronDownIcon } from "lucide-react"
+import { Plus } from "lucide-react"
 import { Accordion as AccordionPrimitive } from "radix-ui"
 
 function Accordion({
@@ -19,7 +19,7 @@ function AccordionItem({
     <AccordionPrimitive.Item
       data-slot="accordion-item"
       className={cn(
-        "rounded-[8px] mb-4 p-5 sm:p-6 bg-white border border-[#d9d9dd] hover:border-[#17171c] transition-colors duration-200 ease-[var(--ease-out)]",
+        "rounded-[8px] mb-3.5 p-5 sm:p-6 bg-white border border-[#d9d9dd] hover:border-[#17171c] transition-colors duration-200 ease-[var(--ease-out)]",
         className
       )}
       {...props}
@@ -37,14 +37,14 @@ function AccordionTrigger({
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={cn(
-          "flex flex-1 items-center justify-between gap-4 text-left font-normal font-display tracking-tight text-[#17171c] text-base sm:text-lg transition-[color,opacity] duration-150 ease-[var(--ease-out)] outline-none focus-visible:ring-2 focus-visible:ring-[#4c6ee6] rounded-[8px] cursor-pointer [&[data-state=open]>div>svg]:rotate-180",
+          "flex flex-1 items-center justify-between gap-4 text-left font-medium font-sans tracking-tight text-[#212121] text-base transition-colors duration-150 ease-[var(--ease-out)] outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] rounded-[8px] cursor-pointer [&[data-state=open]>div]:bg-[#17171c] [&[data-state=open]>div]:border-[#17171c] [&[data-state=open]>div]:text-white [&[data-state=open]>div>svg]:rotate-45",
           className
         )}
         {...props}
       >
         <span>{children}</span>
-        <div className="size-8 rounded-full bg-[#eeece7] border border-[#d9d9dd] flex items-center justify-center text-[#17171c] flex-shrink-0">
-          <ChevronDownIcon className="pointer-events-none size-4 transition-transform duration-200 ease-[var(--ease-out)]" />
+        <div className="size-7 rounded-full bg-[#eeece7] border border-[#d9d9dd] flex items-center justify-center text-[#212121] shrink-0 transition-colors duration-200">
+          <Plus className="pointer-events-none size-3.5 transition-transform duration-200 ease-[var(--ease-out)]" />
         </div>
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
@@ -62,7 +62,7 @@ function AccordionContent({
       className="overflow-hidden text-sm data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down"
       {...props}
     >
-      <div className={cn("pt-4 pb-1 text-[#616161] font-sans leading-relaxed", className)}>{children}</div>
+      <div className={cn("pt-3.5 pb-1 text-[#616161] font-sans leading-relaxed", className)}>{children}</div>
     </AccordionPrimitive.Content>
   )
 }

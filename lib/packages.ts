@@ -116,12 +116,10 @@ export const packagesData: PackageTier[] = [
     deliverables: [
       "Up to 5 custom pages designed from scratch",
       "Loads in under 1 second on phones & desktop",
-      "Set up to appear on Google from launch day",
+      "Google SEO & sitemap setup ready on launch day",
       "Clean contact form delivering leads to your inbox",
-      "Domain, security certificate & hosting setup included",
-      "Zero slow templates or monthly builder fees",
-      "You own 100% of your website & files",
-      "30 days post-launch support & free fixes"
+      "Domain, SSL security & hosting launch included",
+      "100% ownership & 30 days post-launch support"
     ],
     keyHighlights: {
       pages: "Up to 5 Custom Pages",
@@ -144,15 +142,12 @@ export const packagesData: PackageTier[] = [
     idealFor: "Growing companies looking to generate steady client inquiries, rank on Google, and establish market authority.",
     recommended: true,
     deliverables: [
-      "Up to 10 custom pages built around winning leads",
-      "Full visual preview approved by you before we build",
+      "Up to 10 custom pages built to convert visitors",
+      "Clickable design preview approved before coding",
       "Guaranteed 98+ mobile speed (under 1-second load)",
-      "Targeted Google SEO setup for your main services",
-      "Smart inquiry form that qualifies better leads",
-      "Easy dashboard so your team can edit text & photos",
-      "Visitor analytics & Google tracking set up for you",
-      "100% full ownership of your site, design & domain",
-      "90 days priority support & speed monitoring"
+      "Targeted Google SEO setup for core services",
+      "Easy dashboard for text, photo & blog edits",
+      "100% ownership & 90 days priority support"
     ],
     keyHighlights: {
       pages: "Up to 10 Custom Pages",
@@ -171,20 +166,16 @@ export const packagesData: PackageTier[] = [
     price: "$3,000+",
     period: "Custom Quote",
     turnaround: "6 to 8 Weeks",
-    description: "An end-to-end custom build for high-traffic companies, funded businesses, and multi-service brands requiring custom portals, multi-region search architecture, or complex workflows.",
+    description: "An end-to-end custom build for high-traffic companies, funded businesses, and multi-service brands requiring custom portals or complex workflows.",
     idealFor: "Established companies and scaling teams requiring custom workflows, multi-region search expansion, or client portals.",
     recommended: false,
     deliverables: [
-      "15+ custom pages or custom web application interface",
-      "Easy publishing dashboard for marketing teams to add articles and case studies",
-      "Custom connections with your CRM, payment processors, and scheduling tools",
-      "Multi-location and regional Google search architecture",
-      "Interactive customer tools, quote calculators, or private client portals",
-      "Instant global loading speeds backed by a 99.9% uptime standard",
-      "Bank-grade security hardening and full accessibility compliance",
-      "Dedicated lead designer and senior technical director",
-      "Comprehensive step-by-step video walkthrough library for your staff",
-      "6 months dedicated priority maintenance and guaranteed response times"
+      "Everything in Growth Engine, plus:",
+      "15+ custom pages or bespoke web portal interface",
+      "CRM, payment processor & booking integrations",
+      "Interactive quote calculators or client portals",
+      "Multi-location & regional Google SEO architecture",
+      "6 months priority SLA & team video training"
     ],
     keyHighlights: {
       pages: "15+ Pages or Custom Portal",
@@ -210,13 +201,12 @@ export const cmsPackagesData: PackageTier[] = [
     idealFor: "Small businesses, clinics, and local brands wanting clean design with simple self-editing.",
     recommended: false,
     deliverables: [
-      "Up to 5 custom pages on WordPress, Wix, Squarespace, or Webflow",
+      "Up to 5 custom pages on WordPress, Wix, or Webflow",
       "Tailored to your brand — never a generic template",
       "Fast mobile layout & clean Google SEO setup",
       "Contact, booking, or newsletter forms connected",
       "Short video guide showing how to edit anything",
-      "Full admin access & 100% ownership of your account",
-      "30 days post-launch support"
+      "Full admin ownership & 30 days launch support"
     ],
     keyHighlights: {
       pages: "Up to 5 Custom Pages",
@@ -239,14 +229,12 @@ export const cmsPackagesData: PackageTier[] = [
     idealFor: "Online stores, retail brands, and growing companies running content or product-driven websites.",
     recommended: true,
     deliverables: [
-      "Custom Shopify store or up to 10-page WordPress / Webflow site",
-      "Homepage & key page designs approved before we build",
-      "Up to 30 products or service pages set up & styled",
-      "Smooth cart, payments, shipping & reviews ready to sell",
-      "Google SEO setup & sales/visitor tracking included",
-      "Fast mobile shopping experience tested on real phones",
-      "Live handover call + recorded team video guides",
-      "60 days priority post-launch support"
+      "Custom Shopify store or up to 10-page CMS site",
+      "Key page designs approved before we build",
+      "Up to 30 products or service pages styled",
+      "Cart, payments, shipping & reviews ready to sell",
+      "Google SEO & sales/visitor tracking included",
+      "Live handover call & 60 days priority support"
     ],
     keyHighlights: {
       pages: "Storefront + Up to 10 Pages",
@@ -265,18 +253,16 @@ export const cmsPackagesData: PackageTier[] = [
     price: "$3,000+",
     period: "Custom Quote",
     turnaround: "4 to 6 Weeks",
-    description: "For established e-commerce brands and multi-team organizations needing custom Shopify sections, bespoke WordPress plugins, zero-downtime migrations, or Headless CMS (Sanity, Strapi, Contentful) paired with Next.js.",
+    description: "For established e-commerce brands and multi-team organizations needing custom Shopify sections, bespoke WordPress plugins, or zero-downtime migrations.",
     idealFor: "Scaling DTC stores, multi-location brands, publishers, and teams migrating off legacy platforms.",
     recommended: false,
     deliverables: [
-      "15+ custom templates, large catalogs, or Headless CMS + Next.js architecture",
-      "Custom Liquid/WordPress modules, calculators, or gated member portals",
-      "ERP, CRM (HubSpot/Salesforce), subscription & fulfillment integrations",
-      "Zero-downtime platform migration with complete 301 SEO redirect mapping",
-      "Multi-currency, multi-language, or multi-region search optimization",
-      "Security hardening, role-based team permissions & automated backups",
-      "Comprehensive team documentation and live training workshops",
-      "90 days priority support SLA with dedicated specialist access"
+      "Everything in Shopify & Growth CMS, plus:",
+      "15+ custom templates or unlimited catalog setup",
+      "Custom store modules, calculators, or portals",
+      "ERP, CRM, subscription & fulfillment sync",
+      "Zero-downtime migration with 301 SEO redirects",
+      "90 days priority SLA & live team workshops"
     ],
     keyHighlights: {
       pages: "15+ Templates / Unlimited Catalog",
@@ -330,13 +316,12 @@ export const mobilePackagesData: PackageTier[] = [
     idealFor: "Startups and businesses launching a real iPhone & Android app quickly on a smart budget.",
     recommended: true,
     deliverables: [
-      "Complete app design & clickable prototype (up to 25 screens)",
+      "Complete app design & prototype (up to 25 screens)",
       "Built to run smoothly on both iPhone and Android",
-      "User accounts, logins, profiles & push notifications",
+      "User accounts, logins, profiles & push alerts",
       "Cloud database & core app features connected",
-      "Tested on real iPhone and Android devices",
-      "Full Apple App Store & Google Play launch support",
-      "100% code ownership & 60 days post-launch warranty"
+      "Full Apple App Store & Google Play submission",
+      "100% code ownership & 60 days launch warranty"
     ],
     keyHighlights: {
       pages: "iPhone + Android App",
@@ -355,18 +340,16 @@ export const mobilePackagesData: PackageTier[] = [
     price: "$4,000+",
     period: "Custom Quote",
     turnaround: "8 to 14 Weeks",
-    description: "Built for funded startups and established enterprises requiring real-time features, in-app subscriptions, booking or marketplace engines, web admin dashboards, and strict security standards.",
+    description: "Built for funded startups and established enterprises requiring real-time features, in-app subscriptions, booking engines, and web admin dashboards.",
     idealFor: "Funded startups, marketplaces, fintech/booking platforms, and companies scaling mission-critical mobile apps.",
     recommended: false,
     deliverables: [
-      "Full product architecture, unlimited core flows & multi-role UX design",
-      "Native (Swift/Kotlin) or advanced React Native / Flutter engineering",
-      "Custom backend API, real-time sync, chat, maps, or offline-first mode",
-      "Stripe, Apple Pay, Google Pay & in-app subscription billing",
-      "Custom web admin dashboard for operations, users & reporting",
-      "Automated CI/CD build pipelines, automated tests & security audit",
-      "App Store Optimization (ASO) metadata & staged rollout management",
-      "90 days priority engineering SLA & dedicated technical lead"
+      "Everything in MVP Mobile App Build, plus:",
+      "Multi-role UX flows & custom backend architecture",
+      "Stripe, Apple Pay, Google Pay & subscriptions",
+      "Real-time chat, maps, bookings, or offline mode",
+      "Custom web admin dashboard for operations",
+      "90 days priority engineering SLA & ASO rollout"
     ],
     keyHighlights: {
       pages: "Full App + Web Admin Portal",
@@ -540,7 +523,7 @@ export const packagesFaqs = [
   },
   {
     question: "Should we choose a CMS website (WordPress, Shopify, Wix) or a custom-coded website?",
-    answer: "Choose Shopify if you want the fastest path to managing an e-commerce catalog and orders, or WordPress, Wix Studio, or Webflow if your team wants a familiar visual editor for frequent updates on a leaner budget. Choose custom hand-coded development when sub-800ms mobile speed, custom interactive web tools, or zero recurring builder subscriptions are top priorities. During our free 20-minute strategy call, we recommend the best fit honestly."
+    answer: "Choose Shopify if you want the fastest path to managing an e-commerce catalog and orders, or WordPress, Wix Studio, or Webflow if your team wants a familiar visual editor for frequent updates on a leaner budget. Choose custom hand-coded development when sub-800ms mobile speed, custom interactive web tools, or zero recurring builder subscriptions are top priorities. During our free strategy call, we recommend the best fit honestly."
   },
   {
     question: "Can we hire you for Mobile App UI/UX Design only, or full iOS & Android development?",

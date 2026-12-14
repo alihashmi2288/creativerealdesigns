@@ -56,7 +56,7 @@ export default function Navbar() {
         <Link 
           href="/" 
           prefetch={false}
-          className="flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4c6ee6] rounded-full px-1 py-1 transition-opacity duration-150 hover:opacity-85"
+          className="flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] rounded-full px-1 py-1 transition-opacity duration-150 hover:opacity-85"
           aria-label="Creative Realm Homepage"
         >
           <BrandLogo variant="default" size="md" accentClassName="text-[#ff7759]" />
@@ -71,10 +71,10 @@ export default function Navbar() {
                 href={link.href}
                 prefetch={false}
                 aria-current={isActive ? "page" : undefined}
-                className={`relative px-3 lg:px-4 py-2 rounded-[30px] font-sans text-xs transition-[background-color,color] duration-150 ease-[var(--ease-out)] flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4c6ee6] ${
+                className={`relative px-3 lg:px-4 py-2 rounded-[32px] font-sans text-xs transition-[background-color,color] duration-150 ease-[var(--ease-out)] flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] ${
                   isActive 
-                    ? "bg-[#eeece7] text-[#17171c] font-medium" 
-                    : "text-[#616161] font-normal hover:text-[#17171c] hover:bg-[#f2f2f2]"
+                    ? "bg-[#eeece7] text-[#212121] font-medium" 
+                    : "text-[#616161] font-normal hover:text-[#212121] hover:bg-[#eeece7]/70"
                 }`}
               >
                 {link.name}
@@ -97,7 +97,7 @@ export default function Navbar() {
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
             <SheetTrigger asChild>
               <button 
-                className="md:hidden text-[#17171c] p-2.5 size-11 min-h-[44px] min-w-[44px] rounded-full bg-[#eeece7] border border-[#d9d9dd] flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4c6ee6] transition-[background-color,transform] duration-150 ease-[var(--ease-out)] active:scale-95 cursor-pointer"
+                className="md:hidden text-[#212121] p-2.5 size-11 min-h-[44px] min-w-[44px] rounded-full bg-[#eeece7] border border-[#d9d9dd] flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] transition-[background-color,transform] duration-150 ease-[var(--ease-out)] active:scale-95 cursor-pointer"
                 aria-label="Open navigation menu"
               >
                 <Menu size={20} aria-hidden="true" />
@@ -111,7 +111,7 @@ export default function Navbar() {
                     Creative Realm Navigation
                   </SheetTitle>
                   <Link href="/" onClick={() => setIsOpen(false)} className="inline-block py-1">
-                    <BrandLogo variant="default" size="md" />
+                    <BrandLogo variant="default" size="md" accentClassName="text-[#ff7759]" />
                   </Link>
                 </SheetHeader>
 
@@ -125,7 +125,7 @@ export default function Navbar() {
                         prefetch={false}
                         onClick={() => setIsOpen(false)}
                         aria-current={isActive ? "page" : undefined}
-                        className={`text-2xl font-normal font-display tracking-[-0.01em] transition-colors py-2 border-b border-[#f2f2f2] ${
+                        className={`text-2xl font-normal font-display tracking-[-0.02em] transition-colors py-2 border-b border-[#d9d9dd] ${
                           isActive ? "text-[#ff7759]" : "text-[#212121] hover:text-[#ff7759]"
                         }`}
                       >
@@ -142,23 +142,23 @@ export default function Navbar() {
                     type="button" 
                     className="btn-primary w-full min-h-[44px] text-xs font-medium cursor-pointer"
                   >
-                    Request Project Proposal
+                    Start a Project
                   </button>
                 </ProposalDialog>
 
-                <div className="flex flex-wrap gap-4 text-[#75758a] font-sans text-xs pt-2">
-                  <a href="mailto:creativerealmdesignstudio@gmail.com" className="hover:text-[#17171c] min-h-[44px] flex items-center">
+                <div className="flex flex-wrap gap-4 text-[#616161] font-sans text-xs pt-2">
+                  <a href="mailto:creativerealmdesignstudio@gmail.com" className="hover:text-[#212121] min-h-[44px] flex items-center">
                     creativerealmdesignstudio@gmail.com
                   </a>
                 </div>
 
                 <div className="pt-2">
-                  <div className="mono-label text-[11px] text-[#75758a] mb-2.5">
+                  <div className="font-mono text-[11px] uppercase tracking-[0.02em] text-[#616161] mb-2.5">
                     Official Studio Channels
                   </div>
                   <SocialIconButtonRow 
                     className="flex gap-2.5" 
-                    buttonClassName="size-10 min-h-[40px] min-w-[40px] rounded-full bg-[#eeece7] border border-[#d9d9dd] flex items-center justify-center text-[#17171c] hover:border-[#ff7759] hover:text-[#ff7759] hover:bg-white transition-all active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4c6ee6]"
+                    buttonClassName="size-10 min-h-[40px] min-w-[40px] rounded-full bg-[#eeece7] border border-[#d9d9dd] flex items-center justify-center text-[#212121] hover:border-[#17171c] hover:bg-white transition-all active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759]"
                   />
                 </div>
               </div>

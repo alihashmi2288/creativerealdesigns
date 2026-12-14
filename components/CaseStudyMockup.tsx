@@ -1,0 +1,193 @@
+import React from "react";
+
+interface CaseStudyMockupProps {
+  variant: "ecommerce" | "saas" | "portfolio";
+}
+
+export default function CaseStudyMockup({ variant }: CaseStudyMockupProps) {
+  return (
+    <div
+      className="relative w-full h-full bg-[#eeece7] flex items-center justify-center p-5 sm:p-6 overflow-hidden select-none"
+      aria-hidden="true"
+    >
+      {variant === "ecommerce" && (
+        <div className="relative w-full max-w-[330px] h-[176px]">
+          {/* Desktop Browser Frame */}
+          <div className="w-[86%] h-full rounded-[8px] bg-white border border-[#d9d9dd] overflow-hidden flex flex-col">
+            <div className="h-6 px-3 border-b border-[#d9d9dd] bg-[#eeece7]/50 flex items-center justify-between">
+              <div className="flex items-center gap-1.5">
+                <span className="size-1.5 rounded-full bg-[#d9d9dd]" />
+                <span className="size-1.5 rounded-full bg-[#d9d9dd]" />
+                <span className="size-1.5 rounded-full bg-[#d9d9dd]" />
+              </div>
+              <span className="text-[8px] font-mono text-[#616161] tracking-wide">
+                lumina.store
+              </span>
+              <span className="w-6" />
+            </div>
+
+            <div className="flex-1 p-3.5 grid grid-cols-12 gap-3 items-center">
+              <div className="col-span-7 space-y-2">
+                <span className="inline-block px-2 py-0.5 rounded-[4px] bg-white border border-[#ffad9b] text-[#212121] text-[7px] font-mono uppercase">
+                  New Collection
+                </span>
+                <div className="space-y-1">
+                  <div className="h-2.5 w-full rounded bg-[#17171c]" />
+                  <div className="h-2.5 w-3/4 rounded bg-[#17171c]" />
+                </div>
+                <div className="h-1.5 w-5/6 rounded bg-[#d9d9dd]" />
+                <div className="pt-1 flex items-center gap-2">
+                  <span className="h-5 px-2.5 rounded-full bg-[#17171c] text-white text-[7px] inline-flex items-center font-medium">
+                    Shop Now
+                  </span>
+                  <span className="text-[7px] text-[#616161] font-mono">
+                    0.7s LCP
+                  </span>
+                </div>
+              </div>
+              <div className="col-span-5 h-full rounded-[8px] bg-[#eeece7] border border-[#d9d9dd] p-2 flex flex-col justify-between">
+                <div className="size-6 rounded-full bg-[#ff7759]/20 border border-[#ffad9b] self-end" />
+                <div className="space-y-1">
+                  <div className="h-1.5 w-2/3 rounded bg-[#212121]/80" />
+                  <div className="h-1.5 w-1/2 rounded bg-[#ff7759]" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Floating Mobile Device Frame */}
+          <div className="absolute right-0 bottom-0 w-[86px] h-[138px] rounded-[12px] bg-[#003c33] p-1.5 border border-[#195d52]">
+            <div className="w-full h-full rounded-[8px] bg-white p-2 flex flex-col justify-between">
+              <div className="w-7 h-1 rounded-full bg-[#d9d9dd] mx-auto" />
+              <div className="rounded-[6px] bg-[#eeece7] h-14 border border-[#d9d9dd] flex items-center justify-center">
+                <span className="size-5 rounded-full bg-[#ff7759]" />
+              </div>
+              <div className="space-y-1">
+                <div className="h-1.5 w-3/4 rounded bg-[#212121]" />
+                <div className="h-4 w-full rounded-full bg-[#17171c] text-white text-[6px] font-medium flex items-center justify-center">
+                  Checkout
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {variant === "saas" && (
+        <div className="relative w-full max-w-[330px] h-[176px]">
+          <div className="w-full h-full rounded-[8px] bg-white border border-[#d9d9dd] overflow-hidden flex flex-col">
+            <div className="h-6 px-3 border-b border-[#d9d9dd] bg-[#eeece7]/50 flex items-center justify-between">
+              <div className="flex items-center gap-1.5">
+                <span className="size-1.5 rounded-full bg-[#d9d9dd]" />
+                <span className="size-1.5 rounded-full bg-[#d9d9dd]" />
+                <span className="size-1.5 rounded-full bg-[#d9d9dd]" />
+              </div>
+              <span className="text-[8px] font-mono text-[#616161] tracking-wide">
+                vantage.app
+              </span>
+              <span className="w-6" />
+            </div>
+
+            <div className="flex-1 p-3.5 flex flex-col justify-between gap-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <div className="space-y-1 flex-1">
+                  <div className="h-2.5 w-3/5 rounded bg-[#17171c]" />
+                  <div className="h-1.5 w-2/5 rounded bg-[#d9d9dd]" />
+                </div>
+                <span className="px-2 py-0.5 rounded-[4px] bg-white border border-[#ffad9b] text-[#212121] text-[7px] font-mono">
+                  +60% Demos
+                </span>
+              </div>
+
+              {/* Clean Metric Cards */}
+              <div className="grid grid-cols-3 gap-2">
+                <div className="rounded-[6px] bg-[#eeece7] border border-[#d9d9dd] p-2">
+                  <div className="text-[7px] font-mono text-[#616161]">SPEED</div>
+                  <div className="text-[11px] font-display text-[#212121] mt-0.5">0.4s</div>
+                </div>
+                <div className="rounded-[6px] bg-[#edfce9] border border-[#d9d9dd] p-2">
+                  <div className="text-[7px] font-mono text-[#003c33]">CONV.</div>
+                  <div className="text-[11px] font-display text-[#212121] mt-0.5">4.8%</div>
+                </div>
+                <div className="rounded-[6px] bg-[#003c33] p-2">
+                  <div className="text-[7px] font-mono text-white/75">SCORE</div>
+                  <div className="text-[11px] font-display text-white mt-0.5">100</div>
+                </div>
+              </div>
+
+              {/* Minimal Trend Bars */}
+              <div className="h-9 rounded-[6px] bg-[#eeece7]/60 border border-[#d9d9dd] px-3 py-1.5 flex items-end gap-1.5">
+                {[32, 44, 40, 58, 66, 78, 92, 100].map((height, idx) => (
+                  <div
+                    key={idx}
+                    style={{ height: `${height}%` }}
+                    className={`flex-1 rounded-t-[2px] ${
+                      idx >= 6 ? "bg-[#003c33]" : "bg-[#17171c]/20"
+                    }`}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {variant === "portfolio" && (
+        <div className="relative w-full max-w-[330px] h-[176px]">
+          <div className="w-[88%] h-full rounded-[8px] bg-[#003c33] border border-[#195d52] overflow-hidden flex flex-col">
+            <div className="h-6 px-3 border-b border-[#195d52] bg-[#064a40] flex items-center justify-between">
+              <div className="flex items-center gap-1.5">
+                <span className="size-1.5 rounded-full bg-[#195d52]" />
+                <span className="size-1.5 rounded-full bg-[#195d52]" />
+                <span className="size-1.5 rounded-full bg-[#195d52]" />
+              </div>
+              <span className="text-[8px] font-mono text-white/75 tracking-wide">
+                verve.studio
+              </span>
+              <span className="w-6" />
+            </div>
+
+            <div className="flex-1 p-3.5 flex flex-col justify-between">
+              <div className="flex items-start justify-between gap-2">
+                <div className="space-y-1.5 w-3/5">
+                  <span className="text-[7px] font-mono uppercase tracking-wider text-[#ff7759]">
+                    Architecture &amp; Interiors
+                  </span>
+                  <div className="h-2.5 w-full rounded bg-white" />
+                  <div className="h-2.5 w-2/3 rounded bg-white/75" />
+                </div>
+                <span className="px-2 py-0.5 rounded-[4px] bg-[#064a40] border border-[#195d52] text-[7px] font-mono text-[#ff7759]">
+                  #1 SEO
+                </span>
+              </div>
+
+              <div className="grid grid-cols-3 gap-2 pt-2">
+                <div className="h-14 rounded-[6px] bg-[#064a40] border border-[#195d52] p-1.5 flex items-end">
+                  <div className="h-1.5 w-3/4 rounded bg-white/50" />
+                </div>
+                <div className="h-14 rounded-[6px] bg-[#ff7759] p-1.5 flex items-end">
+                  <div className="h-1.5 w-3/4 rounded bg-white" />
+                </div>
+                <div className="h-14 rounded-[6px] bg-[#064a40] border border-[#195d52] p-1.5 flex items-end">
+                  <div className="h-1.5 w-2/3 rounded bg-white/50" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Floating Mobile Preview */}
+          <div className="absolute right-0 bottom-0 w-[82px] h-[126px] rounded-[12px] bg-white p-1.5 border border-[#d9d9dd]">
+            <div className="w-full h-full rounded-[8px] bg-[#eeece7] p-2 flex flex-col justify-between">
+              <div className="w-6 h-1 rounded-full bg-[#d9d9dd] mx-auto" />
+              <div className="space-y-1.5">
+                <div className="h-9 rounded-[4px] bg-[#003c33]" />
+                <div className="h-1.5 w-4/5 rounded bg-[#212121]" />
+                <div className="h-1.5 w-1/2 rounded bg-[#ff7759]" />
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

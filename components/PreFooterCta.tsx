@@ -1,0 +1,75 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import ProposalDialog from "@/components/ProposalDialog";
+
+interface PreFooterCtaProps {
+  eyebrow?: string;
+  headlineStart?: string;
+  headlineAccent?: string;
+  headlineEnd?: string;
+  description?: string;
+  secondaryHref?: string;
+  secondaryLabel?: string;
+  defaultPackage?: string;
+  headingId?: string;
+}
+
+export default function PreFooterCta({
+  eyebrow = "Ready to Launch",
+  headlineStart = "Let's build something ",
+  headlineAccent = "your customers trust.",
+  headlineEnd = "",
+  description = "Tell us about your business goals. You will speak directly with the senior designer and developer building your website, CMS store, or mobile app — with a clear fixed quote in 24 hours.",
+  secondaryHref = "/packages",
+  secondaryLabel = "Compare Packages",
+  defaultPackage,
+  headingId = "pre-footer-cta-heading",
+}: PreFooterCtaProps) {
+  return (
+    <section
+      className="px-4 sm:px-8 py-20 max-w-7xl mx-auto"
+      aria-labelledby={headingId}
+    >
+      <div className="bg-[#003c33] border border-[#195d52] rounded-[22px] px-6 sm:px-12 lg:px-16 py-16 sm:py-20 text-center text-white">
+        <span className="mono-label text-xs sm:text-[14px] text-[#ff7759] mb-4 block">
+          {eyebrow}
+        </span>
+
+        <h2
+          id={headingId}
+          className="section-display text-3xl sm:text-5xl lg:text-[3.5rem] text-white mb-5 max-w-3xl mx-auto"
+        >
+          {headlineStart}
+          <span className="text-[#ff7759]">{headlineAccent}</span>
+          {headlineEnd}
+        </h2>
+
+        <p className="text-[#d9ebe6] font-sans text-base sm:text-lg max-w-2xl mx-auto mb-9 leading-relaxed">
+          {description}
+        </p>
+
+        <div className="flex flex-col sm:flex-row justify-center items-center gap-5">
+          <ProposalDialog defaultPackage={defaultPackage}>
+            <button
+              type="button"
+              className="btn-white-pill min-h-[48px] px-8 text-sm font-medium w-full sm:w-auto cursor-pointer"
+            >
+              <span>Book a Free Strategy Call</span>
+            </button>
+          </ProposalDialog>
+
+          {secondaryHref && secondaryLabel && (
+            <Link
+              href={secondaryHref}
+              prefetch={false}
+              className="inline-flex items-center justify-center gap-1.5 text-sm text-white/90 hover:text-[#ff7759] underline underline-offset-4 decoration-white/30 hover:decoration-[#ff7759] transition-colors min-h-[44px] px-2"
+            >
+              <span>{secondaryLabel}</span>
+              <ArrowRight size={14} aria-hidden="true" />
+            </Link>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}

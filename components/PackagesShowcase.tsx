@@ -19,40 +19,16 @@ interface PackagesShowcaseProps {
   showComparison?: boolean;
   compactDeliverables?: boolean;
   showCategoryHeader?: boolean;
-  showQuickGuide?: boolean;
   comparisonLinkLabelClassName?: string;
 }
 
 const categoryOrder: PackageCategoryId[] = ["custom-web", "cms", "mobile"];
-
-const quickGuideItems: {
-  catId: PackageCategoryId;
-  question: string;
-  recommendation: string;
-}[] = [
-  {
-    catId: "custom-web",
-    question: "Want maximum speed & custom features?",
-    recommendation: "Custom Websites",
-  },
-  {
-    catId: "cms",
-    question: "Want to edit pages or run a store yourself?",
-    recommendation: "WordPress, Shopify & Wix",
-  },
-  {
-    catId: "mobile",
-    question: "Launching an iPhone & Android app?",
-    recommendation: "Mobile Apps",
-  },
-];
 
 export default function PackagesShowcase({
   initialCategory = "custom-web",
   showComparison = true,
   compactDeliverables = false,
   showCategoryHeader = true,
-  showQuickGuide = false,
   comparisonLinkLabelClassName = "",
 }: PackagesShowcaseProps) {
   const [activeCategory, setActiveCategory] =
@@ -74,35 +50,6 @@ export default function PackagesShowcase({
 
   return (
     <div>
-      {/* Optional Buyer Quick Guide ("Not sure which option fits?") */}
-      {showQuickGuide && (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 max-w-4xl mx-auto mb-8">
-          {quickGuideItems.map((item) => {
-            const isSelected = activeCategory === item.catId;
-            return (
-              <button
-                key={item.catId}
-                type="button"
-                onClick={() => setActiveCategory(item.catId)}
-                className={`text-left px-4 py-3.5 rounded-[8px] border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4c6ee6] ${
-                  isSelected
-                    ? "bg-[#edfce9] border-[#003c33] text-[#17171c]"
-                    : "bg-white border-[#d9d9dd] text-[#616161] hover:border-[#17171c]"
-                }`}
-              >
-                <span className="block text-xs font-sans text-[#616161] mb-0.5">
-                  {item.question}
-                </span>
-                <span className="inline-flex items-center gap-1 text-xs font-medium font-sans text-[#003c33]">
-                  Pick {item.recommendation}
-                  <ArrowRight size={12} aria-hidden="true" />
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      )}
-
       {/* Category Switcher + Regional Currency Selector */}
       <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mb-10">
         <div
@@ -120,10 +67,10 @@ export default function PackagesShowcase({
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => setActiveCategory(catId)}
-                className={`w-full sm:w-auto px-4 sm:px-5 py-2.5 min-h-[44px] rounded-[4px] text-xs font-medium font-sans whitespace-nowrap text-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4c6ee6] ${
+                className={`w-full sm:w-auto px-4 sm:px-5 py-2.5 min-h-[44px] rounded-[6px] text-xs font-medium font-sans whitespace-nowrap text-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] ${
                   isSelected
-                    ? "bg-[#17171c] text-white"
-                    : "text-[#616161] hover:text-[#17171c] hover:bg-white"
+                    ? "bg-[#17171c] text-white border border-[#17171c]"
+                    : "text-[#616161] hover:text-[#212121] hover:bg-white"
                 }`}
               >
                 {cat.label}
@@ -137,10 +84,10 @@ export default function PackagesShowcase({
       {/* Active Category Header */}
       {showCategoryHeader && (
         <div className="text-center mb-12">
-          <span className="mono-label text-xs text-[#003c33] mb-2 block">
+          <span className="mono-label text-[#ff7759] mb-2 block">
             {meta.eyebrow}
           </span>
-          <h2 className="section-heading text-3xl sm:text-4xl text-[#17171c] mb-3">
+          <h2 className="section-heading text-3xl sm:text-4xl text-[#212121] mb-3">
             {meta.heading}
           </h2>
           <p className="text-[#616161] font-sans text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
@@ -149,68 +96,76 @@ export default function PackagesShowcase({
         </div>
       )}
 
-      {/* 3-Card Pricing Grid (DESIGN.md product-card: 8px radius, flat, warm stone / white alternation) */}
-      <div className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch ${showComparison ? "mb-16 sm:mb-20" : "mb-10"}`}>
+      {/* 3-Card Pricing Grid */}
+      <div
+        className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch ${
+          showComparison ? "mb-20" : "mb-10"
+        }`}
+      >
         {tiers.map((pkg) => {
           const displayedDeliverables = compactDeliverables
             ? pkg.deliverables.slice(0, 4)
-            : pkg.deliverables;
+            : pkg.deliverables.slice(0, 6);
 
           return (
             <div
               key={pkg.id}
-              className={`${compactDeliverables ? "p-6 sm:p-8" : "p-6 sm:p-8"} min-w-0 relative flex flex-col justify-between rounded-[8px] transition-colors ${
+              className={`p-6 sm:p-8 min-w-0 relative flex flex-col justify-between rounded-[8px] bg-[#eeece7] transition-colors ${
                 pkg.recommended
-                  ? "border-2 border-[#17171c] bg-[#eeece7]"
-                  : "border border-[#d9d9dd] bg-white hover:border-[#17171c]"
+                  ? "border-2 border-[#003c33]"
+                  : "border border-[#d9d9dd] hover:border-[#17171c]"
               }`}
             >
               <div className="min-w-0">
-                {pkg.badge && (
-                  <div className="mono-label mb-2.5 text-xs text-[#003c33]">
-                    {pkg.badge}
-                  </div>
-                )}
+                <div className="min-h-[28px] mb-3">
+                  {pkg.badge && (
+                    <span
+                      className={`inline-flex items-center font-mono text-[11px] uppercase tracking-[0.02em] px-2.5 py-1 rounded-[8px] ${
+                        pkg.recommended
+                          ? "bg-white text-[#212121] border border-[#ffad9b]"
+                          : "bg-white text-[#616161] border border-[#d9d9dd]"
+                      }`}
+                    >
+                      {pkg.badge}
+                    </span>
+                  )}
+                </div>
 
-                <h3 className="card-heading text-2xl sm:text-[28px] text-[#17171c] mb-1.5">
+                <h3 className="card-heading text-2xl sm:text-[26px] text-[#212121] mb-1.5">
                   {pkg.name}
                 </h3>
 
-                <p className="text-[#616161] text-sm font-sans mb-5 min-h-[36px] leading-relaxed">
+                <p className="text-[#616161] text-sm font-sans mb-5 min-h-[40px] leading-relaxed">
                   {pkg.tagline}
                 </p>
 
-                <div className={`mb-5 p-4 sm:p-5 rounded-[8px] border min-w-0 ${
-                  pkg.recommended
-                    ? "bg-white border-[#d9d9dd]"
-                    : "bg-[#eeece7] border-[#d9d9dd]"
-                }`}>
-                  <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 mb-1.5">
-                    <span className="text-[1.75rem] sm:text-3xl lg:text-[2.25rem] font-normal font-display text-[#17171c] tracking-[-0.02em] tabular-nums leading-none break-words max-w-full">
+                <div className="mb-5 p-4 sm:p-5 rounded-[8px] border border-[#d9d9dd] bg-white min-w-0">
+                  <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 mb-2">
+                    <span className="text-[1.75rem] sm:text-3xl lg:text-[2.25rem] font-normal font-display text-[#212121] tracking-[-0.02em] tabular-nums leading-none break-words max-w-full">
                       {getTierPrice(pkg.id, pkg.price)}
                     </span>
-                    <span className="mono-label text-[11px] sm:text-xs text-[#616161]">
+                    <span className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.02em] text-[#616161]">
                       {pkg.period}
                     </span>
                   </div>
-                  <div className="flex items-center gap-1.5 text-xs text-[#003c33] font-mono">
-                    <Clock size={13} className="shrink-0" aria-hidden="true" />
+                  <div className="flex items-center gap-1.5 text-xs text-[#616161] font-mono">
+                    <Clock size={13} className="shrink-0 text-[#003c33]" aria-hidden="true" />
                     <span>Ready in {pkg.turnaround}</span>
                   </div>
                 </div>
 
                 {!compactDeliverables && (
-                  <p className="text-[#616161] text-sm font-sans leading-relaxed mb-6">
+                  <p className="text-[#616161] text-sm font-sans leading-relaxed mb-5 min-h-[60px]">
                     {pkg.description}
                   </p>
                 )}
 
                 <div className="pt-4 border-t border-[#d9d9dd] mb-6">
-                  <div className="mono-label text-xs text-[#75758a] mb-3">
+                  <div className="font-mono text-xs uppercase tracking-[0.02em] text-[#616161] mb-3">
                     What&apos;s Included
                   </div>
                   <ul className="space-y-2.5">
-                    {displayedDeliverables.map((item) => (
+                    {displayedDeliverables.map((item, idx) => (
                       <li
                         key={item}
                         className="flex items-start gap-2.5 text-sm text-[#212121] font-sans"
@@ -220,7 +175,9 @@ export default function PackagesShowcase({
                           className="text-[#003c33] flex-shrink-0 mt-0.5"
                           aria-hidden="true"
                         />
-                        <span>{item}</span>
+                        <span className={idx === 0 && item.startsWith("Everything in ") ? "font-medium" : ""}>
+                          {item}
+                        </span>
                       </li>
                     ))}
                   </ul>
@@ -237,12 +194,12 @@ export default function PackagesShowcase({
                 <ProposalDialog defaultPackage={pkg.name}>
                   <button
                     type="button"
-                    aria-label={`Choose ${pkg.name}: Request project proposal`}
+                    aria-label={`Choose ${pkg.name}: Book a Free Strategy Call`}
                     className={`w-full text-center py-3 min-h-[44px] font-medium font-sans text-xs transition-all block cursor-pointer ${
-                      pkg.recommended ? "btn-primary" : "btn-pill-outline"
+                      pkg.recommended ? "btn-accent" : "btn-primary"
                     }`}
                   >
-                    <span>Get Started with {pkg.name}</span>
+                    <span>Book a Free Strategy Call</span>
                   </button>
                 </ProposalDialog>
               </div>
@@ -251,23 +208,23 @@ export default function PackagesShowcase({
         })}
       </div>
 
-      {/* Synced Side-by-Side Comparison Table (DESIGN.md research-table style) */}
+      {/* Synced Side-by-Side Comparison Table — Cohere Research Table Style */}
       {showComparison ? (
         <section
-          className="mb-16 sm:mb-24"
+          className="mb-20"
           aria-labelledby="comparison-heading"
         >
           <div className="text-center mb-12">
-            <span className="mono-label text-xs text-[#003c33] mb-2 block">
+            <span className="mono-label text-[#ff7759] mb-2 block">
               Side-by-Side Analysis · {meta.shortLabel}
             </span>
             <h2
               id="comparison-heading"
-              className="section-heading text-3xl sm:text-5xl text-[#17171c]"
+              className="section-heading text-3xl sm:text-5xl text-[#212121]"
             >
               Detailed Package Comparison
             </h2>
-            <p className="text-[#616161] font-sans text-sm sm:text-base max-w-xl mx-auto mt-2">
+            <p className="text-[#616161] font-sans text-sm sm:text-base max-w-xl mx-auto mt-3">
               Compare every feature, platform capability, and deliverable across
               our{" "}
               {meta.id === "cms"
@@ -283,16 +240,16 @@ export default function PackagesShowcase({
                 <tr className="border-b border-[#d9d9dd] bg-[#eeece7]">
                   <th
                     scope="col"
-                    className="p-5 mono-label text-xs text-[#616161] w-2/5"
+                    className="p-5 font-mono text-xs uppercase tracking-[0.02em] font-normal text-[#616161] w-2/5"
                   >
                     Scope &amp; Capabilities
                   </th>
                   <th
                     scope="col"
-                    className="p-5 text-center mono-label text-xs text-[#17171c] w-1/5"
+                    className="p-5 text-center font-mono text-xs uppercase tracking-[0.02em] font-normal text-[#212121] w-1/5"
                   >
                     {meta.tierHeaders[0].name}
-                    <span className="block text-[#17171c] font-sans font-medium text-sm mt-1 tabular-nums normal-case">
+                    <span className="block text-[#212121] font-sans font-medium text-sm mt-1 tabular-nums normal-case">
                       {tiers[0]
                         ? getTierPrice(tiers[0].id, meta.tierHeaders[0].price)
                         : meta.tierHeaders[0].price}
@@ -300,10 +257,10 @@ export default function PackagesShowcase({
                   </th>
                   <th
                     scope="col"
-                    className="p-5 text-center mono-label text-xs text-[#003c33] w-1/5 bg-[#edfce9] border-x border-[#d9d9dd]"
+                    className="p-5 text-center font-mono text-xs uppercase tracking-[0.02em] font-normal text-[#212121] w-1/5 bg-[#edfce9] border-x border-[#d9d9dd]"
                   >
                     {meta.tierHeaders[1].name}
-                    <span className="block text-[#003c33] font-sans font-medium text-sm mt-1 tabular-nums normal-case">
+                    <span className="block text-[#212121] font-sans font-medium text-sm mt-1 tabular-nums normal-case">
                       {tiers[1]
                         ? getTierPrice(tiers[1].id, meta.tierHeaders[1].price)
                         : meta.tierHeaders[1].price}
@@ -311,10 +268,10 @@ export default function PackagesShowcase({
                   </th>
                   <th
                     scope="col"
-                    className="p-5 text-center mono-label text-xs text-[#17171c] w-1/5"
+                    className="p-5 text-center font-mono text-xs uppercase tracking-[0.02em] font-normal text-[#212121] w-1/5"
                   >
                     {meta.tierHeaders[2].name}
-                    <span className="block text-[#17171c] font-sans font-medium text-sm mt-1 tabular-nums normal-case">
+                    <span className="block text-[#212121] font-sans font-medium text-sm mt-1 tabular-nums normal-case">
                       {tiers[2]
                         ? getTierPrice(tiers[2].id, meta.tierHeaders[2].price)
                         : meta.tierHeaders[2].price}
@@ -329,17 +286,15 @@ export default function PackagesShowcase({
                       <th
                         colSpan={4}
                         scope="colgroup"
-                        className="bg-[#eeece7] px-5 py-2.5 mono-label text-xs text-[#17171c] border-t border-b border-[#d9d9dd] text-left"
+                        className="bg-[#eeece7]/60 px-5 py-2.5 font-mono text-xs uppercase tracking-[0.02em] font-normal text-[#212121] border-t border-b border-[#d9d9dd] text-left"
                       >
                         {group.category}
                       </th>
                     </tr>
-                    {group.features.map((feature, fIdx) => (
+                    {group.features.map((feature) => (
                       <tr
                         key={feature.name}
-                        className={`border-b border-[#e5e7eb] hover:bg-[#f2f2f2] transition-colors ${
-                          fIdx % 2 === 0 ? "bg-white" : "bg-[#f2f2f2]/40"
-                        }`}
+                        className="border-b border-[#d9d9dd] bg-white hover:bg-[#eeece7]/35 transition-colors"
                       >
                         <th
                           scope="row"
@@ -369,7 +324,7 @@ export default function PackagesShowcase({
                           )}
                         </td>
 
-                        <td className="p-4 text-center font-sans text-sm text-[#003c33] font-medium bg-[#edfce9]/50 border-x border-[#d9d9dd]">
+                        <td className="p-4 text-center font-sans text-sm text-[#212121] font-medium bg-[#edfce9]/70 border-x border-[#d9d9dd]">
                           {typeof feature.growth === "boolean" ? (
                             feature.growth ? (
                               <CheckCircle2
@@ -386,9 +341,7 @@ export default function PackagesShowcase({
                               </span>
                             )
                           ) : (
-                            <span>
-                              {feature.growth}
-                            </span>
+                            <span>{feature.growth}</span>
                           )}
                         </td>
 
@@ -426,7 +379,9 @@ export default function PackagesShowcase({
             href={`/packages?category=${activeCategory}`}
             className="btn-secondary text-sm inline-flex flex-wrap items-center justify-center gap-1.5 text-center"
           >
-            <span className={comparisonLinkLabelClassName || undefined}>View Full Side-by-Side Comparison &amp; Add-Ons</span>
+            <span className={comparisonLinkLabelClassName || undefined}>
+              View Full Side-by-Side Comparison &amp; Add-Ons
+            </span>
             <ArrowRight size={15} className="shrink-0" aria-hidden="true" />
           </Link>
         </div>

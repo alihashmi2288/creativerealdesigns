@@ -86,14 +86,14 @@ export default function PortfolioFilter({ projects, categories }: PortfolioFilte
 
                 <div className="lg:col-span-5">
                   <div className="flex flex-wrap items-center gap-3 mb-4">
-                    <span className="px-2.5 py-0.5 rounded-[4px] bg-[#edfce9] border border-[#d9d9dd] text-[#003c33] mono-label text-xs">
+                    <span className="px-2.5 py-0.5 rounded-[8px] bg-white border border-[#ffad9b] text-[#212121] font-mono text-xs uppercase tracking-[0.02em]">
                       {project.category}
                     </span>
                     <span className="text-[#93939f] text-xs" aria-hidden="true">•</span>
-                    <span className="mono-label text-xs text-[#75758a]">{project.clientIndustry}</span>
+                    <span className="font-mono text-xs uppercase tracking-[0.02em] text-[#616161]">{project.clientIndustry}</span>
                   </div>
 
-                  <h3 id={`project-title-${project.id}`} className="section-heading text-3xl md:text-5xl text-[#17171c] mb-4 group-hover:text-[#003c33] transition-colors">
+                  <h3 id={`project-title-${project.id}`} className="section-heading text-3xl md:text-5xl text-[#212121] mb-4 group-hover:text-[#003c33] transition-colors">
                     <Link href={`/portfolio/${project.slug}`} className="hover:underline">
                       {project.title}
                     </Link>
@@ -106,15 +106,15 @@ export default function PortfolioFilter({ projects, categories }: PortfolioFilte
                   <div className="grid grid-cols-2 gap-3 mb-8 p-5 rounded-[8px] bg-[#eeece7] border border-[#d9d9dd]">
                     {project.metrics.slice(0, 2).map((m) => (
                       <div key={m.label}>
-                        <div className="text-2xl font-normal font-display text-[#17171c] tabular-nums">{m.value}</div>
-                        <div className="mono-label text-[#75758a] text-xs">{m.label}</div>
+                        <div className="text-2xl font-normal font-display text-[#212121] tabular-nums">{m.value}</div>
+                        <div className="font-mono text-xs uppercase tracking-[0.02em] text-[#616161]">{m.label}</div>
                       </div>
                     ))}
                   </div>
 
                   <div className="flex flex-wrap gap-2 mb-8">
                     {project.tags.map((tag) => (
-                      <span key={tag} className="px-3 py-1 rounded-[30px] bg-white border border-[#d9d9dd] text-[#212121] text-xs font-mono">{tag}</span>
+                      <span key={tag} className="px-3 py-1 rounded-[8px] bg-white border border-[#d9d9dd] text-[#212121] text-xs font-mono">{tag}</span>
                     ))}
                   </div>
 

@@ -108,10 +108,10 @@ export default function ServicesCatalog() {
                   </div>
                 </div>
 
-                <span className="mono-label text-xs text-[#003c33] block mb-1.5">
+                <span className="mono-label text-xs text-[#ff7759] block mb-1.5">
                   {service.subtitle}
                 </span>
-                <h3 className="feature-heading text-2xl text-[#17171c] mb-2.5">
+                <h3 className="feature-heading text-2xl text-[#212121] mb-2.5">
                   {service.title}
                 </h3>
                 <p className="text-[#616161] text-sm leading-relaxed font-sans mb-4">
@@ -122,9 +122,9 @@ export default function ServicesCatalog() {
                   <div className="mb-4 text-xs font-mono text-[#616161] flex flex-wrap items-center gap-x-2 gap-y-1">
                     {service.platforms.map((platform, idx) => (
                       <span key={platform} className="inline-flex items-center gap-2">
-                        <span className="text-[#17171c]">{platform}</span>
+                        <span className="text-[#212121]">{platform}</span>
                         {idx < service.platforms!.length - 1 && (
-                          <span className="text-[#93939f]" aria-hidden="true">
+                          <span className="text-[#737373]" aria-hidden="true">
                             ·
                           </span>
                         )}
@@ -133,8 +133,8 @@ export default function ServicesCatalog() {
                   </div>
                 )}
 
-                <div className="pt-4 border-t border-[#e5e7eb] mb-6">
-                  <div className="mono-label text-xs text-[#75758a] mb-2.5">
+                <div className="pt-4 border-t border-[#d9d9dd] mb-6">
+                  <div className="mono-label text-xs text-[#616161] mb-2.5">
                     What&apos;s Included
                   </div>
                   <ul className="space-y-2">
@@ -145,7 +145,7 @@ export default function ServicesCatalog() {
                       >
                         <CheckCircle2
                           size={13}
-                          className="text-[#003c33] flex-shrink-0 mt-0.5"
+                          className="text-[#ff7759] flex-shrink-0 mt-0.5"
                           aria-hidden="true"
                         />
                         <span>{item}</span>

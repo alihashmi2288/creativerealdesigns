@@ -30,7 +30,7 @@ export default function ContactForm() {
   if (submitted) {
     return (
       <div
-        className="contact-form-card p-12 text-center rounded-[22px] border border-[#d9d9dd] bg-[#edfce9] animate-in fade-in-0 zoom-in-95 duration-250 ease-[var(--ease-out)]"
+        className="contact-form-card p-12 text-center rounded-[22px] border border-[#d9d9dd] bg-[#eeece7] animate-in fade-in-0 zoom-in-95 duration-250 ease-[var(--ease-out)]"
         role="status"
         aria-live="polite"
       >
@@ -38,11 +38,11 @@ export default function ContactForm() {
           className="w-14 h-14 text-[#003c33] mx-auto mb-5 animate-in zoom-in-90 duration-300 ease-[var(--ease-out)]"
           aria-hidden="true"
         />
-        <h3 className="card-heading text-3xl text-[#17171c] mb-3">
+        <h3 className="card-heading text-3xl text-[#212121] mb-3">
           Strategy Call Request Received
         </h3>
         <p className="text-[#616161] font-sans text-base mb-8 max-w-md mx-auto leading-relaxed">
-          Thank you for reaching out. A senior design and technical lead will review your website details and reply within 24 hours with available consultation slots.
+          Thank you for reaching out. A senior design and technical lead will review your project details and reply within 24 hours with available consultation slots.
         </p>
         <button
           onClick={() => setSubmitted(false)}
@@ -62,16 +62,16 @@ export default function ContactForm() {
       noValidate={false}
     >
       {/* Trust Badges */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pb-6 border-b border-[#e5e7eb]">
-        <div className="flex items-center gap-2 text-[#003c33] font-mono text-xs">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pb-6 border-b border-[#d9d9dd]">
+        <div className="flex items-center gap-2 text-[#616161] font-mono text-xs">
           <Clock className="w-4 h-4 flex-shrink-0 text-[#003c33]" aria-hidden="true" />
           <span>24-Hour Guaranteed Reply</span>
         </div>
-        <div className="flex items-center gap-2 text-[#003c33] font-mono text-xs">
+        <div className="flex items-center gap-2 text-[#616161] font-mono text-xs">
           <ShieldCheck className="w-4 h-4 flex-shrink-0 text-[#003c33]" aria-hidden="true" />
           <span>Mutual NDA Available</span>
         </div>
-        <div className="flex items-center gap-2 text-[#003c33] font-mono text-xs">
+        <div className="flex items-center gap-2 text-[#616161] font-mono text-xs">
           <CheckCircle2 className="w-4 h-4 flex-shrink-0 text-[#003c33]" aria-hidden="true" />
           <span>Zero Sales Pressure</span>
         </div>
@@ -79,7 +79,7 @@ export default function ContactForm() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="form-field">
-          <label htmlFor="contact-name" className="text-xs font-medium text-[#17171c] font-sans">
+          <label htmlFor="contact-name" className="text-xs font-medium text-[#212121] font-sans">
             Your Full Name <span className="text-[#ff7759]" aria-hidden="true">*</span>
           </label>
           <span id={nameHintId} className="form-hint">
@@ -103,7 +103,7 @@ export default function ContactForm() {
         </div>
 
         <div className="form-field">
-          <label htmlFor="contact-email" className="text-xs font-semibold text-[#17171c] font-sans">
+          <label htmlFor="contact-email" className="text-xs font-medium text-[#212121] font-sans">
             Work Email <span className="text-[#ff7759]" aria-hidden="true">*</span>
           </label>
           <span id={emailHintId} className="form-hint">
@@ -128,7 +128,7 @@ export default function ContactForm() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="form-field">
-          <label htmlFor="contact-phone-website" className="text-xs font-semibold text-[#17171c] font-sans">
+          <label htmlFor="contact-phone-website" className="text-xs font-medium text-[#212121] font-sans">
             Website or Company Domain <span className="text-[#616161] font-normal">(Optional)</span>
           </label>
           <span id={phoneOrSiteHintId} className="form-hint">
@@ -145,7 +145,7 @@ export default function ContactForm() {
         </div>
 
         <div className="form-field">
-          <label htmlFor="contact-service" className="text-xs font-semibold text-[#17171c] font-sans">
+          <label htmlFor="contact-service" className="text-xs font-medium text-[#212121] font-sans">
             Primary Service Needed
           </label>
           <span className="form-hint">Select your main project objective</span>
@@ -170,7 +170,7 @@ export default function ContactForm() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="form-field">
-          <label htmlFor="contact-budget" className="text-xs font-semibold text-[#17171c] font-sans">
+          <label htmlFor="contact-budget" className="text-xs font-medium text-[#212121] font-sans">
             Anticipated Investment Range
           </label>
           <span className="form-hint">Helps us recommend the best roadmap</span>
@@ -197,7 +197,7 @@ export default function ContactForm() {
         </div>
 
         <div className="form-field">
-          <label htmlFor="contact-timeline" className="text-xs font-semibold text-[#17171c] font-sans">
+          <label htmlFor="contact-timeline" className="text-xs font-medium text-[#212121] font-sans">
             Target Launch Window
           </label>
           <span className="form-hint">When do you need to go live?</span>
@@ -215,7 +215,7 @@ export default function ContactForm() {
       </div>
 
       <div className="form-field">
-        <label htmlFor="contact-message" className="text-xs font-semibold text-[#17171c] font-sans">
+        <label htmlFor="contact-message" className="text-xs font-medium text-[#212121] font-sans">
           Project Overview <span className="text-[#ff7759]" aria-hidden="true">*</span>
         </label>
         <span id={messageHintId} className="form-hint">
@@ -241,9 +241,9 @@ export default function ContactForm() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="btn-primary w-full py-3.5 text-xs font-semibold inline-flex items-center justify-center cursor-pointer"
+          className="btn-primary w-full py-3.5 text-xs font-medium inline-flex items-center justify-center cursor-pointer"
         >
-          <span>{isSubmitting ? "Sending Request..." : "Schedule Strategy Call & Get Proposal"}</span>
+          <span>{isSubmitting ? "Sending Request..." : "Book a Free Strategy Call"}</span>
         </button>
         <p className="text-center text-[#616161] text-xs font-sans mt-3">
           100% private. Your details are never shared or used for unsolicited marketing.

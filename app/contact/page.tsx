@@ -1,25 +1,25 @@
 import type { Metadata } from "next";
-import { Mail, Clock, Gauge, Search, Compass, ShieldCheck } from "lucide-react";
+import { Mail, Clock, Gauge, Search, Compass, ShieldCheck, Plus } from "lucide-react";
 import ContactForm from "@/components/ContactForm";
 import { SOCIAL_URLS } from "@/lib/socials";
 import { SocialCardGrid } from "@/components/SocialIcons";
 
 export const metadata: Metadata = {
   title: "Contact & Free Strategy Call",
-  description: "Schedule a free 20-minute strategy call with our senior leads. Get a site speed audit, competitor search analysis, and an honest tailored proposal.",
+  description: "Book a free strategy call with our senior leads. Get a site speed audit, competitor search analysis, and an honest tailored proposal.",
   alternates: {
     canonical: "/contact",
   },
   openGraph: {
     title: "Contact & Free Strategy Call | Creative Realm Designs",
-    description: "Schedule a free 20-minute strategy call with our senior leads. Get a site speed audit, competitor search analysis, and an honest tailored proposal.",
+    description: "Book a free strategy call with our senior leads. Get a site speed audit, competitor search analysis, and an honest tailored proposal.",
     url: "/contact",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "Contact & Free Strategy Call | Creative Realm Designs",
-    description: "Schedule a free 20-minute strategy call with our senior leads. Get a site speed audit, competitor search analysis, and an honest tailored proposal.",
+    description: "Book a free strategy call with our senior leads. Get a site speed audit, competitor search analysis, and an honest tailored proposal.",
   },
 };
 
@@ -27,12 +27,12 @@ const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://creativerealmdesign
 
 const contactFaqs = [
   {
-    q: "What happens during our 20-minute strategy call?",
-    a: "We review your current website speed, analyze competitor search footprints in your market, and identify what is stopping visitors from inquiring. You leave with a clear, realistic roadmap regardless of whether we work together.",
+    q: "What happens during our free strategy call?",
+    a: "We review your current website or app goals, analyze competitor footprints in your market, and identify what is stopping visitors from inquiring. You leave with a clear, realistic roadmap regardless of whether we work together.",
   },
   {
     q: "What information should I prepare before the call?",
-    a: "Nothing formal is required. Having a link to your current website, a few competitor sites you admire, your target launch timeframe, and a ballpark budget range helps us give you the most accurate recommendations.",
+    a: "Nothing formal is required. Having a link to your current website, a few competitor sites or apps you admire, your target launch timeframe, and a ballpark budget range helps us give you the most accurate recommendations.",
   },
   {
     q: "Can we sign a mutual NDA before sharing our project details?",
@@ -52,7 +52,7 @@ const contactSchema = {
       "@id": `${baseUrl}/contact/#webpage`,
       "url": `${baseUrl}/contact`,
       "name": "Contact Creative Realm Designs",
-      "description": "Schedule a free 20-minute strategy call with our senior design and technical leads.",
+      "description": "Book a free strategy call with our senior design and technical leads.",
       "mainEntity": {
         "@type": "Organization",
         "name": "Creative Realm Designs",
@@ -105,19 +105,19 @@ export default function ContactPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(contactSchema) }}
       />
-      <div className="py-12 sm:py-20 md:py-24 px-4 sm:px-10 md:px-20 bg-white">
+      <div className="py-20 px-4 sm:px-10 md:px-20 bg-white">
         <div className="max-w-7xl mx-auto">
           <header className="mb-16 sm:mb-20 text-center">
             <div>
-              <span className="mono-label text-[#003c33] mb-3 block">
+              <span className="mono-label text-[#ff7759] mb-3 block">
                 Direct Agency Consultation
               </span>
-              <h1 className="product-display text-[#17171c] mb-6">
-                Schedule a Free <br className="hidden sm:inline" />
-                <span className="text-[#003c33]">20-Minute Strategy Call</span>
+              <h1 className="product-display text-[#212121] mb-6">
+                Book a Free <br className="hidden sm:inline" />
+                <span className="text-[#ff7759]">Strategy Call</span>
               </h1>
               <p className="body-large text-[#616161] max-w-2xl mx-auto">
-                Speak directly with senior design and technical leads. We will analyze your website speed, review competitor search rankings, and outline an actionable growth roadmap.
+                Speak directly with senior design and technical leads. We will analyze your website, store, or mobile app goals and outline an actionable growth roadmap.
               </p>
             </div>
           </header>
@@ -125,11 +125,11 @@ export default function ContactPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             <div className="lg:col-span-5 space-y-8">
               <div>
-                <h2 className="card-heading text-[#17171c] mb-4">
+                <h2 className="card-heading text-[#212121] mb-4">
                   What You Get On The Call
                 </h2>
                 <p className="text-[#616161] text-sm sm:text-base font-sans leading-relaxed">
-                  Every 20-minute strategy call is structured around your commercial targets. Here is what we deliver:
+                  Every free strategy call is structured around your commercial targets. Here is what we deliver:
                 </p>
               </div>
 
@@ -144,7 +144,7 @@ export default function ContactPage() {
                       <point.icon size={18} />
                     </div>
                     <div>
-                      <h3 className="text-[#17171c] font-normal font-display text-base mb-1">{point.title}</h3>
+                      <h3 className="text-[#212121] font-medium font-sans text-base mb-1">{point.title}</h3>
                       <p className="text-[#616161] font-sans text-xs sm:text-sm leading-relaxed">{point.desc}</p>
                     </div>
                   </div>
@@ -154,12 +154,12 @@ export default function ContactPage() {
               {/* Direct Channels */}
               <div className="space-y-4 pt-6 border-t border-[#d9d9dd]" role="region" aria-label="Direct Contact Channels">
                 <div className="flex gap-3.5 sm:gap-4 items-start p-4 sm:p-5 rounded-[8px] bg-[#eeece7] border border-[#d9d9dd]">
-                  <div className="w-10 h-10 rounded-[8px] bg-white border border-[#d9d9dd] flex items-center justify-center text-[#17171c] flex-shrink-0" aria-hidden="true">
+                  <div className="w-10 h-10 rounded-[8px] bg-white border border-[#d9d9dd] flex items-center justify-center text-[#212121] flex-shrink-0" aria-hidden="true">
                     <Mail size={18} />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <h3 className="text-[#17171c] font-normal font-display text-sm mb-1">Direct Email</h3>
-                    <a href="mailto:creativerealmdesignstudio@gmail.com" className="text-[#616161] hover:text-[#17171c] font-sans text-sm transition-colors break-all block">
+                    <h3 className="text-[#212121] font-medium font-sans text-sm mb-1">Direct Email</h3>
+                    <a href="mailto:creativerealmdesignstudio@gmail.com" className="text-[#616161] hover:text-[#212121] font-sans text-sm transition-colors break-all block">
                       creativerealmdesignstudio@gmail.com
                     </a>
                   </div>
@@ -167,18 +167,18 @@ export default function ContactPage() {
 
                 <div className="pt-2">
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                    <span className="mono-label text-[#003c33] text-xs">
+                    <span className="font-mono text-xs uppercase tracking-[0.02em] text-[#ff7759]">
                       Official Studio Channels
                     </span>
-                    <span className="text-xs text-[#75758a] font-sans">Direct Inquiries &amp; Updates</span>
+                    <span className="text-xs text-[#616161] font-sans">Direct Inquiries &amp; Updates</span>
                   </div>
                   <SocialCardGrid />
                 </div>
               </div>
 
               <div className="p-6 rounded-[8px] bg-[#eeece7] border border-[#d9d9dd] space-y-2">
-                <div className="flex items-center gap-2 mono-label text-[#003c33] text-xs">
-                  <Clock size={15} aria-hidden="true" />
+                <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.02em] text-[#003c33]">
+                  <Clock size={15} className="text-[#003c33]" aria-hidden="true" />
                   <span>24-Hour Guaranteed Reply</span>
                 </div>
                 <p className="text-[#616161] text-xs sm:text-sm font-sans leading-relaxed">
@@ -193,30 +193,28 @@ export default function ContactPage() {
           </div>
 
           {/* Quote-Ready FAQ Section */}
-          <section className="mt-20 sm:mt-28 max-w-4xl mx-auto cv-auto" aria-labelledby="contact-faq-heading">
+          <section className="mt-20 max-w-4xl mx-auto cv-auto" aria-labelledby="contact-faq-heading">
             <div className="text-center mb-12">
-              <span className="mono-label text-[#003c33] mb-2 block">
+              <span className="mono-label text-[#ff7759] mb-2 block">
                 Before Inquiring
               </span>
-              <h2 id="contact-faq-heading" className="section-heading text-[#17171c]">
-                Frequently Asked Questions Before Scheduling
+              <h2 id="contact-faq-heading" className="section-heading text-[#212121]">
+                Frequently Asked Questions Before Booking
               </h2>
             </div>
 
-            <div className="space-y-4">
+            <div className="space-y-3.5">
               {contactFaqs.map((faq, i) => (
-                <details key={i} className="group rounded-[8px] border border-[#d9d9dd] bg-white transition-colors">
-                  <summary className="p-6 cursor-pointer flex justify-between items-center list-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4c6ee6] rounded-[8px]">
-                    <h3 className="text-[#17171c] font-normal font-display text-base sm:text-lg tracking-tight pr-4">
+                <details key={i} className="group rounded-[8px] border border-[#d9d9dd] hover:border-[#17171c] bg-white transition-colors">
+                  <summary className="p-5 sm:p-6 cursor-pointer flex justify-between items-center list-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] rounded-[8px]">
+                    <h3 className="text-[#212121] font-medium font-sans text-base sm:text-lg tracking-tight pr-4">
                       {faq.q}
                     </h3>
-                    <div className="size-7 rounded-full bg-[#eeece7] flex items-center justify-center flex-shrink-0 group-open:rotate-45 transition-transform" aria-hidden="true">
-                      <svg className="w-3.5 h-3.5 text-[#17171c]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 4v16m8-8H4" />
-                      </svg>
+                    <div className="size-7 rounded-full bg-[#eeece7] border border-[#d9d9dd] text-[#212121] group-open:bg-[#17171c] group-open:border-[#17171c] group-open:text-white flex items-center justify-center flex-shrink-0 transition-colors" aria-hidden="true">
+                      <Plus className="size-3.5 text-current group-open:rotate-45 transition-transform duration-200" />
                     </div>
                   </summary>
-                  <div className="px-6 pb-6 text-[#616161] text-sm sm:text-base font-sans leading-relaxed border-t border-[#e5e7eb] pt-4">
+                  <div className="px-5 sm:px-6 pb-5 sm:pb-6 text-[#616161] text-sm sm:text-base font-sans leading-relaxed border-t border-[#d9d9dd] pt-4">
                     {faq.a}
                   </div>
                 </details>

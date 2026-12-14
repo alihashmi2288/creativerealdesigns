@@ -6,15 +6,16 @@ import {
   Smartphone,
   Cpu,
   Clock,
+  Plus,
 } from "lucide-react";
 import {
   servicesData,
   cmsPlatforms,
   architectureComparisonRows,
 } from "@/lib/services";
-import ServicesCatalog from "@/components/ServicesCatalog";
-import PackagesShowcase from "@/components/PackagesShowcase";
 import ProposalDialog from "@/components/ProposalDialog";
+import DeliveryProcessSteps from "@/components/DeliveryProcessSteps";
+import PreFooterCta from "@/components/PreFooterCta";
 import { RegionalPrice, LocalizedPriceText } from "@/components/RegionalPrice";
 import { CMS_PLATFORM_ID_TO_PRICE_KEY } from "@/src/config/regionalPricing";
 
@@ -44,42 +45,6 @@ export const metadata: Metadata = {
 
 const baseUrl =
   process.env.NEXT_PUBLIC_SITE_URL || "https://creativerealmdesigns.com";
-
-const deliverySteps = [
-  {
-    step: "Step 01",
-    timeline: "Week 1",
-    title: "Plan & Clear Quote",
-    desc: "We hop on a free 20-minute call, learn your goals, recommend the best platform, and agree on a clear timeline and price.",
-    deliverables: [
-      "Free 20-minute strategy call",
-      "Honest platform & page plan",
-      "Fixed timeline & transparent quote",
-    ],
-  },
-  {
-    step: "Step 02",
-    timeline: "Weeks 2–3",
-    title: "Design & Build",
-    desc: "You review visual previews before anything is built, share feedback each week, and watch your site, store, or app take shape.",
-    deliverables: [
-      "Visual previews approved by you first",
-      "Clean, fast website, store, or app build",
-      "Tested on real iPhone & Android devices",
-    ],
-  },
-  {
-    step: "Step 03",
-    timeline: "Launch Week",
-    title: "Go Live & Handover",
-    desc: "We connect your domain and Google tools (or launch to the App Store & Google Play), hand over 100% ownership, and stay on hand to help.",
-    deliverables: [
-      "Speed & mobile quality check",
-      "Connected to Google & analytics",
-      "100% ownership + short video guides",
-    ],
-  },
-];
 
 export default function ServicesPage() {
   const serviceFaqs = [
@@ -148,90 +113,92 @@ export default function ServicesPage() {
       />
 
       <div className="bg-white">
-        {/* 1. White Canvas Services Hero */}
-        <section className="py-12 sm:py-16 md:py-20 px-4 sm:px-10 md:px-20 bg-white">
-          <div className="max-w-7xl mx-auto">
-            <header className="mb-14 sm:mb-16 text-center">
-              <span className="mono-label text-xs text-[#003c33] mb-4 block">
-                Websites · WordPress, Shopify &amp; Wix · Mobile Apps · Google SEO
+        {/* 1. Pure White Services Hero */}
+        <section className="py-20 px-4 sm:px-10 md:px-20 bg-white">
+          <div className="max-w-5xl mx-auto text-center">
+            <span className="mono-label text-[#ff7759] mb-4 block">
+              Websites · WordPress, Shopify &amp; Wix · Mobile Apps · Google SEO
+            </span>
+            <h1 className="product-display text-[2.25rem] sm:text-6xl md:text-[4.5rem] text-[#212121] mb-6">
+              Websites, Online Stores &amp;{" "}
+              <span className="text-[#ff7759]">Mobile Apps</span> Built to Win
+              Customers
+            </h1>
+            <p className="text-[#616161] max-w-2xl mx-auto text-base sm:text-lg font-sans leading-relaxed mb-8">
+              From fast custom websites and easy-to-edit WordPress, Shopify, and
+              Wix builds to iPhone &amp; Android mobile apps—every engagement is
+              engineered to convert visitors into paying customers.
+            </p>
+
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
+              <ProposalDialog>
+                <button
+                  type="button"
+                  className="btn-primary w-full sm:w-auto text-sm px-8 py-3 font-medium cursor-pointer"
+                >
+                  Book a Free Strategy Call
+                </button>
+              </ProposalDialog>
+              <Link
+                href="/packages"
+                prefetch={false}
+                className="btn-secondary text-sm inline-flex items-center gap-1.5"
+              >
+                <span>Compare Packages &amp; Pricing</span>
+                <ArrowRight size={14} aria-hidden="true" />
+              </Link>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-center gap-4 text-xs font-mono uppercase tracking-[0.02em] text-[#616161]">
+              <a
+                href="#cms-platforms"
+                className="hover:text-[#212121] underline underline-offset-4 decoration-[#d9d9dd] hover:decoration-[#17171c] transition-colors"
+              >
+                WordPress, Shopify &amp; Wix
+              </a>
+              <span className="text-[#d9d9dd]" aria-hidden="true">
+                ·
               </span>
-              <h1 className="product-display text-[2.25rem] sm:text-6xl md:text-[4.5rem] text-[#17171c] mb-6 max-w-5xl mx-auto">
-                Websites, Online Stores &amp; Mobile Apps Built to Win Customers
-              </h1>
-              <p className="text-[#616161] max-w-2xl mx-auto text-base sm:text-lg font-sans leading-relaxed mb-7">
-                From fast custom websites and easy-to-edit WordPress, Shopify, and
-                Wix builds to iPhone &amp; Android mobile apps—everything is built
-                around helping your business grow.
-              </p>
-
-              <div className="flex flex-wrap items-center justify-center gap-4 text-sm font-sans text-[#1863dc]">
-                <a
-                  href="#cms-platforms"
-                  className="hover:text-[#000000] underline underline-offset-4 transition-colors"
-                >
-                  WordPress, Shopify &amp; Wix
-                </a>
-                <span className="text-[#93939f]" aria-hidden="true">·</span>
-                <a
-                  href="#mobile-apps"
-                  className="hover:text-[#000000] underline underline-offset-4 transition-colors"
-                >
-                  Mobile Apps (iOS &amp; Android)
-                </a>
-                <span className="text-[#93939f]" aria-hidden="true">·</span>
-                <a
-                  href="#packages-heading"
-                  className="hover:text-[#000000] underline underline-offset-4 transition-colors"
-                >
-                  Transparent Pricing
-                </a>
-              </div>
-            </header>
-
-            {/* 2. Interactive Service Catalog */}
-            <section
-              aria-labelledby="services-list-heading"
-              className="pt-12 border-t border-[#d9d9dd]"
-            >
-              <div className="text-center mb-9">
-                <span className="mono-label text-xs text-[#003c33] mb-2 block">
-                  Full Service Menu
-                </span>
-                <h2
-                  id="services-list-heading"
-                  className="section-heading text-3xl sm:text-5xl text-[#17171c]"
-                >
-                  Filter by What You Need
-                </h2>
-              </div>
-
-              <ServicesCatalog />
-            </section>
+              <a
+                href="#mobile-apps"
+                className="hover:text-[#212121] underline underline-offset-4 decoration-[#d9d9dd] hover:decoration-[#17171c] transition-colors"
+              >
+                Mobile Apps
+              </a>
+              <span className="text-[#d9d9dd]" aria-hidden="true">
+                ·
+              </span>
+              <a
+                href="#comparison"
+                className="hover:text-[#212121] underline underline-offset-4 decoration-[#d9d9dd] hover:decoration-[#17171c] transition-colors"
+              >
+                CMS vs. Custom
+              </a>
+            </div>
           </div>
         </section>
 
-        {/* 3. Full-Width Soft Stone Band: WordPress, Shopify, Wix & Other Platforms */}
+        {/* 2. Soft Stone Band (#eeece7): WordPress, Shopify, Wix & More */}
         <section
           id="cms-platforms"
-          className="py-16 sm:py-20 px-4 sm:px-10 md:px-20 bg-[#eeece7] border-y border-[#d9d9dd] scroll-mt-24 cv-auto"
+          className="py-20 px-4 sm:px-10 md:px-20 bg-[#eeece7] border-y border-[#d9d9dd] scroll-mt-24 cv-auto"
           aria-labelledby="cms-platforms-heading"
         >
           <div className="max-w-7xl mx-auto">
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
               <div className="max-w-2xl">
-                <span className="mono-label text-xs text-[#003c33] mb-2 block">
+                <span className="mono-label text-[#ff7759] mb-2 block">
                   Easy-to-Edit Website Platforms
                 </span>
                 <h2
                   id="cms-platforms-heading"
-                  className="section-heading text-3xl sm:text-5xl text-[#17171c] mb-3"
+                  className="section-heading text-3xl sm:text-5xl text-[#212121] mb-3"
                 >
                   WordPress, Shopify, Wix &amp; More
                 </h2>
                 <p className="text-[#616161] text-sm sm:text-base font-sans leading-relaxed">
-                  Want to update pages, add blog posts, or manage store orders
-                  yourself? We build custom-looking sites on the platform you
-                  prefer—fast, clean, and easy to edit.
+                  Custom-designed websites and online stores built on platforms
+                  your team can update anytime—clean, fast, and easy to manage.
                 </p>
               </div>
               <Link
@@ -253,15 +220,15 @@ export default function ServicesPage() {
                   <div className="min-w-0">
                     <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-4 mb-4">
                       <div className="min-w-0">
-                        <span className="mono-label text-xs text-[#003c33] block mb-1">
+                        <span className="inline-flex items-center font-mono text-[11px] uppercase tracking-[0.02em] text-[#212121] bg-white border border-[#ffad9b] px-2.5 py-0.5 rounded-[8px] mb-2">
                           {platform.badge}
                         </span>
-                        <h3 className="card-heading text-2xl sm:text-[28px] text-[#17171c]">
+                        <h3 className="card-heading text-2xl sm:text-[26px] text-[#212121]">
                           {platform.name}
                         </h3>
                       </div>
                       <div className="sm:text-right font-mono tabular-nums flex flex-wrap items-baseline justify-between sm:block gap-x-3 gap-y-0.5 sm:shrink-0 pt-1 sm:pt-0">
-                        <div className="text-base sm:text-lg font-medium text-[#17171c]">
+                        <div className="text-base sm:text-lg font-medium text-[#212121]">
                           {CMS_PLATFORM_ID_TO_PRICE_KEY[platform.id] ? (
                             <RegionalPrice
                               priceKey={CMS_PLATFORM_ID_TO_PRICE_KEY[platform.id]}
@@ -271,25 +238,18 @@ export default function ServicesPage() {
                             <>From {platform.startingPrice}</>
                           )}
                         </div>
-                        <div className="text-[11px] text-[#75758a] flex items-center sm:justify-end gap-1">
+                        <div className="text-[11px] text-[#616161] flex items-center sm:justify-end gap-1">
                           <Clock size={11} aria-hidden="true" />
                           <span>{platform.turnaround}</span>
                         </div>
                       </div>
                     </div>
 
-                    <p className="text-[#616161] text-sm font-sans leading-relaxed mb-4">
+                    <p className="text-[#616161] text-sm font-sans leading-relaxed mb-5 line-clamp-2">
                       {platform.description}
                     </p>
 
-                    <div className="mb-4 text-xs font-sans text-[#212121]">
-                      <span className="font-medium text-[#17171c]">
-                        Best for:{" "}
-                      </span>
-                      <span className="text-[#616161]">{platform.bestFor}</span>
-                    </div>
-
-                    <ul className="space-y-2 pt-4 border-t border-[#e5e7eb] mb-6">
+                    <ul className="space-y-2.5 pt-4 border-t border-[#d9d9dd] mb-6">
                       {platform.highlights.map((item) => (
                         <li
                           key={item}
@@ -312,7 +272,7 @@ export default function ServicesPage() {
                       aria-label={`Request proposal for ${platform.name}`}
                       className="btn-pill-outline w-full justify-between min-h-[44px] py-2.5 px-5 text-xs font-medium cursor-pointer group"
                     >
-                      <span>Discuss {platform.name}</span>
+                      <span>Book a Free Strategy Call</span>
                       <ArrowRight
                         size={14}
                         className="group-hover:translate-x-1 transition-transform"
@@ -326,28 +286,28 @@ export default function ServicesPage() {
           </div>
         </section>
 
-        {/* 4. Full-Width Dark Navy Band (#071829): Mobile App Design & Development (Exact DESIGN.md Dark Product Field) */}
+        {/* 3. Deep Green Band (#003c33): Mobile App Design & Full Development */}
         <section
           id="mobile-apps"
-          className="py-16 sm:py-20 px-4 sm:px-10 md:px-20 bg-[#072918] text-white scroll-mt-24 cv-auto"
+          className="py-20 px-4 sm:px-10 md:px-20 bg-[#003c33] text-white scroll-mt-24 cv-auto"
           aria-labelledby="mobile-apps-heading"
         >
           <div className="max-w-7xl mx-auto">
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
               <div className="max-w-2xl">
-                <span className="mono-label text-xs text-[#ffad9b] mb-3 block">
+                <span className="mono-label text-[#ff7759] mb-3 block">
                   iPhone &amp; Android Apps
                 </span>
                 <h2
                   id="mobile-apps-heading"
-                  className="section-display text-3xl sm:text-5xl md:text-[3.75rem] text-white mb-4"
+                  className="section-display text-3xl sm:text-5xl md:text-[3.5rem] text-white mb-4"
                 >
                   Mobile App Design &amp; Full Development
                 </h2>
-                <p className="text-[#d9d9dd] text-base sm:text-lg font-sans leading-relaxed">
-                  Turn your app idea into a real product customers love using.
-                  Start with a clickable design prototype, or let us handle the
-                  full build through Apple App Store and Google Play launch.
+                <p className="text-white/80 text-base sm:text-lg font-sans leading-relaxed">
+                  Start with a clickable phone prototype to validate your idea,
+                  or partner with us end-to-end through Apple App Store and
+                  Google Play launch.
                 </p>
               </div>
               <Link
@@ -360,47 +320,45 @@ export default function ServicesPage() {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
-              {/* Mobile App Design Card — Translucent Dark Surface + Pale Hairline Border per DESIGN.md */}
-              <div className="p-6 sm:p-8 min-w-0 rounded-[8px] bg-white/[0.04] border border-white/15 hover:border-white/30 transition-colors flex flex-col justify-between">
+              {/* Mobile App Design Card */}
+              <div className="p-6 sm:p-8 min-w-0 rounded-[8px] bg-[#064a40] border border-[#195d52] hover:border-white/40 transition-colors flex flex-col justify-between">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-start justify-between gap-3 mb-6">
-                    <div className="size-11 rounded-[4px] bg-white/[0.06] border border-white/15 flex items-center justify-center text-[#ffad9b] shrink-0">
+                    <div className="size-11 rounded-[8px] bg-[#003c33] border border-[#195d52] flex items-center justify-center text-[#edfce9] shrink-0">
                       <Smartphone className="w-5 h-5" aria-hidden="true" />
                     </div>
                     <div className="text-right font-mono tabular-nums ml-auto">
                       <div className="text-xl sm:text-2xl font-normal font-display text-white">
                         <RegionalPrice priceKey="pkg-mobile-ui-ux" prefix="From " />
                       </div>
-                      <div className="text-xs text-[#93939f]">2–3 Weeks</div>
+                      <div className="text-xs text-white/70">2–3 Weeks</div>
                     </div>
                   </div>
 
-                  <span className="mono-label text-xs text-[#ffad9b] block mb-2">
+                  <span className="mono-label text-[#ff7759] block mb-2">
                     01. Design &amp; Clickable Prototype
                   </span>
-                  <h3 className="card-heading text-2xl sm:text-[32px] text-white mb-3">
+                  <h3 className="card-heading text-2xl sm:text-[30px] text-white mb-3">
                     Mobile App UI/UX Design
                   </h3>
-                  <p className="text-[#d9d9dd] text-sm sm:text-base font-sans leading-relaxed mb-6">
-                    Test your app flow with real users and investors before
-                    paying for coding. You get every screen designed cleanly and
-                    a clickable prototype you can tap through on your phone.
+                  <p className="text-white/80 text-sm sm:text-base font-sans leading-relaxed mb-6 line-clamp-2">
+                    Test every screen with real users and investors on your phone
+                    before spending a dollar on engineering.
                   </p>
 
-                  <ul className="space-y-3 pt-5 border-t border-white/15 mb-8">
+                  <ul className="space-y-3 pt-5 border-t border-[#195d52] mb-8">
                     {[
-                      "Complete user flow & screen-by-screen planning",
-                      "Up to 25 custom iPhone & Android screens",
+                      "Complete user flow & up to 25 custom app screens",
                       "Clickable prototype testable on your own phone",
-                      "Clean design files ready for smooth development",
+                      "Developer-ready design system & App Store graphics",
                     ].map((item) => (
                       <li
                         key={item}
-                        className="flex items-start gap-2.5 text-sm text-white/90 font-sans"
+                        className="flex items-start gap-2.5 text-sm text-white/95 font-sans"
                       >
                         <CheckCircle2
                           size={15}
-                          className="text-[#ffad9b] flex-shrink-0 mt-0.5"
+                          className="text-[#edfce9] flex-shrink-0 mt-0.5"
                           aria-hidden="true"
                         />
                         <span>{item}</span>
@@ -414,49 +372,47 @@ export default function ServicesPage() {
                     type="button"
                     className="btn-white-pill w-full justify-between min-h-[44px] px-6 text-xs font-medium cursor-pointer"
                   >
-                    <span>Book Mobile App Design Sprint</span>
+                    <span>Book a Free Strategy Call</span>
                     <ArrowRight size={14} className="shrink-0" aria-hidden="true" />
                   </button>
                 </ProposalDialog>
               </div>
 
-              {/* Mobile App Development Card — Translucent Dark Surface + Pale Hairline Border per DESIGN.md */}
-              <div className="p-6 sm:p-8 min-w-0 rounded-[8px] bg-white/[0.04] border border-white/15 hover:border-white/30 transition-colors flex flex-col justify-between">
+              {/* Mobile App Development Card */}
+              <div className="p-6 sm:p-8 min-w-0 rounded-[8px] bg-[#064a40] border border-[#195d52] hover:border-white/40 transition-colors flex flex-col justify-between">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-start justify-between gap-3 mb-6">
-                    <div className="size-11 rounded-[4px] bg-white/[0.06] border border-white/15 flex items-center justify-center text-[#edfce9] shrink-0">
+                    <div className="size-11 rounded-[8px] bg-[#003c33] border border-[#195d52] flex items-center justify-center text-[#edfce9] shrink-0">
                       <Cpu className="w-5 h-5" aria-hidden="true" />
                     </div>
                     <div className="text-right font-mono tabular-nums ml-auto">
                       <div className="text-xl sm:text-2xl font-normal font-display text-white">
                         <RegionalPrice priceKey="pkg-mobile-mvp-build" prefix="From " />
                       </div>
-                      <div className="text-xs text-[#93939f]">5–12 Weeks</div>
+                      <div className="text-xs text-white/70">5–12 Weeks</div>
                     </div>
                   </div>
 
-                  <span className="mono-label text-xs text-[#edfce9] block mb-2">
+                  <span className="mono-label text-[#ff7759] block mb-2">
                     02. Full iPhone &amp; Android Build
                   </span>
-                  <h3 className="card-heading text-2xl sm:text-[32px] text-white mb-3">
+                  <h3 className="card-heading text-2xl sm:text-[30px] text-white mb-3">
                     Mobile App Development
                   </h3>
-                  <p className="text-[#d9d9dd] text-sm sm:text-base font-sans leading-relaxed mb-6">
-                    Complete app development built to run smoothly on both
-                    iPhone and Android—covering accounts, notifications,
-                    payments, and App Store &amp; Google Play launch.
+                  <p className="text-white/80 text-sm sm:text-base font-sans leading-relaxed mb-6 line-clamp-2">
+                    End-to-end iPhone and Android builds covering accounts,
+                    payments, alerts, and full App Store &amp; Google Play launch.
                   </p>
 
-                  <ul className="space-y-3 pt-5 border-t border-white/15 mb-8">
+                  <ul className="space-y-3 pt-5 border-t border-[#195d52] mb-8">
                     {[
-                      "One smooth app built for both iPhone & Android",
+                      "One smooth app engineered for both iPhone & Android",
                       "User logins, push notifications, payments & bookings",
-                      "Tested on real smartphones before launch",
-                      "Full Apple App Store & Google Play submission support",
+                      "Full Apple App Store & Google Play launch submission",
                     ].map((item) => (
                       <li
                         key={item}
-                        className="flex items-start gap-2.5 text-sm text-white/90 font-sans"
+                        className="flex items-start gap-2.5 text-sm text-white/95 font-sans"
                       >
                         <CheckCircle2
                           size={15}
@@ -474,7 +430,7 @@ export default function ServicesPage() {
                     type="button"
                     className="btn-white-pill w-full justify-between min-h-[44px] px-6 text-xs font-medium cursor-pointer"
                   >
-                    <span>Scope Your Mobile App Build</span>
+                    <span>Book a Free Strategy Call</span>
                     <ArrowRight size={14} className="shrink-0" aria-hidden="true" />
                   </button>
                 </ProposalDialog>
@@ -483,74 +439,78 @@ export default function ServicesPage() {
           </div>
         </section>
 
-        {/* 5. White Canvas Honest Comparison Table (DESIGN.md research-table) */}
+        {/* 4. Side-by-Side Comparison Table (Cohere Research Table) + Compact Pricing CTA Banner */}
         <section
-          className="py-16 sm:py-20 px-4 sm:px-10 md:px-20 bg-white cv-auto"
+          id="comparison"
+          className="py-20 px-4 sm:px-10 md:px-20 bg-white scroll-mt-24 cv-auto"
           aria-labelledby="comparison-table-heading"
         >
           <div className="max-w-7xl mx-auto">
-            <div className="text-center mb-10">
-              <span className="mono-label text-xs text-[#003c33] mb-2 block">
+            <div className="text-center mb-12">
+              <span className="mono-label text-[#ff7759] mb-2 block">
                 Honest Side-by-Side Guide
               </span>
               <h2
                 id="comparison-table-heading"
-                className="section-heading text-3xl sm:text-5xl text-[#17171c]"
+                className="section-heading text-3xl sm:text-5xl text-[#212121]"
               >
                 WordPress / Shopify / Wix vs. Custom Websites
               </h2>
               <p className="text-[#616161] text-sm sm:text-base font-sans max-w-2xl mx-auto mt-3">
-                We build both—here is a quick, honest look at how each option
+                We build both—here is a clear, honest look at how each option
                 compares so you can pick the right fit for your business.
               </p>
             </div>
 
-            <div className="overflow-x-auto rounded-[8px] border border-[#d9d9dd] bg-white">
+            <div className="overflow-x-auto rounded-[8px] border border-[#d9d9dd] bg-white mb-14">
               <table className="w-full text-left border-collapse min-w-[700px]">
                 <thead>
                   <tr className="border-b border-[#d9d9dd] bg-[#eeece7]">
                     <th
                       scope="col"
-                      className="p-4 sm:p-5 mono-label text-xs text-[#17171c] w-[20%]"
+                      className="p-4 sm:p-5 font-mono text-xs uppercase tracking-[0.02em] font-normal text-[#212121] w-[20%]"
                     >
                       What Matters
                     </th>
                     <th
                       scope="col"
-                      className="p-4 sm:p-5 mono-label text-xs text-[#75758a] w-[24%]"
+                      className="p-4 sm:p-5 font-mono text-xs uppercase tracking-[0.02em] font-normal text-[#616161] w-[24%]"
                     >
                       Generic Templates
                     </th>
                     <th
                       scope="col"
-                      className="p-4 sm:p-5 mono-label text-xs text-[#17171c] w-[28%] bg-white"
+                      className="p-4 sm:p-5 font-mono text-xs uppercase tracking-[0.02em] font-normal text-[#212121] w-[28%] bg-white"
                     >
                       WordPress, Shopify &amp; Wix
                     </th>
                     <th
                       scope="col"
-                      className="p-4 sm:p-5 mono-label text-xs text-[#003c33] w-[28%] bg-[#edfce9]"
+                      className="p-4 sm:p-5 font-mono text-xs uppercase tracking-[0.02em] font-normal text-[#212121] w-[28%] bg-[#edfce9] border-l border-[#d9d9dd]"
                     >
                       Custom Websites
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#e5e7eb] text-sm">
+                <tbody className="divide-y divide-[#d9d9dd] text-sm">
                   {architectureComparisonRows.map((row) => (
-                    <tr key={row.metric} className="hover:bg-[#f2f2f2]/50 transition-colors">
+                    <tr
+                      key={row.metric}
+                      className="hover:bg-[#eeece7]/35 transition-colors"
+                    >
                       <th
                         scope="row"
-                        className="p-4 font-medium text-[#17171c]"
+                        className="p-4 font-medium text-[#212121]"
                       >
                         {row.metric}
                       </th>
-                      <td className="p-4 text-[#75758a]">
+                      <td className="p-4 text-[#616161]">
                         {row.genericTemplates}
                       </td>
                       <td className="p-4 text-[#212121] bg-white">
                         <LocalizedPriceText text={row.managedCms} />
                       </td>
-                      <td className="p-4 text-[#003c33] font-medium bg-[#edfce9]/40">
+                      <td className="p-4 text-[#212121] font-medium bg-[#edfce9]/70 border-l border-[#d9d9dd]">
                         <LocalizedPriceText text={row.customCode} />
                       </td>
                     </tr>
@@ -558,133 +518,62 @@ export default function ServicesPage() {
                 </tbody>
               </table>
             </div>
-          </div>
-        </section>
 
-        {/* 6. Full-Width Deep Enterprise Green Band (#003c33): 3 Simple Steps + White Pricing Container */}
-        <section
-          className="py-16 sm:py-20 px-4 sm:px-10 md:px-20 bg-[#003c33] text-white cv-auto"
-          aria-labelledby="process-heading"
-        >
-          <div className="max-w-7xl mx-auto">
-            <div className="text-center mb-12">
-              <span className="mono-label text-xs text-[#edfce9] mb-2 block">
-                How It Works
-              </span>
-              <h2
-                id="process-heading"
-                className="section-display text-3xl sm:text-5xl md:text-[3.5rem] text-white mb-4"
-              >
-                From First Call to Live Launch in Three Simple Steps
-              </h2>
-              <p className="text-[#d9d9dd] font-sans text-base max-w-xl mx-auto">
-                Clear milestones, weekly previews, and fixed dates across custom
-                websites, WordPress/Shopify/Wix, and mobile apps.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 mb-14">
-              {deliverySteps.map((item) => (
-                <div
-                  key={item.step}
-                  className="p-6 sm:p-8 flex flex-col justify-between rounded-[8px] bg-black/20 border border-white/15 text-white transition-colors duration-200 hover:border-white/30"
-                >
-                  <div>
-                    <div className="flex items-center justify-between mb-5 pb-4 border-b border-white/15">
-                      <span className="mono-label text-xs text-[#edfce9]">
-                        {item.step}
-                      </span>
-                      <span className="text-xs font-mono text-[#d9d9dd] py-1 px-2.5 rounded-[30px] bg-white/[0.06] border border-white/15">
-                        {item.timeline}
-                      </span>
-                    </div>
-                    <h3 className="feature-heading text-2xl text-white mb-3">
-                      {item.title}
-                    </h3>
-                    <p className="text-[#d9d9dd] text-sm leading-relaxed font-sans mb-5">
-                      {item.desc}
-                    </p>
-                    <ul className="space-y-2 pt-4 border-t border-white/15">
-                      {item.deliverables.map((deliv) => (
-                        <li
-                          key={deliv}
-                          className="flex items-center gap-2 text-xs text-[#edfce9] font-sans"
-                        >
-                          <CheckCircle2
-                            size={13}
-                            className="text-[#edfce9] flex-shrink-0"
-                            aria-hidden="true"
-                          />
-                          <span>{deliv}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Flat White Pricing Container Inside the Deep Green Band */}
-            <div
-              id="packages-heading"
-              className="p-5 sm:p-10 rounded-[22px] bg-white text-[#212121] border border-[#d9d9dd] scroll-mt-28"
-            >
-              <div className="text-center mb-8">
-                <span className="mono-label text-xs text-[#003c33] mb-2 block">
-                  Transparent Pricing
+            {/* Compact High-Impact Pricing Banner — Soft Stone (#eeece7) 22px Band */}
+            <div className="p-6 sm:p-10 rounded-[22px] bg-[#eeece7] border border-[#d9d9dd] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+              <div className="max-w-2xl">
+                <span className="mono-label text-[#ff7759] mb-2 block">
+                  Transparent Packages &amp; Local Currency
                 </span>
-                <h3 className="section-heading text-2xl sm:text-4xl text-[#17171c] mb-2">
-                  Clear Starting Prices—Tailored to Your Goals
+                <h3 className="card-heading text-2xl sm:text-3xl text-[#212121] mb-2">
+                  Want Exact Fixed Pricing for Your Project?
                 </h3>
-                <p className="text-[#616161] font-sans text-sm max-w-xl mx-auto">
-                  Not sure which option fits? Pick your goal below or switch
-                  tabs to compare starting prices in your local currency.
+                <p className="text-[#616161] text-sm sm:text-base font-sans leading-relaxed">
+                  Compare all Custom Website, WordPress/Shopify/Wix, and Mobile
+                  App tiers side by side—including timelines, deliverables, and
+                  optional retainers.
                 </p>
               </div>
-
-              <PackagesShowcase
-                initialCategory="cms"
-                showComparison={false}
-                compactDeliverables={true}
-                showCategoryHeader={false}
-                showQuickGuide={true}
-              />
-
-              <div className="mt-8 pt-6 border-t border-[#e5e7eb] flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-sans text-[#616161]">
-                <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 size={14} className="text-[#003c33]" aria-hidden="true" />
-                  Under-1-second mobile speed
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 size={14} className="text-[#003c33]" aria-hidden="true" />
-                  Ready for Google on launch day
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 size={14} className="text-[#003c33]" aria-hidden="true" />
-                  100% ownership of files &amp; accounts
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <CheckCircle2 size={14} className="text-[#003c33]" aria-hidden="true" />
-                  Fixed timelines agreed upfront
-                </span>
-              </div>
+              <Link
+                href="/packages"
+                prefetch={false}
+                className="btn-primary text-sm px-7 py-3.5 min-h-[48px] whitespace-nowrap shrink-0 inline-flex items-center gap-2"
+              >
+                <span>View All Packages &amp; Pricing</span>
+                <ArrowRight size={15} aria-hidden="true" />
+              </Link>
             </div>
           </div>
         </section>
 
-        {/* 7. White Canvas FAQs + Flat Deep Green Closing CTA */}
+        {/* 5. Unified 3-Step Delivery Process */}
         <section
-          className="py-16 sm:py-20 px-4 sm:px-10 md:px-20 bg-white cv-auto"
+          className="py-20 px-4 sm:px-10 md:px-20 bg-white cv-auto"
+          aria-labelledby="services-process-heading"
+        >
+          <div className="max-w-7xl mx-auto">
+            <DeliveryProcessSteps
+              headingId="services-process-heading"
+              eyebrow="How It Works"
+              heading="From First Call to Live Launch in Three Simple Steps"
+              description="Clear milestones, weekly previews, and fixed launch dates across Custom Websites, WordPress/Shopify/Wix, and Mobile Apps."
+            />
+          </div>
+        </section>
+
+        {/* 6. FAQs */}
+        <section
+          className="py-20 px-4 sm:px-10 md:px-20 bg-white cv-auto"
           aria-labelledby="faq-heading"
         >
-          <div className="max-w-4xl mx-auto mb-16 sm:mb-20">
-            <div className="text-center mb-10">
-              <span className="mono-label text-xs text-[#003c33] mb-2 block">
+          <div className="max-w-4xl mx-auto">
+            <div className="text-center mb-12">
+              <span className="mono-label text-[#ff7759] mb-2 block">
                 Quick Answers
               </span>
               <h2
                 id="faq-heading"
-                className="section-heading text-3xl sm:text-5xl text-[#17171c]"
+                className="section-heading text-3xl sm:text-5xl text-[#212121]"
               >
                 Common Questions About Our Services
               </h2>
@@ -694,84 +583,38 @@ export default function ServicesPage() {
               {serviceFaqs.map((faq, i) => (
                 <details
                   key={i}
-                  className="group rounded-[8px] border border-[#d9d9dd] bg-white transition-colors"
+                  className="group rounded-[8px] border border-[#d9d9dd] hover:border-[#17171c] bg-white transition-colors"
                 >
-                  <summary className="p-5 sm:p-6 cursor-pointer flex justify-between items-center list-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4c6ee6] rounded-[8px]">
-                    <h3 className="text-[#17171c] font-normal font-sans text-base sm:text-lg pr-4">
+                  <summary className="p-5 sm:p-6 cursor-pointer flex justify-between items-center list-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] rounded-[8px]">
+                    <h3 className="text-[#212121] font-medium font-sans text-base sm:text-lg pr-4">
                       {faq.q}
                     </h3>
                     <div
-                      className="size-7 rounded-full bg-[#eeece7] flex items-center justify-center flex-shrink-0 group-open:rotate-45 transition-transform"
+                      className="size-7 rounded-full bg-[#eeece7] border border-[#d9d9dd] text-[#212121] group-open:bg-[#17171c] group-open:border-[#17171c] group-open:text-white flex items-center justify-center flex-shrink-0 transition-colors"
                       aria-hidden="true"
                     >
-                      <svg
-                        className="w-3.5 h-3.5 text-[#17171c]"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth="2"
-                          d="M12 4v16m8-8H4"
-                        />
-                      </svg>
+                      <Plus className="size-3.5 text-current group-open:rotate-45 transition-transform duration-200" />
                     </div>
                   </summary>
-                  <div className="px-5 sm:px-6 pb-5 sm:pb-6 text-[#616161] text-sm font-sans leading-relaxed border-t border-[#f2f2f2] pt-4">
+                  <div className="px-5 sm:px-6 pb-5 sm:pb-6 text-[#616161] text-sm font-sans leading-relaxed border-t border-[#d9d9dd] pt-4">
                     <LocalizedPriceText text={faq.a} />
                   </div>
                 </details>
               ))}
             </div>
           </div>
-
-          {/* Closing Call-To-Action — Flat Deep Green Band */}
-          <div
-            className="max-w-5xl mx-auto p-8 sm:p-14 rounded-[22px] bg-[#003c33] text-white text-center cv-auto"
-            aria-labelledby="services-cta-heading"
-          >
-            <div className="max-w-4xl mx-auto">
-              <span className="mono-label text-xs text-[#edfce9] mb-3 block">
-                Start Your Project
-              </span>
-              <h2
-                id="services-cta-heading"
-                className="section-heading text-3xl sm:text-5xl text-white mb-5"
-              >
-                Ready for a Website or App{" "}
-                <span className="text-[#ffad9b] block sm:inline">
-                  That Brings In More Customers?
-                </span>
-              </h2>
-              <p className="text-[#d9d9dd] text-base sm:text-lg mb-8 max-w-xl mx-auto font-sans leading-relaxed">
-                Book a free 20-minute call. We&apos;ll help you pick the right
-                platform—Custom Website, WordPress, Shopify, Wix, or Mobile
-                App—and give you a clear quote.
-              </p>
-              <div className="flex flex-wrap items-center justify-center gap-5">
-                <ProposalDialog>
-                  <button
-                    type="button"
-                    className="btn-white-pill text-sm px-9 py-3.5 cursor-pointer font-medium"
-                    aria-label="Book a 20-minute strategy call: Free consultation with Creative Realm"
-                  >
-                    Book a 20-Minute Strategy Call
-                  </button>
-                </ProposalDialog>
-                <Link
-                  href="/packages"
-                  className="text-white hover:text-[#edfce9] text-sm underline underline-offset-4 transition-colors font-normal inline-flex items-center gap-1 px-2 py-2"
-                  aria-label="Compare all packages and pricing"
-                >
-                  <span>Compare All Packages</span>
-                  <ArrowRight size={14} aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
-          </div>
         </section>
+
+        {/* 7. Unified Deep Green Pre-Footer CTA */}
+        <PreFooterCta
+          headingId="services-cta-heading"
+          eyebrow="Start Your Project"
+          headlineStart="Not sure which platform fits? "
+          headlineAccent="Let's map it out together."
+          description="Book a free strategy call. We'll help you choose the best fit—Custom Website, WordPress, Shopify, Wix, or Mobile App—and send a clear fixed quote."
+          secondaryHref="/packages"
+          secondaryLabel="Compare All Packages"
+        />
       </div>
     </>
   );

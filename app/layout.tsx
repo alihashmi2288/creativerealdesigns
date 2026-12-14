@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Space_Grotesk, Space_Mono } from "next/font/google";
+import { Inter, Space_Grotesk, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -11,25 +11,27 @@ import { CurrencyProvider } from "@/src/context/CurrencyContext";
 
 const inter = Inter({
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
   variable: "--font-sans",
   display: "swap",
 });
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
+  weight: ["400", "500"],
   variable: "--font-display",
   display: "swap",
 });
 
-const spaceMono = Space_Mono({
+const ibmPlexMono = IBM_Plex_Mono({
   subsets: ["latin"],
-  weight: ["400", "700"],
+  weight: ["400", "500"],
   variable: "--font-mono",
   display: "swap",
 });
 
 export const viewport: Viewport = {
-  themeColor: "#17171c",
+  themeColor: "#003c33",
   width: "device-width",
   initialScale: 1,
 };
@@ -248,19 +250,19 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(agencySchema) }}
         />
       </head>
-      <body className={`${inter.variable} ${spaceGrotesk.variable} ${spaceMono.variable} font-sans bg-white text-[#212121] min-h-screen flex flex-col relative antialiased selection:bg-[#17171c] selection:text-white`}>
+      <body className={`${inter.variable} ${spaceGrotesk.variable} ${ibmPlexMono.variable} font-sans bg-white text-[#212121] min-h-screen flex flex-col relative antialiased selection:bg-[#17171c] selection:text-white`}>
         <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[10001] focus:px-6 focus:py-3 focus:bg-[#17171c] focus:text-white focus:font-medium focus:rounded-full">
           Skip to main content
         </a>
 
-        {/* Global Announcement Bar */}
-        <aside className="announcement-bar px-3 sm:px-4 text-center z-50 text-[11px] sm:text-xs text-white bg-black" aria-label="Announcement">
+        {/* Global Announcement Bar: 36px Cohere Black (#000000) */}
+        <aside className="announcement-bar px-3 sm:px-4 text-center z-50 text-[11px] sm:text-xs text-white bg-[#000000] border-b border-[#17171c]" aria-label="Announcement">
           <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5">
             <span className="sm:hidden">Web, CMS &amp; Mobile App slots open.</span>
             <span className="hidden sm:inline">Now accepting select custom web, CMS (WordPress, Shopify, Wix) &amp; mobile app projects.</span>
             <Link href="/contact" className="underline underline-offset-2 hover:text-[#ff7759] transition-colors font-medium shrink-0">
-              <span className="sm:hidden">Book a call &rarr;</span>
-              <span className="hidden sm:inline">Book a 20-min strategy call &rarr;</span>
+              <span className="sm:hidden">Book a Free Strategy Call &rarr;</span>
+              <span className="hidden sm:inline">Book a Free Strategy Call &rarr;</span>
             </Link>
           </p>
         </aside>
