@@ -21,6 +21,7 @@ import CaseStudyMockup from "@/components/CaseStudyMockup";
 import PreFooterCta from "@/components/PreFooterCta";
 import { RegionalPrice, LocalizedPriceText } from "@/components/RegionalPrice";
 import TestimonialMarquee from "@/components/TestimonialMarquee";
+import MobileSpeedProof from "@/components/MobileSpeedProof";
 import type { RegionalPriceKey } from "@/src/config/regionalPricing";
 
 export const metadata: Metadata = {
@@ -381,59 +382,8 @@ export default function HomePage() {
             ))}
           </div>
 
-          {/* Mobile Speed Proof Strip — Soft Stone (#eeece7) 22px Band */}
-          <div className="p-6 sm:p-10 rounded-[22px] bg-[#eeece7] border border-[#d9d9dd] grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-            <div className="lg:col-span-7">
-              <span className="mono-label text-[#ff7759] mb-2 block">
-                Why Speed Matters on Mobile
-              </span>
-              <h3 className="card-heading text-2xl sm:text-[32px] text-[#212121] mb-3">
-                Slow Websites Lose Half Your Mobile Visitors Before They Read a Word.
-              </h3>
-              <p className="text-[#616161] text-sm sm:text-base font-sans leading-relaxed">
-                Over 60% of customers check your business on their phone first.
-                We build clean, fast pages that open in under a second—so people
-                stay, trust your brand, and reach out instead of clicking back to
-                a competitor.
-              </p>
-            </div>
-
-            <div className="lg:col-span-5 grid grid-cols-3 gap-2.5 sm:gap-3">
-              <div className="p-3 sm:p-4 rounded-[8px] bg-white border border-[#d9d9dd] text-center min-w-0">
-                <div className="text-xl sm:text-3xl font-normal font-display text-[#003c33] mb-1 tabular-nums">
-                  98+
-                </div>
-                <div className="text-[10px] sm:text-[11px] uppercase tracking-[0.02em] text-[#616161] font-mono leading-tight">
-                  Phone Speed Score
-                </div>
-              </div>
-              <div className="p-3 sm:p-4 rounded-[8px] bg-white border border-[#d9d9dd] text-center min-w-0">
-                <div className="text-xl sm:text-3xl font-normal font-display text-[#212121] mb-1 tabular-nums">
-                  &lt;0.8s
-                </div>
-                <div className="text-[10px] sm:text-[11px] uppercase tracking-[0.02em] text-[#616161] font-mono leading-tight">
-                  Mobile Load Time
-                </div>
-              </div>
-              <div className="p-3 sm:p-4 rounded-[8px] bg-white border border-[#d9d9dd] text-center min-w-0">
-                <div className="text-xl sm:text-3xl font-normal font-display text-[#212121] mb-1">
-                  Day 1
-                </div>
-                <div className="text-[10px] sm:text-[11px] uppercase tracking-[0.02em] text-[#616161] font-mono leading-tight">
-                  Google Ready
-                </div>
-              </div>
-              <div className="col-span-3 px-4 py-2.5 rounded-[8px] bg-white border border-[#d9d9dd] flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-xs font-sans">
-                <span className="text-[#616161]">
-                  Typical slow template:{" "}
-                  <strong className="font-medium text-[#212121]">4.2s</strong>
-                </span>
-                <span className="font-mono text-[#003c33]">
-                  Our builds: &lt;0.8s
-                </span>
-              </div>
-            </div>
-          </div>
+          {/* Animated Mobile Speed Proof Strip — Soft Stone (#eeece7) 22px Band */}
+          <MobileSpeedProof />
         </div>
       </section>
 
@@ -598,7 +548,7 @@ export default function HomePage() {
                 What Our Clients Say
               </h3>
             </div>
-            <div className="-mx-4 sm:-mx-8">
+            <div className="w-full overflow-hidden">
               <TestimonialMarquee />
             </div>
           </div>

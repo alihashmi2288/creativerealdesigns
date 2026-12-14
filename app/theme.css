@@ -630,6 +630,28 @@
   animation: accordion-up 200ms var(--ease-out) forwards;
 }
 
+@keyframes cr-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.cr-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: cr-marquee 42s linear infinite;
+}
+
+.cr-marquee-viewport:hover .cr-marquee-track,
+.cr-marquee-viewport:focus-within .cr-marquee-track,
+.cr-marquee-track[data-paused="true"] {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
@@ -637,6 +659,19 @@
 
   *, ::before, ::after {
     animation-iteration-count: 1 !important;
+  }
+
+  .cr-marquee-viewport {
+    overflow-x: auto;
+  }
+
+  .cr-marquee-track {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .cr-marquee-duplicate {
+    display: none !important;
   }
 
   .btn-primary,
