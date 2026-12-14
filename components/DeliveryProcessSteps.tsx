@@ -13,7 +13,7 @@ export const STANDARD_DELIVERY_STEPS: ProcessStepItem[] = [
     number: "Step 01",
     title: "Plan & Clear Quote",
     description:
-      "We map your pages, user flows, and goals on a short call, then send a fixed price and clear timeline with zero surprises.",
+      "We map your pages, user flows, and goals on a short call, then send a tailored quote and clear timeline with zero surprises.",
     highlight: "Written quote within 24 hours",
   },
   {
@@ -44,7 +44,7 @@ interface DeliveryProcessStepsProps {
 export default function DeliveryProcessSteps({
   eyebrow = "How It Works",
   heading = "Simple 3-Step Delivery Process",
-  description = "Clear milestones, fixed pricing, and direct communication with the senior team building your project.",
+  description = "Clear milestones, starting estimates finalized into tailored quotes, and direct communication with the senior team building your project.",
   headingId = "delivery-process-heading",
   children,
   className = "",
@@ -54,7 +54,7 @@ export default function DeliveryProcessSteps({
       className={`bg-[#003c33] border border-[#195d52] rounded-[22px] p-6 sm:p-10 lg:p-14 text-white ${className}`}
     >
       <div className="max-w-2xl mb-10 sm:mb-12">
-        <span className="mono-label text-xs sm:text-[14px] text-[#ff7759] mb-3 block">
+        <span className="mono-label text-xs sm:text-[14px] text-[#ffad9b] mb-3 block">
           {eyebrow}
         </span>
         <h2
@@ -75,7 +75,7 @@ export default function DeliveryProcessSteps({
             className="bg-[#064a40] border border-[#195d52] rounded-[8px] p-6 sm:p-7 flex flex-col justify-between"
           >
             <div>
-              <span className="mono-label text-xs text-[#ff7759] mb-3 block">
+              <span className="mono-label text-xs text-[#ffad9b] mb-3 block">
                 {step.number}
               </span>
               <h3 className="feature-heading text-xl text-white mb-2.5">

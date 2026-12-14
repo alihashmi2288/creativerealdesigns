@@ -147,8 +147,8 @@ export default function Navbar() {
                 </ProposalDialog>
 
                 <div className="flex flex-wrap gap-4 text-[#616161] font-sans text-xs pt-2">
-                  <a href="mailto:creativerealmdesignstudio@gmail.com" className="hover:text-[#212121] min-h-[44px] flex items-center">
-                    creativerealmdesignstudio@gmail.com
+                  <a href="mailto:hello@creativerealmdesigns.com" className="hover:text-[#212121] min-h-[44px] flex items-center">
+                    hello@creativerealmdesigns.com
                   </a>
                 </div>
 

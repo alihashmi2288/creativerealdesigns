@@ -149,7 +149,7 @@ export default function PrivacyPolicyPage() {
               <div className="min-w-0">
                 <span className="text-[#75758a] block uppercase mb-1">Data Controller</span>
                 <a 
-                  href="mailto:creativerealmdesignstudio@gmail.com" 
+                  href="mailto:hello@creativerealmdesigns.com" 
                   className="text-[#ff7759] hover:text-[#ff7759] font-medium transition-colors break-words block"
                 >
                   Direct Email Desk ↗
@@ -226,7 +226,7 @@ export default function PrivacyPolicyPage() {
                     24-hour response window on business days (Mon–Fri 09:00–18:00).
                   </div>
                   <a
-                    href="mailto:creativerealmdesignstudio@gmail.com?subject=Privacy%20Inquiry%20Policy"
+                    href="mailto:hello@creativerealmdesigns.com?subject=Privacy%20Inquiry%20Policy"
                     className="btn-primary w-full text-xs py-2.5 justify-center"
                   >
                     <span>Contact Privacy Desk</span>
@@ -260,7 +260,7 @@ export default function PrivacyPolicyPage() {
                 <div className="p-4 rounded-[8px] bg-[#eeece7] border border-[#d9d9dd] text-xs font-mono text-[#616161] space-y-1">
                   <div><strong>Operating Entity:</strong> Creative Realm Designs [Company Registration Number: Provided upon formal client engagement]</div>
                   <div><strong>Physical Notice Address:</strong> [Registered Studio Address: To be inserted by Business Owner / Provided upon formal contract execution]</div>
-                  <div><strong>Official Communication Desk:</strong> creativerealmdesignstudio@gmail.com</div>
+                  <div><strong>Official Communication Desk:</strong> hello@creativerealmdesigns.com</div>
                 </div>
               </section>
 
@@ -406,8 +406,8 @@ export default function PrivacyPolicyPage() {
                 
                 {/* Binding Standard Highlight */}
                 <div className="p-6 rounded-[16px] bg-[#003c33] border border-[#195d52] text-white space-y-3">
-                  <div className="flex items-center gap-2 text-[#ff7759] font-mono text-xs uppercase tracking-wider font-semibold">
-                    <Lock className="w-4 h-4 text-[#ff7759]" aria-hidden="true" />
+                  <div className="flex items-center gap-2 text-[#ffad9b] font-mono text-xs uppercase tracking-wider font-semibold">
+                    <Lock className="w-4 h-4 text-[#ffad9b]" aria-hidden="true" />
                     <span>Architectural Guarantee</span>
                   </div>
                   <h3 className="text-lg sm:text-xl font-normal font-display text-white tracking-tight">
@@ -591,7 +591,7 @@ export default function PrivacyPolicyPage() {
                 </div>
 
                 <p className="text-[#616161] text-xs sm:text-sm pt-2">
-                  To exercise any of these rights, email us at <a href="mailto:creativerealmdesignstudio@gmail.com" className="font-medium text-[#17171c] underline hover:text-[#ff7759] break-all">creativerealmdesignstudio@gmail.com</a> with the subject line &quot;Data Rights Request&quot;. We verify all identity requests securely and respond within 30 calendar days (or sooner where mandated by local statutes).
+                  To exercise any of these rights, email us at <a href="mailto:hello@creativerealmdesigns.com" className="font-medium text-[#17171c] underline hover:text-[#ff7759] break-all">hello@creativerealmdesigns.com</a> with the subject line &quot;Data Rights Request&quot;. We verify all identity requests securely and respond within 30 calendar days (or sooner where mandated by local statutes).
                 </p>
               </section>
 
@@ -642,10 +642,10 @@ export default function PrivacyPolicyPage() {
                     <address className="not-italic p-4 rounded-[8px] bg-white border border-[#e5e7eb] min-w-0">
                       <span className="text-[#75758a] font-mono uppercase block mb-1">Direct Privacy Officer</span>
                       <a 
-                        href="mailto:creativerealmdesignstudio@gmail.com" 
+                        href="mailto:hello@creativerealmdesigns.com" 
                         className="text-[#17171c] hover:text-[#ff7759] font-medium text-sm transition-colors break-all block"
                       >
-                        creativerealmdesignstudio@gmail.com
+                        hello@creativerealmdesigns.com
                       </a>
                       <p className="text-[#616161] mt-1 text-[11px]">Guaranteed response within 24 hours Mon–Fri.</p>
                     </address>

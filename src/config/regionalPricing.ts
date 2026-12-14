@@ -378,6 +378,50 @@ export const REGIONAL_PRICES = {
     suffix: "+",
   },
 
+  // --- Google SEO & Growth Packages ($350/mo / $750/mo / $1,500+/mo) ---
+  "pkg-seo-local": {
+    amounts: {
+      USD: 350,
+      PKR: 52000,
+      AED: 1290,
+      CAD: 480,
+      GBP: 279,
+      EUR: 320,
+      SAR: 1300,
+      AUD: 530,
+      INR: 17500,
+    },
+    suffix: "/mo",
+  },
+  "pkg-seo-growth": {
+    amounts: {
+      USD: 750,
+      PKR: 110000,
+      AED: 2750,
+      CAD: 1025,
+      GBP: 599,
+      EUR: 690,
+      SAR: 2800,
+      AUD: 1150,
+      INR: 37500,
+    },
+    suffix: "/mo",
+  },
+  "pkg-seo-authority": {
+    amounts: {
+      USD: 1500,
+      PKR: 220000,
+      AED: 5500,
+      CAD: 2050,
+      GBP: 1199,
+      EUR: 1390,
+      SAR: 5600,
+      AUD: 2250,
+      INR: 75000,
+    },
+    suffix: "+/mo",
+  },
+
   // --- Individual CMS Platform Cards ---
   "platform-wordpress": {
     amounts: {
@@ -750,6 +794,9 @@ export const PACKAGE_ID_TO_PRICE_KEY: Record<string, RegionalPriceKey> = {
   "mobile-ui-ux": "pkg-mobile-ui-ux",
   "mobile-mvp-build": "pkg-mobile-mvp-build",
   "mobile-full-scale": "pkg-mobile-full-scale",
+  "seo-local": "pkg-seo-local",
+  "seo-growth": "pkg-seo-growth",
+  "seo-authority": "pkg-seo-authority",
 };
 
 /** Map service IDs from lib/services.ts to centralized regional price keys */
@@ -789,6 +836,7 @@ const USD_AMOUNT_TO_KEY: Readonly<Record<string, RegionalPriceKey>> = {
   "350": "addon-seo-sprint",
   "500": "pkg-starter",
   "700": "pkg-mobile-ui-ux",
+  "750": "pkg-seo-growth",
   "1,500": "pkg-growth",
   "2,000": "pkg-mobile-mvp-build",
   "3,000": "pkg-scale",

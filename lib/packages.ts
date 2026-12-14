@@ -1,4 +1,4 @@
-export type PackageCategoryId = "custom-web" | "cms" | "mobile";
+export type PackageCategoryId = "custom-web" | "cms" | "mobile" | "seo";
 
 export interface PackageTier {
   id: string;
@@ -96,6 +96,20 @@ export const packageCategoryMeta: Record<PackageCategoryId, PackageCategoryMeta>
       { name: "App UI/UX Design Sprint", price: "$700" },
       { name: "MVP Mobile App Build", price: "$2,000" },
       { name: "Full-Scale Mobile Product", price: "$4,000+" },
+    ],
+  },
+  seo: {
+    id: "seo",
+    label: "Google SEO & Growth",
+    shortLabel: "Google SEO",
+    eyebrow: "Technical, Local & Organic Search Growth",
+    heading: "Google SEO & Organic Growth Packages",
+    description:
+      "Structured technical SEO, local search visibility, and high-intent page optimization built to bring steady, qualified buyers from Google.",
+    tierHeaders: [
+      { name: "Local SEO Foundation", price: "$350/mo" },
+      { name: "Growth SEO Retainer", price: "$750/mo" },
+      { name: "Authority & Multi-Region SEO", price: "$1,500+/mo" },
     ],
   },
 };
@@ -361,6 +375,93 @@ export const mobilePackagesData: PackageTier[] = [
   }
 ];
 
+export const seoPackagesData: PackageTier[] = [
+  {
+    id: "seo-local",
+    category: "seo",
+    name: "Local SEO Foundation",
+    badge: "Best for Local Businesses",
+    tagline: "Show up in local Google searches and Maps ahead of nearby competitors",
+    price: "$350/mo",
+    period: "Starting estimate",
+    turnaround: "2-Week Setup + Monthly",
+    description: "Ideal for local service businesses, clinics, and studios that want a clean technical foundation, strong Google Business visibility, and steady local leads.",
+    idealFor: "Local businesses, clinics, trades, and studios targeting high-intent city searches.",
+    recommended: false,
+    deliverables: [
+      "Google Business Profile setup & local map optimization",
+      "Technical SEO & mobile speed audit with priority fixes",
+      "Local keyword mapping for core services & areas",
+      "On-page headings, titles, metadata & internal linking",
+      "Local business schema markup & Search Console indexing",
+      "Monthly rank, call & organic traffic performance report"
+    ],
+    keyHighlights: {
+      pages: "Core Local & Service Pages",
+      design: "Google Business Optimization",
+      code: "Technical & Speed Fixes",
+      seo: "Local Keyword Mapping",
+      support: "Monthly Performance Report"
+    }
+  },
+  {
+    id: "seo-growth",
+    category: "seo",
+    name: "Growth SEO Retainer",
+    badge: "Most Popular",
+    tagline: "Ongoing technical SEO and high-intent page optimization to outrank competitors",
+    price: "$750/mo",
+    period: "Starting estimate",
+    turnaround: "Ongoing Growth",
+    description: "Our flagship organic growth partnership for service brands and online stores building compounding Google traffic, rich search snippets, and steady inbound inquiries.",
+    idealFor: "Growing businesses and e-commerce stores ready to turn Google search into a primary lead channel.",
+    recommended: true,
+    deliverables: [
+      "Everything in Local SEO Foundation, plus:",
+      "Ongoing technical SEO & Core Web Vitals optimization",
+      "High-intent service & collection page optimization",
+      "Rich schema markup (Service, Product, FAQ & Reviews)",
+      "Competitor keyword gap & ranking opportunity analysis",
+      "Bi-weekly progress reporting & direct strategy calls"
+    ],
+    keyHighlights: {
+      pages: "Service & Collection Pages",
+      design: "Conversion-Focused Copy UX",
+      code: "Ongoing Core Web Vitals",
+      seo: "Competitor Gap Strategy",
+      support: "Bi-Weekly Reports & Calls"
+    }
+  },
+  {
+    id: "seo-authority",
+    category: "seo",
+    name: "Authority & Multi-Region SEO",
+    badge: "For Multi-Location & Scale",
+    tagline: "National search architecture, content blueprints & dedicated SEO leadership",
+    price: "$1,500+/mo",
+    period: "Custom Quote",
+    turnaround: "Dedicated Lead",
+    description: "Built for multi-location brands, national e-commerce catalogs, and B2B companies scaling across competitive regions with custom content and conversion optimization.",
+    idealFor: "Multi-location companies, national stores, and competitive B2B brands scaling organic demand.",
+    recommended: false,
+    deliverables: [
+      "Everything in Growth SEO Retainer, plus:",
+      "National & multi-location search architecture",
+      "Monthly high-intent landing page & content blueprints",
+      "Conversion rate optimization for organic landing pages",
+      "Authority backlink & digital PR opportunity outreach",
+      "Dedicated senior SEO lead & executive attribution reports"
+    ],
+    keyHighlights: {
+      pages: "Multi-Region Architecture",
+      design: "Organic CRO Experiments",
+      code: "Enterprise Crawl & Schema",
+      seo: "Content Blueprints & Authority",
+      support: "Dedicated Senior SEO Lead"
+    }
+  }
+];
+
 export const comparisonFeatures: ComparisonFeature[] = [
   {
     category: "Design & Buyer Experience",
@@ -465,6 +566,36 @@ export const mobileComparisonFeatures: ComparisonFeature[] = [
   }
 ];
 
+export const seoComparisonFeatures: ComparisonFeature[] = [
+  {
+    category: "Technical & Local Foundations",
+    features: [
+      { name: "Google Business Profile & Map Pack Setup", starter: true, growth: true, scale: true },
+      { name: "Technical SEO & Core Web Vitals Audit", starter: "Initial Audit & Priority Fixes", growth: "Ongoing Monthly Optimization", scale: "Continuous Enterprise Monitoring" },
+      { name: "Crawlability, XML Sitemaps & Indexing", starter: true, growth: true, scale: true },
+      { name: "Structured Schema.org Markup", starter: "Local Business Schema", growth: "Service, Product & FAQ Schema", scale: "Dynamic Multi-Region Schema" },
+    ]
+  },
+  {
+    category: "Keywords, Pages & Authority Growth",
+    features: [
+      { name: "Keyword Research & Search Intent Mapping", starter: "Core Local Keywords", growth: "Full Service & Collection Strategy", scale: "National & Multi-Location Roadmap" },
+      { name: "On-Page Optimization & Metadata", starter: "Up to 5 Core Pages", growth: "Up to 15 Pages / Collections", scale: "Unlimited Priority Pages" },
+      { name: "Competitor Keyword Gap Analysis", starter: "Baseline Snapshot", growth: "Quarterly Deep Gap Analysis", scale: "Monthly Competitive Intelligence" },
+      { name: "Editorial & Landing Page Content Blueprints", starter: false, growth: "2 Blueprints / Month", scale: "4+ Blueprints / Month" },
+      { name: "Organic Conversion Rate Optimization (CRO)", starter: false, growth: "Key CTA & Form Tuning", scale: "Full Funnel Organic CRO" },
+    ]
+  },
+  {
+    category: "Reporting & Advisory",
+    features: [
+      { name: "Search Console & Analytics Attribution", starter: true, growth: true, scale: true },
+      { name: "Performance Reporting Cadence", starter: "Monthly Summary Report", growth: "Bi-Weekly Reports & Review", scale: "Executive Dashboard & Weekly Sync" },
+      { name: "Dedicated Senior SEO Lead", starter: "Direct Email Support", growth: "Direct Strategy Calls", scale: "Dedicated Lead + Priority Slack" },
+    ]
+  }
+];
+
 export const addOnServices: AddOnService[] = [
   {
     name: "Ongoing Care & Speed Retainer",
@@ -549,6 +680,8 @@ export function getPackagesByCategory(category: PackageCategoryId): PackageTier[
       return cmsPackagesData;
     case "mobile":
       return mobilePackagesData;
+    case "seo":
+      return seoPackagesData;
     case "custom-web":
     default:
       return packagesData;
@@ -561,6 +694,8 @@ export function getComparisonByCategory(category: PackageCategoryId): Comparison
       return cmsComparisonFeatures;
     case "mobile":
       return mobileComparisonFeatures;
+    case "seo":
+      return seoComparisonFeatures;
     case "custom-web":
     default:
       return comparisonFeatures;
@@ -568,7 +703,7 @@ export function getComparisonByCategory(category: PackageCategoryId): Comparison
 }
 
 export function getAllOfferPackages(): PackageTier[] {
-  return [...packagesData, ...cmsPackagesData, ...mobilePackagesData];
+  return [...packagesData, ...cmsPackagesData, ...mobilePackagesData, ...seoPackagesData];
 }
 
 export function parseBasePrice(priceString: string): string {

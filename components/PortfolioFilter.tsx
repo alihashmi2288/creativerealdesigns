@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import type { Project } from "@/lib/projects";
+import CaseStudyMockup from "@/components/CaseStudyMockup";
 
 interface PortfolioFilterProps {
   projects: Project[];
@@ -20,7 +20,7 @@ export default function PortfolioFilter({ projects, categories }: PortfolioFilte
 
   return (
     <div>
-      {/* Category Filter Chips (DESIGN.md coral taxonomy chips) */}
+      {/* Category Filter Pills (rounded-full matching global pill buttons) */}
       <div className="flex flex-wrap gap-2.5 mb-12 sm:mb-16 max-w-full" aria-label="Filter case studies by category">
         {categories.map((cat) => (
           <button
@@ -28,8 +28,10 @@ export default function PortfolioFilter({ projects, categories }: PortfolioFilte
             type="button"
             aria-pressed={activeCategory === cat}
             onClick={() => setActiveCategory(cat)}
-            className={`blog-filter-chip min-h-[44px] px-4 py-2 text-sm cursor-pointer ${
-              activeCategory === cat ? "active font-medium" : ""
+            className={`min-h-[44px] px-5 py-2 rounded-full border text-sm font-sans transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] ${
+              activeCategory === cat
+                ? "bg-[#17171c] border-[#17171c] text-white font-medium"
+                : "bg-white border-[#d9d9dd] text-[#212121] hover:border-[#17171c] hover:bg-[#eeece7]"
             }`}
           >
             {cat}
@@ -62,23 +64,16 @@ export default function PortfolioFilter({ projects, categories }: PortfolioFilte
               aria-labelledby={`project-title-${project.id}`}
             >
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                <div className="lg:col-span-7 overflow-hidden rounded-[22px] relative aspect-[16/10] bg-[#eeece7] border border-[#d9d9dd] p-3">
-                  <div className="relative w-full h-full overflow-hidden rounded-[16px]">
-                    <Image
-                      src={project.image}
-                      alt={`Mockup and visual interface showcase for ${project.title} (${project.category})`}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 60vw"
-                      className="object-cover group-hover:scale-105 transition-transform duration-300 ease-[var(--ease-out)]"
-                      loading="lazy"
-                    />
+                <div className="lg:col-span-7 overflow-hidden rounded-[22px] relative aspect-[16/10] bg-[#eeece7] border border-[#d9d9dd]">
+                  <div className="relative w-full h-full">
+                    <CaseStudyMockup variant={project.mockupVariant} />
                     <Link
                       href={`/portfolio/${project.slug}`}
                       aria-label={`View ${project.title} case study and performance breakdown`}
-                      className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-250 ease-[var(--ease-out)] flex items-center justify-center backdrop-blur-xs rounded-[16px]"
+                      className="absolute inset-0 bg-[#17171c]/15 opacity-0 group-hover:opacity-100 transition-opacity duration-250 ease-[var(--ease-out)] flex items-center justify-center rounded-[22px]"
                     >
-                      <div className="w-16 h-16 rounded-full bg-white text-[#17171c] flex items-center justify-center scale-90 group-hover:scale-100 transition-transform duration-250 ease-[var(--ease-out)] border border-[#d9d9dd]" aria-hidden="true">
-                        <ArrowUpRight size={32} />
+                      <div className="w-14 h-14 rounded-full bg-white text-[#17171c] flex items-center justify-center scale-90 group-hover:scale-100 transition-transform duration-250 ease-[var(--ease-out)] border border-[#d9d9dd]" aria-hidden="true">
+                        <ArrowUpRight size={26} />
                       </div>
                     </Link>
                   </div>

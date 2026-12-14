@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowLeft, CheckCircle2, ArrowRight } from "lucide-react";
 import { projects } from "@/lib/projects";
 import { SOCIAL_URLS } from "@/lib/socials";
 import { SocialIconButtonRow } from "@/components/SocialIcons";
+import CaseStudyMockup from "@/components/CaseStudyMockup";
 
 export function generateStaticParams() {
   return projects.map((project) => ({
@@ -115,17 +115,10 @@ export default async function ProjectDetail({
             </p>
           </header>
 
-          {/* Hero Photo Card */}
-          <div className="p-3 rounded-[22px] overflow-hidden mb-16 sm:mb-20 bg-[#eeece7] border border-[#d9d9dd]">
-            <div className="relative aspect-video rounded-[16px] overflow-hidden">
-              <Image 
-                src={project.image} 
-                alt={`Detailed case study preview for ${project.title}`} 
-                fill
-                priority
-                sizes="(max-width: 1200px) 100vw, 1200px"
-                className="object-cover" 
-              />
+          {/* Hero Mockup Card */}
+          <div className="rounded-[22px] overflow-hidden mb-16 sm:mb-20 bg-[#eeece7] border border-[#d9d9dd]">
+            <div className="relative min-h-[260px] sm:min-h-[340px] flex items-center justify-center">
+              <CaseStudyMockup variant={project.mockupVariant} />
             </div>
           </div>
 

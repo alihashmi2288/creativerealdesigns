@@ -62,16 +62,16 @@ export default function ContactForm() {
       noValidate={false}
     >
       {/* Trust Badges */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pb-6 border-b border-[#d9d9dd]">
-        <div className="flex items-center gap-2 text-[#616161] font-mono text-xs">
+      <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 pb-6 border-b border-[#d9d9dd]">
+        <div className="flex items-center gap-2 text-[#616161] font-mono text-xs whitespace-nowrap">
           <Clock className="w-4 h-4 flex-shrink-0 text-[#003c33]" aria-hidden="true" />
-          <span>24-Hour Guaranteed Reply</span>
+          <span>24h Reply Guarantee</span>
         </div>
-        <div className="flex items-center gap-2 text-[#616161] font-mono text-xs">
+        <div className="flex items-center gap-2 text-[#616161] font-mono text-xs whitespace-nowrap">
           <ShieldCheck className="w-4 h-4 flex-shrink-0 text-[#003c33]" aria-hidden="true" />
           <span>Mutual NDA Available</span>
         </div>
-        <div className="flex items-center gap-2 text-[#616161] font-mono text-xs">
+        <div className="flex items-center gap-2 text-[#616161] font-mono text-xs whitespace-nowrap">
           <CheckCircle2 className="w-4 h-4 flex-shrink-0 text-[#003c33]" aria-hidden="true" />
           <span>Zero Sales Pressure</span>
         </div>
@@ -155,15 +155,15 @@ export default function ContactForm() {
             defaultValue="Full Design, Build & SEO Package"
             className="form-input cursor-pointer"
           >
-            <option value="CMS Website Design (WordPress)">WordPress Website Design &amp; Development</option>
-            <option value="Shopify Store Design & Build">Shopify / E-Commerce Store Design &amp; Build</option>
-            <option value="Wix & Wix Studio Website">Wix &amp; Wix Studio Website Design</option>
-            <option value="Other CMS (Webflow, Squarespace, Headless)">Other CMS Website (Webflow, Squarespace, Headless)</option>
-            <option value="Mobile App UI/UX Design">Mobile App UI/UX Design (iOS &amp; Android Figma)</option>
-            <option value="Mobile App Development">Mobile App Development (iOS &amp; Android)</option>
-            <option value="Full Design, Build & SEO Package">Custom High-Speed Website &amp; Google SEO</option>
-            <option value="Google Search & SEO Growth">Google Search &amp; Organic SEO Growth</option>
-            <option value="Website Speed & Conversion Review">Website Speed &amp; Conversion Review</option>
+            <option value="CMS Website Design (WordPress)">WordPress Website Design</option>
+            <option value="Shopify Store Design & Build">Shopify / E-Commerce Store</option>
+            <option value="Wix & Wix Studio Website">Wix &amp; Wix Studio Website</option>
+            <option value="Other CMS (Webflow, Squarespace, Headless)">Other CMS (Webflow / Squarespace)</option>
+            <option value="Mobile App UI/UX Design">Mobile App UI/UX Design</option>
+            <option value="Mobile App Development">Mobile App Dev (iOS &amp; Android)</option>
+            <option value="Full Design, Build & SEO Package">Custom Website &amp; Google SEO</option>
+            <option value="Google SEO & Organic Growth">Google SEO &amp; Organic Growth</option>
+            <option value="Website Speed & Conversion Review">Speed &amp; Conversion Audit</option>
           </select>
         </div>
       </div>
@@ -181,18 +181,15 @@ export default function ContactForm() {
             className="form-input cursor-pointer"
           >
             <option value="$500 - $1,500">
-              {formatPriceKey("budget-tier-1-min")} – {formatPriceKey("budget-tier-1-max")} (Starter / CMS Launch / App UI/UX)
+              {formatPriceKey("budget-tier-1-min")} – {formatPriceKey("budget-tier-1-max")}
             </option>
             <option value="$1,500 - $3,000">
-              {formatPriceKey("budget-tier-1-max")} – {formatPriceKey("budget-tier-2-max")} (Growth Engine / Shopify Store / MVP Mobile App)
+              {formatPriceKey("budget-tier-1-max")} – {formatPriceKey("budget-tier-2-max")}
             </option>
-            <option value="$3,000 - $4,000">
-              {formatPriceKey("budget-tier-2-max")} – {formatPriceKey("budget-tier-3-max")} (Scale Platform / Enterprise CMS / Mobile App)
+            <option value="$3,000+">
+              {formatPriceKey("budget-tier-2-max", { suffix: "+" })}
             </option>
-            <option value="$4,000+">
-              {formatPriceKey("budget-tier-3-max", { suffix: "+" })} (Full-Scale Mobile Product / Custom Enterprise)
-            </option>
-            <option value="Undecided">Need Advice During Strategy Call</option>
+            <option value="Not sure yet">Not sure yet — let&apos;s discuss</option>
           </select>
         </div>
 

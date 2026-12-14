@@ -143,7 +143,7 @@ const coreServices: {
       "Fix slow pages that make phone visitors leave",
       "Structured around what real customers search",
     ],
-    href: "/packages",
+    href: "/services#seo-growth",
     cta: "Explore Google SEO",
   },
 ];
@@ -215,9 +215,13 @@ export default function HomePage() {
         <HeroBackground />
 
         <div className="w-full max-w-5xl min-w-0 z-10 px-1 sm:px-4">
-          <div className="mb-5">
-            <span className="mono-label text-[#ff7759]">
-              Websites · WordPress, Shopify &amp; Wix · Mobile Apps
+          <div className="mb-6 flex justify-center">
+            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#eeece7] border border-[#d9d9dd] font-mono text-[12px] uppercase tracking-[0.02em] text-[#212121]">
+              <span
+                className="size-1.5 rounded-full bg-[#ff7759] shrink-0"
+                aria-hidden="true"
+              />
+              <span>Custom Web · E-Commerce · Mobile Apps · SEO</span>
             </span>
           </div>
 
@@ -259,11 +263,11 @@ export default function HomePage() {
             </Link>
           </div>
 
-          {/* High-Contrast Trust Strip (#616161 text + #003c33 icons) */}
+          {/* High-Contrast Trust Strip (#616161 text + #212121 icons) */}
           <div className="mt-14 sm:mt-16 pt-8 border-t border-[#d9d9dd] grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-8 max-w-4xl mx-auto">
             <div className="flex items-center justify-center gap-2 text-[#616161] min-w-0">
               <Gauge
-                className="text-[#003c33] w-4 h-4 flex-shrink-0"
+                className="text-[#212121] w-4 h-4 flex-shrink-0"
                 aria-hidden="true"
               />
               <span className="text-xs font-mono font-normal uppercase tracking-[0.02em] sm:whitespace-nowrap text-[#616161]">
@@ -272,7 +276,7 @@ export default function HomePage() {
             </div>
             <div className="flex items-center justify-center gap-2 text-[#616161] min-w-0">
               <TrendingUp
-                className="text-[#003c33] w-4 h-4 flex-shrink-0"
+                className="text-[#212121] w-4 h-4 flex-shrink-0"
                 aria-hidden="true"
               />
               <span className="text-xs font-mono font-normal uppercase tracking-[0.02em] sm:whitespace-nowrap text-[#616161]">
@@ -281,7 +285,7 @@ export default function HomePage() {
             </div>
             <div className="flex items-center justify-center gap-2 text-[#616161] min-w-0">
               <ShieldCheck
-                className="text-[#003c33] w-4 h-4 flex-shrink-0"
+                className="text-[#212121] w-4 h-4 flex-shrink-0"
                 aria-hidden="true"
               />
               <span className="text-xs font-mono font-normal uppercase tracking-[0.02em] sm:whitespace-nowrap text-[#616161]">
@@ -290,7 +294,7 @@ export default function HomePage() {
             </div>
             <div className="flex items-center justify-center gap-2 text-[#616161] min-w-0">
               <Clock
-                className="text-[#003c33] w-4 h-4 flex-shrink-0"
+                className="text-[#212121] w-4 h-4 flex-shrink-0"
                 aria-hidden="true"
               />
               <span className="text-xs font-mono font-normal uppercase tracking-[0.02em] sm:whitespace-nowrap text-[#616161]">
@@ -416,8 +420,9 @@ export default function HomePage() {
                   Clear Starting Prices—Tailored to Your Goals
                 </h3>
                 <p className="text-[#616161] font-sans text-sm max-w-xl mx-auto">
-                  Switch tabs below to compare transparent starting prices across
-                  custom websites, CMS stores, and mobile apps in your local currency.
+                  Switch tabs below to compare starting estimates across custom
+                  websites, CMS stores, mobile apps, and Google SEO in your
+                  local currency.
                 </p>
               </div>
 
@@ -432,19 +437,19 @@ export default function HomePage() {
               <div className="mt-8 pt-6 border-t border-[#d9d9dd] flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-sans text-[#616161]">
                 <span className="inline-flex items-center gap-1.5">
                   <CheckCircle2 size={14} className="text-[#003c33]" aria-hidden="true" />
-                  Under-1-second mobile speed
+                  Clear milestones
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <CheckCircle2 size={14} className="text-[#003c33]" aria-hidden="true" />
-                  Ready for Google on launch day
+                  100% code &amp; asset ownership
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <CheckCircle2 size={14} className="text-[#003c33]" aria-hidden="true" />
-                  100% ownership of files &amp; accounts
+                  Weekly visual previews
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <CheckCircle2 size={14} className="text-[#003c33]" aria-hidden="true" />
-                  Fixed timelines agreed upfront
+                  Post-launch support
                 </span>
               </div>
             </div>
@@ -488,12 +493,14 @@ export default function HomePage() {
                 className="p-6 flex flex-col justify-between rounded-[22px] bg-[#eeece7] border border-[#d9d9dd] hover:border-[#17171c] transition-colors duration-200"
               >
                 <div>
-                  <div className="relative aspect-[16/10] rounded-[14px] overflow-hidden mb-5 bg-white border border-[#d9d9dd]">
-                    <CaseStudyMockup variant={project.mockupVariant} />
-                    <div className="absolute top-3 right-3">
+                  <div className="rounded-[14px] overflow-hidden mb-5 bg-[#eeece7] border border-[#d9d9dd] flex flex-col">
+                    <div className="px-3.5 pt-3 pb-1 flex justify-end bg-[#eeece7]">
                       <span className="font-mono text-[11px] uppercase tracking-[0.02em] px-2.5 py-1 rounded-[8px] bg-white text-[#212121] border border-[#ffad9b]">
                         {project.tag}
                       </span>
+                    </div>
+                    <div className="relative aspect-[16/10] w-full">
+                      <CaseStudyMockup variant={project.mockupVariant} />
                     </div>
                   </div>
 
@@ -517,11 +524,9 @@ export default function HomePage() {
                       </span>
                       <span className="text-[#616161]">{project.solution}</span>
                     </div>
-                    <div className="pt-2 border-t border-[#d9d9dd]">
-                      <span className="font-medium text-[#003c33]">Result: </span>
-                      <span className="text-[#212121]">
-                        {project.result}
-                      </span>
+                    <div className="pt-2 border-t border-[#d9d9dd] font-medium text-[#212121]">
+                      <span>Result: </span>
+                      <span>{project.result}</span>
                     </div>
                   </div>
                 </div>
@@ -605,7 +610,7 @@ export default function HomePage() {
         eyebrow="Start Your Project"
         headlineStart="Ready for a Website or App "
         headlineAccent="That Brings In More Customers?"
-        description="Book a free strategy call. We'll listen to your goals and map out the clearest, fastest path to launch with a transparent fixed quote."
+        description="Book a free strategy call. We'll listen to your goals and map out the clearest, fastest path to launch with a clear, tailored quote."
         secondaryHref="/packages"
         secondaryLabel="Compare All Packages"
       />

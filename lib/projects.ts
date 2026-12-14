@@ -2,7 +2,8 @@ export interface Project {
   id: number;
   title: string;
   slug: string;
-  category: "Website Design" | "Website Development" | "SEO & Growth";
+  category: "Website Design" | "Website Development" | "Mobile Apps" | "SEO & Growth";
+  mockupVariant: "ecommerce" | "saas" | "portfolio" | "seo" | "mobile";
   clientIndustry: string;
   image: string;
   description: string;
@@ -22,6 +23,7 @@ export const projects: Project[] = [
     title: "Lumina Studio",
     slug: "lumina-e-commerce",
     category: "Website Design",
+    mockupVariant: "ecommerce",
     clientIndustry: "E-Commerce & Retail",
     image: "/projects/ecommerce.png",
     description: "A custom online store built for speed, effortless mobile browsing, and a clear two-step checkout that keeps shoppers buying.",
@@ -40,6 +42,7 @@ export const projects: Project[] = [
     title: "Vantage Analytics",
     slug: "vantage-saas",
     category: "Website Development",
+    mockupVariant: "saas",
     clientIndustry: "B2B Software & SaaS",
     image: "/projects/saas.png",
     description: "A fast corporate website with interactive product walkthroughs that let enterprise buyers test features instantly without waiting for a sales rep.",
@@ -58,6 +61,7 @@ export const projects: Project[] = [
     title: "Apex Architectural Group",
     slug: "creative-folio",
     category: "Website Design",
+    mockupVariant: "portfolio",
     clientIndustry: "Architecture & High-End Real Estate",
     image: "/projects/portfolio.png",
     description: "A bespoke digital portfolio built to showcase multi-million pound commissions and win high-value private client contracts.",
@@ -76,6 +80,7 @@ export const projects: Project[] = [
     title: "Aura Living Spaces",
     slug: "aura-interiors",
     category: "SEO & Growth",
+    mockupVariant: "seo",
     clientIndustry: "Interior Design & Renovations",
     image: "/projects/interior.png",
     description: "A regional Google search structure and sub-second mobile rebuild that took a boutique showroom from invisible to #1 in local search results.",
@@ -88,7 +93,26 @@ export const projects: Project[] = [
     challenge: "Despite an award-winning showroom, the studio was invisible on Google searches when homeowners in their area looked for high-end interior designers, losing high-value contracts to lower-tier competitors.",
     solution: "We restructured the website with dedicated location and service pages, built clean search signals for Google, and cut mobile loading time to 540 milliseconds so interested homeowners can book calls effortlessly.",
     deliverables: ["Regional Google SEO Campaign", "Location Page Architecture", "Sub-Second Mobile Rebuild", "Search Console & Inbound Tracking"]
+  },
+  {
+    id: 5,
+    title: "PulseFit Booking App",
+    slug: "pulsefit-mobile-app",
+    category: "Mobile Apps",
+    mockupVariant: "mobile",
+    clientIndustry: "Fitness & Wellness Apps",
+    image: "/projects/ecommerce.png",
+    description: "A cross-platform iOS and Android booking app with instant class reservations, push reminders, and one-tap membership renewals.",
+    tags: ["iOS & Android App", "Mobile UI/UX Design", "App Store Launch"],
+    metrics: [
+      { label: "Repeat Class Bookings", value: "+64%" },
+      { label: "App Store Rating", value: "4.9★" },
+      { label: "Frame Rate & Smoothness", value: "60fps" }
+    ],
+    challenge: "Members struggled to book classes on a sluggish mobile browser portal, leading to missed sessions, frustrated front-desk calls, and declining monthly membership renewals.",
+    solution: "We designed a thumb-friendly mobile prototype in Figma and built a single cross-platform iOS and Android app with real-time schedule syncing, automated reminders, and Apple Pay / Google Pay renewals.",
+    deliverables: ["iOS & Android UI/UX Design", "Cross-Platform React Native Build", "Push Notifications & Payments", "App Store & Google Play Launch"]
   }
 ];
 
-export const categories = ["All", "Website Design", "Website Development", "SEO & Growth"] as const;
+export const categories = ["All", "Website Design", "Website Development", "Mobile Apps", "SEO & Growth"] as const;

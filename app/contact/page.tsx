@@ -57,7 +57,7 @@ const contactSchema = {
         "@type": "Organization",
         "name": "Creative Realm Designs",
         "url": baseUrl,
-        "email": "creativerealmdesignstudio@gmail.com",
+        "email": "hello@creativerealmdesigns.com",
         "sameAs": SOCIAL_URLS,
       },
     },
@@ -159,8 +159,8 @@ export default function ContactPage() {
                   </div>
                   <div className="min-w-0 flex-1">
                     <h3 className="text-[#212121] font-medium font-sans text-sm mb-1">Direct Email</h3>
-                    <a href="mailto:creativerealmdesignstudio@gmail.com" className="text-[#616161] hover:text-[#212121] font-sans text-sm transition-colors break-all block">
-                      creativerealmdesignstudio@gmail.com
+                    <a href="mailto:hello@creativerealmdesigns.com" className="text-[#616161] hover:text-[#212121] font-sans text-sm transition-colors break-all block">
+                      hello@creativerealmdesigns.com
                     </a>
                   </div>
                 </div>

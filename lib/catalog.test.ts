@@ -10,6 +10,7 @@ import {
   packagesData,
   cmsPackagesData,
   mobilePackagesData,
+  seoPackagesData,
   packageCategoryMeta,
   getPackagesByCategory,
   getComparisonByCategory,
@@ -54,13 +55,14 @@ test("service category filtering returns accurate non-empty subsets", () => {
   assert.ok(architectureComparisonRows.length >= 5);
 });
 
-test("all three package categories have 3 tiers, one recommended tier, valid prices, and synced comparisons", () => {
+test("all four package categories have 3 tiers, one recommended tier, valid prices, and synced comparisons", () => {
   assert.equal(packagesData.length, 3);
   assert.equal(cmsPackagesData.length, 3);
   assert.equal(mobilePackagesData.length, 3);
-  assert.equal(getAllOfferPackages().length, 9);
+  assert.equal(seoPackagesData.length, 3);
+  assert.equal(getAllOfferPackages().length, 12);
 
-  const categories = ["custom-web", "cms", "mobile"] as const;
+  const categories = ["custom-web", "cms", "mobile", "seo"] as const;
   for (const cat of categories) {
     const tiers = getPackagesByCategory(cat);
     assert.equal(tiers.length, 3);
@@ -78,7 +80,7 @@ test("all three package categories have 3 tiers, one recommended tier, valid pri
     for (let i = 0; i < 3; i++) {
       assert.equal(meta.tierHeaders[i].name, tiers[i].name);
       assert.equal(meta.tierHeaders[i].price, tiers[i].price);
-      assert.ok(Number(parseBasePrice(tiers[i].price)) >= 500);
+      assert.ok(Number(parseBasePrice(tiers[i].price)) >= 350);
     }
   }
 });
@@ -117,4 +119,6 @@ test("resolveProposalOption maps every service, CMS platform, and package tier t
   assert.equal(resolveProposalOption("Wix Studio"), "Wix & Wix Studio Website Design ($500+)");
   assert.equal(resolveProposalOption("Mobile App UI/UX Design"), "App UI/UX Design Sprint ($700)");
   assert.equal(resolveProposalOption("Mobile App Development"), "MVP Mobile App Build ($2,000)");
+  assert.equal(resolveProposalOption("Local SEO Foundation"), "Local SEO Foundation ($350/mo)");
+  assert.equal(resolveProposalOption("Growth SEO Retainer"), "Growth SEO Retainer ($750/mo)");
 });

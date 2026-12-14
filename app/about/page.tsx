@@ -233,7 +233,7 @@ export default function AboutPage() {
                 headingId="about-process-heading"
                 eyebrow="How It Works"
                 heading="Simple 3-Step Delivery Process"
-                description="Predictable milestones, weekly live previews, and fixed timelines across Custom Websites, WordPress/Shopify/Wix, and Mobile Apps."
+                description="Predictable milestones, weekly live previews, and clear timelines across Custom Websites, WordPress/Shopify/Wix, and Mobile Apps."
               />
             </section>
 
@@ -311,22 +311,22 @@ export default function AboutPage() {
               </div>
             </section>
 
-            {/* 5. Agency Commitments: Deep Green Band (#003c33) with #064a40 Cards */}
+            {/* 5. Agency Commitments: Soft Stone Band (#eeece7) with #ffffff Cards */}
             <section
-              className="p-6 sm:p-14 rounded-[22px] bg-[#003c33] border border-[#195d52] text-white mb-20 cv-auto"
+              className="p-6 sm:p-14 rounded-[22px] bg-[#eeece7] border border-[#d9d9dd] text-[#212121] mb-20 cv-auto"
               aria-labelledby="commitments-heading"
             >
               <div className="max-w-4xl mx-auto text-center">
-                <div className="w-14 h-14 rounded-full bg-[#064a40] border border-[#195d52] flex items-center justify-center text-[#edfce9] mx-auto mb-4">
+                <div className="w-14 h-14 rounded-full bg-white border border-[#d9d9dd] flex items-center justify-center text-[#003c33] mx-auto mb-4">
                   <ShieldCheck className="w-7 h-7" aria-hidden="true" />
                 </div>
                 <h2
                   id="commitments-heading"
-                  className="section-heading text-2xl sm:text-4xl text-white mb-4"
+                  className="section-heading text-2xl sm:text-4xl text-[#212121] mb-4"
                 >
                   Our 4 Binding Studio Commitments
                 </h2>
-                <p className="text-white/80 text-sm sm:text-base font-sans max-w-xl mx-auto mb-8">
+                <p className="text-[#616161] text-sm sm:text-base font-sans max-w-xl mx-auto mb-8">
                   Clear contractual standards protecting your investment, your
                   ownership, and your launch timeline.
                 </p>
@@ -351,17 +351,17 @@ export default function AboutPage() {
                   ].map((item) => (
                     <div
                       key={item.title}
-                      className="flex items-start gap-3 p-5 rounded-[8px] bg-[#064a40] border border-[#195d52]"
+                      className="flex items-start gap-3 p-5 rounded-[8px] bg-white border border-[#d9d9dd]"
                     >
                       <CheckCircle2
-                        className="text-[#edfce9] w-5 h-5 flex-shrink-0 mt-0.5"
+                        className="text-[#003c33] w-5 h-5 flex-shrink-0 mt-0.5"
                         aria-hidden="true"
                       />
                       <div>
-                        <h3 className="text-white font-medium font-sans text-sm">
+                        <h3 className="text-[#212121] font-medium font-sans text-sm">
                           {item.title}
                         </h3>
-                        <p className="text-white/80 text-xs font-sans mt-1 leading-relaxed">
+                        <p className="text-[#616161] text-xs font-sans mt-1 leading-relaxed">
                           {item.desc}
                         </p>
                       </div>
@@ -446,7 +446,7 @@ export default function AboutPage() {
           eyebrow="Get Started"
           headlineStart="Ready to Build a Platform "
           headlineAccent="That Drives Real Inquiries?"
-          description="Tell us about your website, online store, or mobile app goals. We'll map out your fastest path to launch with a clear, fixed quote in 24 hours."
+          description="Tell us about your website, online store, or mobile app goals. We'll map out your fastest path to launch with a clear, tailored quote in 24 hours."
           secondaryHref="/portfolio"
           secondaryLabel="View Client Case Studies"
         />

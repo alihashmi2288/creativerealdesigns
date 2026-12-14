@@ -19,7 +19,7 @@ export default function PreFooterCta({
   headlineStart = "Let's build something ",
   headlineAccent = "your customers trust.",
   headlineEnd = "",
-  description = "Tell us about your business goals. You will speak directly with the senior designer and developer building your website, CMS store, or mobile app — with a clear fixed quote in 24 hours.",
+  description = "Tell us about your business goals. You will speak directly with the senior designer and developer building your website, CMS store, mobile app, or SEO roadmap — with a clear, tailored quote in 24 hours.",
   secondaryHref = "/packages",
   secondaryLabel = "Compare Packages",
   defaultPackage,
@@ -31,7 +31,7 @@ export default function PreFooterCta({
       aria-labelledby={headingId}
     >
       <div className="bg-[#003c33] border border-[#195d52] rounded-[22px] px-6 sm:px-12 lg:px-16 py-16 sm:py-20 text-center text-white">
-        <span className="mono-label text-xs sm:text-[14px] text-[#ff7759] mb-4 block">
+        <span className="mono-label text-xs sm:text-[14px] text-[#ffad9b] mb-4 block">
           {eyebrow}
         </span>
 

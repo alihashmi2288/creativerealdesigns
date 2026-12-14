@@ -29,9 +29,9 @@ describe("Regional Pricing Configuration & Detection", () => {
     }
   });
 
-  it("provides positive rounded fixed prices for all 9 currencies across every catalog entry", () => {
+  it("provides positive rounded baseline prices for all 9 currencies across every catalog entry", () => {
     const keys = Object.keys(REGIONAL_PRICES) as RegionalPriceKey[];
-    assert.ok(keys.length >= 20);
+    assert.ok(keys.length >= 23);
     for (const key of keys) {
       const entry = REGIONAL_PRICES[key];
       for (const currency of SUPPORTED_CURRENCIES) {
@@ -55,6 +55,9 @@ describe("Regional Pricing Configuration & Detection", () => {
     assert.equal(formatRegionalPriceKey("pkg-mobile-ui-ux", "USD"), "$700");
     assert.equal(formatRegionalPriceKey("pkg-mobile-mvp-build", "USD"), "$2,000");
     assert.equal(formatRegionalPriceKey("pkg-mobile-full-scale", "USD"), "$4,000+");
+    assert.equal(formatRegionalPriceKey("pkg-seo-local", "USD"), "$350/mo");
+    assert.equal(formatRegionalPriceKey("pkg-seo-growth", "USD"), "$750/mo");
+    assert.equal(formatRegionalPriceKey("pkg-seo-authority", "USD"), "$1,500+/mo");
   });
 
   it("maps ISO country codes accurately and rejects malformed values", () => {

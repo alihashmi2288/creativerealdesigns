@@ -108,17 +108,6 @@ export default function Footer() {
                   Terms &amp; Conditions
                 </Link>
               </li>
-              <li>
-                <a
-                  href="/brand/brand-book.html"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[#ff7759] transition-colors focus-visible:outline-none focus-visible:underline flex items-center gap-1"
-                >
-                  Brand Kit &amp; Specs{" "}
-                  <span className="text-xs text-[#ff7759]">↗</span>
-                </a>
-              </li>
             </ul>
           </div>
 
@@ -165,7 +154,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href="/packages"
+                  href="/services#seo-growth"
                   prefetch={false}
                   className="hover:text-white transition-colors"
                 >

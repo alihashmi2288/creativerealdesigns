@@ -112,19 +112,17 @@ export function SocialCardGrid({
             <div className="size-10 rounded-[8px] bg-white border border-[#d9d9dd] flex items-center justify-center text-[#212121] group-hover:text-[#003c33] group-hover:border-[#17171c] flex-shrink-0 transition-colors">
               <SocialIcon id={item.id} className="size-4" />
             </div>
-            <div className="min-w-0 text-left">
-              <div className="flex items-center gap-1.5">
-                <span className="text-[#212121] font-medium font-sans text-sm truncate">
-                  {item.name}
-                </span>
-              </div>
-              <p className="text-[#616161] font-mono text-xs truncate">
-                {item.handle}
-              </p>
+            <div className="text-left">
+              <span className="text-[#212121] font-medium font-sans text-sm block leading-tight">
+                {item.name}
+              </span>
+              <span className="text-[#616161] font-mono text-[11px] block mt-0.5">
+                Official Profile
+              </span>
             </div>
           </div>
           <span
-            className="text-xs text-[#93939f] group-hover:text-[#17171c] transition-colors font-mono pl-2"
+            className="text-xs text-[#93939f] group-hover:text-[#17171c] transition-colors font-mono pl-2 flex-shrink-0"
             aria-hidden="true"
           >
             ↗

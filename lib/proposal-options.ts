@@ -70,6 +70,18 @@ export const proposalOptionGroups: ProposalOptionGroup[] = [
         label: "Google SEO & Website Speed Optimization",
       },
       {
+        value: "Local SEO Foundation ($350/mo)",
+        label: "Local SEO Foundation ($350/mo)",
+      },
+      {
+        value: "Growth SEO Retainer ($750/mo)",
+        label: "Growth SEO Retainer ($750/mo)",
+      },
+      {
+        value: "Authority & Multi-Region SEO ($1,500+/mo)",
+        label: "Authority & Multi-Region SEO ($1,500+/mo)",
+      },
+      {
         value: "Ongoing Care & Maintenance ($150/mo)",
         label: "Ongoing Website, CMS or App Care Retainer ($150/mo)",
       },
@@ -102,6 +114,9 @@ const aliasMap: Record<string, string> = {
   "Mobile App Development": "MVP Mobile App Build ($2,000)",
   "MVP Mobile App Build — iOS & Android ($2,000)": "MVP Mobile App Build ($2,000)",
   "Full-Scale Mobile Product": "Full-Scale Mobile Product ($4,000+)",
+  "Local SEO Foundation": "Local SEO Foundation ($350/mo)",
+  "Growth SEO Retainer": "Growth SEO Retainer ($750/mo)",
+  "Authority & Multi-Region SEO": "Authority & Multi-Region SEO ($1,500+/mo)",
 };
 
 export function resolveProposalOption(input?: string): string {
@@ -122,6 +137,9 @@ export function resolveProposalOption(input?: string): string {
   if (lower.includes("app") || lower.includes("mobile")) {
     return "MVP Mobile App Build ($2,000)";
   }
+  if (lower.includes("local seo")) return "Local SEO Foundation ($350/mo)";
+  if (lower.includes("authority") && lower.includes("seo")) return "Authority & Multi-Region SEO ($1,500+/mo)";
+  if (lower.includes("growth seo")) return "Growth SEO Retainer ($750/mo)";
   if (lower.includes("seo") || lower.includes("conversion")) {
     return "Technical SEO & Speed Audit";
   }

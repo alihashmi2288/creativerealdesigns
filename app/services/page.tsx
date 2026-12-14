@@ -7,6 +7,9 @@ import {
   Cpu,
   Clock,
   Plus,
+  Search,
+  MapPin,
+  TrendingUp,
 } from "lucide-react";
 import {
   servicesData,
@@ -149,30 +152,34 @@ export default function ServicesPage() {
               </Link>
             </div>
 
-            <div className="flex flex-wrap items-center justify-center gap-4 text-xs font-mono uppercase tracking-[0.02em] text-[#616161]">
+            <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
               <a
                 href="#cms-platforms"
-                className="hover:text-[#212121] underline underline-offset-4 decoration-[#d9d9dd] hover:decoration-[#17171c] transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#d9d9dd] bg-white hover:border-[#17171c] hover:bg-[#eeece7] text-xs font-mono uppercase tracking-[0.02em] text-[#212121] transition-colors"
               >
-                WordPress, Shopify &amp; Wix
+                <span>WordPress, Shopify &amp; Wix</span>
+                <span aria-hidden="true">↓</span>
               </a>
-              <span className="text-[#d9d9dd]" aria-hidden="true">
-                ·
-              </span>
               <a
                 href="#mobile-apps"
-                className="hover:text-[#212121] underline underline-offset-4 decoration-[#d9d9dd] hover:decoration-[#17171c] transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#d9d9dd] bg-white hover:border-[#17171c] hover:bg-[#eeece7] text-xs font-mono uppercase tracking-[0.02em] text-[#212121] transition-colors"
               >
-                Mobile Apps
+                <span>Mobile Apps</span>
+                <span aria-hidden="true">↓</span>
               </a>
-              <span className="text-[#d9d9dd]" aria-hidden="true">
-                ·
-              </span>
+              <a
+                href="#seo-growth"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#d9d9dd] bg-white hover:border-[#17171c] hover:bg-[#eeece7] text-xs font-mono uppercase tracking-[0.02em] text-[#212121] transition-colors"
+              >
+                <span>SEO &amp; Growth</span>
+                <span aria-hidden="true">↓</span>
+              </a>
               <a
                 href="#comparison"
-                className="hover:text-[#212121] underline underline-offset-4 decoration-[#d9d9dd] hover:decoration-[#17171c] transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-[#d9d9dd] bg-white hover:border-[#17171c] hover:bg-[#eeece7] text-xs font-mono uppercase tracking-[0.02em] text-[#212121] transition-colors"
               >
-                CMS vs. Custom
+                <span>CMS vs. Custom</span>
+                <span aria-hidden="true">↓</span>
               </a>
             </div>
           </div>
@@ -295,7 +302,7 @@ export default function ServicesPage() {
           <div className="max-w-7xl mx-auto">
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
               <div className="max-w-2xl">
-                <span className="mono-label text-[#ff7759] mb-3 block">
+                <span className="mono-label text-[#ffad9b] mb-3 block">
                   iPhone &amp; Android Apps
                 </span>
                 <h2
@@ -335,7 +342,7 @@ export default function ServicesPage() {
                     </div>
                   </div>
 
-                  <span className="mono-label text-[#ff7759] block mb-2">
+                  <span className="mono-label text-[#ffad9b] block mb-2">
                     01. Design &amp; Clickable Prototype
                   </span>
                   <h3 className="card-heading text-2xl sm:text-[30px] text-white mb-3">
@@ -393,7 +400,7 @@ export default function ServicesPage() {
                     </div>
                   </div>
 
-                  <span className="mono-label text-[#ff7759] block mb-2">
+                  <span className="mono-label text-[#ffad9b] block mb-2">
                     02. Full iPhone &amp; Android Build
                   </span>
                   <h3 className="card-heading text-2xl sm:text-[30px] text-white mb-3">
@@ -439,7 +446,132 @@ export default function ServicesPage() {
           </div>
         </section>
 
-        {/* 4. Side-by-Side Comparison Table (Cohere Research Table) + Compact Pricing CTA Banner */}
+        {/* 4. Soft Stone Band (#eeece7): Dedicated Google SEO & Organic Growth Section */}
+        <section
+          id="seo-growth"
+          className="py-20 px-4 sm:px-10 md:px-20 bg-[#eeece7] border-b border-[#d9d9dd] scroll-mt-24 cv-auto"
+          aria-labelledby="seo-growth-heading"
+        >
+          <div className="max-w-7xl mx-auto">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+              <div className="max-w-2xl">
+                <span className="mono-label text-[#ff7759] mb-2 block">
+                  Organic Search Visibility
+                </span>
+                <h2
+                  id="seo-growth-heading"
+                  className="section-heading text-3xl sm:text-5xl text-[#212121] mb-3"
+                >
+                  Google SEO &amp; Organic Growth
+                </h2>
+                <p className="text-[#616161] text-sm sm:text-base font-sans leading-relaxed">
+                  Rank ahead of local and national competitors when high-intent
+                  buyers search Google—backed by clean technical foundations,
+                  fast mobile speed, and conversion-focused pages.
+                </p>
+              </div>
+              <Link
+                href="/packages?category=seo"
+                className="btn-pill-outline bg-white text-xs px-5 py-2.5 min-h-[44px] whitespace-nowrap shrink-0 self-start lg:self-auto"
+              >
+                <span>Compare SEO Packages</span>
+                <ArrowRight size={14} aria-hidden="true" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
+              {[
+                {
+                  number: "01. Foundation",
+                  title: "Technical & Speed SEO",
+                  icon: Search,
+                  proposalValue: "Local SEO Foundation ($350/mo)",
+                  desc: "Clean crawlable architecture, Core Web Vitals speed tuning, and rich schema markup so Google indexes and rewards every page.",
+                  bullets: [
+                    "Core Web Vitals & mobile speed optimization",
+                    "Clean site structure, XML sitemaps & crawl fixes",
+                    "Schema.org rich snippet markup for services & FAQs",
+                  ],
+                },
+                {
+                  number: "02. Regional Demand",
+                  title: "Local & Service SEO",
+                  icon: MapPin,
+                  proposalValue: "Local SEO Foundation ($350/mo)",
+                  desc: "Capture high-intent local buyers searching in your service areas across Google Maps and organic search results.",
+                  bullets: [
+                    "Google Business Profile setup & local map ranking",
+                    "High-intent local buyer keyword & area mapping",
+                    "Dedicated local landing pages & citation alignment",
+                  ],
+                },
+                {
+                  number: "03. Compounding Leads",
+                  title: "On-Page & Conversion SEO",
+                  icon: TrendingUp,
+                  proposalValue: "Growth SEO Retainer ($750/mo)",
+                  desc: "Service and collection page optimization crafted to turn qualified organic search traffic into booked calls and orders.",
+                  bullets: [
+                    "High-intent service & e-commerce collection copy",
+                    "Competitor keyword gap & content blueprints",
+                    "Clear calls-to-action & organic inquiry tracking",
+                  ],
+                },
+              ].map((pillar) => (
+                <div
+                  key={pillar.title}
+                  className="p-6 sm:p-8 min-w-0 rounded-[8px] bg-white border border-[#d9d9dd] hover:border-[#17171c] transition-colors flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="size-11 rounded-[8px] bg-[#eeece7] border border-[#d9d9dd] flex items-center justify-center text-[#003c33] mb-5">
+                      <pillar.icon className="w-5 h-5" aria-hidden="true" />
+                    </div>
+                    <span className="font-mono text-xs uppercase tracking-[0.02em] text-[#ff7759] block mb-1.5">
+                      {pillar.number}
+                    </span>
+                    <h3 className="card-heading text-2xl text-[#212121] mb-3">
+                      {pillar.title}
+                    </h3>
+                    <p className="text-[#616161] text-sm font-sans leading-relaxed mb-5">
+                      {pillar.desc}
+                    </p>
+                    <ul className="space-y-2.5 pt-4 border-t border-[#d9d9dd] mb-6">
+                      {pillar.bullets.map((bullet) => (
+                        <li
+                          key={bullet}
+                          className="flex items-start gap-2 text-xs sm:text-sm text-[#212121] font-sans"
+                        >
+                          <CheckCircle2
+                            size={14}
+                            className="text-[#003c33] flex-shrink-0 mt-0.5"
+                            aria-hidden="true"
+                          />
+                          <span>{bullet}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <ProposalDialog defaultPackage={pillar.proposalValue}>
+                    <button
+                      type="button"
+                      className="btn-pill-outline w-full justify-between min-h-[44px] py-2.5 px-5 text-xs font-medium cursor-pointer group"
+                    >
+                      <span>Book a Free Strategy Call</span>
+                      <ArrowRight
+                        size={14}
+                        className="group-hover:translate-x-1 transition-transform"
+                        aria-hidden="true"
+                      />
+                    </button>
+                  </ProposalDialog>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 5. Side-by-Side Comparison Table (Cohere Research Table) + Compact Pricing CTA Banner */}
         <section
           id="comparison"
           className="py-20 px-4 sm:px-10 md:px-20 bg-white scroll-mt-24 cv-auto"
@@ -523,15 +655,16 @@ export default function ServicesPage() {
             <div className="p-6 sm:p-10 rounded-[22px] bg-[#eeece7] border border-[#d9d9dd] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
               <div className="max-w-2xl">
                 <span className="mono-label text-[#ff7759] mb-2 block">
-                  Transparent Packages &amp; Local Currency
+                  Starting Estimates &amp; Local Currency
                 </span>
                 <h3 className="card-heading text-2xl sm:text-3xl text-[#212121] mb-2">
-                  Want Exact Fixed Pricing for Your Project?
+                  Want a Ballpark Estimate Before We Talk?
                 </h3>
                 <p className="text-[#616161] text-sm sm:text-base font-sans leading-relaxed">
-                  Compare all Custom Website, WordPress/Shopify/Wix, and Mobile
-                  App tiers side by side—including timelines, deliverables, and
-                  optional retainers.
+                  Compare baseline starting estimates across Custom Websites,
+                  WordPress/Shopify/Wix, Mobile Apps, and Google SEO—then
+                  finalize exact scope and a tailored quote on a quick call or
+                  message.
                 </p>
               </div>
               <Link
@@ -546,7 +679,7 @@ export default function ServicesPage() {
           </div>
         </section>
 
-        {/* 5. Unified 3-Step Delivery Process */}
+        {/* 6. Unified 3-Step Delivery Process */}
         <section
           className="py-20 px-4 sm:px-10 md:px-20 bg-white cv-auto"
           aria-labelledby="services-process-heading"
@@ -556,7 +689,7 @@ export default function ServicesPage() {
               headingId="services-process-heading"
               eyebrow="How It Works"
               heading="From First Call to Live Launch in Three Simple Steps"
-              description="Clear milestones, weekly previews, and fixed launch dates across Custom Websites, WordPress/Shopify/Wix, and Mobile Apps."
+              description="Clear milestones, weekly visual previews, and tailored quotes across Custom Websites, WordPress/Shopify/Wix, Mobile Apps, and Google SEO."
             />
           </div>
         </section>
@@ -611,7 +744,7 @@ export default function ServicesPage() {
           eyebrow="Start Your Project"
           headlineStart="Not sure which platform fits? "
           headlineAccent="Let's map it out together."
-          description="Book a free strategy call. We'll help you choose the best fit—Custom Website, WordPress, Shopify, Wix, or Mobile App—and send a clear fixed quote."
+          description="Book a free strategy call. We'll help you choose the best fit—Custom Website, WordPress, Shopify, Wix, Mobile App, or Google SEO—and send a clear, tailored quote."
           secondaryHref="/packages"
           secondaryLabel="Compare All Packages"
         />

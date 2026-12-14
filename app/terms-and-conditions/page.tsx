@@ -154,7 +154,7 @@ export default function TermsAndConditionsPage() {
               <div className="min-w-0">
                 <span className="text-[#75758a] block uppercase mb-1">Legal Contact</span>
                 <a 
-                  href="mailto:creativerealmdesignstudio@gmail.com" 
+                  href="mailto:hello@creativerealmdesigns.com" 
                   className="text-[#ff7759] hover:text-[#ff7759] font-medium transition-colors break-words block"
                 >
                   Direct Legal Desk ↗
@@ -231,7 +231,7 @@ export default function TermsAndConditionsPage() {
                     Statements of Work (SOWs) govern individual project milestones and deliverables.
                   </div>
                   <a
-                    href="mailto:creativerealmdesignstudio@gmail.com?subject=Commercial%20Terms%20Inquiry"
+                    href="mailto:hello@creativerealmdesigns.com?subject=Commercial%20Terms%20Inquiry"
                     className="btn-primary w-full text-xs py-2.5 justify-center"
                   >
                     <span>Contact Studio Lead</span>
@@ -299,7 +299,7 @@ export default function TermsAndConditionsPage() {
                   3. Project Proposals, Estimates &amp; Tiered Packages
                 </h2>
                 <p className="text-[#616161]">
-                  Following an introductory strategy consultation, Creative Realm Designs issues a written proposal detailing the project scope, technical stack, deliverable timeline, and fixed investment amount. Our published package baselines reflect typical scope boundaries:
+                  Following an introductory strategy consultation, Creative Realm Designs issues a written proposal detailing the project scope, technical stack, deliverable timeline, and tailored investment amount. Our published package baselines reflect typical scope boundaries:
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 my-4">
@@ -404,8 +404,8 @@ export default function TermsAndConditionsPage() {
 
                 {/* Sovereign Guarantee Callout */}
                 <div className="p-6 rounded-[16px] bg-[#003c33] border border-[#195d52] text-white space-y-3">
-                  <div className="flex items-center gap-2 text-[#ff7759] font-mono text-xs uppercase tracking-wider font-semibold">
-                    <Code2 className="w-4 h-4 text-[#ff7759]" aria-hidden="true" />
+                  <div className="flex items-center gap-2 text-[#ffad9b] font-mono text-xs uppercase tracking-wider font-semibold">
+                    <Code2 className="w-4 h-4 text-[#ffad9b]" aria-hidden="true" />
                     <span>Irrevocable Legal Standard</span>
                   </div>
                   <h3 className="text-xl font-normal font-display text-white tracking-tight">
@@ -656,10 +656,10 @@ export default function TermsAndConditionsPage() {
                     <address className="not-italic p-4 rounded-[8px] bg-white border border-[#e5e7eb] min-w-0">
                       <span className="text-[#75758a] font-mono uppercase block mb-1">Direct Commercial Desk</span>
                       <a 
-                        href="mailto:creativerealmdesignstudio@gmail.com" 
+                        href="mailto:hello@creativerealmdesigns.com" 
                         className="text-[#17171c] hover:text-[#ff7759] font-medium text-sm transition-colors break-all block"
                       >
-                        creativerealmdesignstudio@gmail.com
+                        hello@creativerealmdesigns.com
                       </a>
                       <p className="text-[#616161] mt-1 text-[11px]">Guaranteed response within 24 hours Mon–Fri.</p>
                     </address>

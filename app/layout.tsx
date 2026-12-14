@@ -129,7 +129,7 @@ const agencySchema = {
       "logo": `${baseUrl}/brand/creative-realm-logo.svg`,
       "image": `${baseUrl}/clean-design.png`,
       "description": "We design and build custom high-speed websites, CMS platforms (WordPress, Shopify, Wix, Webflow & more), iOS & Android mobile apps, and Google SEO systems.",
-      "email": "creativerealmdesignstudio@gmail.com",
+      "email": "hello@creativerealmdesigns.com",
       "sameAs": SOCIAL_URLS,
       "openingHoursSpecification": {
         "@type": "OpeningHoursSpecification",
@@ -140,7 +140,7 @@ const agencySchema = {
       "contactPoint": {
         "@type": "ContactPoint",
         "contactType": "customer service",
-        "email": "creativerealmdesignstudio@gmail.com",
+        "email": "hello@creativerealmdesigns.com",
         "availableLanguage": ["English"]
       },
       "priceRange": "$500 - $4,000+",

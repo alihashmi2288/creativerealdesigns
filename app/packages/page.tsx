@@ -26,29 +26,34 @@ import { RegionalPrice, LocalizedPriceText } from "@/components/RegionalPrice";
 import { ADDON_NAME_TO_PRICE_KEY } from "@/src/config/regionalPricing";
 
 export const metadata: Metadata = {
-  title: "Web, CMS & Mobile App Packages & Pricing",
+  title: "Web, CMS, Mobile App & Google SEO Packages",
   description:
-    "Transparent baseline packages for custom websites and CMS websites (WordPress, Shopify, Wix from $500 to $3,000+), and mobile app design & development (from $700 to $4,000+). Flexible scopes & 100% ownership.",
+    "Starting estimate packages for custom websites, WordPress, Shopify & Wix builds, iOS & Android mobile apps, and Google SEO & organic growth retainers.",
   alternates: {
     canonical: "/packages",
   },
   openGraph: {
-    title: "Web, CMS & Mobile App Packages & Pricing | Creative Realm Designs",
+    title: "Web, CMS, Mobile App & Google SEO Packages | Creative Realm Designs",
     description:
-      "Transparent baseline packages for custom websites and CMS websites (WordPress, Shopify, Wix from $500 to $3,000+), and mobile app design & development (from $700 to $4,000+).",
+      "Starting estimate packages for custom websites, WordPress, Shopify & Wix builds, iOS & Android mobile apps, and Google SEO & organic growth retainers.",
     url: "/packages",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Web, CMS & Mobile App Packages & Pricing | Creative Realm Designs",
+    title: "Web, CMS, Mobile App & Google SEO Packages | Creative Realm Designs",
     description:
-      "Transparent baseline packages for custom websites and CMS websites (WordPress, Shopify, Wix from $500 to $3,000+), and mobile app design & development (from $700 to $4,000+).",
+      "Starting estimate packages for custom websites, WordPress, Shopify & Wix builds, iOS & Android mobile apps, and Google SEO & organic growth retainers.",
   },
 };
 
 function resolveInitialCategory(param?: string): PackageCategoryId {
-  if (param === "cms" || param === "mobile" || param === "custom-web") {
+  if (
+    param === "cms" ||
+    param === "mobile" ||
+    param === "seo" ||
+    param === "custom-web"
+  ) {
     return param;
   }
   return "custom-web";
@@ -108,24 +113,24 @@ export default async function PackagesPage({
       <div className="bg-white">
         <div className="py-20 px-4 sm:px-12 md:px-24">
           <div className="max-w-7xl mx-auto">
-            <header className="mb-16 text-center">
+            <header className="mb-14 text-center">
               <span className="mono-label text-[#ff7759] mb-3 block">
-                Transparent Pricing · Flexible Scopes
+                Starting Estimates · Flexible Scopes
               </span>
               <h1 className="product-display text-[2.25rem] sm:text-6xl md:text-[4.5rem] text-[#212121] mb-6">
-                Web, CMS &amp; Mobile App <br className="hidden sm:inline" />
+                Web, CMS, Apps &amp; SEO <br className="hidden sm:inline" />
                 <span className="text-[#ff7759]">Growth Packages</span>
               </h1>
               <p className="text-[#616161] max-w-2xl mx-auto text-base sm:text-lg font-sans mb-6 leading-relaxed">
-                Clear baseline packages automatically displayed in your local
-                currency across Custom Websites, WordPress, Shopify &amp; Wix,
-                and Mobile App Design &amp; Development. Every scope is tailored
-                around your business goals.
+                Clear starting estimates displayed in your local currency across
+                Custom Websites, WordPress, Shopify &amp; Wix, Mobile Apps, and
+                Google SEO &amp; Growth. Every scope is finalized as a tailored
+                quote around your business goals.
               </p>
 
               <p className="font-mono text-xs uppercase tracking-[0.02em] text-[#616161]">
-                Currently onboarding select web, CMS, and mobile projects for this
-                quarter
+                Currently onboarding select web, CMS, mobile app, and SEO
+                projects for this quarter
               </p>
             </header>
 

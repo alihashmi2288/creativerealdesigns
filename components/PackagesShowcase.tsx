@@ -22,7 +22,7 @@ interface PackagesShowcaseProps {
   comparisonLinkLabelClassName?: string;
 }
 
-const categoryOrder: PackageCategoryId[] = ["custom-web", "cms", "mobile"];
+const categoryOrder: PackageCategoryId[] = ["custom-web", "cms", "mobile", "seo"];
 
 export default function PackagesShowcase({
   initialCategory = "custom-web",
@@ -51,11 +51,11 @@ export default function PackagesShowcase({
   return (
     <div>
       {/* Category Switcher + Regional Currency Selector */}
-      <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mb-10">
+      <div className="flex flex-col lg:flex-row items-center justify-center gap-3 sm:gap-4 mb-8">
         <div
           role="tablist"
           aria-label="Select pricing category"
-          className="w-full sm:w-auto grid grid-cols-1 sm:inline-flex sm:flex-row gap-1 p-1.5 rounded-[8px] bg-[#eeece7] border border-[#d9d9dd]"
+          className="w-full lg:w-auto grid grid-cols-1 sm:grid-cols-2 lg:inline-flex lg:flex-row gap-1 p-1.5 rounded-[8px] bg-[#eeece7] border border-[#d9d9dd]"
         >
           {categoryOrder.map((catId) => {
             const cat = packageCategoryMeta[catId];
@@ -67,7 +67,7 @@ export default function PackagesShowcase({
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => setActiveCategory(catId)}
-                className={`w-full sm:w-auto px-4 sm:px-5 py-2.5 min-h-[44px] rounded-[6px] text-xs font-medium font-sans whitespace-nowrap text-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] ${
+                className={`w-full lg:w-auto px-4 py-2.5 min-h-[44px] rounded-[6px] text-xs font-medium font-sans whitespace-nowrap text-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] ${
                   isSelected
                     ? "bg-[#17171c] text-white border border-[#17171c]"
                     : "text-[#616161] hover:text-[#212121] hover:bg-white"
@@ -83,7 +83,7 @@ export default function PackagesShowcase({
 
       {/* Active Category Header */}
       {showCategoryHeader && (
-        <div className="text-center mb-12">
+        <div className="text-center mb-8">
           <span className="mono-label text-[#ff7759] mb-2 block">
             {meta.eyebrow}
           </span>
@@ -96,6 +96,13 @@ export default function PackagesShowcase({
         </div>
       )}
 
+      {/* Calm Flexible Pricing Disclaimer */}
+      <p className="max-w-3xl mx-auto text-center text-xs sm:text-sm font-sans text-[#616161] bg-[#eeece7]/60 border border-[#d9d9dd] rounded-[8px] px-4 py-3 mb-8 leading-relaxed">
+        Note: Packages shown are baseline estimates to help you plan. Every
+        project is unique—we finalize exact scope and pricing on a quick call or
+        message.
+      </p>
+
       {/* 3-Card Pricing Grid */}
       <div
         className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch ${
@@ -104,7 +111,7 @@ export default function PackagesShowcase({
       >
         {tiers.map((pkg) => {
           const displayedDeliverables = compactDeliverables
-            ? pkg.deliverables.slice(0, 4)
+            ? pkg.deliverables.slice(0, 5)
             : pkg.deliverables.slice(0, 6);
 
           return (
@@ -120,9 +127,9 @@ export default function PackagesShowcase({
                 <div className="min-h-[28px] mb-3">
                   {pkg.badge && (
                     <span
-                      className={`inline-flex items-center font-mono text-[11px] uppercase tracking-[0.02em] px-2.5 py-1 rounded-[8px] ${
+                      className={`inline-flex items-center font-mono text-[11px] uppercase tracking-[0.02em] px-3 py-1 rounded-full ${
                         pkg.recommended
-                          ? "bg-white text-[#212121] border border-[#ffad9b]"
+                          ? "bg-[#003c33] text-white border border-[#003c33]"
                           : "bg-white text-[#616161] border border-[#d9d9dd]"
                       }`}
                     >
@@ -145,12 +152,18 @@ export default function PackagesShowcase({
                       {getTierPrice(pkg.id, pkg.price)}
                     </span>
                     <span className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.02em] text-[#616161]">
-                      {pkg.period}
+                      {pkg.period === "Starting at"
+                        ? "Starting estimate"
+                        : pkg.period}
                     </span>
                   </div>
                   <div className="flex items-center gap-1.5 text-xs text-[#616161] font-mono">
                     <Clock size={13} className="shrink-0 text-[#003c33]" aria-hidden="true" />
-                    <span>Ready in {pkg.turnaround}</span>
+                    <span>
+                      {pkg.category === "seo"
+                        ? pkg.turnaround
+                        : `Ready in ${pkg.turnaround}`}
+                    </span>
                   </div>
                 </div>
 
@@ -195,8 +208,10 @@ export default function PackagesShowcase({
                   <button
                     type="button"
                     aria-label={`Choose ${pkg.name}: Book a Free Strategy Call`}
-                    className={`w-full text-center py-3 min-h-[44px] font-medium font-sans text-xs transition-all block cursor-pointer ${
-                      pkg.recommended ? "btn-accent" : "btn-primary"
+                    className={`w-full text-center py-3 px-6 min-h-[44px] rounded-[32px] font-medium font-sans text-xs transition-colors duration-200 block cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] ${
+                      pkg.recommended
+                        ? "btn-primary"
+                        : "border border-[#17171c] bg-transparent text-[#17171c] hover:bg-[#17171c] hover:text-white"
                     }`}
                   >
                     <span>Book a Free Strategy Call</span>
