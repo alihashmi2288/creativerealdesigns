@@ -4,6 +4,8 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu } from "lucide-react";
+import { motion } from "motion/react";
+import { SPRING_SNAPPY } from "@/components/MotionPrimitives";
 import {
   Sheet,
   SheetContent,
@@ -51,12 +53,12 @@ export default function Navbar() {
     >
       <nav 
         aria-label="Main Navigation" 
-        className="pointer-events-auto max-w-6xl mx-auto px-5 sm:px-7 h-16 sm:h-18 flex justify-between items-center rounded-[32px] bg-white/95 backdrop-blur-md border border-[#d9d9dd] transition-[background-color,border-color] duration-200 ease-[var(--ease-out)]"
+        className="pointer-events-auto max-w-6xl mx-auto px-5 sm:px-7 h-16 sm:h-18 flex justify-between items-center rounded-[32px] bg-white border border-[#d9d9dd] shadow-[0_2px_12px_rgba(23,23,28,0.05)] transition-[background-color,border-color,box-shadow] duration-200 ease-[var(--ease-out)]"
       >
         <Link 
           href="/" 
           prefetch={false}
-          className="flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] rounded-full px-1 py-1 transition-opacity duration-150 hover:opacity-85"
+          className="cr-logo-trigger flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] rounded-full px-1 py-1 transition-opacity duration-150 hover:opacity-90"
           aria-label="Creative Realm Homepage"
         >
           <BrandLogo variant="default" size="md" accentClassName="text-[#ff7759]" />
@@ -71,13 +73,21 @@ export default function Navbar() {
                 href={link.href}
                 prefetch={false}
                 aria-current={isActive ? "page" : undefined}
-                className={`relative px-3 lg:px-4 py-2 rounded-[32px] font-sans text-xs transition-[background-color,color] duration-150 ease-[var(--ease-out)] flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] ${
+                className={`relative px-3 lg:px-4 py-2 rounded-[32px] font-sans text-xs transition-colors duration-150 flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] ${
                   isActive 
-                    ? "bg-[#eeece7] text-[#212121] font-medium" 
-                    : "text-[#616161] font-normal hover:text-[#212121] hover:bg-[#eeece7]/70"
+                    ? "text-[#212121] font-medium" 
+                    : "text-[#616161] font-normal hover:text-[#212121]"
                 }`}
               >
-                {link.name}
+                {isActive && (
+                  <motion.span
+                    layoutId="navbar-active-pill"
+                    transition={SPRING_SNAPPY}
+                    className="absolute inset-0 rounded-[32px] bg-[#eeece7] z-0"
+                    aria-hidden="true"
+                  />
+                )}
+                <span className="relative z-10">{link.name}</span>
               </Link>
             );
           })}

@@ -172,7 +172,7 @@
 
   .btn-primary:active,
   .cr-btn-primary:active {
-    transform: scale(0.98);
+    transform: scale(0.97);
   }
 
   /* Accent Button (Flat Deep Green #003c33 for highlighted tier actions) */
@@ -206,7 +206,7 @@
   }
 
   .btn-accent:active {
-    transform: scale(0.98);
+    transform: scale(0.97);
   }
 
   /* Secondary Button: Text-only underlined link, no background fill */
@@ -269,6 +269,11 @@
     }
   }
 
+  .btn-pill-outline:active,
+  .cr-btn-pill-outline:active {
+    transform: scale(0.97);
+  }
+
   /* White Pill Button on Deep Green (#003c33) Bands */
   .btn-white-pill {
     display: inline-flex;
@@ -298,7 +303,7 @@
   }
 
   .btn-white-pill:active {
-    transform: scale(0.98);
+    transform: scale(0.97);
   }
 
   /* Announcement Bar: 36px tall, full width, Cohere Black (#000000) */
@@ -652,13 +657,37 @@
   animation-play-state: paused;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto !important;
+/* Signature Brand Micro-Interactions (GPU-only, pointer-fine gated) */
+.cr-logo-kick {
+  transition: transform 200ms var(--ease-out);
+}
+
+.cr-arrow-nudge {
+  transition: transform 180ms var(--ease-out);
+}
+
+.cr-mockup-float {
+  transition: transform 300ms var(--ease-out);
+  will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cr-logo-trigger:hover .cr-logo-kick {
+    transform: translate3d(5px, 0, 0);
   }
 
-  *, ::before, ::after {
-    animation-iteration-count: 1 !important;
+  .group:hover .cr-arrow-nudge {
+    transform: translate3d(3px, 0, 0);
+  }
+
+  .group:hover .cr-mockup-float {
+    transform: translate3d(2px, -5px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 
   .cr-marquee-viewport {
@@ -666,22 +695,31 @@
   }
 
   .cr-marquee-track {
-    animation: none !important;
-    transform: none !important;
+    animation: none;
+    transform: none;
   }
 
   .cr-marquee-duplicate {
-    display: none !important;
+    display: none;
   }
 
+  .cr-logo-kick,
+  .cr-arrow-nudge,
+  .cr-mockup-float,
+  .animate-accordion-down,
+  .animate-accordion-up,
   .btn-primary,
+  .cr-btn-primary,
   .btn-accent,
   .btn-secondary,
+  .cr-btn-secondary,
   .btn-pill-outline,
+  .cr-btn-pill-outline,
   .btn-white-pill,
-  .cr-card {
-    transform: none !important;
-    transition-property: opacity, background-color, border-color, color !important;
-    transition-duration: 0.15s !important;
+  .cr-card,
+  .blog-filter-chip {
+    animation: none;
+    transition: none;
+    transform: none;
   }
 }

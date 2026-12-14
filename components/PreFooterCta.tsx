@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import ProposalDialog from "@/components/ProposalDialog";
+import { ScrollReveal } from "@/components/MotionPrimitives";
 
 interface PreFooterCtaProps {
   eyebrow?: string;
@@ -30,7 +31,8 @@ export default function PreFooterCta({
       className="px-4 sm:px-8 py-20 max-w-7xl mx-auto"
       aria-labelledby={headingId}
     >
-      <div className="bg-[#003c33] border border-[#195d52] rounded-[22px] px-6 sm:px-12 lg:px-16 py-16 sm:py-20 text-center text-white">
+      <ScrollReveal>
+        <div className="bg-[#003c33] border border-[#195d52] rounded-[22px] px-6 sm:px-12 lg:px-16 py-16 sm:py-20 text-center text-white">
         <span className="mono-label text-xs sm:text-[14px] text-[#ffad9b] mb-4 block">
           {eyebrow}
         </span>
@@ -62,14 +64,15 @@ export default function PreFooterCta({
             <Link
               href={secondaryHref}
               prefetch={false}
-              className="inline-flex items-center justify-center gap-1.5 text-sm text-white/90 hover:text-[#ff7759] underline underline-offset-4 decoration-white/30 hover:decoration-[#ff7759] transition-colors min-h-[44px] px-2"
+              className="group inline-flex items-center justify-center gap-1.5 text-sm text-white/90 hover:text-[#ff7759] underline underline-offset-4 decoration-white/30 hover:decoration-[#ff7759] transition-colors duration-150 min-h-[44px] px-2"
             >
               <span>{secondaryLabel}</span>
-              <ArrowRight size={14} aria-hidden="true" />
+              <ArrowRight size={14} className="cr-arrow-nudge" aria-hidden="true" />
             </Link>
           )}
         </div>
-      </div>
+        </div>
+      </ScrollReveal>
     </section>
   );
 }

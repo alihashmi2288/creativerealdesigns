@@ -11,7 +11,6 @@ import {
   ShieldCheck,
   TrendingUp,
   Clock,
-  Plus,
 } from "lucide-react";
 import HeroBackground from "@/components/HeroBackground";
 import ProposalDialog from "@/components/ProposalDialog";
@@ -19,9 +18,16 @@ import PackagesShowcase from "@/components/PackagesShowcase";
 import DeliveryProcessSteps from "@/components/DeliveryProcessSteps";
 import CaseStudyMockup from "@/components/CaseStudyMockup";
 import PreFooterCta from "@/components/PreFooterCta";
-import { RegionalPrice, LocalizedPriceText } from "@/components/RegionalPrice";
+import { RegionalPrice } from "@/components/RegionalPrice";
 import TestimonialMarquee from "@/components/TestimonialMarquee";
 import MobileSpeedProof from "@/components/MobileSpeedProof";
+import FaqAccordion from "@/components/FaqAccordion";
+import {
+  HeroEntrance,
+  ScrollReveal,
+  StaggerGrid,
+  StaggerItem,
+} from "@/components/MotionPrimitives";
 import type { RegionalPriceKey } from "@/src/config/regionalPricing";
 
 export const metadata: Metadata = {
@@ -215,7 +221,7 @@ export default function HomePage() {
         <HeroBackground />
 
         <div className="w-full max-w-5xl min-w-0 z-10 px-1 sm:px-4">
-          <div className="mb-6 flex justify-center">
+          <HeroEntrance delay={0} y={10} className="mb-6 flex justify-center">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#eeece7] border border-[#d9d9dd] font-mono text-[12px] uppercase tracking-[0.02em] text-[#212121]">
               <span
                 className="size-1.5 rounded-full bg-[#ff7759] shrink-0"
@@ -223,26 +229,34 @@ export default function HomePage() {
               />
               <span>Custom Web · E-Commerce · Mobile Apps · SEO</span>
             </span>
-          </div>
+          </HeroEntrance>
 
-          <h1
-            id="hero-title"
-            className="hero-display text-[2.5rem] sm:text-6xl md:text-7xl lg:text-[5.25rem] xl:text-[6rem] text-[#212121] mb-6 sm:mb-7"
+          <HeroEntrance delay={0.05} y={14}>
+            <h1
+              id="hero-title"
+              className="hero-display text-[2.5rem] sm:text-6xl md:text-7xl lg:text-[5.25rem] xl:text-[6rem] text-[#212121] mb-6 sm:mb-7"
+            >
+              Websites &amp; Apps
+              <br />
+              <span className="text-[#ff7759]">Built to Rank Fast</span>
+              <br />
+              and Win More Clients
+            </h1>
+          </HeroEntrance>
+
+          <HeroEntrance delay={0.1} y={12}>
+            <p className="text-base sm:text-lg md:text-[18px] text-[#616161] max-w-2xl mx-auto mb-8 sm:mb-10 font-normal leading-[1.5] font-sans">
+              We design and build fast custom websites, easy-to-edit WordPress,
+              Shopify &amp; Wix sites, and iPhone &amp; Android apps that show up
+              on Google and turn visitors into paying customers.
+            </p>
+          </HeroEntrance>
+
+          <HeroEntrance
+            delay={0.15}
+            y={12}
+            className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4 sm:gap-6"
           >
-            Websites &amp; Apps
-            <br />
-            <span className="text-[#ff7759]">Built to Rank Fast</span>
-            <br />
-            and Win More Clients
-          </h1>
-
-          <p className="text-base sm:text-lg md:text-[18px] text-[#616161] max-w-2xl mx-auto mb-8 sm:mb-10 font-normal leading-[1.5] font-sans">
-            We design and build fast custom websites, easy-to-edit WordPress,
-            Shopify &amp; Wix sites, and iPhone &amp; Android apps that show up
-            on Google and turn visitors into paying customers.
-          </p>
-
-          <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4 sm:gap-6">
             <ProposalDialog>
               <button
                 type="button"
@@ -255,16 +269,17 @@ export default function HomePage() {
             <Link
               href="/portfolio"
               prefetch={false}
-              className="btn-secondary text-sm sm:text-base inline-flex items-center gap-1.5"
+              className="btn-secondary group text-sm sm:text-base inline-flex items-center gap-1.5"
               aria-label="View Verified Case Studies: Client outcomes and performance data"
             >
               <span>View Verified Case Studies</span>
-              <ArrowRight className="w-4 h-4 ml-0.5 inline shrink-0" aria-hidden="true" />
+              <ArrowRight className="w-4 h-4 ml-0.5 inline shrink-0 cr-arrow-nudge" aria-hidden="true" />
             </Link>
-          </div>
+          </HeroEntrance>
 
           {/* High-Contrast Trust Strip (#616161 text + #212121 icons) */}
-          <div className="mt-14 sm:mt-16 pt-8 border-t border-[#d9d9dd] grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-8 max-w-4xl mx-auto">
+          <HeroEntrance delay={0.21} y={10}>
+            <div className="mt-14 sm:mt-16 pt-8 border-t border-[#d9d9dd] grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-8 max-w-4xl mx-auto">
             <div className="flex items-center justify-center gap-2 text-[#616161] min-w-0">
               <Gauge
                 className="text-[#212121] w-4 h-4 flex-shrink-0"
@@ -301,7 +316,8 @@ export default function HomePage() {
                 Fixed Timelines
               </span>
             </div>
-          </div>
+            </div>
+          </HeroEntrance>
         </div>
       </section>
 
@@ -311,7 +327,7 @@ export default function HomePage() {
         aria-labelledby="disciplines-heading"
       >
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-14">
+          <ScrollReveal className="text-center mb-14">
             <span className="mono-label text-[#ff7759] mb-3 block">
               What We Build
             </span>
@@ -325,17 +341,17 @@ export default function HomePage() {
               Whether you need a custom website, a store you can update yourself,
               or a mobile app, we design and build it around real business results.
             </p>
-          </div>
+          </ScrollReveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 mb-14">
+          <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 mb-14">
             {coreServices.map((service) => (
+              <StaggerItem key={service.title} className="min-w-0 flex">
               <div
-                key={service.title}
-                className="p-6 sm:p-8 min-w-0 flex flex-col justify-between rounded-[8px] bg-white border border-[#d9d9dd] hover:border-[#17171c] transition-colors duration-200 group"
+                className="w-full p-6 sm:p-8 min-w-0 flex flex-col justify-between rounded-[8px] bg-white border border-[#d9d9dd] hover:border-[#17171c] transition-colors duration-150 group"
               >
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-                    <div className="size-11 rounded-[8px] bg-[#eeece7] border border-[#d9d9dd] flex items-center justify-center text-[#212121] shrink-0">
+                    <div className="size-11 rounded-[8px] bg-[#eeece7] border border-[#d9d9dd] group-hover:bg-[#17171c] group-hover:border-[#17171c] group-hover:text-white flex items-center justify-center text-[#212121] shrink-0 transition-colors duration-150">
                       <service.icon className="w-5 h-5" aria-hidden="true" />
                     </div>
                     <span className="font-mono text-xs uppercase tracking-[0.02em] text-[#212121] bg-[#eeece7] border border-[#d9d9dd] px-3 py-1 rounded-[8px] tabular-nums max-w-full">
@@ -378,16 +394,19 @@ export default function HomePage() {
                 >
                   <span>{service.cta}</span>
                   <ArrowRight
-                    className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"
+                    className="w-3.5 h-3.5 cr-arrow-nudge"
                     aria-hidden="true"
                   />
                 </Link>
               </div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
 
           {/* Animated Mobile Speed Proof Strip — Soft Stone (#eeece7) 22px Band */}
-          <MobileSpeedProof />
+          <ScrollReveal>
+            <MobileSpeedProof />
+          </ScrollReveal>
         </div>
       </section>
 
@@ -463,7 +482,7 @@ export default function HomePage() {
         aria-labelledby="portfolio-teaser-heading"
       >
         <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">
+          <ScrollReveal className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">
             <div className="max-w-xl">
               <span className="mono-label text-[#ff7759] mb-2.5 block">
                 Proven Work
@@ -482,15 +501,15 @@ export default function HomePage() {
               aria-label="View All Case Studies: Selected client portfolio"
             >
               <span>View All Case Studies</span>
-              <ArrowRight size={13} aria-hidden="true" />
+              <ArrowRight size={13} className="cr-arrow-nudge" aria-hidden="true" />
             </Link>
-          </div>
+          </ScrollReveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-20">
+          <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-20">
             {featuredProjects.map((project) => (
+              <StaggerItem key={project.title} className="flex">
               <div
-                key={project.title}
-                className="p-6 flex flex-col justify-between rounded-[22px] bg-[#eeece7] border border-[#d9d9dd] hover:border-[#17171c] transition-colors duration-200"
+                className="group w-full p-6 flex flex-col justify-between rounded-[22px] bg-[#eeece7] border border-[#d9d9dd] hover:border-[#17171c] transition-colors duration-150"
               >
                 <div>
                   <div className="rounded-[14px] overflow-hidden mb-5 bg-[#eeece7] border border-[#d9d9dd] flex flex-col">
@@ -538,13 +557,14 @@ export default function HomePage() {
                   aria-label={`View Case Study: ${project.title}`}
                 >
                   <span>View Case Study</span>
-                  <ArrowRight size={13} aria-hidden="true" />
+                  <ArrowRight size={13} className="cr-arrow-nudge" aria-hidden="true" />
                 </Link>
               </div>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerGrid>
 
-          <div className="pt-16 border-t border-[#d9d9dd]">
+          <ScrollReveal className="pt-16 border-t border-[#d9d9dd]">
             <div className="text-center mb-10">
               <span className="mono-label text-[#ff7759] mb-2 block">
                 Client Reviews
@@ -556,7 +576,7 @@ export default function HomePage() {
             <div className="w-full overflow-hidden">
               <TestimonialMarquee />
             </div>
-          </div>
+          </ScrollReveal>
         </div>
       </section>
 
@@ -566,7 +586,7 @@ export default function HomePage() {
         aria-labelledby="home-faq-heading"
       >
         <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-12">
+          <ScrollReveal className="text-center mb-12">
             <span className="mono-label text-[#ff7759] mb-2 block">
               Quick Answers
             </span>
@@ -576,31 +596,11 @@ export default function HomePage() {
             >
               Common Questions Before Getting Started
             </h2>
-          </div>
+          </ScrollReveal>
 
-          <div className="space-y-3.5">
-            {homeFaqs.map((faq, i) => (
-              <details
-                key={i}
-                className="group rounded-[8px] border border-[#d9d9dd] hover:border-[#17171c] bg-white transition-colors"
-              >
-                <summary className="p-5 sm:p-6 cursor-pointer flex justify-between items-center list-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] rounded-[8px]">
-                  <h3 className="text-[#212121] font-medium font-sans text-base sm:text-lg pr-4">
-                    {faq.q}
-                  </h3>
-                  <div
-                    className="size-7 rounded-full bg-[#eeece7] border border-[#d9d9dd] text-[#212121] group-open:bg-[#17171c] group-open:border-[#17171c] group-open:text-white flex items-center justify-center flex-shrink-0 transition-colors"
-                    aria-hidden="true"
-                  >
-                    <Plus className="size-3.5 text-current group-open:rotate-45 transition-transform duration-200" />
-                  </div>
-                </summary>
-                <div className="px-5 sm:px-6 pb-5 sm:pb-6 text-[#616161] text-sm font-sans leading-relaxed border-t border-[#d9d9dd] pt-4">
-                  <LocalizedPriceText text={faq.a} />
-                </div>
-              </details>
-            ))}
-          </div>
+          <ScrollReveal delay={0.05}>
+            <FaqAccordion items={homeFaqs} />
+          </ScrollReveal>
         </div>
       </section>
 

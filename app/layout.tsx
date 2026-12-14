@@ -8,17 +8,18 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import Link from "next/link";
 import { SOCIAL_URLS } from "@/lib/socials";
 import { CurrencyProvider } from "@/src/context/CurrencyContext";
+import { MotionProvider, ScrollProgressBar } from "@/components/MotionPrimitives";
 
 const inter = Inter({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-sans",
   display: "swap",
 });
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-display",
   display: "swap",
 });
@@ -108,8 +109,10 @@ export const metadata: Metadata = {
     icon: [
       { url: "/favicon.ico", sizes: "48x48" },
       { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon-48.png", sizes: "48x48", type: "image/png" },
       { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
       { url: "/favicon-16.png", sizes: "16x16", type: "image/png" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
     ],
     shortcut: "/favicon.ico",
     apple: [
@@ -267,16 +270,19 @@ export default function RootLayout({
           </p>
         </aside>
 
-        <CustomCursor />
-        <CurrencyProvider>
-          <TooltipProvider>
-            <Navbar />
-            <main id="main-content" className="flex-grow pt-20">
-              {children}
-            </main>
-            <Footer />
-          </TooltipProvider>
-        </CurrencyProvider>
+        <MotionProvider>
+          <ScrollProgressBar />
+          <CustomCursor />
+          <CurrencyProvider>
+            <TooltipProvider>
+              <Navbar />
+              <main id="main-content" className="flex-grow pt-20">
+                {children}
+              </main>
+              <Footer />
+            </TooltipProvider>
+          </CurrencyProvider>
+        </MotionProvider>
       </body>
     </html>
   );

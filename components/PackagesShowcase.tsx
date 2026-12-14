@@ -1,8 +1,10 @@
 "use client";
 
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, useEffect, useId, useState } from "react";
 import Link from "next/link";
 import { CheckCircle2, Clock, ArrowRight } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { EASE_OUT_QUINT, SPRING_SNAPPY } from "@/components/MotionPrimitives";
 import {
   packageCategoryMeta,
   getPackagesByCategory,
@@ -33,6 +35,8 @@ export default function PackagesShowcase({
 }: PackagesShowcaseProps) {
   const [activeCategory, setActiveCategory] =
     useState<PackageCategoryId>(initialCategory);
+  const tabPillId = useId();
+  const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
     setActiveCategory(initialCategory);
@@ -67,13 +71,21 @@ export default function PackagesShowcase({
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => setActiveCategory(catId)}
-                className={`w-full lg:w-auto px-4 py-2.5 min-h-[44px] rounded-[6px] text-xs font-medium font-sans whitespace-nowrap text-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] ${
+                className={`relative w-full lg:w-auto px-4 py-2.5 min-h-[44px] rounded-[6px] text-xs font-medium font-sans whitespace-nowrap text-center transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] ${
                   isSelected
-                    ? "bg-[#17171c] text-white border border-[#17171c]"
-                    : "text-[#616161] hover:text-[#212121] hover:bg-white"
+                    ? "text-white"
+                    : "text-[#616161] hover:text-[#212121]"
                 }`}
               >
-                {cat.label}
+                {isSelected && (
+                  <motion.span
+                    layoutId={`pricing-tab-pill-${tabPillId}`}
+                    transition={SPRING_SNAPPY}
+                    className="absolute inset-0 rounded-[6px] bg-[#17171c] border border-[#17171c]"
+                    aria-hidden="true"
+                  />
+                )}
+                <span className="relative z-10">{cat.label}</span>
               </button>
             );
           })}
@@ -104,11 +116,17 @@ export default function PackagesShowcase({
       </p>
 
       {/* 3-Card Pricing Grid */}
-      <div
-        className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch ${
-          showComparison ? "mb-20" : "mb-10"
-        }`}
-      >
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={activeCategory}
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
+          transition={{ duration: 0.2, ease: EASE_OUT_QUINT }}
+          className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch ${
+            showComparison ? "mb-20" : "mb-10"
+          }`}
+        >
         {tiers.map((pkg) => {
           const displayedDeliverables = compactDeliverables
             ? pkg.deliverables.slice(0, 5)
@@ -221,7 +239,8 @@ export default function PackagesShowcase({
             </div>
           );
         })}
-      </div>
+        </motion.div>
+      </AnimatePresence>
 
       {/* Synced Side-by-Side Comparison Table — Cohere Research Table Style */}
       {showComparison ? (

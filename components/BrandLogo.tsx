@@ -37,10 +37,10 @@ export default function BrandLogo({
 
   // Proportional sizing for optical hierarchy
   const sizeConfig = {
-    sm: { symbol: "h-6 w-6", text: "text-sm sm:text-base font-bold tracking-tight" },
-    md: { symbol: "h-8 w-8 sm:h-9 sm:w-9", text: "text-base sm:text-lg font-bold tracking-tight" },
-    lg: { symbol: "h-10 w-10 sm:h-11 sm:w-11", text: "text-xl sm:text-2xl font-bold tracking-tight" },
-    xl: { symbol: "h-12 w-12 sm:h-14 sm:w-14", text: "text-2xl sm:text-3xl font-bold tracking-tight" },
+    sm: { symbol: "h-6 w-6", text: "text-sm sm:text-base font-bold tracking-[-0.02em]" },
+    md: { symbol: "h-8 w-8 sm:h-9 sm:w-9", text: "text-base sm:text-lg font-bold tracking-[-0.02em]" },
+    lg: { symbol: "h-10 w-10 sm:h-11 sm:w-11", text: "text-xl sm:text-2xl font-bold tracking-[-0.02em]" },
+    xl: { symbol: "h-12 w-12 sm:h-14 sm:w-14", text: "text-2xl sm:text-3xl font-bold tracking-[-0.02em]" },
   }[size];
 
   const symbolSvg = (
@@ -51,6 +51,7 @@ export default function BrandLogo({
       aria-label="Creative Realm Symbol"
       className={`shrink-0 ${symbolClassName || sizeConfig.symbol}`}
       fill="none"
+      shapeRendering="geometricPrecision"
     >
       <title>Creative Realm Symbol</title>
       {/* Foundation: Stem & Upper Loop (Creative) */}
@@ -62,6 +63,7 @@ export default function BrandLogo({
       {/* Dynamic Forward Kick (Realm) */}
       <path
         fill={legFill}
+        className="cr-logo-kick"
         d="M 165.81 140 L 212 220 H 165.81 L 119.62 140 Z"
       />
     </svg>

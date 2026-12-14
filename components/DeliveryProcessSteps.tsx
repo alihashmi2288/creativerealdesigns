@@ -1,5 +1,6 @@
 import React from "react";
 import { CheckCircle2 } from "lucide-react";
+import { ScrollReveal, StaggerGrid, StaggerItem } from "@/components/MotionPrimitives";
 
 export interface ProcessStepItem {
   number: string;
@@ -53,7 +54,7 @@ export default function DeliveryProcessSteps({
     <div
       className={`bg-[#003c33] border border-[#195d52] rounded-[22px] p-6 sm:p-10 lg:p-14 text-white ${className}`}
     >
-      <div className="max-w-2xl mb-10 sm:mb-12">
+      <ScrollReveal className="max-w-2xl mb-10 sm:mb-12">
         <span className="mono-label text-xs sm:text-[14px] text-[#ffad9b] mb-3 block">
           {eyebrow}
         </span>
@@ -66,36 +67,35 @@ export default function DeliveryProcessSteps({
         <p className="text-[#d9ebe6] text-sm sm:text-base font-sans leading-relaxed">
           {description}
         </p>
-      </div>
+      </ScrollReveal>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+      <StaggerGrid className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
         {STANDARD_DELIVERY_STEPS.map((step) => (
-          <div
-            key={step.number}
-            className="bg-[#064a40] border border-[#195d52] rounded-[8px] p-6 sm:p-7 flex flex-col justify-between"
-          >
-            <div>
-              <span className="mono-label text-xs text-[#ffad9b] mb-3 block">
-                {step.number}
-              </span>
-              <h3 className="feature-heading text-xl text-white mb-2.5">
-                {step.title}
-              </h3>
-              <p className="text-sm text-[#d9ebe6] font-sans leading-relaxed mb-5">
-                {step.description}
-              </p>
+          <StaggerItem key={step.number} className="flex">
+            <div className="w-full bg-[#064a40] border border-[#195d52] hover:border-[#ffad9b]/50 transition-colors duration-150 rounded-[8px] p-6 sm:p-7 flex flex-col justify-between">
+              <div>
+                <span className="mono-label text-xs text-[#ffad9b] mb-3 block">
+                  {step.number}
+                </span>
+                <h3 className="feature-heading text-xl text-white mb-2.5">
+                  {step.title}
+                </h3>
+                <p className="text-sm text-[#d9ebe6] font-sans leading-relaxed mb-5">
+                  {step.description}
+                </p>
+              </div>
+              <div className="pt-4 border-t border-[#195d52] flex items-center gap-2 text-xs text-white/95 font-sans">
+                <CheckCircle2
+                  size={14}
+                  className="text-[#edfce9] shrink-0"
+                  aria-hidden="true"
+                />
+                <span>{step.highlight}</span>
+              </div>
             </div>
-            <div className="pt-4 border-t border-[#195d52] flex items-center gap-2 text-xs text-white/95 font-sans">
-              <CheckCircle2
-                size={14}
-                className="text-[#edfce9] shrink-0"
-                aria-hidden="true"
-              />
-              <span>{step.highlight}</span>
-            </div>
-          </div>
+          </StaggerItem>
         ))}
-      </div>
+      </StaggerGrid>
 
       {children && <div className="mt-12 sm:mt-16">{children}</div>}
     </div>

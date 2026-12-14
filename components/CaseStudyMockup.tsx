@@ -56,7 +56,7 @@ export default function CaseStudyMockup({ variant }: CaseStudyMockupProps) {
           </div>
 
           {/* Floating Mobile Device Frame */}
-          <div className="absolute right-0 bottom-0 w-[86px] h-[138px] rounded-[12px] bg-[#003c33] p-1.5 border border-[#195d52]">
+          <div className="cr-mockup-float absolute right-0 bottom-0 w-[86px] h-[138px] rounded-[12px] bg-[#003c33] p-1.5 border border-[#195d52]">
             <div className="w-full h-full rounded-[8px] bg-white p-2 flex flex-col justify-between">
               <div className="w-7 h-1 rounded-full bg-[#d9d9dd] mx-auto" />
               <div className="rounded-[6px] bg-[#eeece7] h-14 border border-[#d9d9dd] flex items-center justify-center">
@@ -176,7 +176,7 @@ export default function CaseStudyMockup({ variant }: CaseStudyMockupProps) {
           </div>
 
           {/* Floating Mobile Preview */}
-          <div className="absolute right-0 bottom-0 w-[82px] h-[126px] rounded-[12px] bg-white p-1.5 border border-[#d9d9dd]">
+          <div className="cr-mockup-float absolute right-0 bottom-0 w-[82px] h-[126px] rounded-[12px] bg-white p-1.5 border border-[#d9d9dd]">
             <div className="w-full h-full rounded-[8px] bg-[#eeece7] p-2 flex flex-col justify-between">
               <div className="w-6 h-1 rounded-full bg-[#d9d9dd] mx-auto" />
               <div className="space-y-1.5">
@@ -249,7 +249,7 @@ export default function CaseStudyMockup({ variant }: CaseStudyMockupProps) {
           </div>
 
           {/* Floating Mobile Speed Card */}
-          <div className="absolute right-0 bottom-0 w-[84px] h-[126px] rounded-[12px] bg-[#003c33] p-1.5 border border-[#195d52]">
+          <div className="cr-mockup-float absolute right-0 bottom-0 w-[84px] h-[126px] rounded-[12px] bg-[#003c33] p-1.5 border border-[#195d52]">
             <div className="w-full h-full rounded-[8px] bg-white p-2 flex flex-col justify-between">
               <div className="w-6 h-1 rounded-full bg-[#d9d9dd] mx-auto" />
               <div className="rounded-[6px] bg-[#eeece7] border border-[#d9d9dd] p-1.5 text-center">
@@ -297,7 +297,7 @@ export default function CaseStudyMockup({ variant }: CaseStudyMockupProps) {
           </div>
 
           {/* Secondary Phone Frame (Light Clean Schedule UI) */}
-          <div className="w-[104px] h-[156px] rounded-[16px] bg-white p-1.5 border border-[#d9d9dd] translate-y-1.5">
+          <div className="cr-mockup-float w-[104px] h-[156px] rounded-[16px] bg-white p-1.5 border border-[#d9d9dd] translate-y-1.5">
             <div className="w-full h-full rounded-[11px] bg-[#eeece7] p-2.5 flex flex-col justify-between">
               <div className="w-8 h-1 rounded-full bg-[#d9d9dd] mx-auto" />
               <div className="space-y-1.5">
