@@ -329,7 +329,7 @@ export default function ServicesPage() {
         {/* 4. Full-Width Dark Navy Band (#071829): Mobile App Design & Development (Exact DESIGN.md Dark Product Field) */}
         <section
           id="mobile-apps"
-          className="py-16 sm:py-20 px-4 sm:px-10 md:px-20 bg-[#071829] text-white scroll-mt-24 cv-auto"
+          className="py-16 sm:py-20 px-4 sm:px-10 md:px-20 bg-[#072918] text-white scroll-mt-24 cv-auto"
           aria-labelledby="mobile-apps-heading"
         >
           <div className="max-w-7xl mx-auto">

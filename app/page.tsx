@@ -331,7 +331,7 @@ export default function HomePage() {
       >
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-14">
-            <span className="mono-label text-xs text-[#003c33] mb-3 block">
+            <span className="mono-label text-[14px] text-[#ff7759] mb-3 block">
               What We Build
             </span>
             <h2
@@ -468,7 +468,7 @@ export default function HomePage() {
       >
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
-            <span className="mono-label text-xs text-[#edfce9] mb-2.5 block">
+            <span className="mono-label text-[14px] text-[#ffad9b] pl-0 ml-0 mt-0 mb-[10px] block">
               How It Works
             </span>
             <h2
@@ -530,7 +530,7 @@ export default function HomePage() {
             aria-labelledby="pricing-heading"
           >
             <div className="text-center mb-8">
-              <span className="mono-label text-xs text-[#003c33] mb-2 block">
+              <span className="mono-label text-[14px] text-[#ff7759] mb-2 block">
                 Transparent Pricing
               </span>
               <h3
@@ -551,6 +551,7 @@ export default function HomePage() {
               compactDeliverables={true}
               showCategoryHeader={false}
               showQuickGuide={true}
+              comparisonLinkLabelClassName="text-[#ff7759]"
             />
 
             <div className="mt-8 pt-6 border-t border-[#e5e7eb] flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-sans text-[#616161]">
@@ -577,13 +578,13 @@ export default function HomePage() {
 
       {/* 4. Real Client Results & Reviews — Stark White Canvas with 22px Media Cards */}
       <section
-        className="py-16 sm:py-20 px-4 sm:px-10 md:px-20 bg-white border-b border-[#d9d9dd] cv-auto"
+        className="py-16 sm:py-20 px-4 sm:px-10 md:px-20 bg-white border-b border-[#d9d9dd] cv-auto text-[16px]"
         aria-labelledby="portfolio-teaser-heading"
       >
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">
             <div className="max-w-xl">
-              <span className="mono-label text-xs text-[#003c33] mb-2.5 block">
+              <span className="mono-label text-[14px] text-[#ff7759] mb-2.5 block">
                 Proven Work
               </span>
               <h2
@@ -671,7 +672,7 @@ export default function HomePage() {
 
           <div className="pt-12 border-t border-[#d9d9dd]">
             <div className="text-center mb-10">
-              <span className="mono-label text-xs text-[#003c33] mb-2 block">
+              <span className="mono-label text-[14px] text-[#ff7759] mb-2 block">
                 Client Reviews
               </span>
               <h3 className="section-heading text-2xl md:text-4xl text-[#17171c]">
@@ -690,7 +691,7 @@ export default function HomePage() {
       >
         <div className="max-w-4xl mx-auto mb-16 sm:mb-20">
           <div className="text-center mb-10">
-            <span className="mono-label text-xs text-[#003c33] mb-2 block">
+            <span className="mono-label text-[14px] text-[#ff7759] mb-2 block">
               Quick Answers
             </span>
             <h2
@@ -743,7 +744,7 @@ export default function HomePage() {
           className="relative z-10 max-w-5xl mx-auto rounded-[22px] bg-[#003c33] text-white p-8 sm:p-14 text-center"
           aria-labelledby="cta-heading"
         >
-          <span className="mono-label text-xs text-[#edfce9] mb-3 block">
+          <span className="mono-label text-[14px] text-[#d7eed7] mb-3 block">
             Start Your Project
           </span>
           <h2

@@ -5,6 +5,7 @@ export interface BrandLogoProps extends React.HTMLAttributes<HTMLDivElement> {
   className?: string;
   symbolClassName?: string;
   textClassName?: string;
+  accentClassName?: string;
   size?: "sm" | "md" | "lg" | "xl";
 }
 
@@ -13,6 +14,7 @@ export default function BrandLogo({
   className = "",
   symbolClassName = "",
   textClassName = "",
+  accentClassName = "",
   size = "md",
   ...props
 }: BrandLogoProps) {
@@ -73,7 +75,7 @@ export default function BrandLogo({
     <div className={`inline-flex items-center gap-2.5 sm:gap-3 ${className}`} {...props}>
       {symbolSvg}
       <span className={`font-display select-none leading-none ${textColor} ${textClassName || sizeConfig.text}`}>
-        Creative <span className={isInverted ? "text-[#ff7759]" : "text-[#003c33]"}>Realm</span>
+        Creative <span className={accentClassName || (isInverted ? "text-[#ff7759]" : "text-[#003c33]")}>Realm</span>
       </span>
     </div>
   );

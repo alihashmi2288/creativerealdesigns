@@ -59,7 +59,7 @@ export default function Navbar() {
           className="flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4c6ee6] rounded-full px-1 py-1 transition-opacity duration-150 hover:opacity-85"
           aria-label="Creative Realm Homepage"
         >
-          <BrandLogo variant="default" size="md" />
+          <BrandLogo variant="default" size="md" accentClassName="text-[#ff7759]" />
         </Link>
         
         <div className="hidden md:flex gap-0.5 lg:gap-1 items-center">

@@ -20,6 +20,7 @@ interface PackagesShowcaseProps {
   compactDeliverables?: boolean;
   showCategoryHeader?: boolean;
   showQuickGuide?: boolean;
+  comparisonLinkLabelClassName?: string;
 }
 
 const categoryOrder: PackageCategoryId[] = ["custom-web", "cms", "mobile"];
@@ -52,6 +53,7 @@ export default function PackagesShowcase({
   compactDeliverables = false,
   showCategoryHeader = true,
   showQuickGuide = false,
+  comparisonLinkLabelClassName = "",
 }: PackagesShowcaseProps) {
   const [activeCategory, setActiveCategory] =
     useState<PackageCategoryId>(initialCategory);
@@ -424,7 +426,7 @@ export default function PackagesShowcase({
             href={`/packages?category=${activeCategory}`}
             className="btn-secondary text-sm inline-flex flex-wrap items-center justify-center gap-1.5 text-center"
           >
-            <span>View Full Side-by-Side Comparison &amp; Add-Ons</span>
+            <span className={comparisonLinkLabelClassName || undefined}>View Full Side-by-Side Comparison &amp; Add-Ons</span>
             <ArrowRight size={15} className="shrink-0" aria-hidden="true" />
           </Link>
         </div>
