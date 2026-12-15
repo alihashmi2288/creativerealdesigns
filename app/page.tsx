@@ -1,10 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import {
-  Code2,
-  Search,
-  Layers,
-  Smartphone,
   ArrowRight,
   CheckCircle2,
   Gauge,
@@ -18,10 +14,10 @@ import PackagesShowcase from "@/components/PackagesShowcase";
 import DeliveryProcessSteps from "@/components/DeliveryProcessSteps";
 import CaseStudyMockup from "@/components/CaseStudyMockup";
 import PreFooterCta from "@/components/PreFooterCta";
-import { RegionalPrice } from "@/components/RegionalPrice";
 import TestimonialMarquee from "@/components/TestimonialMarquee";
 import MobileSpeedProof from "@/components/MobileSpeedProof";
 import FaqAccordion from "@/components/FaqAccordion";
+import ServiceIndexList, { type ServiceIndexItem } from "@/components/ServiceIndexList";
 import {
   HeroEntrance,
   ScrollReveal,
@@ -32,7 +28,6 @@ import {
   MagneticWrap,
   TactileCard,
 } from "@/components/MotionPrimitives";
-import type { RegionalPriceKey } from "@/src/config/regionalPricing";
 
 export const metadata: Metadata = {
   title: "Custom Websites, WordPress, Shopify & Mobile Apps | Creative Realm Designs",
@@ -90,69 +85,32 @@ const faqSchema = {
   })),
 };
 
-const coreServices: {
-  title: string;
-  subtitle: string;
-  priceKey: RegionalPriceKey;
-  icon: typeof Code2;
-  desc: string;
-  bullets: string[];
-  href: string;
-  cta: string;
-}[] = [
+const coreServices: ServiceIndexItem[] = [
   {
-    title: "Custom Websites",
-    subtitle: "Maximum speed & zero templates",
+    title: "Custom websites",
     priceKey: "service-web-development",
-    icon: Code2,
-    desc: "Designed from scratch around your business so pages open in under a second and turn visitors into booked calls.",
-    bullets: [
-      "Original design tailored to your brand",
-      "Loads in under 1 second on phones & desktop",
-      "100% yours with zero monthly builder fees",
-    ],
+    desc: "Hand-coded sites built around your brand so pages open in under a second with zero monthly builder fees.",
     href: "/services#comparison",
     cta: "Explore Custom Websites",
   },
   {
     title: "WordPress, Shopify & Wix",
-    subtitle: "Easy to edit yourself",
     priceKey: "service-cms-website-design",
-    icon: Layers,
-    desc: "Clean, custom-branded business websites and online stores on WordPress, Shopify, Wix, Webflow, or Squarespace.",
-    bullets: [
-      "Custom storefront or business site—never generic",
-      "Simple self-editing with short video guides",
-      "Smooth mobile browsing & fast checkout",
-    ],
+    desc: "Custom-branded stores and business sites your team can edit easily, delivered with short walkthrough videos.",
     href: "/services#cms-platforms",
     cta: "Explore Website Platforms",
   },
   {
-    title: "Mobile Apps (iOS & Android)",
-    subtitle: "Design & full app launch",
+    title: "iOS & Android apps",
     priceKey: "service-mobile-app-design",
-    icon: Smartphone,
-    desc: "From clickable prototypes you can test on your phone to complete iPhone and Android apps launched in the stores.",
-    bullets: [
-      "Clickable phone designs before writing code",
-      "Full app build with logins, payments & alerts",
-      "Complete Apple App Store & Google Play launch",
-    ],
+    desc: "Clickable phone prototypes before code, followed by full engineering and App Store / Google Play launch.",
     href: "/services#mobile-apps",
     cta: "Explore Mobile Apps",
   },
   {
-    title: "Google SEO & Speed",
-    subtitle: "Get found ahead of competitors",
+    title: "Google SEO & speed",
     priceKey: "service-seo-services",
-    icon: Search,
-    desc: "Clear site structure and speed fixes so local and online buyers find your business when they search Google.",
-    bullets: [
-      "Ready to appear on Google from launch day",
-      "Fix slow pages that make phone visitors leave",
-      "Structured around what real customers search",
-    ],
+    desc: "Technical site structure and mobile speed fixes built around what local and online buyers actually search.",
     href: "/services#seo-growth",
     cta: "Explore Google SEO",
   },
@@ -321,89 +279,27 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. What We Build — Pure White Canvas with Soft Stone Speed Proof */}
+      {/* 2. What We Build — Editorial Service Index + Soft Stone Speed Proof */}
       <section
         className="py-20 px-4 sm:px-10 md:px-20 bg-white border-t border-[#d9d9dd] cv-auto"
         aria-labelledby="disciplines-heading"
       >
         <div className="max-w-7xl mx-auto">
-          <ScrollReveal className="text-center mb-14">
-            <span className="mono-label text-[#ff7759] mb-3 block">
-              What We Build
-            </span>
+          <ScrollReveal className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-end mb-12">
             <h2
               id="disciplines-heading"
-              className="section-display text-3xl md:text-5xl text-[#212121] mb-4"
+              className="md:col-span-6 section-display text-3xl sm:text-5xl text-[#212121]"
             >
-              Everything You Need to Win Customers Online
+              What we build
             </h2>
-            <p className="text-[#616161] font-sans text-base max-w-2xl mx-auto">
-              Whether you need a custom website, a store you can update yourself,
-              or a mobile app, we design and build it around real business results.
+            <p className="md:col-span-6 md:text-right text-[#616161] font-sans text-base sm:text-lg leading-relaxed">
+              Everything you need to win customers online.
             </p>
           </ScrollReveal>
 
-          <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 mb-14">
-            {coreServices.map((service) => (
-              <StaggerItem key={service.title} className="min-w-0 flex">
-              <TactileCard className="w-full flex">
-              <div
-                className="w-full p-6 sm:p-8 min-w-0 flex flex-col justify-between rounded-[8px] bg-white border border-[#d9d9dd] hover:border-[#17171c] transition-colors duration-150 group"
-              >
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-                    <div className="size-11 rounded-[8px] bg-[#eeece7] border border-[#d9d9dd] group-hover:bg-[#17171c] group-hover:border-[#17171c] group-hover:text-white flex items-center justify-center text-[#212121] shrink-0 transition-colors duration-150">
-                      <service.icon className="w-5 h-5" aria-hidden="true" />
-                    </div>
-                    <span className="font-mono text-xs uppercase tracking-[0.02em] text-[#212121] bg-[#eeece7] border border-[#d9d9dd] px-3 py-1 rounded-[8px] tabular-nums max-w-full">
-                      <RegionalPrice priceKey={service.priceKey} />
-                    </span>
-                  </div>
-
-                  <span className="font-mono text-xs uppercase tracking-[0.02em] text-[#616161] block mb-1.5">
-                    {service.subtitle}
-                  </span>
-                  <h3 className="card-heading text-2xl sm:text-[28px] text-[#212121] mb-3">
-                    {service.title}
-                  </h3>
-                  <p className="text-[#616161] text-sm sm:text-base leading-relaxed font-sans mb-5">
-                    {service.desc}
-                  </p>
-
-                  <ul className="space-y-2.5 pt-4 border-t border-[#d9d9dd] mb-6">
-                    {service.bullets.map((bullet) => (
-                      <li
-                        key={bullet}
-                        className="flex items-start gap-2 text-sm text-[#212121] font-sans"
-                      >
-                        <CheckCircle2
-                          size={15}
-                          className="text-[#003c33] flex-shrink-0 mt-0.5"
-                          aria-hidden="true"
-                        />
-                        <span>{bullet}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <Link
-                  href={service.href}
-                  prefetch={false}
-                  className="btn-secondary text-sm inline-flex items-center gap-1.5 w-fit"
-                  aria-label={`${service.cta}: ${service.title}`}
-                >
-                  <span>{service.cta}</span>
-                  <ArrowRight
-                    className="w-3.5 h-3.5 cr-arrow-nudge"
-                    aria-hidden="true"
-                  />
-                </Link>
-              </div>
-              </TactileCard>
-              </StaggerItem>
-            ))}
-          </StaggerGrid>
+          <div className="mb-14">
+            <ServiceIndexList items={coreServices} />
+          </div>
 
           {/* Animated Mobile Speed Proof Strip — Soft Stone (#eeece7) 22px Band */}
           <ScrollReveal>
