@@ -53,7 +53,11 @@ export default function Navbar() {
     >
       <nav 
         aria-label="Main Navigation" 
-        className="pointer-events-auto max-w-6xl mx-auto px-5 sm:px-7 h-16 sm:h-18 flex justify-between items-center rounded-[32px] bg-white border border-[#d9d9dd] shadow-[0_2px_12px_rgba(23,23,28,0.05)] transition-[background-color,border-color,box-shadow] duration-200 ease-[var(--ease-out)]"
+        className={`cr-nav-shell pointer-events-auto max-w-6xl mx-auto px-5 sm:px-7 h-16 sm:h-18 flex justify-between items-center rounded-[32px] bg-white border transition-[border-color,box-shadow] duration-200 ease-[var(--ease-out)] ${
+          isScrolled
+            ? "border-[#c8c8ce] shadow-[0_8px_28px_rgba(23,23,28,0.08)]"
+            : "border-[#d9d9dd] shadow-[0_2px_10px_rgba(23,23,28,0.04)]"
+        }`}
       >
         <Link 
           href="/" 

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import ProposalDialog from "@/components/ProposalDialog";
-import { ScrollReveal } from "@/components/MotionPrimitives";
+import { ScrollScaleBand, MagneticWrap } from "@/components/MotionPrimitives";
 
 interface PreFooterCtaProps {
   eyebrow?: string;
@@ -31,7 +31,7 @@ export default function PreFooterCta({
       className="px-4 sm:px-8 py-20 max-w-7xl mx-auto"
       aria-labelledby={headingId}
     >
-      <ScrollReveal>
+      <ScrollScaleBand>
         <div className="bg-[#003c33] border border-[#195d52] rounded-[22px] px-6 sm:px-12 lg:px-16 py-16 sm:py-20 text-center text-white">
         <span className="mono-label text-xs sm:text-[14px] text-[#ffad9b] mb-4 block">
           {eyebrow}
@@ -51,14 +51,16 @@ export default function PreFooterCta({
         </p>
 
         <div className="flex flex-col sm:flex-row justify-center items-center gap-5">
-          <ProposalDialog defaultPackage={defaultPackage}>
-            <button
-              type="button"
-              className="btn-white-pill min-h-[48px] px-8 text-sm font-medium w-full sm:w-auto cursor-pointer"
-            >
-              <span>Book a Free Strategy Call</span>
-            </button>
-          </ProposalDialog>
+          <MagneticWrap className="w-full sm:w-auto">
+            <ProposalDialog defaultPackage={defaultPackage}>
+              <button
+                type="button"
+                className="btn-white-pill min-h-[48px] px-8 text-sm font-medium w-full sm:w-auto cursor-pointer"
+              >
+                <span>Book a Free Strategy Call</span>
+              </button>
+            </ProposalDialog>
+          </MagneticWrap>
 
           {secondaryHref && secondaryLabel && (
             <Link
@@ -72,7 +74,7 @@ export default function PreFooterCta({
           )}
         </div>
         </div>
-      </ScrollReveal>
+      </ScrollScaleBand>
     </section>
   );
 }

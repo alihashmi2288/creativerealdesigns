@@ -27,6 +27,10 @@ import {
   ScrollReveal,
   StaggerGrid,
   StaggerItem,
+  SplitHeadlineReveal,
+  ScrollScaleBand,
+  MagneticWrap,
+  TactileCard,
 } from "@/components/MotionPrimitives";
 import type { RegionalPriceKey } from "@/src/config/regionalPricing";
 
@@ -227,20 +231,18 @@ export default function HomePage() {
             </span>
           </HeroEntrance>
 
-          <HeroEntrance delay={0.05} y={14}>
-            <h1
-              id="hero-title"
-              className="hero-display text-[2.5rem] sm:text-6xl md:text-7xl lg:text-[5.25rem] xl:text-[6rem] text-[#212121] mb-6 sm:mb-7"
-            >
-              Websites &amp; Apps
-              <br />
-              <span className="text-[#ff7759]">Built to Rank Fast</span>
-              <br />
-              and Win More Clients
-            </h1>
-          </HeroEntrance>
+          <SplitHeadlineReveal
+            id="hero-title"
+            as="h1"
+            className="hero-display text-[2.5rem] sm:text-6xl md:text-7xl lg:text-[5.25rem] xl:text-[6rem] text-[#212121] mb-6 sm:mb-7"
+            lines={[
+              { text: "Websites & Apps" },
+              { text: "Built to Rank Fast", className: "text-[#ff7759]" },
+              { text: "and Win More Clients" },
+            ]}
+          />
 
-          <HeroEntrance delay={0.1} y={12}>
+          <HeroEntrance delay={0.22} y={12}>
             <p className="text-base sm:text-lg md:text-[18px] text-[#616161] max-w-2xl mx-auto mb-8 sm:mb-10 font-normal leading-[1.5] font-sans">
               We design and build fast custom websites, easy-to-edit WordPress,
               Shopify &amp; Wix sites, and iPhone &amp; Android apps that show up
@@ -249,19 +251,21 @@ export default function HomePage() {
           </HeroEntrance>
 
           <HeroEntrance
-            delay={0.15}
+            delay={0.28}
             y={12}
             className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4 sm:gap-6"
           >
-            <ProposalDialog>
-              <button
-                type="button"
-                className="btn-primary w-full sm:w-auto text-sm px-7 sm:px-8 py-3 cursor-pointer font-medium"
-                aria-label="Book a Free Strategy Call with Creative Realm"
-              >
-                <span>Book a Free Strategy Call</span>
-              </button>
-            </ProposalDialog>
+            <MagneticWrap className="w-full sm:w-auto">
+              <ProposalDialog>
+                <button
+                  type="button"
+                  className="btn-primary w-full sm:w-auto text-sm px-7 sm:px-8 py-3 cursor-pointer font-medium"
+                  aria-label="Book a Free Strategy Call with Creative Realm"
+                >
+                  <span>Book a Free Strategy Call</span>
+                </button>
+              </ProposalDialog>
+            </MagneticWrap>
             <Link
               href="/portfolio"
               prefetch={false}
@@ -274,7 +278,7 @@ export default function HomePage() {
           </HeroEntrance>
 
           {/* High-Contrast Trust Strip (#616161 text + #212121 icons) */}
-          <HeroEntrance delay={0.21} y={10}>
+          <HeroEntrance delay={0.34} y={10}>
             <div className="mt-14 sm:mt-16 pt-8 border-t border-[#d9d9dd] grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-8 max-w-4xl mx-auto">
             <div className="flex items-center justify-center gap-2 text-[#616161] min-w-0">
               <Gauge
@@ -342,6 +346,7 @@ export default function HomePage() {
           <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 mb-14">
             {coreServices.map((service) => (
               <StaggerItem key={service.title} className="min-w-0 flex">
+              <TactileCard className="w-full flex">
               <div
                 className="w-full p-6 sm:p-8 min-w-0 flex flex-col justify-between rounded-[8px] bg-white border border-[#d9d9dd] hover:border-[#17171c] transition-colors duration-150 group"
               >
@@ -395,6 +400,7 @@ export default function HomePage() {
                   />
                 </Link>
               </div>
+              </TactileCard>
               </StaggerItem>
             ))}
           </StaggerGrid>
@@ -420,6 +426,7 @@ export default function HomePage() {
             className="!p-0 !border-0 !rounded-none"
           >
             {/* Flat White Pricing Container Inside Deep Green Band */}
+            <ScrollScaleBand>
             <div
               className="p-6 sm:p-10 rounded-[22px] bg-white text-[#212121] border border-[#195d52]"
               aria-labelledby="pricing-heading"
@@ -468,6 +475,7 @@ export default function HomePage() {
                 </span>
               </div>
             </div>
+            </ScrollScaleBand>
           </DeliveryProcessSteps>
         </div>
       </section>
@@ -504,6 +512,7 @@ export default function HomePage() {
           <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-20">
             {featuredProjects.map((project) => (
               <StaggerItem key={project.title} className="flex">
+              <TactileCard className="w-full flex">
               <div
                 className="group w-full p-6 flex flex-col justify-between rounded-[12px] bg-[#eeece7] border border-[#d9d9dd] hover:border-[#17171c] transition-colors duration-150"
               >
@@ -556,6 +565,7 @@ export default function HomePage() {
                   <ArrowRight size={13} className="cr-arrow-nudge" aria-hidden="true" />
                 </Link>
               </div>
+              </TactileCard>
               </StaggerItem>
             ))}
           </StaggerGrid>

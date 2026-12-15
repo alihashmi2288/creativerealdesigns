@@ -1,25 +1,38 @@
 "use client";
 
-import React from "react";
+import React, { useRef } from "react";
 import {
   motion,
   MotionConfig,
   useScroll,
   useSpring,
+  useTransform,
+  useMotionValue,
   useReducedMotion,
 } from "motion/react";
 
 /**
- * Emil Kowalski / animations.dev easing curves
- * - EASE_OUT_QUINT: Fast immediate start, silky architectural settle (entrances & UI)
- * - EASE_IN_OUT_QUART: Natural acceleration & deceleration (on-screen movement)
- * - SPRING_SNAPPY: Critically damped spring with zero cartoon bounce (shared layout pills)
+ * Apple WWDC "Designing Fluid Interfaces" + animations.dev motion tokens
+ * - EASE_OUT_QUINT: Fast immediate start, silky architectural settle
+ * - SPRING_SNAPPY: Critically damped (damping ratio 1.0, bounce 0) for shared layout pills
+ * - SPRING_APPLE: Critically damped default UI spring (response 0.4s, bounce 0)
+ * - SPRING_APPLE_FAST: Snappy micro-interaction spring (response 0.3s, bounce 0)
  */
 export const EASE_OUT_QUINT = [0.23, 1, 0.32, 1] as const;
 export const EASE_IN_OUT_QUART = [0.77, 0, 0.175, 1] as const;
 export const SPRING_SNAPPY = {
   type: "spring" as const,
   duration: 0.36,
+  bounce: 0,
+};
+export const SPRING_APPLE = {
+  type: "spring" as const,
+  duration: 0.4,
+  bounce: 0,
+};
+export const SPRING_APPLE_FAST = {
+  type: "spring" as const,
+  duration: 0.28,
   bounce: 0,
 };
 
@@ -194,6 +207,211 @@ export function HeroEntrance({
         delay,
         ease: EASE_OUT_QUINT,
       }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+interface SplitHeadlineLine {
+  text: string;
+  className?: string;
+}
+
+interface SplitHeadlineRevealProps {
+  lines: SplitHeadlineLine[];
+  id?: string;
+  className?: string;
+  as?: "h1" | "h2";
+}
+
+/**
+ * Editorial word-by-word masked reveal (Awwwards quality bar + accessibility):
+ * - Preserves an unsplit sr-only heading for screen readers.
+ * - Visual words slide smoothly out of line masks with critically-damped Apple springs.
+ * - Instant static render under prefers-reduced-motion: reduce.
+ */
+export function SplitHeadlineReveal({
+  lines,
+  id,
+  className = "",
+  as = "h1",
+}: SplitHeadlineRevealProps) {
+  const shouldReduceMotion = useReducedMotion();
+  const fullText = lines.map((l) => l.text).join(" ");
+  const HeadingTag = as;
+
+  let wordCounter = 0;
+
+  return (
+    <HeadingTag id={id} className={className}>
+      <span className="sr-only">{fullText}</span>
+      <span aria-hidden="true">
+        {lines.map((line, lineIdx) => {
+          const words = line.text.split(" ");
+          return (
+            <span key={lineIdx} className={`block ${line.className || ""}`}>
+              {words.map((word, wordIdx) => {
+                const index = wordCounter++;
+                return (
+                  <span
+                    key={`${lineIdx}-${wordIdx}`}
+                    className="inline-block overflow-hidden align-top pb-[0.06em] -mb-[0.06em]"
+                  >
+                    <motion.span
+                      className="inline-block"
+                      initial={
+                        shouldReduceMotion
+                          ? false
+                          : { y: "105%", opacity: 0.01 }
+                      }
+                      animate={{ y: "0%", opacity: 1 }}
+                      transition={{
+                        type: "spring",
+                        duration: 0.52,
+                        bounce: 0,
+                        delay: shouldReduceMotion ? 0 : 0.04 + index * 0.032,
+                      }}
+                    >
+                      {word}
+                    </motion.span>
+                    {wordIdx < words.length - 1 ? "\u00A0" : ""}
+                  </span>
+                );
+              })}
+            </span>
+          );
+        })}
+      </span>
+    </HeadingTag>
+  );
+}
+
+interface ScrollScaleBandProps {
+  children: React.ReactNode;
+  className?: string;
+}
+
+/**
+ * Apple-style scroll-linked depth reveal for major feature bands (Deep Green / CTA).
+ * Uses MotionValues (useScroll + useTransform) — runs purely on GPU transform/opacity
+ * with zero React re-renders per frame. Bypassed under prefers-reduced-motion.
+ */
+export function ScrollScaleBand({
+  children,
+  className = "",
+}: ScrollScaleBandProps) {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const shouldReduceMotion = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "start 0.62"],
+  });
+
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 220,
+    damping: 34,
+    restDelta: 0.001,
+  });
+
+  const scale = useTransform(smoothProgress, [0, 1], [0.975, 1]);
+  const opacity = useTransform(smoothProgress, [0, 1], [0.88, 1]);
+
+  if (shouldReduceMotion) {
+    return <div className={className}>{children}</div>;
+  }
+
+  return (
+    <motion.div
+      ref={ref}
+      style={{ scale, opacity }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+interface MagneticWrapProps {
+  children: React.ReactNode;
+  className?: string;
+  strength?: number;
+}
+
+/**
+ * Apple Direct Manipulation magnetic button wrapper:
+ * - Independent X and Y critically-damped springs (WWDC §3: decompose 2D motion).
+ * - Subtle ±4px pull on fine pointer hover; zero effect on touch or reduced-motion.
+ */
+export function MagneticWrap({
+  children,
+  className = "",
+  strength = 4,
+}: MagneticWrapProps) {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const shouldReduceMotion = useReducedMotion();
+
+  const rawX = useMotionValue(0);
+  const rawY = useMotionValue(0);
+
+  const x = useSpring(rawX, { stiffness: 360, damping: 28, mass: 0.6 });
+  const y = useSpring(rawY, { stiffness: 360, damping: 28, mass: 0.6 });
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (shouldReduceMotion || e.pointerType !== "mouse" || !ref.current) return;
+    const rect = ref.current.getBoundingClientRect();
+    const relX = (e.clientX - rect.left) / rect.width - 0.5;
+    const relY = (e.clientY - rect.top) / rect.height - 0.5;
+    rawX.set(relX * strength * 2);
+    rawY.set(relY * strength * 2);
+  };
+
+  const handlePointerLeave = () => {
+    rawX.set(0);
+    rawY.set(0);
+  };
+
+  if (shouldReduceMotion) {
+    return <div className={className}>{children}</div>;
+  }
+
+  return (
+    <motion.div
+      ref={ref}
+      style={{ x, y }}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+interface TactileCardProps {
+  children: React.ReactNode;
+  className?: string;
+}
+
+/**
+ * Interruptible Apple spring hover/press card:
+ * - Blends velocity smoothly if pointer enters/leaves rapidly mid-flight.
+ * - Critically damped (bounce: 0) — crisp architectural lift, never floaty.
+ */
+export function TactileCard({ children, className = "" }: TactileCardProps) {
+  const shouldReduceMotion = useReducedMotion();
+
+  if (shouldReduceMotion) {
+    return <div className={className}>{children}</div>;
+  }
+
+  return (
+    <motion.div
+      whileHover={{ y: -3 }}
+      whileTap={{ scale: 0.992 }}
+      transition={SPRING_APPLE_FAST}
       className={className}
     >
       {children}
