@@ -291,10 +291,10 @@ export default function PackagesShowcase({
                   </th>
                   <th
                     scope="col"
-                    className="p-5 text-center font-mono text-xs uppercase tracking-[0.02em] font-normal text-[#212121] w-1/5 bg-[#edfce9] border-x border-[#d9d9dd]"
+                    className="p-5 text-center font-mono text-xs uppercase tracking-[0.02em] font-medium text-white w-1/5 bg-[#003c33] border-x border-[#195d52]"
                   >
                     {meta.tierHeaders[1].name}
-                    <span className="block text-[#212121] font-sans font-medium text-sm mt-1 tabular-nums normal-case">
+                    <span className="block text-white font-sans font-medium text-sm mt-1 tabular-nums normal-case">
                       {tiers[1]
                         ? getTierPrice(tiers[1].id, meta.tierHeaders[1].price)
                         : meta.tierHeaders[1].price}
@@ -358,7 +358,7 @@ export default function PackagesShowcase({
                           )}
                         </td>
 
-                        <td className="p-4 text-center font-sans text-sm text-[#212121] font-medium bg-[#edfce9]/70 border-x border-[#d9d9dd]">
+                        <td className="p-4 text-center font-sans text-sm text-[#003c33] font-medium bg-white border-x border-[#003c33]/25">
                           {typeof feature.growth === "boolean" ? (
                             feature.growth ? (
                               <CheckCircle2

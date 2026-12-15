@@ -87,7 +87,7 @@ export default function DeliveryProcessSteps({
               <div className="pt-4 border-t border-[#195d52] flex items-center gap-2 text-xs text-white/95 font-sans">
                 <CheckCircle2
                   size={14}
-                  className="text-[#edfce9] shrink-0"
+                  className="text-white shrink-0"
                   aria-hidden="true"
                 />
                 <span>{step.highlight}</span>

@@ -1,15 +1,18 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { CheckCircle2, RotateCcw } from "lucide-react";
+import { Check, RotateCcw } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { computeSpeedFrame, SPEED_BENCHMARK } from "@/lib/speedMetrics";
+import { EASE_OUT_QUINT, SPRING_APPLE_FAST } from "@/components/MotionPrimitives";
 
-const ANIMATION_DURATION_MS = 1800;
+const ANIMATION_DURATION_MS = 2000;
 
 export default function MobileSpeedProof() {
   const sectionRef = useRef<HTMLDivElement | null>(null);
   const rafRef = useRef<number | null>(null);
   const hasPlayedRef = useRef(false);
+  const shouldReduceMotion = useReducedMotion();
 
   // Start at final values for SSR & reduced-motion friendliness;
   // animates cleanly from 0 -> 1 on first scroll-into-view and on Replay click.
@@ -82,268 +85,264 @@ export default function MobileSpeedProof() {
   }, [runAnimation, stopAnimation]);
 
   const frame = computeSpeedFrame(progress);
-  const dropoffMarkerX = Math.round(
+  const dropoffPercent = Math.round(
     (SPEED_BENCHMARK.dropoffThresholdSeconds / SPEED_BENCHMARK.slowLoadSeconds) *
-      420
-  );
-  const fastBarWidth = Math.round((frame.fastBarPercent / 100) * 420);
-  const slowBarWidth = Math.round((frame.slowBarPercent / 100) * 420);
+      100
+  ); // 71%
+
+  // Human-friendly labels with zero mathematical/developer symbols
+  const humanLoadLabel =
+    progress >= 1 ? "0.8 sec" : `${frame.loadSeconds.toFixed(1)} sec`;
+  const humanScoreLabel = `${frame.phoneScore}`;
+  const humanSpeedLabel =
+    progress >= 1
+      ? "5 times"
+      : `${Math.max(1, Math.round(frame.speedMultiplier))} times`;
+
+  const fastScale = Math.max(0.015, frame.fastBarPercent / 100);
+  const slowScale = Math.max(0.015, frame.slowBarPercent / 100);
 
   return (
     <div
       ref={sectionRef}
       data-testid="mobile-speed-proof"
       data-animating={isAnimating ? "true" : "false"}
-      className="p-6 sm:p-10 rounded-[22px] bg-[#eeece7] border border-[#d9d9dd] grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+      className="rounded-[16px] bg-[#eeece7] border border-[#d9d9dd] p-6 sm:p-10 lg:p-12"
     >
-      {/* Left Column: Plain-English Explanation & Replay Control */}
-      <div className="lg:col-span-5 flex flex-col justify-between gap-5">
-        <div>
-          <span className="mono-label text-[#ff7759] mb-2 block">
-            Why Speed Matters on Mobile
-          </span>
-          <h3 className="card-heading text-2xl sm:text-[32px] text-[#212121] mb-3">
-            Slow Websites Lose Half Your Mobile Visitors Before They Read a Word.
+      {/* Top Row: Editorial Statement + Clean Hairline Figures (Zero Nested Cards) */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end pb-8 sm:pb-10 border-b border-[#d9d9dd]">
+        <div className="lg:col-span-7">
+          <h3 className="section-heading text-2xl sm:text-[34px] text-[#212121] mb-3.5 max-w-[26ch]">
+            Slow websites lose half your mobile visitors before they read a word.
           </h3>
-          <p className="text-[#616161] text-sm sm:text-base font-sans leading-relaxed mb-5">
-            Over 60% of customers check your business on their phone first. If a
-            page takes longer than 3 seconds to open, most people leave and call
-            a competitor.
+          <p className="text-[#616161] text-sm sm:text-base font-sans leading-relaxed max-w-[56ch]">
+            Most customers check your business on their phone first. When a page
+            takes more than three seconds to open, they tap back and call a
+            competitor.
           </p>
-
-          <ul className="space-y-2 text-sm font-sans text-[#212121]">
-            <li className="flex items-start gap-2">
-              <CheckCircle2
-                size={16}
-                className="text-[#003c33] flex-shrink-0 mt-0.5"
-                aria-hidden="true"
-              />
-              <span>Opens in under 1 second on everyday phone connections</span>
-            </li>
-            <li className="flex items-start gap-2">
-              <CheckCircle2
-                size={16}
-                className="text-[#003c33] flex-shrink-0 mt-0.5"
-                aria-hidden="true"
-              />
-              <span>Google Ready from Day 1 to help you rank higher</span>
-            </li>
-            <li className="flex items-start gap-2">
-              <CheckCircle2
-                size={16}
-                className="text-[#003c33] flex-shrink-0 mt-0.5"
-                aria-hidden="true"
-              />
-              <span>Visitors stay longer, trust your brand, and reach out</span>
-            </li>
-          </ul>
         </div>
 
-        <div className="pt-1">
-          <button
-            type="button"
-            onClick={runAnimation}
-            className="btn-pill-outline bg-white text-xs px-4 py-2 min-h-[40px]"
-          >
-            <RotateCcw
-              className={`w-3.5 h-3.5 ${isAnimating ? "animate-spin" : ""}`}
-              aria-hidden="true"
-            />
-            <span>Replay Speed Test</span>
-          </button>
+        {/* 3 Clean Editorial Figures separated by hairlines — zero math symbols */}
+        <div className="lg:col-span-5 grid grid-cols-3 gap-4 sm:gap-6 pt-6 lg:pt-0 border-t lg:border-t-0 border-[#d9d9dd]">
+          <div className="min-w-0">
+            <div
+              data-testid="load-time-value"
+              className="font-display text-2xl sm:text-[28px] font-normal tracking-[-0.02em] text-[#003c33] tabular-nums leading-tight whitespace-nowrap"
+            >
+              {humanLoadLabel}
+            </div>
+            <div className="text-xs sm:text-[13px] text-[#616161] font-sans mt-1 leading-snug">
+              Opens on phones
+            </div>
+          </div>
+
+          <div className="min-w-0 border-l border-[#d9d9dd] pl-4 sm:pl-5">
+            <div
+              data-testid="speed-score-value"
+              className="font-display text-2xl sm:text-[28px] font-normal tracking-[-0.02em] text-[#212121] tabular-nums leading-tight whitespace-nowrap"
+            >
+              {humanScoreLabel}
+            </div>
+            <div className="text-xs sm:text-[13px] text-[#616161] font-sans mt-1 leading-snug">
+              Out of 100 on Google
+            </div>
+          </div>
+
+          <div className="min-w-0 border-l border-[#d9d9dd] pl-4 sm:pl-5">
+            <div
+              data-testid="speed-multiplier-value"
+              className="font-display text-2xl sm:text-[28px] font-normal tracking-[-0.02em] text-[#212121] tabular-nums leading-tight whitespace-nowrap"
+            >
+              {humanSpeedLabel}
+            </div>
+            <div className="text-xs sm:text-[13px] text-[#616161] font-sans mt-1 leading-snug">
+              Faster than templates
+            </div>
+          </div>
         </div>
       </div>
 
-      {/* Right Column: Live Animated Numbers + Easy Side-by-Side Load Race */}
-      <div className="lg:col-span-7 flex flex-col gap-3 sm:gap-4 min-w-0">
-        {/* 3 Animated Score Cards */}
-        <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
-          <div className="p-3 sm:p-4 rounded-[8px] bg-white border border-[#d9d9dd] text-center min-w-0">
-            <div
-              data-testid="speed-score-value"
-              className="text-2xl sm:text-4xl font-normal font-display text-[#003c33] mb-1 tabular-nums"
-            >
-              {frame.phoneScoreLabel}
+      {/* Bottom Row: Live Side-by-Side Mobile Load Comparison */}
+      <div className="pt-8 sm:pt-9">
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-7">
+          <div>
+            <div className="text-sm sm:text-[15px] font-medium text-[#212121] font-sans">
+              How fast your page opens on a phone
             </div>
-            <div className="text-[10px] sm:text-[11px] uppercase tracking-[0.02em] text-[#212121] font-mono leading-tight">
-              Phone Speed Score
-            </div>
-            <div className="text-[11px] text-[#616161] font-sans mt-0.5 hidden sm:block">
-              Out of 100
+            <div className="text-xs sm:text-[13px] text-[#616161] font-sans mt-0.5 tabular-nums">
+              {isAnimating
+                ? `Testing live: ${frame.raceSeconds.toFixed(1)} seconds elapsed`
+                : "Simulated on an everyday mobile connection"}
             </div>
           </div>
 
-          <div className="p-3 sm:p-4 rounded-[8px] bg-white border border-[#d9d9dd] text-center min-w-0">
-            <div
-              data-testid="load-time-value"
-              className="text-2xl sm:text-4xl font-normal font-display text-[#212121] mb-1 tabular-nums"
-            >
-              {frame.loadTimeLabel}
-            </div>
-            <div className="text-[10px] sm:text-[11px] uppercase tracking-[0.02em] text-[#212121] font-mono leading-tight">
-              Mobile Load Time
-            </div>
-            <div className="text-[11px] text-[#616161] font-sans mt-0.5 hidden sm:block">
-              Instant open
-            </div>
-          </div>
-
-          <div className="p-3 sm:p-4 rounded-[8px] bg-white border border-[#d9d9dd] text-center min-w-0">
-            <div
-              data-testid="speed-multiplier-value"
-              className="text-2xl sm:text-4xl font-normal font-display text-[#212121] mb-1 tabular-nums"
-            >
-              {frame.speedMultiplierLabel}
-            </div>
-            <div className="text-[10px] sm:text-[11px] uppercase tracking-[0.02em] text-[#212121] font-mono leading-tight">
-              Faster Load
-            </div>
-            <div className="text-[11px] text-[#616161] font-sans mt-0.5 hidden sm:block">
-              Vs. slow templates
-            </div>
-          </div>
+          <button
+            type="button"
+            onClick={runAnimation}
+            className="btn-pill-outline bg-white text-xs sm:text-[13px] px-4 py-2 min-h-[40px] gap-2"
+          >
+            <RotateCcw
+              className={`w-3.5 h-3.5 transition-transform duration-300 ${
+                isAnimating ? "-rotate-180" : "rotate-0"
+              }`}
+              aria-hidden="true"
+            />
+            <span>Replay speed test</span>
+          </button>
         </div>
 
-        {/* Visual Side-by-Side Load Comparison */}
-        <div className="p-4 sm:p-5 rounded-[8px] bg-white border border-[#d9d9dd] space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#d9d9dd]">
-            <span className="font-mono text-xs uppercase tracking-[0.02em] text-[#212121]">
-              How Fast Your Page Opens (Shorter = Better)
-            </span>
-            <span className="font-mono text-xs text-[#616161] tabular-nums">
-              Clock: {frame.raceSeconds.toFixed(1)}s /{" "}
-              {SPEED_BENCHMARK.slowLoadSeconds.toFixed(1)}s
-            </span>
-          </div>
+        {/* Comparison Tracks */}
+        <div className="space-y-6">
+          {/* Track 1: Creative Realm Website */}
+          <div>
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <div className="flex items-center gap-2.5">
+                <span className="text-sm sm:text-[15px] font-medium text-[#212121] font-sans">
+                  Creative Realm website
+                </span>
+                <span className="text-xs text-[#616161] font-sans hidden sm:inline">
+                  Opens almost immediately so visitors see your services right away
+                </span>
+              </div>
 
-          {/* Row 1: Creative Realm Build */}
-          <div className="space-y-1.5">
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-sans">
-              <span className="font-medium text-[#212121]">
-                Creative Realm Build
-              </span>
-              <span
-                className={`font-mono text-[11px] uppercase tracking-[0.02em] px-2 py-0.5 rounded-[8px] border tabular-nums ${
-                  frame.fastBuildReady
-                    ? "bg-[#edfce9] text-[#003c33] border-[#d9d9dd]"
-                    : "bg-[#eeece7] text-[#616161] border-[#d9d9dd]"
-                }`}
-              >
-                {frame.fastBuildReady
-                  ? "Ready in <0.8s"
-                  : `${frame.raceSeconds.toFixed(1)}s`}
-              </span>
+              <div className="min-h-[26px] flex items-center">
+                <AnimatePresence mode="wait" initial={false}>
+                  {frame.fastBuildReady ? (
+                    <motion.span
+                      key="ready"
+                      initial={
+                        shouldReduceMotion ? false : { opacity: 0, scale: 0.95 }
+                      }
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={SPRING_APPLE_FAST}
+                      className="inline-flex items-center gap-1.5 text-xs font-medium text-[#003c33] bg-white border border-[#003c33] px-2.5 py-0.5 rounded-full"
+                    >
+                      <Check size={12} strokeWidth={2.5} aria-hidden="true" />
+                      <span>Ready in under a second</span>
+                    </motion.span>
+                  ) : (
+                    <motion.span
+                      key="loading-fast"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.14, ease: EASE_OUT_QUINT }}
+                      className="text-xs text-[#616161] font-sans tabular-nums"
+                    >
+                      {frame.raceSeconds.toFixed(1)} seconds
+                    </motion.span>
+                  )}
+                </AnimatePresence>
+              </div>
             </div>
 
-            <div className="w-full h-3 rounded-full bg-[#eeece7] overflow-hidden">
-              <svg
-                viewBox="0 0 420 12"
-                preserveAspectRatio="none"
-                className="w-full h-full block"
-                role="img"
-                aria-label={`Creative Realm mobile load time bar: ${frame.fastBarPercent}% of 4.2 second scale, loads in under 0.8 seconds`}
-              >
-                <rect x="0" y="0" width="420" height="12" fill="#eeece7" />
-                <line
-                  x1={dropoffMarkerX}
-                  y1="0"
-                  x2={dropoffMarkerX}
-                  y2="12"
-                  stroke="#ffad9b"
-                  strokeWidth="2"
-                  strokeDasharray="3 2"
-                />
-                {fastBarWidth > 0 && (
-                  <rect
-                    x="0"
-                    y="0"
-                    width={Math.max(8, fastBarWidth)}
-                    height="12"
-                    fill="#003c33"
-                  />
-                )}
-              </svg>
+            <div
+              className="relative w-full h-3.5 rounded-full bg-white border border-[#d9d9dd] overflow-hidden"
+              role="img"
+              aria-label={`Creative Realm website loads in 0.8 seconds (${frame.fastBarPercent}% of a 4.2 second scale)`}
+            >
+              {/* 3-second drop-off reference line */}
+              <div
+                aria-hidden="true"
+                style={{ left: `${dropoffPercent}%` }}
+                className="absolute top-0 bottom-0 w-[2px] bg-[#ffad9b] z-10"
+              />
+              {/* GPU-accelerated scaleX bar */}
+              <div
+                style={{
+                  transform: `scaleX(${fastScale})`,
+                  transformOrigin: "left center",
+                }}
+                className="h-full w-full bg-[#003c33] rounded-full will-change-transform"
+              />
             </div>
 
-            <p className="text-xs text-[#616161] font-sans">
-              Opens almost immediately — visitors see your services right away.
+            <p className="text-xs text-[#616161] font-sans mt-1.5 sm:hidden">
+              Opens almost immediately so visitors see your services right away.
             </p>
           </div>
 
-          {/* Row 2: Typical Slow Template */}
-          <div className="space-y-1.5">
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-sans">
-              <span className="text-[#616161]">Typical Slow Website</span>
-              <div className="flex items-center gap-2">
-                {frame.slowBuildDroppedOff && (
-                  <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.02em] px-2 py-0.5 rounded-[8px] bg-white text-[#212121] border border-[#ffad9b]">
-                    53% Leave After 3s
-                  </span>
-                )}
-                <span className="font-mono text-xs text-[#616161] tabular-nums">
-                  {frame.raceSeconds.toFixed(1)}s
+          {/* Track 2: Typical Slow Website */}
+          <div>
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <div className="flex items-center gap-2.5">
+                <span className="text-sm sm:text-[15px] font-medium text-[#616161] font-sans">
+                  Typical slow website
+                </span>
+                <span className="text-xs text-[#616161] font-sans hidden sm:inline">
+                  Shoppers wait on a blank screen and tap back to Google
+                </span>
+              </div>
+
+              <div className="min-h-[26px] flex items-center gap-2.5">
+                <AnimatePresence initial={false}>
+                  {frame.slowBuildDroppedOff && (
+                    <motion.span
+                      key="dropped"
+                      initial={
+                        shouldReduceMotion ? false : { opacity: 0, scale: 0.95 }
+                      }
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={SPRING_APPLE_FAST}
+                      className="inline-flex items-center text-xs font-medium text-[#9a2e19] bg-white border border-[#ffad9b] px-2.5 py-0.5 rounded-full"
+                    >
+                      Over half of visitors leave
+                    </motion.span>
+                  )}
+                </AnimatePresence>
+                <span className="text-xs text-[#616161] font-sans tabular-nums">
+                  {frame.raceSeconds.toFixed(1)} seconds
                 </span>
               </div>
             </div>
 
-            <div className="w-full h-3 rounded-full bg-[#eeece7] overflow-hidden">
-              <svg
-                viewBox="0 0 420 12"
-                preserveAspectRatio="none"
-                className="w-full h-full block"
-                role="img"
-                aria-label={`Typical slow website load time bar: ${frame.slowBarPercent}% of 4.2 second scale`}
-              >
-                <rect x="0" y="0" width="420" height="12" fill="#eeece7" />
-                {slowBarWidth > 0 && (
-                  <rect
-                    x="0"
-                    y="0"
-                    width={Math.max(8, slowBarWidth)}
-                    height="12"
-                    fill="#93939f"
-                  />
-                )}
-                <line
-                  x1={dropoffMarkerX}
-                  y1="0"
-                  x2={dropoffMarkerX}
-                  y2="12"
-                  stroke="#ff7759"
-                  strokeWidth="3"
-                />
-              </svg>
+            <div
+              className="relative w-full h-3.5 rounded-full bg-white border border-[#d9d9dd] overflow-hidden"
+              role="img"
+              aria-label={`Typical slow website takes 4.2 seconds (${frame.slowBarPercent}% of a 4.2 second scale)`}
+            >
+              {/* GPU-accelerated scaleX bar */}
+              <div
+                style={{
+                  transform: `scaleX(${slowScale})`,
+                  transformOrigin: "left center",
+                }}
+                className="h-full w-full bg-[#93939f] rounded-full will-change-transform"
+              />
+              {/* 3-second drop-off reference line */}
+              <div
+                aria-hidden="true"
+                style={{ left: `${dropoffPercent}%` }}
+                className="absolute top-0 bottom-0 w-[2px] bg-[#ff7759] z-10"
+              />
             </div>
 
-            <p className="text-xs text-[#616161] font-sans">
+            <p className="text-xs text-[#616161] font-sans mt-1.5 sm:hidden">
               Shoppers wait on a blank screen and tap back to Google.
             </p>
           </div>
+        </div>
 
-          {/* Clear Legend & Time Scale */}
-          <div className="pt-2.5 border-t border-[#d9d9dd] flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 text-[11px] font-mono text-[#616161] tabular-nums">
-            <span className="inline-flex items-center gap-1.5 text-[#003c33]">
+        {/* Clean Plain-English Key */}
+        <div className="mt-6 pt-5 border-t border-[#d9d9dd] flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-xs text-[#616161] font-sans">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5">
+            <span className="inline-flex items-center gap-2 text-[#212121]">
               <span
-                className="size-2 rounded-full bg-[#003c33] inline-block"
+                className="size-2.5 rounded-full bg-[#003c33] shrink-0"
                 aria-hidden="true"
               />
-              Ours: &lt;0.8s
+              <span>Creative Realm: under 1 second</span>
             </span>
-            <span className="inline-flex items-center gap-1.5 text-[#212121]">
+            <span className="inline-flex items-center gap-2 text-[#212121]">
               <span
-                className="w-0.5 h-3 bg-[#ff7759] inline-block"
+                className="w-0.5 h-3.5 bg-[#ff7759] shrink-0"
                 aria-hidden="true"
               />
-              3.0s drop-off line
-            </span>
-            <span className="inline-flex items-center gap-1.5 text-[#616161]">
-              <span
-                className="size-2 rounded-full bg-[#93939f] inline-block"
-                aria-hidden="true"
-              />
-              Typical site: 4.2s
+              <span>3 second mark: most phone visitors leave</span>
             </span>
           </div>
+          <span>Google ready from day one</span>
         </div>
       </div>
     </div>

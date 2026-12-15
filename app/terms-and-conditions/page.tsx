@@ -310,7 +310,7 @@ export default function TermsAndConditionsPage() {
                     </div>
                     <p className="text-xs text-[#616161]">Custom 5-page business site, sub-800ms speed, 30-day technical warranty.</p>
                   </div>
-                  <div className="p-4 rounded-[8px] bg-[#edfce9] border border-[#ff7759]/20">
+                  <div className="p-4 rounded-[8px] bg-white border border-[#003c33]/30">
                     <span className="font-mono text-xs text-[#ff7759] uppercase block mb-1">Growth Engine</span>
                     <div className="text-lg font-normal font-display text-[#17171c] mb-1 tabular-nums">
                       <RegionalPrice priceKey="pkg-growth" />

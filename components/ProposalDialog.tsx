@@ -89,7 +89,7 @@ export default function ProposalDialog({
             role="status"
             aria-live="polite"
           >
-            <div className="size-14 rounded-full bg-[#edfce9] border border-[#d9d9dd] flex items-center justify-center text-[#003c33] animate-in zoom-in-90 duration-300 ease-[var(--ease-out)]">
+            <div className="size-14 rounded-full bg-white border border-[#003c33] flex items-center justify-center text-[#003c33] animate-in zoom-in-90 duration-300 ease-[var(--ease-out)]">
               <CheckCircle2 className="w-7 h-7" aria-hidden="true" />
             </div>
             <h3 className="feature-heading text-2xl text-[#212121]">

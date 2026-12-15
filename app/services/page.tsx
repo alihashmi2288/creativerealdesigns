@@ -338,7 +338,7 @@ export default function ServicesPage() {
               <div className="p-6 sm:p-8 min-w-0 rounded-[8px] bg-[#064a40] border border-[#195d52] hover:border-white/40 transition-colors flex flex-col justify-between">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-start justify-between gap-3 mb-6">
-                    <div className="size-11 rounded-[8px] bg-[#003c33] border border-[#195d52] flex items-center justify-center text-[#edfce9] shrink-0">
+                    <div className="size-11 rounded-[8px] bg-[#003c33] border border-[#195d52] flex items-center justify-center text-white shrink-0">
                       <Smartphone className="w-5 h-5" aria-hidden="true" />
                     </div>
                     <div className="text-right font-mono tabular-nums ml-auto">
@@ -372,7 +372,7 @@ export default function ServicesPage() {
                       >
                         <CheckCircle2
                           size={15}
-                          className="text-[#edfce9] flex-shrink-0 mt-0.5"
+                          className="text-white flex-shrink-0 mt-0.5"
                           aria-hidden="true"
                         />
                         <span>{item}</span>
@@ -396,7 +396,7 @@ export default function ServicesPage() {
               <div className="p-6 sm:p-8 min-w-0 rounded-[8px] bg-[#064a40] border border-[#195d52] hover:border-white/40 transition-colors flex flex-col justify-between">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-start justify-between gap-3 mb-6">
-                    <div className="size-11 rounded-[8px] bg-[#003c33] border border-[#195d52] flex items-center justify-center text-[#edfce9] shrink-0">
+                    <div className="size-11 rounded-[8px] bg-[#003c33] border border-[#195d52] flex items-center justify-center text-white shrink-0">
                       <Cpu className="w-5 h-5" aria-hidden="true" />
                     </div>
                     <div className="text-right font-mono tabular-nums ml-auto">
@@ -430,7 +430,7 @@ export default function ServicesPage() {
                       >
                         <CheckCircle2
                           size={15}
-                          className="text-[#edfce9] flex-shrink-0 mt-0.5"
+                          className="text-white flex-shrink-0 mt-0.5"
                           aria-hidden="true"
                         />
                         <span>{item}</span>
@@ -607,25 +607,25 @@ export default function ServicesPage() {
                   <tr className="border-b border-[#d9d9dd] bg-[#eeece7]">
                     <th
                       scope="col"
-                      className="p-4 sm:p-5 font-mono text-xs uppercase tracking-[0.02em] font-normal text-[#212121] w-[20%]"
+                      className="p-4 sm:p-5 font-mono text-xs uppercase tracking-[0.02em] font-medium text-[#212121] w-[20%]"
                     >
                       What Matters
                     </th>
                     <th
                       scope="col"
-                      className="p-4 sm:p-5 font-mono text-xs uppercase tracking-[0.02em] font-normal text-[#616161] w-[24%]"
+                      className="p-4 sm:p-5 font-mono text-xs uppercase tracking-[0.02em] font-normal text-[#616161] w-[24%] border-l border-[#d9d9dd]"
                     >
                       Generic Templates
                     </th>
                     <th
                       scope="col"
-                      className="p-4 sm:p-5 font-mono text-xs uppercase tracking-[0.02em] font-normal text-[#212121] w-[28%] bg-white"
+                      className="p-4 sm:p-5 font-mono text-xs uppercase tracking-[0.02em] font-medium text-white w-[28%] bg-[#17171c] border-l border-[#2b2b33]"
                     >
                       WordPress, Shopify &amp; Wix
                     </th>
                     <th
                       scope="col"
-                      className="p-4 sm:p-5 font-mono text-xs uppercase tracking-[0.02em] font-normal text-[#212121] w-[28%] bg-[#edfce9] border-l border-[#d9d9dd]"
+                      className="p-4 sm:p-5 font-mono text-xs uppercase tracking-[0.02em] font-medium text-white w-[28%] bg-[#003c33] border-l border-[#195d52]"
                     >
                       Custom Websites
                     </th>
@@ -635,21 +635,21 @@ export default function ServicesPage() {
                   {architectureComparisonRows.map((row) => (
                     <tr
                       key={row.metric}
-                      className="hover:bg-[#eeece7]/35 transition-colors"
+                      className="hover:bg-[#eeece7]/30 transition-colors"
                     >
                       <th
                         scope="row"
-                        className="p-4 font-medium text-[#212121]"
+                        className="p-4 font-medium text-[#212121] bg-white"
                       >
                         {row.metric}
                       </th>
-                      <td className="p-4 text-[#616161]">
+                      <td className="p-4 text-[#616161] bg-[#f8f7f5] border-l border-[#d9d9dd]">
                         {row.genericTemplates}
                       </td>
-                      <td className="p-4 text-[#212121] bg-white">
+                      <td className="p-4 text-[#212121] bg-white border-l border-[#d9d9dd]">
                         <LocalizedPriceText text={row.managedCms} />
                       </td>
-                      <td className="p-4 text-[#212121] font-medium bg-[#edfce9]/70 border-l border-[#d9d9dd]">
+                      <td className="p-4 text-[#003c33] font-medium bg-white border-l border-[#003c33]/30">
                         <LocalizedPriceText text={row.customCode} />
                       </td>
                     </tr>

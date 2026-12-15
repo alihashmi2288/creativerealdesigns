@@ -105,7 +105,7 @@ export default function CaseStudyMockup({ variant }: CaseStudyMockupProps) {
                   <div className="text-[7px] font-mono text-[#616161]">SPEED</div>
                   <div className="text-[11px] font-display text-[#212121] mt-0.5">0.4s</div>
                 </div>
-                <div className="rounded-[6px] bg-[#edfce9] border border-[#d9d9dd] p-2">
+                <div className="rounded-[6px] bg-white border border-[#003c33]/30 p-2">
                   <div className="text-[7px] font-mono text-[#003c33]">CONV.</div>
                   <div className="text-[11px] font-display text-[#212121] mt-0.5">4.8%</div>
                 </div>
@@ -213,7 +213,7 @@ export default function CaseStudyMockup({ variant }: CaseStudyMockupProps) {
                     Google Local Pack
                   </span>
                 </div>
-                <span className="px-2 py-0.5 rounded-[4px] bg-[#edfce9] border border-[#d9d9dd] text-[#003c33] text-[7px] font-mono">
+                <span className="px-2 py-0.5 rounded-[4px] bg-white border border-[#003c33]/30 text-[#003c33] text-[7px] font-mono">
                   #1 Rank · 24 Terms
                 </span>
               </div>
