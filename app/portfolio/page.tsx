@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Plus } from "lucide-react";
 import PortfolioFilter from "@/components/PortfolioFilter";
 import PreFooterCta from "@/components/PreFooterCta";
+import { HeroEntrance } from "@/components/MotionPrimitives";
 import { projects, categories } from "@/lib/projects";
 
 export const metadata: Metadata = {
@@ -89,7 +90,7 @@ export default function PortfolioPage() {
         <div className="py-20 px-4 sm:px-10 md:px-20">
           <div className="max-w-7xl mx-auto">
             <header className="mb-16">
-              <div className="max-w-3xl">
+              <HeroEntrance className="max-w-3xl">
                 <span className="mono-label text-[#ff7759] mb-3 block">
                   Verified Client Outcomes
                 </span>
@@ -100,7 +101,7 @@ export default function PortfolioPage() {
                 <p className="body-large text-[#616161]">
                   Explore how custom design, sub-second speed, and targeted Google search optimization helped growing businesses replace slow, outdated websites with platforms that consistently generate qualified inquiries.
                 </p>
-              </div>
+              </HeroEntrance>
             </header>
 
             {/* Client Interactive Filter & Grid */}

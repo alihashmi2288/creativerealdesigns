@@ -22,6 +22,7 @@ import {
 import ProposalDialog from "@/components/ProposalDialog";
 import PackagesShowcase from "@/components/PackagesShowcase";
 import PreFooterCta from "@/components/PreFooterCta";
+import { HeroEntrance } from "@/components/MotionPrimitives";
 import { RegionalPrice, LocalizedPriceText } from "@/components/RegionalPrice";
 import { ADDON_NAME_TO_PRICE_KEY } from "@/src/config/regionalPricing";
 
@@ -114,19 +115,25 @@ export default async function PackagesPage({
         <div className="py-20 px-4 sm:px-12 md:px-24">
           <div className="max-w-7xl mx-auto">
             <header className="mb-14 text-center">
-              <span className="mono-label text-[#ff7759] mb-3 block">
-                Starting Estimates · Flexible Scopes
-              </span>
-              <h1 className="product-display text-[2.25rem] sm:text-6xl md:text-[4.5rem] text-[#212121] mb-6">
-                Web, CMS, Apps &amp; SEO <br className="hidden sm:inline" />
-                <span className="text-[#ff7759]">Growth Packages</span>
-              </h1>
-              <p className="text-[#616161] max-w-2xl mx-auto text-base sm:text-lg font-sans mb-6 leading-relaxed">
-                Clear starting estimates displayed in your local currency across
-                Custom Websites, WordPress, Shopify &amp; Wix, Mobile Apps, and
-                Google SEO &amp; Growth. Every scope is finalized as a tailored
-                quote around your business goals.
-              </p>
+              <HeroEntrance delay={0} y={10}>
+                <span className="mono-label text-[#ff7759] mb-3 block">
+                  Starting Estimates · Flexible Scopes
+                </span>
+              </HeroEntrance>
+              <HeroEntrance delay={0.05} y={14}>
+                <h1 className="product-display text-[2.25rem] sm:text-6xl md:text-[4.5rem] text-[#212121] mb-6">
+                  Web, CMS, Apps &amp; SEO <br className="hidden sm:inline" />
+                  <span className="text-[#ff7759]">Growth Packages</span>
+                </h1>
+              </HeroEntrance>
+              <HeroEntrance delay={0.1} y={12}>
+                <p className="text-[#616161] max-w-2xl mx-auto text-base sm:text-lg font-sans mb-6 leading-relaxed">
+                  Clear starting estimates displayed in your local currency across
+                  Custom Websites, WordPress, Shopify &amp; Wix, Mobile Apps, and
+                  Google SEO &amp; Growth. Every scope is finalized as a tailored
+                  quote around your business goals.
+                </p>
+              </HeroEntrance>
 
               <p className="font-mono text-xs uppercase tracking-[0.02em] text-[#616161]">
                 Currently onboarding select web, CMS, mobile app, and SEO

@@ -1,4 +1,5 @@
 import { Star } from "lucide-react";
+import { StaggerGrid, StaggerItem } from "@/components/MotionPrimitives";
 
 interface Testimonial {
   name: string;
@@ -60,11 +61,11 @@ export default function TestimonialMarquee() {
       role="region"
       aria-label="Client testimonials"
     >
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <StaggerGrid className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {testimonials.map((item) => (
+          <StaggerItem key={item.name} className="flex">
           <article
-            key={item.name}
-            className="rounded-[8px] bg-[#eeece7] border border-[#d9d9dd] hover:border-[#17171c] p-6 sm:p-7 flex flex-col justify-between transition-colors duration-200"
+            className="w-full rounded-[8px] bg-[#eeece7] border border-[#d9d9dd] hover:border-[#17171c] p-6 sm:p-7 flex flex-col justify-between transition-colors duration-150"
           >
             <div>
               {/* 5 Coral Stars (#ff7759) */}
@@ -105,8 +106,9 @@ export default function TestimonialMarquee() {
               </div>
             </div>
           </article>
+          </StaggerItem>
         ))}
-      </div>
+      </StaggerGrid>
     </div>
   );
 }

@@ -449,3 +449,20 @@ Primary CTAs and pills meet comfortable touch sizing through 12px-24px padding a
 - Exact proprietary font files are not bundled; use the documented fallbacks when implementing externally.
 - Mobile screenshots were not regenerated in this public update, so mobile behavior is documented from the desktop system and existing responsive patterns.
 - Some live pages lazy-load content blocks late; blank testimonial placeholders are documented as placeholder skeleton surfaces rather than filled testimonial cards.
+
+
+---
+
+## Slop Audit & Motion System Log (2026-12-14)
+
+- **Artifact type:** Digital product & web agency marketing site (`creativerealmdesigns.com`).
+- **Committed aesthetic:** Restrained editorial architectural studio — stark white `#ffffff` canvas, mineral stone `#eeece7`, deep forest green `#003c33`, obsidian `#17171c`, sharp coral `#ff7759`, 1px `#d9d9dd` hairlines.
+- **Signature move:** Critically-damped zero-bounce shared-layout spring pills (`layoutId`) across navigation, pricing tabs, and portfolio filters, paired with the "Realm Kick" coral leg micro-interaction on the brand mark.
+- **Slop tells audited & removed:**
+  1. Removed decorative grid-line texture behind hero (`HeroBackground.tsx`).
+  2. Replaced boxed hero pill chip + decorative coral status dot with unadorned typographic `mono-label` (`app/page.tsx`).
+  3. Removed decorative glassmorphism (`backdrop-blur-md`) from Navbar and About hero photo caption (`Navbar.tsx`, `app/about/page.tsx`).
+  4. Eliminated font-weight layout shift on active/inactive nav and portfolio filter pills (`Navbar.tsx`, `PortfolioFilter.tsx`).
+  5. Tightened individual card corner radii from `22px` to `12px`/`16px` (`app/page.tsx`, `app/about/page.tsx`, `PortfolioFilter.tsx`).
+  6. Upgraded sub-11px `text-[10px]` labels to `text-xs` (`12px`) on legal pages (`app/privacy-policy/page.tsx`, `app/terms-and-conditions/page.tsx`).
+  7. Added genuine `Space Grotesk` 600/700 weights to eliminate faux-bold blurring, and enforced GPU-only `transform`/`opacity` animations with global `<MotionConfig reducedMotion="user">`.

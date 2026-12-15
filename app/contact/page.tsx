@@ -3,6 +3,7 @@ import { Mail, Clock, Gauge, Search, Compass, ShieldCheck, Plus } from "lucide-r
 import ContactForm from "@/components/ContactForm";
 import { SOCIAL_URLS } from "@/lib/socials";
 import { SocialCardGrid } from "@/components/SocialIcons";
+import { HeroEntrance } from "@/components/MotionPrimitives";
 
 export const metadata: Metadata = {
   title: "Contact & Free Strategy Call",
@@ -108,7 +109,7 @@ export default function ContactPage() {
       <div className="py-20 px-4 sm:px-10 md:px-20 bg-white">
         <div className="max-w-7xl mx-auto">
           <header className="mb-16 sm:mb-20 text-center">
-            <div>
+            <HeroEntrance>
               <span className="mono-label text-[#ff7759] mb-3 block">
                 Direct Agency Consultation
               </span>
@@ -119,7 +120,7 @@ export default function ContactPage() {
               <p className="body-large text-[#616161] max-w-2xl mx-auto">
                 Speak directly with senior design and technical leads. We will analyze your website, store, or mobile app goals and outline an actionable growth roadmap.
               </p>
-            </div>
+            </HeroEntrance>
           </header>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">

@@ -19,6 +19,7 @@ import {
 import ProposalDialog from "@/components/ProposalDialog";
 import DeliveryProcessSteps from "@/components/DeliveryProcessSteps";
 import PreFooterCta from "@/components/PreFooterCta";
+import { HeroEntrance } from "@/components/MotionPrimitives";
 import { RegionalPrice, LocalizedPriceText } from "@/components/RegionalPrice";
 import { CMS_PLATFORM_ID_TO_PRICE_KEY } from "@/src/config/regionalPricing";
 
@@ -119,21 +120,27 @@ export default function ServicesPage() {
         {/* 1. Pure White Services Hero */}
         <section className="py-20 px-4 sm:px-10 md:px-20 bg-white">
           <div className="max-w-5xl mx-auto text-center">
-            <span className="mono-label text-[#ff7759] mb-4 block">
-              Websites · WordPress, Shopify &amp; Wix · Mobile Apps · Google SEO
-            </span>
-            <h1 className="product-display text-[2.25rem] sm:text-6xl md:text-[4.5rem] text-[#212121] mb-6">
-              Websites, Online Stores &amp;{" "}
-              <span className="text-[#ff7759]">Mobile Apps</span> Built to Win
-              Customers
-            </h1>
-            <p className="text-[#616161] max-w-2xl mx-auto text-base sm:text-lg font-sans leading-relaxed mb-8">
-              From fast custom websites and easy-to-edit WordPress, Shopify, and
-              Wix builds to iPhone &amp; Android mobile apps—every engagement is
-              engineered to convert visitors into paying customers.
-            </p>
+            <HeroEntrance delay={0} y={10}>
+              <span className="mono-label text-[#ff7759] mb-4 block">
+                Websites · WordPress, Shopify &amp; Wix · Mobile Apps · Google SEO
+              </span>
+            </HeroEntrance>
+            <HeroEntrance delay={0.05} y={14}>
+              <h1 className="product-display text-[2.25rem] sm:text-6xl md:text-[4.5rem] text-[#212121] mb-6">
+                Websites, Online Stores &amp;{" "}
+                <span className="text-[#ff7759]">Mobile Apps</span> Built to Win
+                Customers
+              </h1>
+            </HeroEntrance>
+            <HeroEntrance delay={0.1} y={12}>
+              <p className="text-[#616161] max-w-2xl mx-auto text-base sm:text-lg font-sans leading-relaxed mb-8">
+                From fast custom websites and easy-to-edit WordPress, Shopify, and
+                Wix builds to iPhone &amp; Android mobile apps, every engagement is
+                engineered to convert visitors into paying customers.
+              </p>
+            </HeroEntrance>
 
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
+            <HeroEntrance delay={0.15} y={12} className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-8">
               <ProposalDialog>
                 <button
                   type="button"
@@ -145,12 +152,12 @@ export default function ServicesPage() {
               <Link
                 href="/packages"
                 prefetch={false}
-                className="btn-secondary text-sm inline-flex items-center gap-1.5"
+                className="btn-secondary group text-sm inline-flex items-center gap-1.5"
               >
                 <span>Compare Packages &amp; Pricing</span>
-                <ArrowRight size={14} aria-hidden="true" />
+                <ArrowRight size={14} className="cr-arrow-nudge" aria-hidden="true" />
               </Link>
-            </div>
+            </HeroEntrance>
 
             <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
               <a

@@ -15,6 +15,7 @@ import { SocialCardGrid } from "@/components/SocialIcons";
 import ProposalDialog from "@/components/ProposalDialog";
 import DeliveryProcessSteps from "@/components/DeliveryProcessSteps";
 import PreFooterCta from "@/components/PreFooterCta";
+import { HeroEntrance } from "@/components/MotionPrimitives";
 
 export const metadata: Metadata = {
   title: "About Our Studio & Approach",
@@ -106,7 +107,7 @@ export default function AboutPage() {
           <div className="max-w-7xl mx-auto">
             {/* 1. Full-Agency Positioned Hero */}
             <header className="mb-20 flex flex-col md:flex-row gap-12 items-center">
-              <div className="w-full md:w-1/2">
+              <HeroEntrance className="w-full md:w-1/2">
                 <span className="mono-label text-[#ff7759] mb-3 block">
                   Direct Studio Partnership
                 </span>
@@ -126,7 +127,7 @@ export default function AboutPage() {
                 </p>
                 <p className="text-[#616161] text-sm sm:text-base font-sans leading-relaxed mb-8">
                   We stripped away typical agency bloat. You will never deal
-                  with commission-driven account managers or junior handoffs—you
+                  with commission-driven account managers or junior handoffs. You
                   collaborate directly with the senior designers and engineers
                   focused on your commercial growth.
                 </p>
@@ -142,17 +143,17 @@ export default function AboutPage() {
                   </ProposalDialog>
                   <Link
                     href="/portfolio"
-                    className="btn-secondary text-sm inline-flex items-center gap-1.5"
+                    className="btn-secondary group text-sm inline-flex items-center gap-1.5"
                   >
                     <span>View Case Studies</span>
-                    <ArrowRight size={13} className="inline" aria-hidden="true" />
+                    <ArrowRight size={13} className="inline cr-arrow-nudge" aria-hidden="true" />
                   </Link>
                 </div>
-              </div>
+              </HeroEntrance>
 
-              <div className="w-full md:w-1/2 md:pl-8">
-                <div className="p-3 aspect-[4/5] relative rounded-[22px] overflow-hidden bg-[#eeece7] border border-[#d9d9dd]">
-                  <div className="relative w-full h-full rounded-[16px] overflow-hidden">
+              <HeroEntrance delay={0.08} className="w-full md:w-1/2 md:pl-8">
+                <div className="p-3 aspect-[4/5] relative rounded-[16px] overflow-hidden bg-[#eeece7] border border-[#d9d9dd]">
+                  <div className="relative w-full h-full rounded-[12px] overflow-hidden">
                     <Image
                       src="/about-hero.png"
                       alt="Creative Realm studio workspace and design collaboration"
@@ -162,10 +163,10 @@ export default function AboutPage() {
                       className="object-cover"
                     />
                     <div
-                      className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"
+                      className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent"
                       aria-hidden="true"
                     />
-                    <div className="absolute bottom-6 left-6 right-6 p-5 rounded-[8px] bg-white/95 backdrop-blur-md border border-[#d9d9dd] text-[#212121]">
+                    <div className="absolute bottom-6 left-6 right-6 p-5 rounded-[8px] bg-white border border-[#d9d9dd] text-[#212121]">
                       <div className="font-mono text-xs uppercase tracking-[0.02em] text-[#ff7759] mb-1">
                         Our Studio Benchmark
                       </div>
@@ -176,7 +177,7 @@ export default function AboutPage() {
                     </div>
                   </div>
                 </div>
-              </div>
+              </HeroEntrance>
             </header>
 
             {/* 2. Values Grid: Core Principles */}

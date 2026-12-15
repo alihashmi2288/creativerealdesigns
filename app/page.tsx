@@ -221,13 +221,9 @@ export default function HomePage() {
         <HeroBackground />
 
         <div className="w-full max-w-5xl min-w-0 z-10 px-1 sm:px-4">
-          <HeroEntrance delay={0} y={10} className="mb-6 flex justify-center">
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#eeece7] border border-[#d9d9dd] font-mono text-[12px] uppercase tracking-[0.02em] text-[#212121]">
-              <span
-                className="size-1.5 rounded-full bg-[#ff7759] shrink-0"
-                aria-hidden="true"
-              />
-              <span>Custom Web · E-Commerce · Mobile Apps · SEO</span>
+          <HeroEntrance delay={0} y={10} className="mb-5 flex justify-center">
+            <span className="mono-label text-xs sm:text-[13px] text-[#ff7759]">
+              Custom Web · E-Commerce · Mobile Apps · SEO
             </span>
           </HeroEntrance>
 
@@ -436,7 +432,7 @@ export default function HomePage() {
                   id="pricing-heading"
                   className="section-heading text-2xl sm:text-4xl text-[#212121] mb-2"
                 >
-                  Clear Starting Prices—Tailored to Your Goals
+                  Clear Starting Prices, Tailored to Your Goals
                 </h3>
                 <p className="text-[#616161] font-sans text-sm max-w-xl mx-auto">
                   Switch tabs below to compare starting estimates across custom
@@ -509,10 +505,10 @@ export default function HomePage() {
             {featuredProjects.map((project) => (
               <StaggerItem key={project.title} className="flex">
               <div
-                className="group w-full p-6 flex flex-col justify-between rounded-[22px] bg-[#eeece7] border border-[#d9d9dd] hover:border-[#17171c] transition-colors duration-150"
+                className="group w-full p-6 flex flex-col justify-between rounded-[12px] bg-[#eeece7] border border-[#d9d9dd] hover:border-[#17171c] transition-colors duration-150"
               >
                 <div>
-                  <div className="rounded-[14px] overflow-hidden mb-5 bg-[#eeece7] border border-[#d9d9dd] flex flex-col">
+                  <div className="rounded-[8px] overflow-hidden mb-5 bg-[#eeece7] border border-[#d9d9dd] flex flex-col">
                     <div className="px-3.5 pt-3 pb-1 flex justify-end bg-[#eeece7]">
                       <span className="font-mono text-[11px] uppercase tracking-[0.02em] px-2.5 py-1 rounded-[8px] bg-white text-[#212121] border border-[#ffad9b]">
                         {project.tag}

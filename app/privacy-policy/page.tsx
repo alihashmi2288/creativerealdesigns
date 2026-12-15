@@ -208,7 +208,7 @@ export default function PrivacyPolicyPage() {
                       className="group flex items-center justify-between px-3 py-2 rounded-[8px] text-xs font-sans text-[#616161] hover:text-[#17171c] hover:bg-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4c6ee6]"
                     >
                       <span className="flex items-center gap-2 truncate">
-                        <span className="font-mono text-[10px] text-[#75758a] group-hover:text-[#ff7759]">
+                        <span className="font-mono text-xs text-[#75758a] group-hover:text-[#ff7759]">
                           {sec.num}
                         </span>
                         <span className="font-medium truncate">{sec.title}</span>
@@ -222,7 +222,7 @@ export default function PrivacyPolicyPage() {
 
                 <div className="pt-4 border-t border-[#d9d9dd] space-y-2.5">
                   <div className="p-3.5 rounded-[8px] bg-white border border-[#d9d9dd] text-xs text-[#616161]">
-                    <span className="font-mono text-[10px] text-[#ff7759] uppercase block mb-1">Guaranteed SLA</span>
+                    <span className="font-mono text-xs text-[#ff7759] uppercase block mb-1">Guaranteed SLA</span>
                     24-hour response window on business days (Mon–Fri 09:00–18:00).
                   </div>
                   <a
