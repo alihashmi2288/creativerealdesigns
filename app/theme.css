@@ -648,11 +648,28 @@
   }
 }
 
+.cr-marquee-viewport {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000000 5%,
+    #000000 95%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000000 5%,
+    #000000 95%,
+    transparent
+  );
+}
+
 .cr-marquee-track {
   display: flex;
   width: max-content;
   will-change: transform;
-  animation: cr-marquee 42s linear infinite;
+  animation: cr-marquee 48s linear infinite;
 }
 
 .cr-marquee-viewport:hover .cr-marquee-track,
