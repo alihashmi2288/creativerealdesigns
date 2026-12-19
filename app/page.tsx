@@ -9,6 +9,7 @@ import {
   Clock,
 } from "lucide-react";
 import HeroBackground from "@/components/HeroBackground";
+import HeroTicker from "@/components/HeroTicker";
 import ProposalDialog from "@/components/ProposalDialog";
 import PackagesShowcase from "@/components/PackagesShowcase";
 import DeliveryProcessSteps from "@/components/DeliveryProcessSteps";
@@ -175,68 +176,114 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
-      {/* 1. Hero Section — Pure White Canvas with Space Grotesk 400 & Coral Accent */}
+      {/* 1. Hero Section — Architectural Curved Arcs, Capability Ticker & Dual Brand CTAs */}
       <section
-        className="relative flex items-center justify-center text-center px-4 sm:px-12 md:px-20 overflow-hidden py-20 bg-white"
+        className="relative flex items-center justify-center text-center px-4 sm:px-10 md:px-16 overflow-hidden pt-20 pb-20 sm:pt-28 sm:pb-24 min-h-[680px] sm:min-h-[760px] bg-white"
         aria-labelledby="hero-title"
       >
         <HeroBackground />
 
-        <div className="w-full max-w-5xl min-w-0 z-10 px-1 sm:px-4">
-          <HeroEntrance delay={0} y={10} className="mb-5 flex justify-center">
-            <span className="mono-label text-xs sm:text-[13px] text-[#ff7759]">
-              Custom Web · E-Commerce · Mobile Apps · SEO
-            </span>
+        <div className="w-full max-w-4xl min-w-0 z-10 px-1 sm:px-4">
+          <HeroEntrance delay={0} y={8} className="mb-7">
+            <HeroTicker />
           </HeroEntrance>
 
           <SplitHeadlineReveal
             id="hero-title"
             as="h1"
-            className="hero-display text-[2.5rem] sm:text-6xl md:text-7xl lg:text-[5.25rem] xl:text-[6rem] text-[#212121] mb-6 sm:mb-7"
+            className="hero-display text-[2.65rem] sm:text-6xl md:text-[4.5rem] lg:text-[5.25rem] text-[#17171c] tracking-[-0.035em] leading-[1.03] mb-6"
             lines={[
-              { text: "Websites & Apps" },
-              { text: "Built to Rank Fast", className: "text-[#ff7759]" },
-              { text: "and Win More Clients" },
+              { text: "Websites & apps" },
+              { text: "built to rank fast", className: "text-[#ff7759]" },
+              { text: "and win clients." },
             ]}
           />
 
-          <HeroEntrance delay={0.22} y={12}>
-            <p className="text-base sm:text-lg md:text-[18px] text-[#616161] max-w-2xl mx-auto mb-8 sm:mb-10 font-normal leading-[1.5] font-sans">
-              We design and build fast custom websites, easy-to-edit WordPress,
-              Shopify &amp; Wix sites, and iPhone &amp; Android apps that show up
-              on Google and turn visitors into paying customers.
+          <HeroEntrance delay={0.2} y={10}>
+            <p className="text-base sm:text-[17px] text-[#616161] max-w-[490px] mx-auto mb-9 font-normal leading-[1.5] font-sans">
+              Custom websites, Shopify &amp; WordPress stores, and iOS &amp;
+              Android apps engineered to open in under a second and bring in
+              booked client calls.
             </p>
           </HeroEntrance>
 
+          {/* Dual High-Craft CTA Row: Primary Pill + Interactive 15-Min Call Pill */}
           <HeroEntrance
-            delay={0.28}
+            delay={0.26}
             y={12}
-            className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4 sm:gap-6"
+            className="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4"
           >
-            <MagneticWrap className="w-full sm:w-auto">
+            <MagneticWrap className="w-full sm:w-auto max-w-[320px]">
+              <Link
+                href="/packages"
+                prefetch={false}
+                className="inline-flex items-center justify-center w-full sm:w-auto h-[56px] px-8 rounded-full bg-[#17171c] text-white text-[15px] font-medium font-sans hover:bg-black hover:-translate-y-0.5 hover:shadow-[0_6px_22px_rgba(23,23,28,0.14)] active:scale-[0.97] transition-[background-color,transform,box-shadow] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759]"
+              >
+                View Packages
+              </Link>
+            </MagneticWrap>
+
+            <MagneticWrap className="w-full sm:w-auto max-w-[320px]">
               <ProposalDialog>
                 <button
                   type="button"
-                  className="btn-primary w-full sm:w-auto text-sm px-7 sm:px-8 py-3 cursor-pointer font-medium"
-                  aria-label="Book a Free Strategy Call with Creative Realm"
+                  aria-label="Book a free 15-minute strategy call with Creative Realm"
+                  className="group inline-flex items-center justify-center sm:justify-start gap-3 w-full sm:w-auto h-[56px] pl-2 pr-6 rounded-full bg-white border-[4px] border-[#f4f3ef] ring-1 ring-[#d9d9dd] hover:ring-[#17171c] hover:-translate-y-0.5 hover:shadow-[0_6px_22px_rgba(23,23,28,0.08)] active:scale-[0.97] transition-[transform,box-shadow] duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759]"
                 >
-                  <span>Book a Free Strategy Call</span>
+                  <span
+                    className="size-10 rounded-full bg-[#17171c] flex items-center justify-center shrink-0"
+                    aria-hidden="true"
+                  >
+                    <svg
+                      viewBox="0 0 256 256"
+                      className="size-5"
+                      fill="none"
+                    >
+                      <path
+                        fill="#ffffff"
+                        fillRule="evenodd"
+                        d="M 60 36 H 154 C 182.72 36 206 59.28 206 88 C 206 112.5 188.9 133.05 165.81 140 H 80 V 184 H 124 V 220 H 60 A 16 16 0 0 1 44 204 V 52 A 16 16 0 0 1 60 36 Z M 80 72 V 104 H 154 C 162.84 104 170 96.84 170 88 C 170 79.16 162.84 72 154 72 Z"
+                      />
+                      <path
+                        fill="#ff7759"
+                        d="M 165.81 140 L 212 220 H 165.81 L 119.62 140 Z"
+                      />
+                    </svg>
+                  </span>
+                  <span className="flex flex-col items-start text-left leading-tight">
+                    <span className="text-[14px] font-semibold text-[#17171c] font-sans">
+                      Chat for 15 minutes
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#616161] font-sans mt-0.5">
+                      <span
+                        className="size-2 rounded-full bg-[#003c33] shrink-0"
+                        aria-hidden="true"
+                      />
+                      <span>Book a free call</span>
+                    </span>
+                  </span>
                 </button>
               </ProposalDialog>
             </MagneticWrap>
+          </HeroEntrance>
+
+          <HeroEntrance delay={0.31} y={8} className="mt-5">
             <Link
               href="/portfolio"
               prefetch={false}
-              className="btn-secondary group text-sm sm:text-base inline-flex items-center gap-1.5"
+              className="btn-secondary group text-sm inline-flex items-center gap-1.5"
               aria-label="View Verified Case Studies: Client outcomes and performance data"
             >
-              <span>View Verified Case Studies</span>
-              <ArrowRight className="w-4 h-4 ml-0.5 inline shrink-0 cr-arrow-nudge" aria-hidden="true" />
+              <span>View verified case studies</span>
+              <ArrowRight
+                className="w-3.5 h-3.5 inline shrink-0 cr-arrow-nudge"
+                aria-hidden="true"
+              />
             </Link>
           </HeroEntrance>
 
           {/* High-Contrast Trust Strip (#616161 text + #212121 icons) */}
-          <HeroEntrance delay={0.34} y={10}>
+          <HeroEntrance delay={0.36} y={10}>
             <div className="mt-14 sm:mt-16 pt-8 border-t border-[#d9d9dd] grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-8 max-w-4xl mx-auto">
             <div className="flex items-center justify-center gap-2 text-[#616161] min-w-0">
               <Gauge

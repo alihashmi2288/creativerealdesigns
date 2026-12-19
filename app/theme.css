@@ -706,9 +706,135 @@
   }
 }
 
+/* Hero Architectural Curved Arc Waves & Capability Ticker */
+@keyframes cr-line-pulse {
+  0% {
+    opacity: 0;
+    transform: scale(1);
+  }
+  18% {
+    opacity: 0.9;
+  }
+  70% {
+    opacity: 0.35;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+}
+
+.cr-hero-arcs-left,
+.cr-hero-arcs-right {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+}
+
+.cr-hero-arcs-left {
+  left: 0;
+}
+
+.cr-hero-arcs-right {
+  right: 0;
+}
+
+.cr-hero-arc {
+  position: absolute;
+  border: 2px solid #dfdcd5;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: cr-line-pulse 5.2s ease-in-out infinite;
+}
+
+.cr-hero-arc-left {
+  left: -4px;
+  top: 50%;
+  margin-top: -280px;
+  border-left: none;
+  border-radius: 0 80% 80% 0;
+  transform-origin: left center;
+}
+
+.cr-hero-arc-right {
+  right: -4px;
+  top: 50%;
+  margin-top: -280px;
+  border-right: none;
+  border-radius: 80% 0 0 80%;
+  transform-origin: right center;
+}
+
+.cr-hero-arcs-top {
+  display: none;
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.cr-hero-arc-top {
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  border-top: none;
+  border-radius: 0 0 80% 80%;
+  transform-origin: top center;
+}
+
+@media (max-width: 810px) {
+  .cr-hero-arcs-left,
+  .cr-hero-arcs-right {
+    display: none;
+  }
+
+  .cr-hero-arcs-top {
+    display: block;
+  }
+}
+
+.cr-hero-ticker {
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000000 12%,
+    #000000 88%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000000 12%,
+    #000000 88%,
+    transparent 100%
+  );
+}
+
+.cr-hero-ticker-track {
+  will-change: transform;
+  animation: cr-marquee 28s linear infinite;
+}
+
+.cr-hero-ticker:hover .cr-hero-ticker-track {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .cr-hero-arc {
+    animation: none;
+    opacity: 0.35;
+    transform: none;
+  }
+
+  .cr-hero-ticker-track {
+    animation: none;
+    transform: none;
   }
 
   .cr-marquee-viewport {
