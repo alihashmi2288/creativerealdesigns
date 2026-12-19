@@ -603,6 +603,20 @@ export default function Footer() {
               <button
                 type="button"
                 onClick={toggleCupboard}
+                className="inline-flex sm:hidden items-center gap-2 mt-7 text-[11px] font-medium text-[#5c5c66] hover:text-[#17171c] leading-snug text-left transition-colors cursor-pointer"
+              >
+                <span
+                  className="size-1.5 rounded-full bg-[#ff7759] shrink-0"
+                  aria-hidden="true"
+                />
+                <span>
+                  {isOpen ? "Tap handle to close vault" : "Tap handle to open vault"}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={toggleCupboard}
                 className="hidden sm:inline-flex items-center gap-2 mt-10 text-xs font-medium text-[#616161] hover:text-[#17171c] transition-colors cursor-pointer"
               >
                 <span className="size-1.5 rounded-full bg-[#ff7759]" aria-hidden="true" />
