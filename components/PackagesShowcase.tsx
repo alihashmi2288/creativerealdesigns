@@ -112,10 +112,10 @@ export default function PackagesShowcase({
         </div>
       )}
 
-      {/* Quiet Flexible Pricing Note */}
+      {/* Quiet Flexible Guideline Note */}
       <p className="max-w-2xl mx-auto text-center text-xs sm:text-[13px] font-sans text-[#616161] mb-9 leading-relaxed">
-        Starting estimates in your local currency. Exact scope and fixed quote
-        are confirmed after one short call.
+        Prices shown are guidelines only, not fixed prices—final scope and quote
+        are tailored after one short call.
       </p>
 
       {/* Elevated 3-Tier Pricing Grid (Pricing 1 Architecture, Zero Nested Cards) */}

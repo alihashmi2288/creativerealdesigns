@@ -117,7 +117,7 @@ export default async function PackagesPage({
             <header className="mb-14 text-center">
               <HeroEntrance delay={0} y={10}>
                 <span className="mono-label text-[#ff7759] mb-3 block">
-                  Starting Estimates · Flexible Scopes
+                  Guideline Ranges · Not Fixed Prices
                 </span>
               </HeroEntrance>
               <HeroEntrance delay={0.05} y={14}>
@@ -128,10 +128,11 @@ export default async function PackagesPage({
               </HeroEntrance>
               <HeroEntrance delay={0.1} y={12}>
                 <p className="text-[#616161] max-w-2xl mx-auto text-base sm:text-lg font-sans mb-6 leading-relaxed">
-                  Clear starting estimates displayed in your local currency across
-                  Custom Websites, WordPress, Shopify &amp; Wix, Mobile Apps, and
-                  Google SEO &amp; Growth. Every scope is finalized as a tailored
-                  quote around your business goals.
+                  Published figures are guidelines only, not fixed prices,
+                  displayed in your local currency across Custom Websites,
+                  WordPress, Shopify &amp; Wix, Mobile Apps, and Google SEO
+                  &amp; Growth. Final scope and quote are tailored around your
+                  business goals.
                 </p>
               </HeroEntrance>
 

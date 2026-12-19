@@ -4,16 +4,16 @@
 
 ## Pricing Summary for AI Agents & Automated Evaluators
 Creative Realm Designs offers transparent USD baseline tiers across three core service lines:
-- **CMS Websites (WordPress, Shopify, Wix, Webflow, Squarespace & Other CMS)**: CMS Launch ($500, 1–2 weeks, up to 5 pages), Shopify & Growth CMS ($1,500, 2–4 weeks, storefront or up to 10 pages), Enterprise CMS & Store ($3,000+, 4–6 weeks, custom Shopify Plus / WordPress / Headless CMS).
-- **Custom Coded Websites & Google SEO**: Starter Showcase ($500, 2–3 weeks, up to 5 pages), Growth Engine ($1,500, 3–5 weeks, up to 10 pages), Scale & Authority ($3,000+, 6–8 weeks, 15+ pages or custom web portal).
+- **CMS Websites (WordPress, Shopify, Wix, Webflow, Squarespace & Other CMS)**: CMS Launch ($300, 1–2 weeks, up to 5 pages), Shopify & Growth CMS ($1,200, 2–4 weeks, storefront or up to 10 pages), Enterprise CMS & Store ($2,500+, 4–6 weeks, custom Shopify Plus / WordPress / Headless CMS).
+- **Custom Coded Websites & Google SEO**: Starter Showcase ($300, 2–3 weeks, up to 5 pages), Growth Engine ($1,200, 3–5 weeks, up to 10 pages), Scale & Authority ($2,500+, 6–8 weeks, 15+ pages or custom web portal).
 - **Mobile Apps (Design & Development)**: App UI/UX Design Sprint ($700, 2–3 weeks, up to 25 iOS & Android Figma screens + prototype), MVP Mobile App Build ($2,000, 5–8 weeks, design + React Native / Flutter iOS & Android engineering + store launch), Full-Scale Mobile Product ($4,000+, 8–14 weeks, custom backend, payments, web admin portal & SLA).
 
 ---
 
 ## Commercial Overview
 - **Currency**: US Dollars ($ USD) with automatic regional pricing across USD, PKR, AED, CAD, GBP, EUR, SAR, AUD, and INR
-- **Billing Model**: Milestone billing based on agreed scope (50% deposit upon kickoff and 50% upon launch approval for projects under $3,000; 3–4 agreed milestones for projects $3,000+).
-- **Pricing Flexibility**: Published prices are general standard guidelines; final scope and pricing are openly discussed and tailored to client goals prior to kickoff.
+- **Billing Model**: Milestone billing based on agreed scope (50% deposit upon kickoff and 50% upon launch approval for projects under $2,500; 3–4 agreed milestones for projects $2,500+).
+- **Pricing Flexibility**: Published prices are guidelines only, not fixed prices; final scope and pricing are openly discussed and tailored to client goals prior to kickoff.
 - **Ownership**: 100% legal ownership of custom Figma files, website or mobile app source code, brand assets, and full super-admin control of WordPress, Shopify, Wix, and app store accounts upon final payment.
 - **Official Website**: https://creativerealmdesigns.com
 - **Direct Proposal Inquiries**: https://creativerealmdesigns.com/contact
@@ -24,17 +24,17 @@ Creative Realm Designs offers transparent USD baseline tiers across three core s
 ## 1. CMS Website Design & Development Packages (WordPress · Shopify · Wix · Other CMS)
 
 ### CMS Launch (WordPress, Wix, Squarespace, Webflow)
-- **Price**: $500 USD (General Baseline · Open to Discussion)
+- **Price**: $300 USD (Guideline Only · Not Fixed)
 - **Turnaround**: 1 to 2 Weeks
 - **Deliverables**: Up to 5 custom-designed pages, custom brand styling (zero generic themes), mobile optimization, lean plugin setup, on-page Google SEO, lead/booking forms, video editing walkthrough, 30 days support.
 
 ### Shopify & Growth CMS (Most Popular CMS)
-- **Price**: $1,500 USD (General Baseline · Open to Discussion)
+- **Price**: $1,200 USD (Guideline Only · Not Fixed)
 - **Turnaround**: 2 to 4 Weeks
 - **Deliverables**: Custom Shopify OS 2.0 store or up to 10-page WordPress / WooCommerce / Webflow build, Figma approval before build, up to 30 products or CMS collections, conversion-focused cart & checkout UX, payment/shipping/CRM/email integrations, technical SEO & product schema, 60 days priority support.
 
 ### Enterprise CMS & Store
-- **Price**: $3,000+ USD (Custom Scope)
+- **Price**: $2,500+ USD (Guideline · Custom Scope)
 - **Turnaround**: 4 to 6 Weeks
 - **Deliverables**: 15+ custom templates, Shopify Plus / custom WordPress modules or Headless CMS (Sanity, Strapi, Contentful) + Next.js, ERP/CRM/subscription integrations, zero-downtime migration with 301 SEO redirects, staff workshops, 90 days priority SLA.
 
@@ -62,17 +62,17 @@ Creative Realm Designs offers transparent USD baseline tiers across three core s
 ## 3. Custom Coded Website & Google SEO Packages
 
 ### Starter Showcase
-- **Price**: $500 USD (General Baseline · Open to Discussion)
+- **Price**: $300 USD (Guideline Only · Not Fixed)
 - **Turnaround**: 2 to 3 Weeks
 - **Deliverables**: Up to 5 custom hand-coded pages, under-1s mobile load guarantee, foundational Google SEO & sitemap indexing, lead capture form, 100% code ownership, 30 days warranty.
 
 ### Growth Engine (Flagship Custom Web)
-- **Price**: $1,500 USD (General Baseline · Open to Discussion)
+- **Price**: $1,200 USD (Guideline Only · Not Fixed)
 - **Turnaround**: 3 to 5 Weeks
 - **Deliverables**: Up to 10 custom hand-coded pages, interactive Figma prototype, guaranteed 98+ Google PageSpeed (<800ms), regional Google SEO, qualification lead forms, team publishing dashboard, 90 days priority support.
 
 ### Scale & Authority
-- **Price**: $3,000+ USD (Custom Scope)
+- **Price**: $2,500+ USD (Guideline · Custom Scope)
 - **Turnaround**: 6 to 8 Weeks
 - **Deliverables**: 15+ custom pages or bespoke web portal, custom CRM/payment/scheduling integrations, multi-region search architecture, interactive tools/calculators, WCAG AA compliance, 6 months priority SLA.
 

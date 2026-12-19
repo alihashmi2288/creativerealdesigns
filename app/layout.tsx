@@ -146,7 +146,7 @@ const agencySchema = {
         "email": "hello@creativerealmdesigns.com",
         "availableLanguage": ["English"]
       },
-      "priceRange": "$500 - $4,000+",
+      "priceRange": "$300 - $4,000+",
       "currenciesAccepted": "USD, PKR, AED, CAD, GBP, EUR, SAR, AUD, INR",
       "paymentAccepted": "Bank Transfer, Credit Card",
       "areaServed": [
@@ -178,7 +178,7 @@ const agencySchema = {
               "name": "CMS Launch (WordPress, Wix, Squarespace, Webflow)",
               "description": "Custom 5-page branded CMS website with easy self-editing, mobile speed optimization, and on-page Google SEO."
             },
-            "price": "500",
+            "price": "300",
             "priceCurrency": "USD"
           },
           {
@@ -188,7 +188,7 @@ const agencySchema = {
               "name": "Shopify & Growth CMS Storefront",
               "description": "Custom Shopify store or multi-page WordPress / Webflow build with conversion-focused checkout and technical SEO."
             },
-            "price": "1500",
+            "price": "1200",
             "priceCurrency": "USD"
           },
           {
@@ -198,7 +198,7 @@ const agencySchema = {
               "name": "Starter Custom Website Package",
               "description": "Custom 5-page hand-coded website designed to load under 800ms on mobile and convert visitors into qualified inquiries."
             },
-            "price": "500",
+            "price": "300",
             "priceCurrency": "USD"
           },
           {
@@ -208,7 +208,7 @@ const agencySchema = {
               "name": "Growth Engine Custom Website Package",
               "description": "Flagship 10-page custom website build with regional Google search optimization and interactive lead capture."
             },
-            "price": "1500",
+            "price": "1200",
             "priceCurrency": "USD"
           },
           {

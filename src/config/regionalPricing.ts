@@ -11,6 +11,11 @@ export type CurrencyCode =
 
 export const DEFAULT_CURRENCY: CurrencyCode = "USD";
 export const PREFERRED_CURRENCY_STORAGE_KEY = "preferred_currency";
+export const AUTO_CURRENCY_STORAGE_KEY = "detected_currency_cache";
+export const GEO_COOKIE_NAME = "crd_geo";
+export const MANUAL_CURRENCY_COOKIE_NAME = "crd_currency_manual";
+export const AUTO_CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours for IP-verified detections
+export const FALLBACK_CACHE_TTL_MS = 60 * 60 * 1000; // 1 hour for timezone/locale fallback
 
 export const SUPPORTED_CURRENCIES: readonly CurrencyCode[] = [
   "USD",
@@ -32,15 +37,15 @@ export interface CurrencyOption {
 }
 
 export const CURRENCY_OPTIONS: readonly CurrencyOption[] = [
-  { code: "USD", flag: "🇺🇸", label: "🇺🇸 USD", regionName: "United States" },
-  { code: "PKR", flag: "🇵🇰", label: "🇵🇰 PKR", regionName: "Pakistan" },
-  { code: "AED", flag: "🇦🇪", label: "🇦🇪 AED", regionName: "United Arab Emirates" },
-  { code: "CAD", flag: "🇨🇦", label: "🇨🇦 CAD", regionName: "Canada" },
-  { code: "GBP", flag: "🇬🇧", label: "🇬🇧 GBP", regionName: "United Kingdom" },
-  { code: "EUR", flag: "🇪🇺", label: "🇪🇺 EUR", regionName: "European Union" },
-  { code: "SAR", flag: "🇸🇦", label: "🇸🇦 SAR", regionName: "Saudi Arabia" },
-  { code: "AUD", flag: "🇦🇺", label: "🇦🇺 AUD", regionName: "Australia" },
-  { code: "INR", flag: "🇮🇳", label: "🇮🇳 INR", regionName: "India" },
+  { code: "USD", flag: "US", label: "USD · United States", regionName: "United States" },
+  { code: "PKR", flag: "PK", label: "PKR · Pakistan", regionName: "Pakistan" },
+  { code: "AED", flag: "AE", label: "AED · UAE", regionName: "United Arab Emirates" },
+  { code: "CAD", flag: "CA", label: "CAD · Canada", regionName: "Canada" },
+  { code: "GBP", flag: "GB", label: "GBP · United Kingdom", regionName: "United Kingdom" },
+  { code: "EUR", flag: "EU", label: "EUR · Europe", regionName: "European Union" },
+  { code: "SAR", flag: "SA", label: "SAR · Saudi Arabia", regionName: "Saudi Arabia" },
+  { code: "AUD", flag: "AU", label: "AUD · Australia", regionName: "Australia" },
+  { code: "INR", flag: "IN", label: "INR · India", regionName: "India" },
 ] as const;
 
 /**
@@ -56,7 +61,7 @@ export const COUNTRY_TO_CURRENCY: Readonly<Record<string, CurrencyCode>> = {
   SA: "SAR",
   AU: "AUD",
   IN: "INR",
-  // Major European Union countries
+  // European Union / Eurozone countries
   DE: "EUR",
   FR: "EUR",
   ES: "EUR",
@@ -71,7 +76,18 @@ export const COUNTRY_TO_CURRENCY: Readonly<Record<string, CurrencyCode>> = {
   SE: "EUR",
   PL: "EUR",
   DK: "EUR",
+  LU: "EUR",
+  SK: "EUR",
+  SI: "EUR",
+  EE: "EUR",
+  LV: "EUR",
+  LT: "EUR",
+  MT: "EUR",
+  CY: "EUR",
+  HR: "EUR",
 };
+
+const INVALID_GEO_SENTINELS = new Set(["XX", "T1", "ZZ", "A1", "A2"]);
 
 export function isSupportedCurrency(value: unknown): value is CurrencyCode {
   return (
@@ -88,7 +104,127 @@ export function sanitizeCountryCode(raw: unknown): string | null {
   if (typeof raw !== "string") return null;
   const normalized = raw.trim().toUpperCase();
   if (!/^[A-Z]{2}$/.test(normalized)) return null;
+  if (INVALID_GEO_SENTINELS.has(normalized)) return null;
   return normalized;
+}
+
+export interface ResolvedCountryResult {
+  country: string | null;
+  currency: CurrencyCode | null;
+  supported: boolean;
+}
+
+/**
+ * Resolves a raw ISO-2 country code into a normalized result.
+ * When a valid country is outside our 9 supported regions (e.g. "JP"),
+ * currency resolves deterministically to DEFAULT_CURRENCY ("USD") with
+ * supported: false so clients stop firing redundant IP fallback calls.
+ */
+export function resolveCountryResult(rawCountry: unknown): ResolvedCountryResult {
+  const country = sanitizeCountryCode(rawCountry);
+  if (!country) {
+    return { country: null, currency: null, supported: false };
+  }
+  const mapped = mapCountryToCurrency(country);
+  if (mapped) {
+    return { country, currency: mapped, supported: true };
+  }
+  return { country, currency: DEFAULT_CURRENCY, supported: false };
+}
+
+export type GeoHeaderSource =
+  | "x-vercel-ip-country"
+  | "cf-ipcountry"
+  | "cloudfront-viewer-country"
+  | "x-nf-geo"
+  | "x-country"
+  | "x-geo-country"
+  | "dev-query"
+  | "none";
+
+export interface HeaderGeoResolution extends ResolvedCountryResult {
+  source: GeoHeaderSource;
+}
+
+/**
+ * Extracts the visitor country from common CDN/edge headers in priority order.
+ * Vercel Edge is primary, with Cloudflare, CloudFront, Netlify, and generic
+ * reverse-proxy headers supported seamlessly.
+ */
+export function resolveGeoFromHeaders(headers: {
+  get: (name: string) => string | null;
+}): HeaderGeoResolution {
+  const simpleHeaders: readonly GeoHeaderSource[] = [
+    "x-vercel-ip-country",
+    "cf-ipcountry",
+    "cloudfront-viewer-country",
+    "x-country",
+    "x-geo-country",
+  ];
+
+  for (const header of simpleHeaders) {
+    const raw = headers.get(header);
+    const resolved = resolveCountryResult(raw);
+    if (resolved.country) {
+      return { ...resolved, source: header };
+    }
+  }
+
+  const netlifyGeo = headers.get("x-nf-geo");
+  if (netlifyGeo) {
+    try {
+      const parsed = JSON.parse(netlifyGeo) as { country?: { code?: string } };
+      const resolved = resolveCountryResult(parsed?.country?.code);
+      if (resolved.country) {
+        return { ...resolved, source: "x-nf-geo" };
+      }
+    } catch {
+      // Ignore malformed x-nf-geo header payloads.
+    }
+  }
+
+  return { country: null, currency: null, supported: false, source: "none" };
+}
+
+export interface AutoCurrencyCacheEntry {
+  currency: CurrencyCode;
+  country: string | null;
+  source: "edge-cookie" | "api-geo" | "ip-fallback" | "browser-fallback";
+  timestamp: number;
+}
+
+export function serializeGeoCookie(
+  country: string,
+  currency: CurrencyCode
+): string {
+  return `${country}:${currency}`;
+}
+
+export function parseGeoCookie(
+  raw: string | null | undefined
+): { country: string; currency: CurrencyCode } | null {
+  if (!raw || typeof raw !== "string") return null;
+  const decoded = decodeURIComponent(raw).trim();
+  const [rawCountry, rawCurrency] = decoded.split(":");
+  const country = sanitizeCountryCode(rawCountry);
+  if (!country || !isSupportedCurrency(rawCurrency)) return null;
+  return { country, currency: rawCurrency };
+}
+
+export function isCacheFresh(
+  entry: Partial<AutoCurrencyCacheEntry> | null | undefined,
+  now: number = Date.now()
+): entry is AutoCurrencyCacheEntry {
+  if (!entry || !isSupportedCurrency(entry.currency)) return false;
+  if (typeof entry.timestamp !== "number" || !Number.isFinite(entry.timestamp)) {
+    return false;
+  }
+  const ttl =
+    entry.source === "browser-fallback"
+      ? FALLBACK_CACHE_TTL_MS
+      : AUTO_CACHE_TTL_MS;
+  const age = now - entry.timestamp;
+  return age >= 0 && age < ttl;
 }
 
 export function mapCountryToCurrency(rawCountry: unknown): CurrencyCode | null {
@@ -252,86 +388,86 @@ export interface RegionalPriceEntry {
 }
 
 export const REGIONAL_PRICES = {
-  // --- Custom Coded Website Packages ($500 / $1,500 / $3,000+) ---
+  // --- Custom Coded Website Packages ($300 / $1,200 / $2,500+ guideline) ---
   "pkg-starter": {
     amounts: {
-      USD: 500,
-      PKR: 75000,
-      AED: 1850,
-      CAD: 690,
-      GBP: 399,
-      EUR: 460,
-      SAR: 1900,
-      AUD: 750,
-      INR: 25000,
+      USD: 300,
+      PKR: 45000,
+      AED: 1100,
+      CAD: 410,
+      GBP: 239,
+      EUR: 275,
+      SAR: 1150,
+      AUD: 450,
+      INR: 15000,
     },
   },
   "pkg-growth": {
     amounts: {
-      USD: 1500,
-      PKR: 220000,
-      AED: 5500,
-      CAD: 2050,
-      GBP: 1199,
-      EUR: 1390,
-      SAR: 5600,
-      AUD: 2250,
-      INR: 75000,
+      USD: 1200,
+      PKR: 175000,
+      AED: 4400,
+      CAD: 1650,
+      GBP: 949,
+      EUR: 1100,
+      SAR: 4500,
+      AUD: 1800,
+      INR: 60000,
     },
   },
   "pkg-scale": {
     amounts: {
-      USD: 3000,
-      PKR: 440000,
-      AED: 11000,
-      CAD: 4100,
-      GBP: 2399,
-      EUR: 2750,
-      SAR: 11250,
-      AUD: 4500,
-      INR: 149000,
+      USD: 2500,
+      PKR: 365000,
+      AED: 9200,
+      CAD: 3400,
+      GBP: 1999,
+      EUR: 2290,
+      SAR: 9400,
+      AUD: 3750,
+      INR: 125000,
     },
     suffix: "+",
   },
 
-  // --- CMS Website Packages ($500 / $1,500 / $3,000+) ---
+  // --- CMS Website Packages ($300 / $1,200 / $2,500+ guideline) ---
   "pkg-cms-launch": {
     amounts: {
-      USD: 500,
-      PKR: 75000,
-      AED: 1850,
-      CAD: 690,
-      GBP: 399,
-      EUR: 460,
-      SAR: 1900,
-      AUD: 750,
-      INR: 25000,
+      USD: 300,
+      PKR: 45000,
+      AED: 1100,
+      CAD: 410,
+      GBP: 239,
+      EUR: 275,
+      SAR: 1150,
+      AUD: 450,
+      INR: 15000,
     },
   },
   "pkg-cms-shopify-growth": {
     amounts: {
-      USD: 1500,
-      PKR: 220000,
-      AED: 5500,
-      CAD: 2050,
-      GBP: 1199,
-      EUR: 1390,
-      SAR: 5600,
-      AUD: 2250,
-      INR: 75000,
+      USD: 1200,
+      PKR: 175000,
+      AED: 4400,
+      CAD: 1650,
+      GBP: 949,
+      EUR: 1100,
+      SAR: 4500,
+      AUD: 1800,
+      INR: 60000,
     },
   },
   "pkg-cms-enterprise": {
     amounts: {
-      USD: 3000,
-      PKR: 440000,
-      AED: 11000,
-      CAD: 4100,
-      GBP: 2399,
-      EUR: 2750,
-      SAR: 11250,
-      AUD: 4500,
-      INR: 149000,
+      USD: 2500,
+      PKR: 365000,
+      AED: 9200,
+      CAD: 3400,
+      GBP: 1999,
+      EUR: 2290,
+      SAR: 9400,
+      AUD: 3750,
+      INR: 125000,
     },
     suffix: "+",
   },
@@ -425,83 +561,83 @@ export const REGIONAL_PRICES = {
   // --- Individual CMS Platform Cards ---
   "platform-wordpress": {
     amounts: {
-      USD: 500,
-      PKR: 75000,
-      AED: 1850,
-      CAD: 690,
-      GBP: 399,
-      EUR: 460,
-      SAR: 1900,
-      AUD: 750,
-      INR: 25000,
+      USD: 300,
+      PKR: 45000,
+      AED: 1100,
+      CAD: 410,
+      GBP: 239,
+      EUR: 275,
+      SAR: 1150,
+      AUD: 450,
+      INR: 15000,
     },
   },
   "platform-shopify": {
     amounts: {
-      USD: 1500,
-      PKR: 220000,
-      AED: 5500,
-      CAD: 2050,
-      GBP: 1199,
-      EUR: 1390,
-      SAR: 5600,
-      AUD: 2250,
-      INR: 75000,
+      USD: 1200,
+      PKR: 175000,
+      AED: 4400,
+      CAD: 1650,
+      GBP: 949,
+      EUR: 1100,
+      SAR: 4500,
+      AUD: 1800,
+      INR: 60000,
     },
   },
   "platform-wix": {
     amounts: {
-      USD: 500,
-      PKR: 75000,
-      AED: 1850,
-      CAD: 690,
-      GBP: 399,
-      EUR: 460,
-      SAR: 1900,
-      AUD: 750,
-      INR: 25000,
+      USD: 300,
+      PKR: 45000,
+      AED: 1100,
+      CAD: 410,
+      GBP: 239,
+      EUR: 275,
+      SAR: 1150,
+      AUD: 450,
+      INR: 15000,
     },
   },
   "platform-other-cms": {
     amounts: {
-      USD: 500,
-      PKR: 75000,
-      AED: 1850,
-      CAD: 690,
-      GBP: 399,
-      EUR: 460,
-      SAR: 1900,
-      AUD: 750,
-      INR: 25000,
+      USD: 300,
+      PKR: 45000,
+      AED: 1100,
+      CAD: 410,
+      GBP: 239,
+      EUR: 275,
+      SAR: 1150,
+      AUD: 450,
+      INR: 15000,
     },
   },
 
   // --- Services Catalog Starting Prices ---
   "service-cms-website-design": {
     amounts: {
-      USD: 500,
-      PKR: 75000,
-      AED: 1850,
-      CAD: 690,
-      GBP: 399,
-      EUR: 460,
-      SAR: 1900,
-      AUD: 750,
-      INR: 25000,
+      USD: 300,
+      PKR: 45000,
+      AED: 1100,
+      CAD: 410,
+      GBP: 239,
+      EUR: 275,
+      SAR: 1150,
+      AUD: 450,
+      INR: 15000,
     },
     prefix: "From ",
   },
   "service-shopify-ecommerce": {
     amounts: {
-      USD: 1500,
-      PKR: 220000,
-      AED: 5500,
-      CAD: 2050,
-      GBP: 1199,
-      EUR: 1390,
-      SAR: 5600,
-      AUD: 2250,
-      INR: 75000,
+      USD: 1200,
+      PKR: 175000,
+      AED: 4400,
+      CAD: 1650,
+      GBP: 949,
+      EUR: 1100,
+      SAR: 4500,
+      AUD: 1800,
+      INR: 60000,
     },
     prefix: "From ",
   },
@@ -535,29 +671,29 @@ export const REGIONAL_PRICES = {
   },
   "service-website-design": {
     amounts: {
-      USD: 500,
-      PKR: 75000,
-      AED: 1850,
-      CAD: 690,
-      GBP: 399,
-      EUR: 460,
-      SAR: 1900,
-      AUD: 750,
-      INR: 25000,
+      USD: 300,
+      PKR: 45000,
+      AED: 1100,
+      CAD: 410,
+      GBP: 239,
+      EUR: 275,
+      SAR: 1150,
+      AUD: 450,
+      INR: 15000,
     },
     prefix: "From ",
   },
   "service-web-development": {
     amounts: {
-      USD: 500,
-      PKR: 75000,
-      AED: 1850,
-      CAD: 690,
-      GBP: 399,
-      EUR: 460,
-      SAR: 1900,
-      AUD: 750,
-      INR: 25000,
+      USD: 300,
+      PKR: 45000,
+      AED: 1100,
+      CAD: 410,
+      GBP: 239,
+      EUR: 275,
+      SAR: 1150,
+      AUD: 450,
+      INR: 15000,
     },
     prefix: "From ",
   },
@@ -662,41 +798,41 @@ export const REGIONAL_PRICES = {
   // --- Contact Form Budget Brackets & Billing Thresholds ---
   "budget-tier-1-min": {
     amounts: {
-      USD: 500,
-      PKR: 75000,
-      AED: 1850,
-      CAD: 690,
-      GBP: 399,
-      EUR: 460,
-      SAR: 1900,
-      AUD: 750,
-      INR: 25000,
+      USD: 300,
+      PKR: 45000,
+      AED: 1100,
+      CAD: 410,
+      GBP: 239,
+      EUR: 275,
+      SAR: 1150,
+      AUD: 450,
+      INR: 15000,
     },
   },
   "budget-tier-1-max": {
     amounts: {
-      USD: 1500,
-      PKR: 220000,
-      AED: 5500,
-      CAD: 2050,
-      GBP: 1199,
-      EUR: 1390,
-      SAR: 5600,
-      AUD: 2250,
-      INR: 75000,
+      USD: 1200,
+      PKR: 175000,
+      AED: 4400,
+      CAD: 1650,
+      GBP: 949,
+      EUR: 1100,
+      SAR: 4500,
+      AUD: 1800,
+      INR: 60000,
     },
   },
   "budget-tier-2-max": {
     amounts: {
-      USD: 3000,
-      PKR: 440000,
-      AED: 11000,
-      CAD: 4100,
-      GBP: 2399,
-      EUR: 2750,
-      SAR: 11250,
-      AUD: 4500,
-      INR: 149000,
+      USD: 2500,
+      PKR: 365000,
+      AED: 9200,
+      CAD: 3400,
+      GBP: 1999,
+      EUR: 2290,
+      SAR: 9400,
+      AUD: 3750,
+      INR: 125000,
     },
   },
   "budget-tier-3-max": {
@@ -714,28 +850,28 @@ export const REGIONAL_PRICES = {
   },
   "threshold-milestone": {
     amounts: {
-      USD: 3000,
-      PKR: 440000,
-      AED: 11000,
-      CAD: 4100,
-      GBP: 2399,
-      EUR: 2750,
-      SAR: 11250,
-      AUD: 4500,
-      INR: 149000,
+      USD: 2500,
+      PKR: 365000,
+      AED: 9200,
+      CAD: 3400,
+      GBP: 1999,
+      EUR: 2290,
+      SAR: 9400,
+      AUD: 3750,
+      INR: 125000,
     },
   },
   "threshold-enterprise": {
     amounts: {
-      USD: 3000,
-      PKR: 440000,
-      AED: 11000,
-      CAD: 4100,
-      GBP: 2399,
-      EUR: 2750,
-      SAR: 11250,
-      AUD: 4500,
-      INR: 149000,
+      USD: 2500,
+      PKR: 365000,
+      AED: 9200,
+      CAD: 3400,
+      GBP: 1999,
+      EUR: 2290,
+      SAR: 9400,
+      AUD: 3750,
+      INR: 125000,
     },
   },
 } as const satisfies Record<string, RegionalPriceEntry>;
@@ -833,13 +969,14 @@ const USD_AMOUNT_TO_KEY: Readonly<Record<string, RegionalPriceKey>> = {
   "150": "addon-care-retainer",
   "200": "addon-mobile-care",
   "250": "addon-cms-overhaul",
+  "300": "pkg-starter",
   "350": "addon-seo-sprint",
-  "500": "pkg-starter",
   "700": "pkg-mobile-ui-ux",
   "750": "pkg-seo-growth",
-  "1,500": "pkg-growth",
+  "1,200": "pkg-growth",
+  "1,500": "pkg-seo-authority",
   "2,000": "pkg-mobile-mvp-build",
-  "3,000": "pkg-scale",
+  "2,500": "pkg-scale",
   "4,000": "pkg-mobile-full-scale",
 };
 

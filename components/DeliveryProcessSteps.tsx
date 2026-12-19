@@ -72,7 +72,7 @@ interface DeliveryProcessStepsProps {
 export default function DeliveryProcessSteps({
   eyebrow = "How It Works",
   heading = "Simple 3-Step Delivery Process",
-  description = "Clear milestones, starting estimates finalized into tailored quotes, and direct communication with the senior team building your project.",
+  description = "Clear milestones, guideline ranges (not fixed prices) finalized into tailored quotes, and direct communication with the senior team building your project.",
   headingId = "delivery-process-heading",
   children,
   className = "",

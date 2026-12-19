@@ -177,16 +177,16 @@ export default function ContactForm() {
           <select
             id="contact-budget"
             name="budget"
-            defaultValue="$1,500 - $3,000"
+            defaultValue="$1,200 - $2,500"
             className="form-input cursor-pointer"
           >
-            <option value="$500 - $1,500">
+            <option value="$300 - $1,200">
               {formatPriceKey("budget-tier-1-min")} – {formatPriceKey("budget-tier-1-max")}
             </option>
-            <option value="$1,500 - $3,000">
+            <option value="$1,200 - $2,500">
               {formatPriceKey("budget-tier-1-max")} – {formatPriceKey("budget-tier-2-max")}
             </option>
-            <option value="$3,000+">
+            <option value="$2,500+">
               {formatPriceKey("budget-tier-2-max", { suffix: "+" })}
             </option>
             <option value="Not sure yet">Not sure yet — let&apos;s discuss</option>

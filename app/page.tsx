@@ -55,7 +55,7 @@ export const metadata: Metadata = {
 const homeFaqs = [
   {
     q: "How much does a website or mobile app cost?",
-    a: "Custom websites and WordPress, Shopify, or Wix sites start at $500, with full growth sites and online stores at $1,500 and larger custom builds at $3,000+. Mobile app design starts at $700, full iPhone & Android apps start at $2,000, and advanced products start at $4,000+. Every quote is tailored to your exact goals.",
+    a: "As a guideline (not fixed pricing), custom websites and WordPress, Shopify, or Wix sites start around $300, with full growth sites and online stores around $1,200 and larger custom builds at $2,500+. Mobile app design starts around $700, full iPhone & Android apps around $2,000, and advanced products at $4,000+. Every quote is tailored to your exact scope.",
   },
   {
     q: "Should I pick WordPress / Shopify / Wix or a Custom Website?",
@@ -332,9 +332,9 @@ export default function HomePage() {
                   Clear Starting Prices, Tailored to Your Goals
                 </h3>
                 <p className="text-[#616161] font-sans text-sm max-w-xl mx-auto">
-                  Switch tabs below to compare starting estimates across custom
+                  Switch tabs below to compare guideline ranges across custom
                   websites, CMS stores, mobile apps, and Google SEO in your
-                  local currency.
+                  local currency. Prices are guidelines only, not fixed prices.
                 </p>
               </div>
 

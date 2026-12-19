@@ -54,7 +54,7 @@ export default function ServicesPage() {
   const serviceFaqs = [
     {
       q: "Should I pick WordPress / Shopify / Wix or a Custom Website?",
-      a: "Pick Shopify for an online store, or WordPress or Wix if your team wants a familiar editor for frequent updates (starting at $500, Shopify stores at $1,500). Pick a Custom Website ($500, $1,500, or $3,000+) if you want under-1-second speed, custom tools, and zero monthly builder fees.",
+      a: "Pick Shopify for an online store, or WordPress or Wix if your team wants a familiar editor for frequent updates (starting around $300, Shopify stores around $1,200). Pick a Custom Website ($300, $1,200, or $2,500+ guideline ranges) if you want under-1-second speed, custom tools, and zero monthly builder fees.",
     },
     {
       q: "Can I hire you just for Mobile App Design, or for the full app build too?",
@@ -662,16 +662,16 @@ export default function ServicesPage() {
             <div className="p-6 sm:p-10 rounded-[22px] bg-[#eeece7] border border-[#d9d9dd] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
               <div className="max-w-2xl">
                 <span className="mono-label text-[#ff7759] mb-2 block">
-                  Starting Estimates &amp; Local Currency
+                  Guideline Ranges &amp; Local Currency
                 </span>
                 <h3 className="card-heading text-2xl sm:text-3xl text-[#212121] mb-2">
                   Want a Ballpark Estimate Before We Talk?
                 </h3>
                 <p className="text-[#616161] text-sm sm:text-base font-sans leading-relaxed">
-                  Compare baseline starting estimates across Custom Websites,
-                  WordPress/Shopify/Wix, Mobile Apps, and Google SEO—then
-                  finalize exact scope and a tailored quote on a quick call or
-                  message.
+                  Compare guideline ranges (not fixed prices) across Custom
+                  Websites, WordPress/Shopify/Wix, Mobile Apps, and Google
+                  SEO—then finalize exact scope and a tailored quote on a quick
+                  call or message.
                 </p>
               </div>
               <Link

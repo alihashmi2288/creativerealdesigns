@@ -57,7 +57,7 @@ export const servicesData: ServiceItem[] = [
     category: "cms",
     title: "WordPress, Wix & Easy-to-Edit Sites",
     subtitle: "Custom Design · Simple Self-Editing",
-    startingPrice: "From $500",
+    startingPrice: "From $300",
     turnaround: "1–4 Weeks",
     desc: "Custom-designed websites built on WordPress, Wix, Webflow, or Squarespace—so your site looks unique and your team can update text or photos in minutes.",
     icon: "layers",
@@ -74,7 +74,7 @@ export const servicesData: ServiceItem[] = [
     category: "cms",
     title: "Shopify & Online Stores",
     subtitle: "Built to Sell on Mobile & Desktop",
-    startingPrice: "From $1,500",
+    startingPrice: "From $1,200",
     turnaround: "2–4 Weeks",
     desc: "Clean, fast online stores on Shopify or WooCommerce designed to make browsing effortless and turn phone shoppers into repeat buyers.",
     icon: "shopping-bag",
@@ -84,7 +84,7 @@ export const servicesData: ServiceItem[] = [
       "Smooth cart, payments, shipping & customer reviews ready to sell",
       "Fast mobile checkout designed to reduce abandoned carts",
     ],
-    proposalValue: "Shopify & Growth CMS Storefront ($1,500)",
+    proposalValue: "Shopify & Growth CMS Storefront ($1,200)",
   },
   {
     id: "mobile-app-design",
@@ -125,7 +125,7 @@ export const servicesData: ServiceItem[] = [
     category: "web",
     title: "Custom Website Design",
     subtitle: "Stand-Out Brand Visuals",
-    startingPrice: "From $500",
+    startingPrice: "From $300",
     turnaround: "2–3 Weeks",
     desc: "Every page is designed around your business from scratch—clear typography, strong visual trust, and obvious buttons that guide visitors to reach out.",
     icon: "palette",
@@ -134,14 +134,14 @@ export const servicesData: ServiceItem[] = [
       "Full visual preview approved by you before building",
       "Easy one-thumb browsing tested on real smartphones",
     ],
-    proposalValue: "Starter Showcase ($500)",
+    proposalValue: "Starter Showcase ($300)",
   },
   {
     id: "web-development",
     category: "web",
     title: "Fast Custom Web Development",
     subtitle: "Under-1-Second Speed · Full Ownership",
-    startingPrice: "From $500",
+    startingPrice: "From $300",
     turnaround: "2–6 Weeks",
     desc: "Hand-built websites engineered to open in under a second on mobile phones—with zero monthly website-builder fees and 100% ownership.",
     icon: "code",
@@ -150,7 +150,7 @@ export const servicesData: ServiceItem[] = [
       "No slow plugins, broken updates, or platform lock-in",
       "100% ownership of your website, domain & code",
     ],
-    proposalValue: "Growth Engine ($1,500)",
+    proposalValue: "Growth Engine ($1,200)",
   },
   {
     id: "seo-services",
@@ -207,7 +207,7 @@ export const cmsPlatforms: CmsPlatformItem[] = [
     id: "wordpress",
     name: "WordPress Websites",
     badge: "Most Flexible",
-    startingPrice: "$500",
+    startingPrice: "$300",
     turnaround: "2–3 Weeks",
     bestFor: "Service businesses, clinics, blogs & WooCommerce stores",
     description:
@@ -217,13 +217,13 @@ export const cmsPlatforms: CmsPlatformItem[] = [
       "Clean, lightweight setup tuned for mobile speed",
       "On-page Google SEO & optional WooCommerce store",
     ],
-    proposalValue: "WordPress Website Design ($500+)",
+    proposalValue: "WordPress Website Design ($300+)",
   },
   {
     id: "shopify",
     name: "Shopify Stores",
     badge: "Best for Online Stores",
-    startingPrice: "$1,500",
+    startingPrice: "$1,200",
     turnaround: "2–4 Weeks",
     bestFor: "Product brands, retail catalogs & growing online stores",
     description:
@@ -233,13 +233,13 @@ export const cmsPlatforms: CmsPlatformItem[] = [
       "Smooth cart drawer, payments, shipping & reviews",
       "Fast mobile checkout & Google Shopping setup",
     ],
-    proposalValue: "Shopify & Growth CMS Storefront ($1,500)",
+    proposalValue: "Shopify & Growth CMS Storefront ($1,200)",
   },
   {
     id: "wix",
     name: "Wix & Wix Studio",
     badge: "Fastest to Launch",
-    startingPrice: "$500",
+    startingPrice: "$300",
     turnaround: "1–2 Weeks",
     bestFor: "Consultants, local businesses, restaurants & salons",
     description:
@@ -249,13 +249,13 @@ export const cmsPlatforms: CmsPlatformItem[] = [
       "Built-in bookings, appointments & lead forms",
       "Zero server upkeep with point-and-click editing",
     ],
-    proposalValue: "Wix & Wix Studio Website Design ($500+)",
+    proposalValue: "Wix & Wix Studio Website Design ($300+)",
   },
   {
     id: "other-cms",
     name: "Webflow, Squarespace & More",
     badge: "Your Preferred Platform",
-    startingPrice: "$500",
+    startingPrice: "$300",
     turnaround: "2–4 Weeks",
     bestFor: "Startups, creative studios, portfolios & content teams",
     description:
@@ -265,7 +265,7 @@ export const cmsPlatforms: CmsPlatformItem[] = [
       "Clean Squarespace builds for studios & hospitality",
       "Safe migrations that preserve your search rankings",
     ],
-    proposalValue: "Webflow / Squarespace / Other CMS ($500+)",
+    proposalValue: "Webflow / Squarespace / Other CMS ($300+)",
   },
 ];
 
@@ -303,8 +303,8 @@ export const architectureComparisonRows: ArchitectureComparisonRow[] = [
   {
     metric: "Starting Price",
     genericTemplates: "Cheap upfront, costly in lost leads & rebuilds",
-    managedCms: "From $500 (WordPress/Wix) · $1,500 (Shopify)",
-    customCode: "From $500 (Starter) · $1,500 (Growth) · $3,000+ (Scale)",
+    managedCms: "From $300 (WordPress/Wix) · $1,200 (Shopify)",
+    customCode: "From $300 (Starter) · $1,200 (Growth) · $2,500+ (Scale)",
   },
 ];
 

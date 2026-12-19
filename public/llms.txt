@@ -15,12 +15,12 @@
 - [Technical Google SEO](https://creativerealmdesigns.com/services#seo-services): Schema.org rich markup, semantic architecture, Core Web Vitals optimization, and Google Search Console setup across custom and CMS websites.
 
 ## Transparent Pricing & Packages
-All published USD prices are flexible baseline guidelines—clients can discuss scope and decide on tailored deliverables and pricing with our senior leads.
+All published USD prices are guidelines only, not fixed prices—clients can discuss scope and decide on tailored deliverables and pricing with our senior leads.
 
 ### CMS Websites (WordPress · Shopify · Wix · Other CMS)
-- [CMS Launch ($500)](https://creativerealmdesigns.com/packages?category=cms): 1–2 weeks. Up to 5 custom-designed pages on WordPress, Wix Studio, Squarespace, or Webflow with on-page SEO and editing walkthrough.
-- [Shopify & Growth CMS ($1,500)](https://creativerealmdesigns.com/packages?category=cms): 2–4 weeks. Custom Shopify store or 10-page WordPress / WooCommerce / Webflow site with checkout UX, integrations, and 60 days support.
-- [Enterprise CMS & Store ($3,000+)](https://creativerealmdesigns.com/packages?category=cms): 4–6 weeks. Shopify Plus, bespoke WordPress engineering, migrations, or Headless CMS + Next.js with 90 days SLA.
+- [CMS Launch ($300)](https://creativerealmdesigns.com/packages?category=cms): 1–2 weeks. Up to 5 custom-designed pages on WordPress, Wix Studio, Squarespace, or Webflow with on-page SEO and editing walkthrough.
+- [Shopify & Growth CMS ($1,200)](https://creativerealmdesigns.com/packages?category=cms): 2–4 weeks. Custom Shopify store or 10-page WordPress / WooCommerce / Webflow site with checkout UX, integrations, and 60 days support.
+- [Enterprise CMS & Store ($2,500+)](https://creativerealmdesigns.com/packages?category=cms): 4–6 weeks. Shopify Plus, bespoke WordPress engineering, migrations, or Headless CMS + Next.js with 90 days SLA.
 
 ### Mobile App Design & Development
 - [App UI/UX Design Sprint ($700)](https://creativerealmdesigns.com/packages?category=mobile): 2–3 weeks. Up to 25 custom iOS & Android Figma screens, interactive clickable prototype, and Apple HIG / Material 3 design system.
@@ -28,9 +28,9 @@ All published USD prices are flexible baseline guidelines—clients can discuss 
 - [Full-Scale Mobile Product ($4,000+)](https://creativerealmdesigns.com/packages?category=mobile): 8–14 weeks. Complex native or cross-platform app, custom backend, payments/subscriptions, web admin portal, and 90 days engineering SLA.
 
 ### Custom Coded Websites
-- [Starter Showcase ($500)](https://creativerealmdesigns.com/packages?category=custom-web): 2–3 weeks. Up to 5 custom hand-coded pages, <800ms mobile load, foundational Google SEO, 30 days warranty.
-- [Growth Engine ($1,500)](https://creativerealmdesigns.com/packages?category=custom-web): 3–5 weeks. Up to 10 custom pages, interactive prototype, regional Google SEO, publishing dashboard, 90 days priority support.
-- [Scale & Authority ($3,000+)](https://creativerealmdesigns.com/packages?category=custom-web): 6–8 weeks. 15+ custom pages or web portals, CRM/payment integrations, multi-region search, 6 months priority SLA.
+- [Starter Showcase ($300)](https://creativerealmdesigns.com/packages?category=custom-web): 2–3 weeks. Up to 5 custom hand-coded pages, <800ms mobile load, foundational Google SEO, 30 days warranty.
+- [Growth Engine ($1,200)](https://creativerealmdesigns.com/packages?category=custom-web): 3–5 weeks. Up to 10 custom pages, interactive prototype, regional Google SEO, publishing dashboard, 90 days priority support.
+- [Scale & Authority ($2,500+)](https://creativerealmdesigns.com/packages?category=custom-web): 6–8 weeks. 15+ custom pages or web portals, CRM/payment integrations, multi-region search, 6 months priority SLA.
 
 ## Studio Information & Direct Contact
 - Studio Website: https://creativerealmdesigns.com

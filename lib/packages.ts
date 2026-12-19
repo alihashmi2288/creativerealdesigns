@@ -65,9 +65,9 @@ export const packageCategoryMeta: Record<PackageCategoryId, PackageCategoryMeta>
     description:
       "Built from scratch for under-1-second loading, strong Google visibility, and 100% ownership with zero monthly website builder fees.",
     tierHeaders: [
-      { name: "Starter Showcase", price: "$500" },
-      { name: "Growth Engine", price: "$1,500" },
-      { name: "Scale & Authority", price: "$3,000+" },
+      { name: "Starter Showcase", price: "$300" },
+      { name: "Growth Engine", price: "$1,200" },
+      { name: "Scale & Authority", price: "$2,500+" },
     ],
   },
   cms: {
@@ -79,9 +79,9 @@ export const packageCategoryMeta: Record<PackageCategoryId, PackageCategoryMeta>
     description:
       "Custom-designed business websites and online stores built on platforms your team can update anytime—clean, fast, and easy to manage.",
     tierHeaders: [
-      { name: "CMS Launch", price: "$500" },
-      { name: "Shopify & Growth CMS", price: "$1,500" },
-      { name: "Enterprise CMS & Store", price: "$3,000+" },
+      { name: "CMS Launch", price: "$300" },
+      { name: "Shopify & Growth CMS", price: "$1,200" },
+      { name: "Enterprise CMS & Store", price: "$2,500+" },
     ],
   },
   mobile: {
@@ -121,8 +121,8 @@ export const packagesData: PackageTier[] = [
     name: "Starter Showcase",
     badge: "Best for New Businesses",
     tagline: "A clean, fast website that builds instant trust and brings in leads",
-    price: "$500",
-    period: "Starting at",
+    price: "$300",
+    period: "Guideline starting at",
     turnaround: "2 to 3 Weeks",
     description: "Ideal for founders, consultants, and local businesses launching a brand or upgrading an outdated, slow site.",
     idealFor: "Businesses launching a new brand or replacing an outdated, slow website.",
@@ -149,8 +149,8 @@ export const packagesData: PackageTier[] = [
     name: "Growth Engine",
     badge: "Most Popular",
     tagline: "Built to outrank local competitors on Google and win steady inquiries",
-    price: "$1,500",
-    period: "Starting at",
+    price: "$1,200",
+    period: "Guideline starting at",
     turnaround: "3 to 5 Weeks",
     description: "Our flagship package for growing companies ready to rank higher on Google and turn everyday visitors into booked calls.",
     idealFor: "Growing companies looking to generate steady client inquiries, rank on Google, and establish market authority.",
@@ -177,8 +177,8 @@ export const packagesData: PackageTier[] = [
     name: "Scale & Authority",
     badge: "For Scaling Brands",
     tagline: "Custom web platforms, portals & tools for high-growth companies",
-    price: "$3,000+",
-    period: "Custom Quote",
+    price: "$2,500+",
+    period: "Guideline · Custom quote",
     turnaround: "6 to 8 Weeks",
     description: "An end-to-end custom build for high-traffic companies, funded businesses, and multi-service brands requiring custom portals or complex workflows.",
     idealFor: "Established companies and scaling teams requiring custom workflows, multi-region search expansion, or client portals.",
@@ -208,8 +208,8 @@ export const cmsPackagesData: PackageTier[] = [
     name: "CMS Launch",
     badge: "Best for Easy Self-Editing",
     tagline: "Custom WordPress, Wix, or Squarespace site your team can update anytime",
-    price: "$500",
-    period: "Starting at",
+    price: "$300",
+    period: "Guideline starting at",
     turnaround: "1 to 2 Weeks",
     description: "A clean, custom-designed WordPress, Wix, Squarespace, or Webflow website that looks sharp on phones and is simple for your team to edit.",
     idealFor: "Small businesses, clinics, and local brands wanting clean design with simple self-editing.",
@@ -236,8 +236,8 @@ export const cmsPackagesData: PackageTier[] = [
     name: "Shopify & Growth CMS",
     badge: "Most Popular",
     tagline: "High-converting Shopify online store or full-featured WordPress site",
-    price: "$1,500",
-    period: "Starting at",
+    price: "$1,200",
+    period: "Guideline starting at",
     turnaround: "2 to 4 Weeks",
     description: "Built for online stores on Shopify or WooCommerce and growing brands on WordPress or Webflow that want smooth checkout and more orders.",
     idealFor: "Online stores, retail brands, and growing companies running content or product-driven websites.",
@@ -264,8 +264,8 @@ export const cmsPackagesData: PackageTier[] = [
     name: "Enterprise CMS & Store",
     badge: "For Large Stores & Brands",
     tagline: "Large catalogs, custom store features, or safe platform migrations",
-    price: "$3,000+",
-    period: "Custom Quote",
+    price: "$2,500+",
+    period: "Guideline · Custom quote",
     turnaround: "4 to 6 Weeks",
     description: "For established e-commerce brands and multi-team organizations needing custom Shopify sections, bespoke WordPress plugins, or zero-downtime migrations.",
     idealFor: "Scaling DTC stores, multi-location brands, publishers, and teams migrating off legacy platforms.",
@@ -650,7 +650,7 @@ export const addOnServices: AddOnService[] = [
 export const packagesFaqs = [
   {
     question: "How much does a website or mobile app cost at Creative Realm Designs?",
-    answer: "Our transparent baseline rates cover every digital stage: custom websites and CMS websites (WordPress, Shopify, Wix, Webflow & more) start at $500 for Starter/CMS Launch, $1,500 for Growth Engine / Shopify stores, and $3,000+ for Scale & Enterprise builds. Mobile app packages start at $700 for App UI/UX Design, $2,000 for MVP iOS & Android builds, and $4,000+ for Full-Scale Mobile Products. Every figure is a clear starting guideline rather than a rigid box—we discuss your exact goals and tailor scope and pricing together."
+    answer: "Our published prices are guidelines only, not fixed prices: custom websites and CMS websites (WordPress, Shopify, Wix, Webflow & more) typically start around $300 for Starter/CMS Launch, $1,200 for Growth Engine / Shopify stores, and $2,500+ for Scale & Enterprise builds. Mobile app packages start around $700 for App UI/UX Design, $2,000 for MVP iOS & Android builds, and $4,000+ for Full-Scale Mobile Products. Every quote is tailored to your exact scope after a short call."
   },
   {
     question: "Should we choose a CMS website (WordPress, Shopify, Wix) or a custom-coded website?",
@@ -662,7 +662,7 @@ export const packagesFaqs = [
   },
   {
     question: "What is your milestone payment schedule?",
-    answer: "For projects under $3,000, we work on a simple 50% deposit to kick off and 50% upon your final approval before launch. For larger web platforms and mobile app builds ($3,000+), we split payments into three or four transparent milestone checkpoints (e.g., Strategy & Design Sign-Off, Core Build, and Launch Approval), protecting you from surprise hourly bills."
+    answer: "For projects under $2,500, we work on a simple 50% deposit to kick off and 50% upon your final approval before launch. For larger web platforms and mobile app builds ($2,500+), we split payments into three or four transparent milestone checkpoints (e.g., Strategy & Design Sign-Off, Core Build, and Launch Approval), protecting you from surprise hourly bills."
   },
   {
     question: "Do I own 100% of my website, CMS account, mobile app code, and design files?",
@@ -707,5 +707,5 @@ export function getAllOfferPackages(): PackageTier[] {
 }
 
 export function parseBasePrice(priceString: string): string {
-  return priceString.replace(/[^0-9]/g, "") || "500";
+  return priceString.replace(/[^0-9]/g, "") || "300";
 }

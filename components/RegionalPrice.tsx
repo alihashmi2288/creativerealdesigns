@@ -14,11 +14,15 @@ export function RegionalPrice({
   priceKey,
   prefix,
   suffix,
-  className,
+  className = "",
 }: RegionalPriceProps) {
-  const { formatPriceKey } = useCurrency();
+  const { formatPriceKey, isDetecting } = useCurrency();
   return (
-    <span className={className}>
+    <span
+      className={`transition-opacity duration-200 motion-reduce:transition-none ${
+        isDetecting ? "opacity-70" : "opacity-100"
+      } ${className}`.trim()}
+    >
       {formatPriceKey(priceKey, { prefix, suffix })}
     </span>
   );
@@ -31,8 +35,16 @@ interface LocalizedPriceTextProps {
 
 export function LocalizedPriceText({
   text,
-  className,
+  className = "",
 }: LocalizedPriceTextProps) {
-  const { localizeCopy } = useCurrency();
-  return <span className={className}>{localizeCopy(text)}</span>;
+  const { localizeCopy, isDetecting } = useCurrency();
+  return (
+    <span
+      className={`transition-opacity duration-200 motion-reduce:transition-none ${
+        isDetecting ? "opacity-70" : "opacity-100"
+      } ${className}`.trim()}
+    >
+      {localizeCopy(text)}
+    </span>
+  );
 }

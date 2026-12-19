@@ -25,7 +25,7 @@ interface ProposalDialogProps {
 
 export default function ProposalDialog({
   children,
-  defaultPackage = "Growth Engine ($1,500)",
+  defaultPackage = "Growth Engine ($1,200)",
   triggerClassName = "",
 }: ProposalDialogProps) {
   const { localizeCopy } = useCurrency();

@@ -114,9 +114,9 @@ test("resolveProposalOption maps every service, CMS platform, and package tier t
     );
   }
 
-  assert.equal(resolveProposalOption("WordPress"), "WordPress Website Design ($500+)");
-  assert.equal(resolveProposalOption("Shopify"), "Shopify & Growth CMS ($1,500)");
-  assert.equal(resolveProposalOption("Wix Studio"), "Wix & Wix Studio Website Design ($500+)");
+  assert.equal(resolveProposalOption("WordPress"), "WordPress Website Design ($300+)");
+  assert.equal(resolveProposalOption("Shopify"), "Shopify & Growth CMS ($1,200)");
+  assert.equal(resolveProposalOption("Wix Studio"), "Wix & Wix Studio Website Design ($300+)");
   assert.equal(resolveProposalOption("Mobile App UI/UX Design"), "App UI/UX Design Sprint ($700)");
   assert.equal(resolveProposalOption("Mobile App Development"), "MVP Mobile App Build ($2,000)");
   assert.equal(resolveProposalOption("Local SEO Foundation"), "Local SEO Foundation ($350/mo)");
