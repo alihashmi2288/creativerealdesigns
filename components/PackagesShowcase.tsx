@@ -2,9 +2,13 @@
 
 import { Fragment, useEffect, useId, useState } from "react";
 import Link from "next/link";
-import { CheckCircle2, Clock, ArrowRight } from "lucide-react";
+import { Check, CheckCircle2, Clock, ArrowRight } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { EASE_OUT_QUINT, SPRING_SNAPPY } from "@/components/MotionPrimitives";
+import {
+  EASE_OUT_QUINT,
+  SPRING_APPLE_FAST,
+  SPRING_SNAPPY,
+} from "@/components/MotionPrimitives";
 import {
   packageCategoryMeta,
   getPackagesByCategory,
@@ -54,12 +58,12 @@ export default function PackagesShowcase({
 
   return (
     <div>
-      {/* Category Switcher + Regional Currency Selector */}
-      <div className="flex flex-col lg:flex-row items-center justify-center gap-3 sm:gap-4 mb-8">
+      {/* Category Pill Toggle + Regional Currency Selector */}
+      <div className="flex flex-col lg:flex-row items-center justify-center gap-3 sm:gap-4 mb-6">
         <div
           role="tablist"
           aria-label="Select pricing category"
-          className="w-full lg:w-auto grid grid-cols-1 sm:grid-cols-2 lg:inline-flex lg:flex-row gap-1 p-1.5 rounded-[8px] bg-[#eeece7] border border-[#d9d9dd]"
+          className="w-full lg:w-auto grid grid-cols-2 sm:inline-flex sm:flex-row gap-1 p-1.5 rounded-full bg-[#eeece7] border border-[#d9d9dd]"
         >
           {categoryOrder.map((catId) => {
             const cat = packageCategoryMeta[catId];
@@ -71,17 +75,17 @@ export default function PackagesShowcase({
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => setActiveCategory(catId)}
-                className={`relative w-full lg:w-auto px-4 py-2.5 min-h-[44px] rounded-[6px] text-xs font-medium font-sans whitespace-nowrap text-center transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] ${
+                className={`relative w-full sm:w-auto px-4 sm:px-5 py-2.5 min-h-[42px] rounded-full text-xs font-medium font-sans whitespace-nowrap text-center transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] ${
                   isSelected
                     ? "text-white"
-                    : "text-[#616161] hover:text-[#212121]"
+                    : "text-[#616161] hover:text-[#17171c]"
                 }`}
               >
                 {isSelected && (
                   <motion.span
                     layoutId={`pricing-tab-pill-${tabPillId}`}
                     transition={SPRING_SNAPPY}
-                    className="absolute inset-0 rounded-[6px] bg-[#17171c] border border-[#17171c]"
+                    className="absolute inset-0 rounded-full bg-[#17171c]"
                     aria-hidden="true"
                   />
                 )}
@@ -108,22 +112,21 @@ export default function PackagesShowcase({
         </div>
       )}
 
-      {/* Calm Flexible Pricing Disclaimer */}
-      <p className="max-w-3xl mx-auto text-center text-xs sm:text-sm font-sans text-[#616161] bg-[#eeece7]/60 border border-[#d9d9dd] rounded-[8px] px-4 py-3 mb-8 leading-relaxed">
-        Note: Packages shown are baseline estimates to help you plan. Every
-        project is unique—we finalize exact scope and pricing on a quick call or
-        message.
+      {/* Quiet Flexible Pricing Note */}
+      <p className="max-w-2xl mx-auto text-center text-xs sm:text-[13px] font-sans text-[#616161] mb-9 leading-relaxed">
+        Starting estimates in your local currency. Exact scope and fixed quote
+        are confirmed after one short call.
       </p>
 
-      {/* 3-Card Pricing Grid */}
+      {/* Elevated 3-Tier Pricing Grid (Pricing 1 Architecture, Zero Nested Cards) */}
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
           key={activeCategory}
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
-          transition={{ duration: 0.2, ease: EASE_OUT_QUINT }}
-          className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch ${
+          transition={{ duration: 0.22, ease: EASE_OUT_QUINT }}
+          className={`grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6 items-stretch ${
             showComparison ? "mb-20" : "mb-10"
           }`}
         >
@@ -131,23 +134,34 @@ export default function PackagesShowcase({
           const displayedDeliverables = compactDeliverables
             ? pkg.deliverables.slice(0, 5)
             : pkg.deliverables.slice(0, 6);
+          const isFeatured = Boolean(pkg.recommended);
 
           return (
-            <div
+            <motion.article
               key={pkg.id}
-              className={`p-6 sm:p-8 min-w-0 relative flex flex-col justify-between rounded-[8px] bg-[#eeece7] transition-colors ${
-                pkg.recommended
-                  ? "border-2 border-[#003c33]"
-                  : "border border-[#d9d9dd] hover:border-[#17171c]"
+              whileHover={shouldReduceMotion ? undefined : { y: -3 }}
+              transition={SPRING_APPLE_FAST}
+              className={`p-7 sm:p-8 min-w-0 relative flex flex-col justify-between rounded-[16px] border transition-colors duration-200 ${
+                isFeatured
+                  ? "bg-[#17171c] border-[#17171c] text-white shadow-[0_18px_42px_rgba(23,23,28,0.16)]"
+                  : "bg-[#f7f6f3] border-[#d9d9dd] text-[#212121] hover:border-[#17171c]"
               }`}
             >
               <div className="min-w-0">
-                <div className="min-h-[28px] mb-3">
+                {/* Tier Header & Badge */}
+                <div className="flex items-center justify-between gap-3 mb-4">
+                  <h3
+                    className={`font-display text-2xl sm:text-[26px] font-normal tracking-[-0.02em] leading-tight ${
+                      isFeatured ? "text-white" : "text-[#212121]"
+                    }`}
+                  >
+                    {pkg.name}
+                  </h3>
                   {pkg.badge && (
                     <span
-                      className={`inline-flex items-center font-mono text-[11px] uppercase tracking-[0.02em] px-3 py-1 rounded-full ${
-                        pkg.recommended
-                          ? "bg-[#003c33] text-white border border-[#003c33]"
+                      className={`inline-flex items-center font-sans text-[11px] font-medium px-2.5 py-1 rounded-full shrink-0 whitespace-nowrap ${
+                        isFeatured
+                          ? "bg-[#ff7759] text-[#17171c]"
                           : "bg-white text-[#616161] border border-[#d9d9dd]"
                       }`}
                     >
@@ -156,27 +170,50 @@ export default function PackagesShowcase({
                   )}
                 </div>
 
-                <h3 className="card-heading text-2xl sm:text-[26px] text-[#212121] mb-1.5">
-                  {pkg.name}
-                </h3>
-
-                <p className="text-[#616161] text-sm font-sans mb-5 min-h-[40px] leading-relaxed">
+                <p
+                  className={`text-sm font-sans mb-6 min-h-[40px] leading-relaxed ${
+                    isFeatured ? "text-[#b8b8c2]" : "text-[#616161]"
+                  }`}
+                >
                   {pkg.tagline}
                 </p>
 
-                <div className="mb-5 p-4 sm:p-5 rounded-[8px] border border-[#d9d9dd] bg-white min-w-0">
-                  <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 mb-2">
-                    <span className="text-[1.75rem] sm:text-3xl lg:text-[2.25rem] font-normal font-display text-[#212121] tracking-[-0.02em] tabular-nums leading-none break-words max-w-full">
+                {/* Direct Clean Price Readout (no white box nested inside card) */}
+                <div
+                  className={`pb-6 mb-6 border-b ${
+                    isFeatured ? "border-[#2f2f38]" : "border-[#d9d9dd]"
+                  }`}
+                >
+                  <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 mb-2.5">
+                    <span
+                      className={`text-[2.15rem] sm:text-[2.5rem] font-normal font-display tracking-[-0.03em] tabular-nums leading-none ${
+                        isFeatured ? "text-white" : "text-[#17171c]"
+                      }`}
+                    >
                       {getTierPrice(pkg.id, pkg.price)}
                     </span>
-                    <span className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.02em] text-[#616161]">
+                    <span
+                      className={`font-sans text-xs font-medium ${
+                        isFeatured ? "text-[#9a9aa6]" : "text-[#616161]"
+                      }`}
+                    >
                       {pkg.period === "Starting at"
-                        ? "Starting estimate"
-                        : pkg.period}
+                        ? "starting estimate"
+                        : pkg.period.toLowerCase()}
                     </span>
                   </div>
-                  <div className="flex items-center gap-1.5 text-xs text-[#616161] font-mono">
-                    <Clock size={13} className="shrink-0 text-[#003c33]" aria-hidden="true" />
+                  <div
+                    className={`flex items-center gap-1.5 text-xs font-sans ${
+                      isFeatured ? "text-[#d4d4dc]" : "text-[#616161]"
+                    }`}
+                  >
+                    <Clock
+                      size={13}
+                      className={`shrink-0 ${
+                        isFeatured ? "text-[#ff7759]" : "text-[#003c33]"
+                      }`}
+                      aria-hidden="true"
+                    />
                     <span>
                       {pkg.category === "seo"
                         ? pkg.turnaround
@@ -186,27 +223,49 @@ export default function PackagesShowcase({
                 </div>
 
                 {!compactDeliverables && (
-                  <p className="text-[#616161] text-sm font-sans leading-relaxed mb-5 min-h-[60px]">
+                  <p
+                    className={`text-sm font-sans leading-relaxed mb-6 min-h-[60px] ${
+                      isFeatured ? "text-[#c8c8d2]" : "text-[#616161]"
+                    }`}
+                  >
                     {pkg.description}
                   </p>
                 )}
 
-                <div className="pt-4 border-t border-[#d9d9dd] mb-6">
-                  <div className="font-mono text-xs uppercase tracking-[0.02em] text-[#616161] mb-3">
-                    What&apos;s Included
+                {/* Scannable Deliverables Checklist */}
+                <div className="mb-7">
+                  <div
+                    className={`font-sans text-xs font-medium mb-3.5 ${
+                      isFeatured ? "text-white" : "text-[#17171c]"
+                    }`}
+                  >
+                    What&apos;s included
                   </div>
-                  <ul className="space-y-2.5">
+                  <ul className="space-y-3">
                     {displayedDeliverables.map((item, idx) => (
                       <li
                         key={item}
-                        className="flex items-start gap-2.5 text-sm text-[#212121] font-sans"
+                        className={`flex items-start gap-2.5 text-sm font-sans leading-snug ${
+                          isFeatured ? "text-[#e9e9ef]" : "text-[#212121]"
+                        }`}
                       >
-                        <CheckCircle2
-                          size={15}
-                          className="text-[#003c33] flex-shrink-0 mt-0.5"
+                        <span
+                          className={`mt-0.5 size-4 rounded-full flex items-center justify-center shrink-0 ${
+                            isFeatured
+                              ? "bg-[#ff7759] text-[#17171c]"
+                              : "bg-[#003c33] text-white"
+                          }`}
                           aria-hidden="true"
-                        />
-                        <span className={idx === 0 && item.startsWith("Everything in ") ? "font-medium" : ""}>
+                        >
+                          <Check size={10} strokeWidth={3} />
+                        </span>
+                        <span
+                          className={
+                            idx === 0 && item.startsWith("Everything in ")
+                              ? "font-medium"
+                              : ""
+                          }
+                        >
                           {item}
                         </span>
                       </li>
@@ -217,7 +276,11 @@ export default function PackagesShowcase({
 
               <div>
                 {!compactDeliverables && (
-                  <div className="mb-4 text-xs text-[#616161] font-sans">
+                  <div
+                    className={`mb-4 text-xs font-sans ${
+                      isFeatured ? "text-[#b8b8c2]" : "text-[#616161]"
+                    }`}
+                  >
                     Best for: {pkg.idealFor}
                   </div>
                 )}
@@ -226,17 +289,17 @@ export default function PackagesShowcase({
                   <button
                     type="button"
                     aria-label={`Choose ${pkg.name}: Book a Free Strategy Call`}
-                    className={`w-full text-center py-3 px-6 min-h-[44px] rounded-[32px] font-medium font-sans text-xs transition-colors duration-200 block cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] ${
-                      pkg.recommended
-                        ? "btn-primary"
-                        : "border border-[#17171c] bg-transparent text-[#17171c] hover:bg-[#17171c] hover:text-white"
+                    className={`w-full text-center py-3.5 px-6 min-h-[46px] rounded-full font-medium font-sans text-sm transition-[background-color,color,border-color,transform] duration-150 active:scale-[0.98] block cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] ${
+                      isFeatured
+                        ? "bg-[#ff7759] text-[#17171c] hover:bg-[#ff8c73]"
+                        : "border border-[#17171c] bg-white text-[#17171c] hover:bg-[#17171c] hover:text-white"
                     }`}
                   >
                     <span>Book a Free Strategy Call</span>
                   </button>
                 </ProposalDialog>
               </div>
-            </div>
+            </motion.article>
           );
         })}
         </motion.div>

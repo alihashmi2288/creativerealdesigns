@@ -21,7 +21,7 @@ const navLinks = [
   { name: "Home", href: "/" },
   { name: "Services", href: "/services" },
   { name: "Packages", href: "/packages" },
-  { name: "Case Studies", href: "/portfolio" },
+  { name: "Portfolio", href: "/portfolio" },
   { name: "About Agency", href: "/about" },
   { name: "Contact Us", href: "/contact" },
 ];

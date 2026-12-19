@@ -492,7 +492,7 @@ export default function Footer() {
                         prefetch={false}
                         className="inline-block leading-[1.5] hover:text-[#17171c] transition-colors duration-200 focus-visible:outline-none focus-visible:underline"
                       >
-                        Case Studies
+                        Portfolio
                       </Link>
                     </li>
                     <li>

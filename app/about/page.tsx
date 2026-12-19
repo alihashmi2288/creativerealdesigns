@@ -15,6 +15,7 @@ import { SocialCardGrid } from "@/components/SocialIcons";
 import ProposalDialog from "@/components/ProposalDialog";
 import DeliveryProcessSteps from "@/components/DeliveryProcessSteps";
 import PreFooterCta from "@/components/PreFooterCta";
+import ValuesMeltShowcase from "@/components/ValuesMeltShowcase";
 import { HeroEntrance } from "@/components/MotionPrimitives";
 
 export const metadata: Metadata = {
@@ -180,12 +181,12 @@ export default function AboutPage() {
               </HeroEntrance>
             </header>
 
-            {/* 2. Values Grid: Core Principles */}
+            {/* 2. Studio Values — Interactive Melting Word Showcase */}
             <section
-              className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 py-20 border-y border-[#d9d9dd] mb-20 cv-auto"
+              className="py-16 sm:py-20 border-y border-[#d9d9dd] mb-20 cv-auto"
               aria-labelledby="values-heading"
             >
-              <div className="md:col-span-3 text-center mb-4">
+              <div className="text-center mb-10 sm:mb-12">
                 <span className="mono-label text-[#ff7759] mb-2 block">
                   Why Founders Choose Us
                 </span>
@@ -197,32 +198,7 @@ export default function AboutPage() {
                 </h2>
               </div>
 
-              {[
-                {
-                  title: "Direct Senior Collaboration",
-                  desc: "You collaborate directly with the senior designers and engineers building your website, store, or mobile app. No account reps and no junior handoffs.",
-                },
-                {
-                  title: "Right Platform & 100% Ownership",
-                  desc: "Whether you need a custom sub-second website, Shopify/WordPress store, or iOS & Android app, you own 100% of your files, code, and accounts.",
-                },
-                {
-                  title: "Day-1 Google Search Visibility",
-                  desc: "We build structured search blueprints, clean mobile ergonomics, and fast loading from day one so buyers find your business ahead of competitors.",
-                },
-              ].map((principle) => (
-                <div
-                  key={principle.title}
-                  className="p-7 sm:p-8 rounded-[8px] bg-[#eeece7] border border-[#d9d9dd] hover:border-[#17171c] transition-colors"
-                >
-                  <h3 className="feature-heading text-2xl text-[#212121] mb-3">
-                    {principle.title}
-                  </h3>
-                  <p className="text-[#616161] text-sm leading-relaxed font-sans">
-                    {principle.desc}
-                  </p>
-                </div>
-              ))}
+              <ValuesMeltShowcase />
             </section>
 
             {/* 3. Standardized 3-Step Delivery Process */}
