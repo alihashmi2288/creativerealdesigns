@@ -1,245 +1,637 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import NewsletterForm from "@/components/NewsletterForm";
-import BrandLogo from "@/components/BrandLogo";
+import ProposalDialog from "@/components/ProposalDialog";
 import { SocialIconButtonRow } from "@/components/SocialIcons";
 
+// ---------------------------------------------------------------------------
+// Cubic-bezier solver matching the cupboard's physical timing curves
+// ---------------------------------------------------------------------------
+function makeCubicBezier(x1: number, y1: number, x2: number, y2: number) {
+  const cx = 3 * x1;
+  const bx = 3 * (x2 - x1) - cx;
+  const ax = 1 - cx - bx;
+
+  const cy = 3 * y1;
+  const by = 3 * (y2 - y1) - cy;
+  const ay = 1 - cy - by;
+
+  const sampleX = (t: number) => ((ax * t + bx) * t + cx) * t;
+  const sampleY = (t: number) => ((ay * t + by) * t + cy) * t;
+  const sampleDX = (t: number) => (3 * ax * t + 2 * bx) * t + cx;
+
+  return (x: number): number => {
+    if (x <= 0) return 0;
+    if (x >= 1) return 1;
+    let t = x;
+    for (let i = 0; i < 6; i++) {
+      const dx = sampleDX(t);
+      if (Math.abs(dx) < 1e-6) break;
+      t -= (sampleX(t) - x) / dx;
+    }
+    return Math.min(1, Math.max(0, sampleY(t)));
+  };
+}
+
+const EASE_OPEN = makeCubicBezier(0.22, 0.8, 0.25, 1);
+const EASE_PRESS = makeCubicBezier(0.45, 0, 0.55, 1);
+const EASE_CLOSE_IN = makeCubicBezier(0.55, 0.05, 0.85, 0.4);
+const EASE_SPRING = makeCubicBezier(0.2, 0.7, 0.3, 1);
+const EASE_FADE = makeCubicBezier(0.2, 0.7, 0.2, 1);
+
+function HandleLogoMark() {
+  return (
+    <svg
+      viewBox="0 0 256 256"
+      width="14"
+      height="14"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        className="cr-cupboard-handle-stem"
+        fill="#93939f"
+        fillRule="evenodd"
+        d="M 60 36 H 154 C 182.72 36 206 59.28 206 88 C 206 112.5 188.9 133.05 165.81 140 H 80 V 184 H 124 V 220 H 60 A 16 16 0 0 1 44 204 V 52 A 16 16 0 0 1 60 36 Z M 80 72 V 104 H 154 C 162.84 104 170 96.84 170 88 C 170 79.16 162.84 72 154 72 Z"
+      />
+      <path
+        className="cr-cupboard-handle-kick"
+        fill="#ff7759"
+        d="M 165.81 140 L 212 220 H 165.81 L 119.62 140 Z"
+      />
+    </svg>
+  );
+}
+
 export default function Footer() {
+  const stageRef = useRef<HTMLElement | null>(null);
+  const doorsRef = useRef<HTMLDivElement | null>(null);
+  const leftDoorRef = useRef<HTMLDivElement | null>(null);
+  const rightDoorRef = useRef<HTMLDivElement | null>(null);
+  const leftShadeRef = useRef<HTMLDivElement | null>(null);
+  const rightShadeRef = useRef<HTMLDivElement | null>(null);
+  const dimRef = useRef<HTMLDivElement | null>(null);
+
+  const angleRef = useRef(0);
+  const litRef = useRef(0);
+  const openDegRef = useRef(36);
+  const tokenRef = useRef(0);
+  const rafIdsRef = useRef<number[]>([]);
+  const timeoutIdsRef = useRef<number[]>([]);
+
+  const [isOpen, setIsOpen] = useState(false);
+  const [isLit, setIsLit] = useState(false);
+
+  const applyDoorVisuals = useCallback((angle: number, lit: number) => {
+    angleRef.current = angle;
+    litRef.current = lit;
+
+    if (leftDoorRef.current) {
+      leftDoorRef.current.style.transform = `rotateY(${angle.toFixed(3)}deg)`;
+    }
+    if (rightDoorRef.current) {
+      rightDoorRef.current.style.transform = `rotateY(${(-angle).toFixed(3)}deg)`;
+    }
+
+    const shadeOpacity = (Math.max(0, -angle) / 50) * 0.28;
+    if (leftShadeRef.current) {
+      leftShadeRef.current.style.opacity = shadeOpacity.toFixed(3);
+    }
+    if (rightShadeRef.current) {
+      rightShadeRef.current.style.opacity = shadeOpacity.toFixed(3);
+    }
+    if (dimRef.current) {
+      dimRef.current.style.opacity = (0.78 * (1 - lit)).toFixed(3);
+    }
+  }, []);
+
+  const recomputeGeometry = useCallback(() => {
+    const el = stageRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const vw = rect.width || 1440;
+    const vh = rect.height || 740;
+
+    // 16° FOV perspective match
+    const D = vh / 2 / Math.tan((8 * Math.PI) / 180);
+    if (doorsRef.current) {
+      doorsRef.current.style.perspective = `${Math.round(D)}px`;
+    }
+
+    // Wide architectural reveal so the Deep Green Studio Vault reads effortlessly
+    const targetHalfGap = Math.min(280, Math.max(125, vw * 0.195));
+    const W = vw / 2;
+    let chosen = 52;
+    for (let a = 18; a <= 68; a += 0.5) {
+      const rad = (a * Math.PI) / 180;
+      const gap = ((W - W * Math.cos(rad)) * D) / (D - W * Math.sin(rad));
+      if (gap >= targetHalfGap) {
+        chosen = a;
+        break;
+      }
+    }
+    openDegRef.current = chosen;
+  }, []);
+
+  const clearScheduled = useCallback(() => {
+    rafIdsRef.current.forEach((id) => cancelAnimationFrame(id));
+    rafIdsRef.current = [];
+    timeoutIdsRef.current.forEach((id) => window.clearTimeout(id));
+    timeoutIdsRef.current = [];
+  }, []);
+
+  useEffect(() => {
+    recomputeGeometry();
+    applyDoorVisuals(0, 0);
+    window.addEventListener("resize", recomputeGeometry);
+    return () => {
+      window.removeEventListener("resize", recomputeGeometry);
+      clearScheduled();
+    };
+  }, [applyDoorVisuals, clearScheduled, recomputeGeometry]);
+
+  const tweenValue = useCallback(
+    (
+      token: number,
+      durationMs: number,
+      easeFn: (t: number) => number,
+      onUpdate: (eased: number) => void,
+      onDone?: () => void
+    ) => {
+      const start = performance.now();
+      const step = (now: number) => {
+        if (tokenRef.current !== token) return;
+        const raw = Math.min(1, (now - start) / durationMs);
+        onUpdate(easeFn(raw));
+        if (raw < 1) {
+          const id = requestAnimationFrame(step);
+          rafIdsRef.current.push(id);
+        } else if (onDone) {
+          onDone();
+        }
+      };
+      const id = requestAnimationFrame(step);
+      rafIdsRef.current.push(id);
+    },
+    []
+  );
+
+  const toggleCupboard = useCallback(() => {
+    clearScheduled();
+    const token = ++tokenRef.current;
+    const reduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (!isOpen) {
+      setIsOpen(true);
+      if (reduced) {
+        setIsLit(true);
+        applyDoorVisuals(-openDegRef.current, 1);
+        return;
+      }
+
+      const startAngle = angleRef.current;
+      const startLit = litRef.current;
+      const targetAngle = -openDegRef.current;
+
+      // Phase 1: 240ms anticipation press-in (+2deg)
+      tweenValue(
+        token,
+        240,
+        EASE_PRESS,
+        (e) => {
+          applyDoorVisuals(startAngle + (2 - startAngle) * e, startLit);
+        },
+        () => {
+          // Phase 2: 470ms outward swing (+2deg -> -OPEN_DEG)
+          tweenValue(token, 470, EASE_OPEN, (e) => {
+            applyDoorVisuals(2 + (targetAngle - 2) * e, litRef.current);
+          });
+
+          const litTimer = window.setTimeout(() => {
+            if (tokenRef.current !== token) return;
+            setIsLit(true);
+          }, 90);
+          timeoutIdsRef.current.push(litTimer);
+
+          tweenValue(token, 340, EASE_FADE, (e) => {
+            applyDoorVisuals(angleRef.current, startLit + (1 - startLit) * e);
+          });
+        }
+      );
+    } else {
+      setIsOpen(false);
+
+      if (reduced) {
+        setIsLit(false);
+        applyDoorVisuals(0, 0);
+        return;
+      }
+
+      const startAngle = angleRef.current;
+      const startLit = litRef.current;
+
+      // Slam shut with slight overshoot (+1.6deg), then spring back to 0
+      tweenValue(token, 380, EASE_FADE, (e) => {
+        applyDoorVisuals(angleRef.current, startLit * (1 - e));
+      });
+
+      tweenValue(
+        token,
+        380,
+        EASE_CLOSE_IN,
+        (e) => {
+          applyDoorVisuals(startAngle + (1.6 - startAngle) * e, litRef.current);
+        },
+        () => {
+          setIsLit(false);
+          tweenValue(token, 180, EASE_SPRING, (e) => {
+            applyDoorVisuals(1.6 * (1 - e), 0);
+          });
+        }
+      );
+    }
+  }, [applyDoorVisuals, clearScheduled, isOpen, tweenValue]);
+
+  const year = new Date().getFullYear();
+
   return (
     <footer
-      className="border-t border-[#2b2b33] bg-[#17171c] text-white py-20 relative overflow-hidden"
+      ref={stageRef}
       role="contentinfo"
+      data-open={isOpen ? "true" : "false"}
+      data-lit={isLit ? "true" : "false"}
+      className="cr-cupboard"
+      aria-label="Creative Realm Designs Footer"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 mb-14 sm:mb-16">
-          <div className="lg:col-span-4">
-            <div className="mono-label text-xs text-[#ff7759] mb-3">
-              Creative Realm Designs
+      {/* =================================================================== */}
+      {/* LAYER 1: Deep Forest Green (#003c33) Interactive Studio Vault       */}
+      {/* =================================================================== */}
+      <div className="cr-cupboard-interior" aria-hidden={!isOpen}>
+        <div className="cr-cupboard-gapshade" />
+
+        <div className="cr-vault-content">
+          <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#ffad9b] mb-3">
+            Direct Studio Access
+          </span>
+          <span className="w-8 h-[2px] bg-[#ff7759] rounded-full mb-5" />
+
+          <h2 className="font-display text-3xl sm:text-4xl font-normal tracking-[-0.02em] leading-[1.08] text-white mb-3.5">
+            Ready to build something fast?
+          </h2>
+
+          <p className="font-sans text-sm text-[#d4e6e1] leading-relaxed mb-7 max-w-[300px]">
+            Work directly with senior designers and engineers. Clear, written
+            quote within 24 hours.
+          </p>
+
+          <ProposalDialog>
+            <button type="button" className="cr-vault-cta">
+              <span>Book a free 15-min call</span>
+              <ArrowRight size={15} aria-hidden="true" />
+            </button>
+          </ProposalDialog>
+
+          <div className="cr-vault-metrics">
+            <div>
+              <div className="font-display text-xl sm:text-2xl text-white tabular-nums leading-none">
+                0.8s
+              </div>
+              <div className="font-sans text-[11px] text-[#bdd5ce] mt-1.5">
+                Mobile load
+              </div>
             </div>
-            <Link
-              href="/"
-              prefetch={false}
-              className="inline-block mb-4 transition-opacity hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] rounded-[4px]"
-              aria-label="Creative Realm Homepage"
-            >
-              <BrandLogo variant="inverted" size="lg" />
-            </Link>
-            <p className="text-[#93939f] text-sm leading-relaxed mb-6 max-w-sm">
-              We design, build, and optimize custom websites, CMS platforms
-              (WordPress, Shopify, Wix &amp; more), iOS &amp; Android mobile
-              apps, and organic Google SEO.
-            </p>
-            <SocialIconButtonRow />
-          </div>
-
-          <div className="lg:col-span-2 lg:ml-auto">
-            <h3 className="text-white text-xs font-medium uppercase tracking-[0.04em] mb-5">
-              Navigation
-            </h3>
-            <ul className="space-y-3 text-sm text-[#93939f]">
-              <li>
-                <Link
-                  href="/"
-                  prefetch={false}
-                  className="hover:text-white transition-colors focus-visible:outline-none focus-visible:underline"
-                >
-                  Home
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/about"
-                  prefetch={false}
-                  className="hover:text-white transition-colors focus-visible:outline-none focus-visible:underline"
-                >
-                  About Agency
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services"
-                  prefetch={false}
-                  className="hover:text-white transition-colors focus-visible:outline-none focus-visible:underline"
-                >
-                  Services
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/packages"
-                  prefetch={false}
-                  className="hover:text-white transition-colors focus-visible:outline-none focus-visible:underline"
-                >
-                  Packages &amp; Pricing
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/portfolio"
-                  prefetch={false}
-                  className="hover:text-white transition-colors focus-visible:outline-none focus-visible:underline"
-                >
-                  Case Studies
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/contact"
-                  prefetch={false}
-                  className="hover:text-white transition-colors focus-visible:outline-none focus-visible:underline"
-                >
-                  Get in Touch
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/privacy-policy"
-                  prefetch={false}
-                  className="hover:text-white transition-colors focus-visible:outline-none focus-visible:underline"
-                >
-                  Privacy Policy
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/terms-and-conditions"
-                  prefetch={false}
-                  className="hover:text-white transition-colors focus-visible:outline-none focus-visible:underline"
-                >
-                  Terms &amp; Conditions
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div className="lg:col-span-3">
-            <h3 className="text-white text-xs font-medium uppercase tracking-[0.04em] mb-5">
-              Core Capabilities
-            </h3>
-            <ul className="space-y-3 text-sm text-[#93939f]">
-              <li>
-                <Link
-                  href="/services#cms-platforms"
-                  prefetch={false}
-                  className="hover:text-white transition-colors"
-                >
-                  CMS Websites (WordPress · Shopify · Wix)
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services#mobile-apps"
-                  prefetch={false}
-                  className="hover:text-white transition-colors"
-                >
-                  Mobile App UI/UX Design
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services#mobile-apps"
-                  prefetch={false}
-                  className="hover:text-white transition-colors"
-                >
-                  Mobile App Development (iOS &amp; Android)
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services#comparison"
-                  prefetch={false}
-                  className="hover:text-white transition-colors"
-                >
-                  Custom High-Speed Websites
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services#seo-growth"
-                  prefetch={false}
-                  className="hover:text-white transition-colors"
-                >
-                  SEO &amp; Google Visibility
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div className="lg:col-span-3">
-            <div className="mono-label text-xs text-[#ff7759] mb-2">
-              STRATEGY BRIEFING
+            <div className="border-l border-[#195d52]">
+              <div className="font-display text-xl sm:text-2xl text-white tabular-nums leading-none">
+                100%
+              </div>
+              <div className="font-sans text-[11px] text-[#bdd5ce] mt-1.5">
+                Ownership
+              </div>
             </div>
-            <h3 className="text-white text-lg font-display font-normal mb-2">
-              Stay Ahead in Digital
-            </h3>
-            <p className="text-[#93939f] text-xs leading-relaxed mb-4">
-              Get monthly actionable insights on website conversions, speed
-              optimization, and search rankings.
-            </p>
-            <NewsletterForm />
+            <div className="border-l border-[#195d52]">
+              <div className="font-display text-xl sm:text-2xl text-white tabular-nums leading-none">
+                24h
+              </div>
+              <div className="font-sans text-[11px] text-[#bdd5ce] mt-1.5">
+                Quote reply
+              </div>
+            </div>
           </div>
+
+          <button
+            type="button"
+            onClick={toggleCupboard}
+            className="mt-7 font-mono text-[11px] uppercase tracking-[0.08em] text-[#bdd5ce] hover:text-[#ff7759] underline underline-offset-4 decoration-[#195d52] hover:decoration-[#ff7759] transition-colors cursor-pointer"
+          >
+            Close studio vault
+          </button>
         </div>
 
-        <div className="pt-8 border-t border-[#2b2b33] flex flex-col lg:flex-row justify-between items-center gap-4 text-xs text-[#93939f]">
-          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-3 gap-y-1.5 text-center lg:text-left">
-            <p suppressHydrationWarning>
-              © {new Date().getFullYear()} Creative Realm Designs. All rights
-              reserved.
-            </p>
-            <span className="hidden sm:inline text-[#616161]" aria-hidden="true">
-              •
-            </span>
-            <p>Engineered for Speed &amp; Conversions.</p>
-            <span className="hidden sm:inline text-[#616161]" aria-hidden="true">
-              •
-            </span>
-            <Link
-              href="/privacy-policy"
-              prefetch={false}
-              className="hover:text-white transition-colors focus-visible:outline-none focus-visible:underline whitespace-nowrap"
-            >
-              Privacy Policy
-            </Link>
-            <span className="hidden sm:inline text-[#616161]" aria-hidden="true">
-              •
-            </span>
-            <Link
-              href="/terms-and-conditions"
-              prefetch={false}
-              className="hover:text-white transition-colors focus-visible:outline-none focus-visible:underline whitespace-nowrap"
-            >
-              Terms &amp; Conditions
-            </Link>
+        <div ref={dimRef} className="cr-cupboard-dim" />
+      </div>
+
+      {/* =================================================================== */}
+      {/* LAYER 2: Two 3D Mineral-Stone Paper Doors                           */}
+      {/* =================================================================== */}
+      <div id="cr-cupboard-doors" ref={doorsRef} className="cr-cupboard-doors">
+        {/* ---------------- LEFT DOOR ---------------- */}
+        <div
+          ref={leftDoorRef}
+          className="cr-cupboard-door cr-cupboard-door-left"
+        >
+          <div className="cr-cupboard-face">
+            <div className="cr-cupboard-grain" aria-hidden="true" />
+            <div
+              ref={leftShadeRef}
+              className="cr-cupboard-shade"
+              aria-hidden="true"
+            />
+            <div className="cr-cupboard-seam" aria-hidden="true" />
+
+            <div className="cr-cupboard-content-left">
+              <p
+                suppressHydrationWarning
+                className="font-mono text-[11px] sm:text-xs font-medium uppercase tracking-[0.04em] text-[#b84229] mb-2.5"
+              >
+                © {year} Creative Realm Designs
+              </p>
+
+              <p className="font-sans text-sm sm:text-[15px] leading-[1.45] text-[#44444d] mb-5">
+                Built for speed.
+                <br />
+                Crafted to convert.
+              </p>
+
+              <a
+                href="mailto:hello@creativerealmdesigns.com"
+                className="inline-block text-xs sm:text-sm font-medium text-[#17171c] hover:text-[#b84229] underline underline-offset-4 decoration-[#cfccc4] hover:decoration-[#b84229] transition-colors duration-150 mb-7 break-all"
+              >
+                hello@creativerealmdesigns.com
+              </a>
+
+              <div className="max-w-[290px] mb-6">
+                <div className="text-xs font-medium text-[#17171c] mb-1">
+                  Strategy briefing
+                </div>
+                <p className="text-xs text-[#616161] leading-relaxed mb-2.5">
+                  Monthly notes on website speed, conversions, and search.
+                </p>
+                <NewsletterForm variant="light" />
+              </div>
+
+              <SocialIconButtonRow
+                className="flex flex-wrap items-center gap-2.5"
+                buttonClassName="cr-cupboard-social-btn"
+              />
+            </div>
+
+            {/* Rock-solid CSS Blind-Debossed "[R] Creative" Wordmark */}
+            <div className="cr-deboss-word-left" aria-hidden="true">
+              <svg
+                viewBox="0 0 256 256"
+                className="cr-deboss-mark"
+                fill="none"
+              >
+                <path
+                  fill="#e4e1d9"
+                  fillRule="evenodd"
+                  d="M 60 36 H 154 C 182.72 36 206 59.28 206 88 C 206 112.5 188.9 133.05 165.81 140 H 80 V 184 H 124 V 220 H 60 A 16 16 0 0 1 44 204 V 52 A 16 16 0 0 1 60 36 Z M 80 72 V 104 H 154 C 162.84 104 170 96.84 170 88 C 170 79.16 162.84 72 154 72 Z"
+                />
+                <path
+                  fill="#e4e1d9"
+                  d="M 165.81 140 L 212 220 H 165.81 L 119.62 140 Z"
+                />
+              </svg>
+              <span>Creative</span>
+            </div>
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 lg:shrink-0">
-            <Link
-              href="/contact"
-              prefetch={false}
-              className="hover:text-white transition-colors whitespace-nowrap"
-            >
-              Start a Project
-            </Link>
-            <Link
-              href="/packages"
-              prefetch={false}
-              className="hover:text-white transition-colors whitespace-nowrap"
-            >
-              Packages
-            </Link>
-            <Link
-              href="/portfolio"
-              prefetch={false}
-              className="hover:text-white transition-colors whitespace-nowrap"
-            >
-              Case Studies
-            </Link>
-            <Link
-              href="/services"
-              prefetch={false}
-              className="hover:text-white transition-colors whitespace-nowrap"
-            >
-              Services
-            </Link>
+
+          <div className="cr-cupboard-edge" aria-hidden="true" />
+
+          <button
+            type="button"
+            onClick={toggleCupboard}
+            aria-controls="cr-cupboard-doors"
+            aria-expanded={isOpen}
+            aria-label={
+              isOpen
+                ? "Close the studio vault"
+                : "Open the studio vault"
+            }
+            className="cr-cupboard-handle"
+          >
+            <HandleLogoMark />
+          </button>
+        </div>
+
+        {/* ---------------- RIGHT DOOR ---------------- */}
+        <div
+          ref={rightDoorRef}
+          className="cr-cupboard-door cr-cupboard-door-right"
+        >
+          <div className="cr-cupboard-face">
+            <div className="cr-cupboard-grain" aria-hidden="true" />
+            <div
+              ref={rightShadeRef}
+              className="cr-cupboard-shade"
+              aria-hidden="true"
+            />
+            <div className="cr-cupboard-seam" aria-hidden="true" />
+
+            <div className="cr-cupboard-content-right">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-7 sm:gap-6 lg:gap-10 max-w-[540px]">
+                <div>
+                  <h3 className="font-sans text-sm font-medium text-[#17171c] leading-none mb-3.5">
+                    Navigation
+                  </h3>
+                  <ul className="space-y-2 text-xs sm:text-sm text-[#5c5c66]">
+                    <li>
+                      <Link
+                        href="/"
+                        prefetch={false}
+                        className="inline-block leading-[1.5] hover:text-[#17171c] transition-colors duration-200 focus-visible:outline-none focus-visible:underline"
+                      >
+                        Home
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        href="/about"
+                        prefetch={false}
+                        className="inline-block leading-[1.5] hover:text-[#17171c] transition-colors duration-200 focus-visible:outline-none focus-visible:underline"
+                      >
+                        About Agency
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        href="/services"
+                        prefetch={false}
+                        className="inline-block leading-[1.5] hover:text-[#17171c] transition-colors duration-200 focus-visible:outline-none focus-visible:underline"
+                      >
+                        Services
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        href="/packages"
+                        prefetch={false}
+                        className="inline-block leading-[1.5] hover:text-[#17171c] transition-colors duration-200 focus-visible:outline-none focus-visible:underline"
+                      >
+                        Packages
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        href="/portfolio"
+                        prefetch={false}
+                        className="inline-block leading-[1.5] hover:text-[#17171c] transition-colors duration-200 focus-visible:outline-none focus-visible:underline"
+                      >
+                        Case Studies
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        href="/contact"
+                        prefetch={false}
+                        className="inline-block leading-[1.5] hover:text-[#17171c] transition-colors duration-200 focus-visible:outline-none focus-visible:underline"
+                      >
+                        Contact
+                      </Link>
+                    </li>
+                  </ul>
+                </div>
+
+                <div>
+                  <h3 className="font-sans text-sm font-medium text-[#17171c] leading-none mb-3.5">
+                    Capabilities
+                  </h3>
+                  <ul className="space-y-2 text-xs sm:text-sm text-[#5c5c66]">
+                    <li>
+                      <Link
+                        href="/services#comparison"
+                        prefetch={false}
+                        className="inline-block leading-[1.5] hover:text-[#17171c] transition-colors duration-200"
+                      >
+                        Custom Websites
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        href="/services#cms-platforms"
+                        prefetch={false}
+                        className="inline-block leading-[1.5] hover:text-[#17171c] transition-colors duration-200"
+                      >
+                        WordPress &amp; Wix
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        href="/services#cms-platforms"
+                        prefetch={false}
+                        className="inline-block leading-[1.5] hover:text-[#17171c] transition-colors duration-200"
+                      >
+                        Shopify Stores
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        href="/services#mobile-apps"
+                        prefetch={false}
+                        className="inline-block leading-[1.5] hover:text-[#17171c] transition-colors duration-200"
+                      >
+                        Mobile Apps
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        href="/services#seo-growth"
+                        prefetch={false}
+                        className="inline-block leading-[1.5] hover:text-[#17171c] transition-colors duration-200"
+                      >
+                        Google SEO
+                      </Link>
+                    </li>
+                  </ul>
+                </div>
+
+                <div>
+                  <h3 className="font-sans text-sm font-medium text-[#17171c] leading-none mb-3.5">
+                    Legal
+                  </h3>
+                  <ul className="space-y-2 text-xs sm:text-sm text-[#5c5c66]">
+                    <li>
+                      <Link
+                        href="/contact"
+                        prefetch={false}
+                        className="inline-block leading-[1.5] hover:text-[#17171c] transition-colors duration-200"
+                      >
+                        Start a Project
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        href="/privacy-policy"
+                        prefetch={false}
+                        className="inline-block leading-[1.5] hover:text-[#17171c] transition-colors duration-200 focus-visible:outline-none focus-visible:underline"
+                      >
+                        Privacy policy
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        href="/terms-and-conditions"
+                        prefetch={false}
+                        className="inline-block leading-[1.5] hover:text-[#17171c] transition-colors duration-200 focus-visible:outline-none focus-visible:underline"
+                      >
+                        Terms of service
+                      </Link>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={toggleCupboard}
+                className="hidden sm:inline-flex items-center gap-2 mt-10 text-xs font-medium text-[#616161] hover:text-[#17171c] transition-colors cursor-pointer"
+              >
+                <span className="size-1.5 rounded-full bg-[#ff7759]" aria-hidden="true" />
+                <span>
+                  {isOpen
+                    ? "Click handle to close the studio vault"
+                    : "Pull either handle to open the studio vault"}
+                </span>
+              </button>
+            </div>
+
+            {/* Rock-solid CSS Blind-Debossed "Realm" Wordmark */}
+            <div className="cr-deboss-word-right" aria-hidden="true">
+              <span>Realm</span>
+            </div>
           </div>
+
+          <div className="cr-cupboard-edge" aria-hidden="true" />
+
+          <button
+            type="button"
+            onClick={toggleCupboard}
+            aria-controls="cr-cupboard-doors"
+            aria-expanded={isOpen}
+            aria-label={
+              isOpen
+                ? "Close the studio vault"
+                : "Open the studio vault"
+            }
+            className="cr-cupboard-handle"
+          >
+            <HandleLogoMark />
+          </button>
         </div>
       </div>
     </footer>

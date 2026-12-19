@@ -885,3 +885,494 @@
     border-color: #17171c;
   }
 }
+
+/* ============================================================================
+   Creative Realm — Architectural Paper Cupboard Footer
+   Stone-paper 3D swinging doors over a Deep Forest Green (#003c33) Studio Vault
+   ============================================================================ */
+.cr-cupboard {
+  position: relative;
+  overflow: hidden;
+  background-color: #003c33;
+  border-top: 1px solid #d9d9dd;
+  min-height: 660px;
+  height: clamp(660px, 78vh, 800px);
+}
+
+/* Vault Interior (#003c33 Deep Forest Green) */
+.cr-cupboard-interior {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(
+    ellipse 62% 78% at 50% 42%,
+    #0a5c4f 0%,
+    #003c33 56%,
+    #02211c 100%
+  );
+  box-shadow: inset 0 24px 48px rgba(0, 0, 0, 0.32);
+}
+
+/* Subtle horizontal recessed architectural shelf grooves framing vault content */
+.cr-cupboard-interior::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    transparent calc(16% - 1px),
+    rgba(255, 255, 255, 0.06) calc(16% - 1px),
+    rgba(0, 0, 0, 0.24) 16%,
+    transparent calc(16% + 12px),
+    transparent calc(84% - 1px),
+    rgba(255, 255, 255, 0.06) calc(84% - 1px),
+    rgba(0, 0, 0, 0.24) 84%,
+    transparent calc(84% + 12px)
+  );
+}
+
+.cr-cupboard-gapshade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 55% 70% at 50% 48%,
+    transparent 24%,
+    rgba(2, 16, 13, 0.62) 100%
+  );
+  z-index: 1;
+}
+
+.cr-cupboard-dim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-color: #031310;
+  opacity: 0.78;
+  z-index: 3;
+}
+
+/* Interactive Studio Vault content inside the revealed centre opening */
+.cr-vault-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 390px;
+  padding: 28px 28px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: opacity 280ms var(--ease-out), transform 360ms var(--ease-out);
+  opacity: 0;
+  transform: scale(0.96);
+  pointer-events: none;
+}
+
+.cr-cupboard[data-lit="true"] .cr-vault-content {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+.cr-vault-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 26px;
+  border-radius: 9999px;
+  background-color: #ff7759;
+  color: #17171c;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  border: 0;
+  cursor: pointer;
+  transition:
+    background-color 180ms var(--ease-out),
+    transform 140ms var(--ease-out),
+    box-shadow 180ms var(--ease-out);
+}
+
+.cr-vault-cta:hover {
+  background-color: #ff8c73;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+}
+
+.cr-vault-cta:active {
+  transform: scale(0.97);
+}
+
+.cr-vault-cta:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.cr-vault-metrics {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid #195d52;
+}
+
+/* 3D Door Stage */
+.cr-cupboard-doors {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  transform-style: preserve-3d;
+  perspective-origin: 50% 50%;
+  pointer-events: none;
+}
+
+.cr-cupboard-door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  transform-style: preserve-3d;
+  will-change: transform;
+  pointer-events: auto;
+}
+
+.cr-cupboard-door-left {
+  left: 0;
+  transform-origin: 0% 50%;
+}
+
+.cr-cupboard-door-right {
+  right: 0;
+  transform-origin: 100% 50%;
+}
+
+.cr-cupboard-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+
+.cr-cupboard-door-left .cr-cupboard-face {
+  background: linear-gradient(90deg, #e5e2da 0%, #eeece7 56%, #f5f3ef 100%);
+}
+
+.cr-cupboard-door-right .cr-cupboard-face {
+  background: linear-gradient(90deg, #f5f3ef 0%, #eeece7 44%, #e5e2da 100%);
+}
+
+/* Mineral stone paper speckle grain */
+.cr-cupboard-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.65;
+  mix-blend-mode: multiply;
+  background-repeat: repeat;
+  background-size: 240px 240px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.14  0 0 0 0 0.14  0 0 0 0 0.16  0 0 0 0.12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.cr-cupboard-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.cr-cupboard-door-left .cr-cupboard-shade {
+  background: linear-gradient(90deg, rgba(23, 23, 28, 0) 0%, rgba(23, 23, 28, 1) 100%);
+}
+
+.cr-cupboard-door-right .cr-cupboard-shade {
+  background: linear-gradient(270deg, rgba(23, 23, 28, 0) 0%, rgba(23, 23, 28, 1) 100%);
+}
+
+/* Fine centre seam with subtle light lip */
+.cr-cupboard-seam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.cr-cupboard-door-left .cr-cupboard-seam {
+  right: 0;
+  background-color: rgba(23, 23, 28, 0.22);
+}
+
+.cr-cupboard-door-right .cr-cupboard-seam {
+  left: 0;
+  background-color: rgba(255, 255, 255, 0.85);
+}
+
+/* 18px Paper Board Edge Thickness (visible when swung open) */
+.cr-cupboard-edge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 18px;
+  pointer-events: none;
+  background: linear-gradient(90deg, #cfccc4 0%, #dfdcd5 42%, #c7c3ba 100%);
+}
+
+.cr-cupboard-door-left .cr-cupboard-edge {
+  left: 100%;
+  transform-origin: 0% 50%;
+  transform: rotateY(90deg);
+}
+
+.cr-cupboard-door-right .cr-cupboard-edge {
+  right: 100%;
+  transform-origin: 100% 50%;
+  transform: rotateY(-90deg);
+}
+
+/* Door Content Padding — guarantees generous clearance from seam & handle */
+.cr-cupboard-content-left {
+  position: relative;
+  z-index: 6;
+  padding: 68px 86px 0 64px;
+  max-width: 440px;
+}
+
+.cr-cupboard-content-right {
+  position: relative;
+  z-index: 6;
+  padding: 68px 56px 0 112px;
+}
+
+/* Explicit Circular Social Buttons (never collapses across Tailwind rebuilds) */
+.cr-cupboard-social-btn {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background-color: #ffffff;
+  border: 1px solid #d5d2ca;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #17171c;
+  transition:
+    background-color 200ms var(--ease-out),
+    border-color 200ms var(--ease-out),
+    color 200ms var(--ease-out),
+    transform 140ms var(--ease-out);
+}
+
+.cr-cupboard-social-btn:hover {
+  background-color: #ff7759;
+  border-color: #ff7759;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.cr-cupboard-social-btn:active {
+  transform: scale(0.95);
+}
+
+.cr-cupboard-social-btn:focus-visible {
+  outline: 2px solid #ff7759;
+  outline-offset: 2px;
+}
+
+/* Rock-solid CSS Letterpress Blind-Debossed Wordmark (no flaky SVG filters inside 3D!) */
+.cr-deboss-word-left,
+.cr-deboss-word-right {
+  position: absolute;
+  bottom: 20px;
+  z-index: 3;
+  pointer-events: none;
+  user-select: none;
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(60px, 7.8vw, 118px);
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  color: #e4e1d9;
+  text-shadow:
+    -1.5px -1.5px 2px rgba(23, 23, 28, 0.24),
+    1.5px 1.5px 1.5px rgba(255, 255, 255, 0.92),
+    0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.cr-deboss-word-left {
+  left: 56px;
+}
+
+.cr-deboss-word-right {
+  left: 108px;
+}
+
+.cr-deboss-mark {
+  width: clamp(46px, 5.8vw, 88px);
+  height: clamp(46px, 5.8vw, 88px);
+  margin-bottom: 14px;
+  flex-shrink: 0;
+  filter: drop-shadow(-1.5px -1.5px 1.5px rgba(23, 23, 28, 0.2))
+    drop-shadow(1.5px 1.5px 1px rgba(255, 255, 255, 0.9));
+}
+
+/* Tactile Raised Cabinet Pull Handles */
+.cr-cupboard-handle {
+  position: absolute;
+  top: 52%;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 152px;
+  border: 0;
+  border-radius: 9999px;
+  cursor: pointer;
+  z-index: 12;
+  background-color: #17171c;
+  box-shadow:
+    inset 2px 2px 3px rgba(255, 255, 255, 0.22),
+    inset -2px -3px 5px rgba(0, 0, 0, 0.45),
+    3px 6px 12px rgba(23, 23, 28, 0.22),
+    -1px -1px 2px rgba(255, 255, 255, 0.65);
+  transition:
+    background-color 220ms var(--ease-out),
+    box-shadow 220ms var(--ease-out),
+    transform 140ms var(--ease-out);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 16px;
+}
+
+.cr-cupboard-handle:hover {
+  transform: translateY(-50%) scale(1.03);
+}
+
+.cr-cupboard-handle:active {
+  transform: translateY(-50%) scale(0.96);
+}
+
+.cr-cupboard-handle:focus-visible {
+  outline: 2px solid #ff7759;
+  outline-offset: 4px;
+}
+
+.cr-cupboard-door-left .cr-cupboard-handle {
+  right: 22px;
+}
+
+.cr-cupboard-door-right .cr-cupboard-handle {
+  left: 22px;
+}
+
+.cr-cupboard[data-lit="true"] .cr-cupboard-handle {
+  background-color: #ff7759;
+  box-shadow:
+    inset 2px 2px 3px rgba(255, 255, 255, 0.34),
+    inset -2px -3px 5px rgba(130, 38, 18, 0.36),
+    3px 6px 14px rgba(23, 23, 28, 0.22),
+    -1px -1px 2px rgba(255, 255, 255, 0.65);
+}
+
+.cr-cupboard[data-lit="true"] .cr-cupboard-handle-stem {
+  fill: #ffffff;
+}
+
+.cr-cupboard[data-lit="true"] .cr-cupboard-handle-kick {
+  fill: #17171c;
+}
+
+/* Tablet & Laptop Adjustments */
+@media (max-width: 1180px) {
+  .cr-cupboard-content-left {
+    padding: 56px 68px 0 36px;
+  }
+  .cr-cupboard-content-right {
+    padding: 56px 32px 0 76px;
+  }
+  .cr-deboss-word-left {
+    left: 32px;
+  }
+  .cr-deboss-word-right {
+    left: 72px;
+  }
+}
+
+/* Mobile Layout: Clean, readable, zero overlap */
+@media (max-width: 820px) {
+  .cr-cupboard {
+    min-height: 760px;
+    height: auto;
+  }
+
+  .cr-cupboard-content-left {
+    padding: 44px 44px 96px 18px;
+  }
+
+  .cr-cupboard-content-right {
+    padding: 44px 18px 96px 46px;
+  }
+
+  .cr-cupboard-handle {
+    width: 24px;
+    height: 108px;
+    padding-bottom: 12px;
+    top: 56%;
+  }
+
+  .cr-cupboard-door-left .cr-cupboard-handle {
+    right: 10px;
+  }
+
+  .cr-cupboard-door-right .cr-cupboard-handle {
+    left: 10px;
+  }
+
+  .cr-deboss-word-left {
+    left: 14px;
+    bottom: -4px;
+    gap: 6px;
+    font-size: clamp(32px, 8vw, 48px);
+  }
+
+  .cr-deboss-word-right {
+    left: 38px;
+    bottom: -4px;
+    font-size: clamp(32px, 8vw, 48px);
+  }
+
+  .cr-deboss-mark {
+    width: 28px;
+    height: 28px;
+    margin-bottom: 4px;
+  }
+
+  .cr-vault-content {
+    max-width: 290px;
+    padding: 20px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cr-cupboard-handle,
+  .cr-vault-content,
+  .cr-vault-cta,
+  .cr-cupboard-social-btn {
+    transition: none;
+  }
+}

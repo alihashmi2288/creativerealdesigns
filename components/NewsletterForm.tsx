@@ -3,13 +3,30 @@
 import { useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
 
-export default function NewsletterForm() {
+interface NewsletterFormProps {
+  variant?: "light" | "dark";
+}
+
+export default function NewsletterForm({
+  variant = "light",
+}: NewsletterFormProps) {
   const [subscribed, setSubscribed] = useState(false);
+  const isLight = variant === "light";
 
   if (subscribed) {
     return (
-      <div className="bg-[#212128] border border-[#2f2f38] p-3 rounded-[8px] w-full flex items-center justify-center gap-2 text-xs text-white font-normal animate-in fade-in-0 zoom-in-95 duration-200 ease-[var(--ease-out)]">
-        <Check size={14} className="text-[#ff7759]" aria-hidden="true" />
+      <div
+        className={`p-3 rounded-[8px] w-full flex items-center justify-center gap-2 text-xs font-medium animate-in fade-in-0 zoom-in-95 duration-200 ease-[var(--ease-out)] ${
+          isLight
+            ? "bg-white border border-[#003c33] text-[#003c33]"
+            : "bg-[#212128] border border-[#2f2f38] text-white"
+        }`}
+      >
+        <Check
+          size={14}
+          className={isLight ? "text-[#003c33]" : "text-[#ff7759]"}
+          aria-hidden="true"
+        />
         <span>Thank you! You are subscribed.</span>
       </div>
     );
@@ -33,12 +50,20 @@ export default function NewsletterForm() {
           required
           autoComplete="email"
           placeholder="your.email@company.com"
-          className="w-full h-[46px] bg-[#212128] border border-[#2f2f38] rounded-[8px] pl-4 pr-14 text-xs text-white placeholder-[#93939f] focus:outline-none focus:border-[#ff7759] transition-colors duration-150 ease-[var(--ease-out)]"
+          className={`w-full h-[46px] rounded-[8px] pl-4 pr-14 text-xs focus:outline-none transition-colors duration-150 ease-[var(--ease-out)] ${
+            isLight
+              ? "bg-[#f7f6f3] border border-[#d9d9dd] text-[#212121] placeholder-[#75758a] focus:border-[#17171c] focus:bg-white"
+              : "bg-[#212128] border border-[#2f2f38] text-white placeholder-[#93939f] focus:border-[#ff7759]"
+          }`}
         />
         <button
           type="submit"
           aria-label="Join: Subscribe to newsletter"
-          className="absolute right-1.5 top-1.5 bottom-1.5 w-9 bg-white text-[#17171c] hover:bg-[#eeece7] rounded-[6px] text-xs font-medium transition-colors duration-150 ease-[var(--ease-out)] cursor-pointer flex items-center justify-center"
+          className={`absolute right-1.5 top-1.5 bottom-1.5 w-9 rounded-[6px] text-xs font-medium transition-colors duration-150 ease-[var(--ease-out)] active:scale-95 cursor-pointer flex items-center justify-center ${
+            isLight
+              ? "bg-[#17171c] text-white hover:bg-[#ff7759]"
+              : "bg-white text-[#17171c] hover:bg-[#eeece7]"
+          }`}
         >
           <ArrowRight size={15} aria-hidden="true" />
         </button>
