@@ -1363,8 +1363,42 @@
   }
 
   .cr-vault-content {
-    max-width: 290px;
-    padding: 20px 16px;
+    max-width: min(244px, 64vw);
+    padding: 24px 10px;
+  }
+
+  .cr-vault-content h2 {
+    font-size: 1.45rem;
+    line-height: 1.12;
+  }
+
+  .cr-vault-content p {
+    font-size: 0.78rem;
+    line-height: 1.45;
+    margin-bottom: 1.25rem;
+  }
+
+  .cr-vault-cta {
+    height: 42px;
+    padding: 0 18px;
+    font-size: 12.5px;
+    gap: 6px;
+    white-space: nowrap;
+  }
+
+  .cr-vault-metrics {
+    gap: 6px;
+    margin-top: 20px;
+    padding-top: 16px;
+  }
+
+  .cr-vault-metrics > div > div:first-child {
+    font-size: 1.05rem;
+  }
+
+  .cr-vault-metrics > div > div:last-child {
+    font-size: 11px;
+    line-height: 1.2;
   }
 }
 

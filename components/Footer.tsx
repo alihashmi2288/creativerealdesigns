@@ -121,11 +121,15 @@ export default function Footer() {
       doorsRef.current.style.perspective = `${Math.round(D)}px`;
     }
 
-    // Wide architectural reveal so the Deep Green Studio Vault reads effortlessly
-    const targetHalfGap = Math.min(280, Math.max(125, vw * 0.195));
+    // Wide architectural reveal so the Deep Green Studio Vault reads cleanly on both desktop and mobile
+    const isMobile = vw < 640;
+    const targetHalfGap = isMobile
+      ? Math.max(118, vw * 0.34)
+      : Math.min(280, Math.max(150, vw * 0.195));
+    const maxAngle = isMobile ? 78 : 68;
     const W = vw / 2;
-    let chosen = 52;
-    for (let a = 18; a <= 68; a += 0.5) {
+    let chosen = maxAngle;
+    for (let a = 18; a <= maxAngle; a += 0.5) {
       const rad = (a * Math.PI) / 180;
       const gap = ((W - W * Math.cos(rad)) * D) / (D - W * Math.sin(rad));
       if (gap >= targetHalfGap) {
