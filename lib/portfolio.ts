@@ -21,6 +21,7 @@ export interface WebsitePortfolioItem {
     hero: string;
     footer: string;
     mobile?: string;
+    cover?: string;
   };
   featuredOnHome?: boolean;
   spineColorIndex?: number;
@@ -89,6 +90,7 @@ export const approvedWebsites: WebsitePortfolioItem[] = [
       hero: "/portfolio/websites/makeup-by-andee/hero.webp",
       footer: "/portfolio/websites/makeup-by-andee/footer.webp",
       mobile: "/portfolio/websites/makeup-by-andee/mobile.webp",
+      cover: "/portfolio/websites/makeup-by-andee/cover.webp",
     },
     featuredOnHome: true,
     spineColorIndex: 0,
@@ -115,6 +117,7 @@ export const approvedWebsites: WebsitePortfolioItem[] = [
       hero: "/portfolio/websites/block-a1/hero.webp",
       footer: "/portfolio/websites/block-a1/footer.webp",
       mobile: "/portfolio/websites/block-a1/mobile.webp",
+      cover: "/portfolio/websites/block-a1/cover.webp",
     },
     featuredOnHome: true,
     spineColorIndex: 1,
@@ -141,6 +144,7 @@ export const approvedWebsites: WebsitePortfolioItem[] = [
       hero: "/portfolio/websites/salwa-real-estate/hero.webp",
       footer: "/portfolio/websites/salwa-real-estate/footer.webp",
       mobile: "/portfolio/websites/salwa-real-estate/mobile.webp",
+      cover: "/portfolio/websites/salwa-real-estate/cover.webp",
     },
     featuredOnHome: true,
     spineColorIndex: 2,
@@ -166,6 +170,8 @@ export const approvedWebsites: WebsitePortfolioItem[] = [
     images: {
       hero: "/portfolio/websites/the-ladies-room/hero.webp",
       footer: "/portfolio/websites/the-ladies-room/footer.webp",
+      mobile: "/portfolio/websites/the-ladies-room/mobile.webp",
+      cover: "/portfolio/websites/the-ladies-room/cover.webp",
     },
     featuredOnHome: true,
     spineColorIndex: 3,
@@ -192,6 +198,7 @@ export const approvedWebsites: WebsitePortfolioItem[] = [
       hero: "/portfolio/websites/fluid-fill-matic/hero.webp",
       footer: "/portfolio/websites/fluid-fill-matic/footer.webp",
       mobile: "/portfolio/websites/fluid-fill-matic/mobile.webp",
+      cover: "/portfolio/websites/fluid-fill-matic/cover.webp",
     },
     featuredOnHome: true,
     spineColorIndex: 4,

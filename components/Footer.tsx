@@ -6,6 +6,7 @@ import { ArrowRight } from "lucide-react";
 import NewsletterForm from "@/components/NewsletterForm";
 import ProposalDialog from "@/components/ProposalDialog";
 import { SocialIconButtonRow } from "@/components/SocialIcons";
+import { playVaultClose, playVaultOpen } from "@/lib/book-sounds";
 
 // ---------------------------------------------------------------------------
 // Cubic-bezier solver matching the cupboard's physical timing curves
@@ -192,6 +193,7 @@ export default function Footer() {
 
     if (!isOpen) {
       setIsOpen(true);
+      playVaultOpen();
       if (reduced) {
         setIsLit(true);
         applyDoorVisuals(-openDegRef.current, 1);
@@ -229,6 +231,7 @@ export default function Footer() {
       );
     } else {
       setIsOpen(false);
+      playVaultClose();
 
       if (reduced) {
         setIsLit(false);

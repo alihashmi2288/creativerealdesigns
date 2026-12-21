@@ -5,6 +5,8 @@ import sharp from "sharp";
 const PORTFOLIO_ROOT = "C:\\AALI portfolio\\Creative Realm Design Portfolio";
 const MAKEUP_CAPTURE_DIR =
   "C:\\Users\\umerh\\.gemini\\antigravity\\brain\\1fb4127d-6de7-464e-ac1e-1858c0c3fdce\\scratch\\makeup-capture";
+const LROOM_MOBILE_SRC =
+  "C:\\Users\\umerh\\.gemini\\antigravity\\brain\\1fb4127d-6de7-464e-ac1e-1858c0c3fdce\\scratch\\lroom-capture\\mobile.png";
 const OUT_ROOT = path.resolve("public/portfolio");
 
 function ensureDir(dir) {
@@ -47,11 +49,11 @@ async function convertToWebp(src, dest, { maxWidth = 1280, quality = 80, cropTop
 }
 
 const WEBSITES = [
-  { slug: "makeup-by-andee", srcDir: MAKEUP_CAPTURE_DIR },
-  { slug: "block-a1", srcDir: path.join(PORTFOLIO_ROOT, "Websites/Corporate_SaaS/Block_A1") },
-  { slug: "salwa-real-estate", srcDir: path.join(PORTFOLIO_ROOT, "Websites/Property_Construction/Salwa_Real_Estate") },
-  { slug: "the-ladies-room", srcDir: path.join(PORTFOLIO_ROOT, "Websites/Ecommerce/The_Ladies_Room_ThomKat") },
-  { slug: "fluid-fill-matic", srcDir: path.join(PORTFOLIO_ROOT, "Websites/Corporate_SaaS/Fluid_Fill_Matic") },
+  { slug: "makeup-by-andee", srcDir: MAKEUP_CAPTURE_DIR, makeCover: true },
+  { slug: "block-a1", srcDir: path.join(PORTFOLIO_ROOT, "Websites/Corporate_SaaS/Block_A1"), makeCover: true },
+  { slug: "salwa-real-estate", srcDir: path.join(PORTFOLIO_ROOT, "Websites/Property_Construction/Salwa_Real_Estate"), makeCover: true },
+  { slug: "the-ladies-room", srcDir: path.join(PORTFOLIO_ROOT, "Websites/Ecommerce/The_Ladies_Room_ThomKat"), mobileOverride: LROOM_MOBILE_SRC, cropRight: 16, makeCover: true },
+  { slug: "fluid-fill-matic", srcDir: path.join(PORTFOLIO_ROOT, "Websites/Corporate_SaaS/Fluid_Fill_Matic"), makeCover: true },
   { slug: "justcabbie", srcDir: path.join(PORTFOLIO_ROOT, "Websites/Misc_Services/JustCabbie") },
   { slug: "alm-test-tag", srcDir: path.join(PORTFOLIO_ROOT, "Websites/Misc_Services/ALM_Test_Tag") },
   { slug: "dazzling-beauty-salon", srcDir: path.join(PORTFOLIO_ROOT, "Websites/Misc_Services/Dazzling_Beauty_Salon") },
@@ -130,13 +132,42 @@ async function main() {
         { maxWidth: 1280, quality: 78 }
       );
     }
-    const mobilePath = path.join(site.srcDir, "mobile.png");
+    const mobilePath = site.mobileOverride || path.join(site.srcDir, "mobile.png");
     if (fs.existsSync(mobilePath)) {
-      await convertToWebp(
-        mobilePath,
-        path.join(OUT_ROOT, "websites", site.slug, "mobile.webp"),
-        { maxWidth: 560, quality: 80 }
-      );
+      let mobilePipeline = sharp(mobilePath);
+      if (site.cropRight) {
+        const meta = await mobilePipeline.metadata();
+        if (meta.width && meta.height && meta.width > site.cropRight + 100) {
+          mobilePipeline = mobilePipeline.extract({
+            left: 0,
+            top: 0,
+            width: meta.width - site.cropRight,
+            height: meta.height,
+          });
+        }
+      }
+      const mobileDest = path.join(OUT_ROOT, "websites", site.slug, "mobile.webp");
+      ensureDir(path.dirname(mobileDest));
+      await mobilePipeline
+        .clone()
+        .resize({ width: 560, withoutEnlargement: true })
+        .webp({ quality: 80, effort: 5 })
+        .toFile(mobileDest);
+      rawTotal += fs.statSync(mobilePath).size;
+      optTotal += fs.statSync(mobileDest).size;
+      fileCount += 1;
+
+      if (site.makeCover) {
+        const coverDest = path.join(OUT_ROOT, "websites", site.slug, "cover.webp");
+        await mobilePipeline
+          .clone()
+          .resize(560, 780, { fit: "cover", position: "top" })
+          .webp({ quality: 84, effort: 5 })
+          .toFile(coverDest);
+        rawTotal += fs.statSync(mobilePath).size;
+        optTotal += fs.statSync(coverDest).size;
+        fileCount += 1;
+      }
     }
   }
 

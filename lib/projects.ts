@@ -8,6 +8,7 @@ export interface Project {
   mockupVariant: "ecommerce" | "saas" | "portfolio" | "seo" | "mobile";
   clientIndustry: string;
   image: string;
+  coverImage?: string;
   footerImage?: string;
   mobileImage?: string;
   liveUrl: string;
@@ -49,6 +50,7 @@ export const projects: Project[] = approvedWebsites.map((site) => ({
   mockupVariant: mapCategoryToVariant(site.category),
   clientIndustry: site.industry,
   image: site.images.hero,
+  coverImage: site.images.cover ?? site.images.mobile ?? site.images.hero,
   footerImage: site.images.footer,
   mobileImage: site.images.mobile,
   liveUrl: site.liveUrl,
