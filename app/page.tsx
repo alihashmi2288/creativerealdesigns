@@ -20,6 +20,7 @@ import MobileSpeedProof from "@/components/MobileSpeedProof";
 import FaqAccordion from "@/components/FaqAccordion";
 import ServiceIndexList, { type ServiceIndexItem } from "@/components/ServiceIndexList";
 import { projects } from "@/lib/projects";
+import { HOME_SHELF_SLUGS } from "@/lib/portfolio";
 import {
   HeroEntrance,
   ScrollReveal,
@@ -400,7 +401,11 @@ export default function HomePage() {
           </ScrollReveal>
 
           <ScrollReveal className="mb-20">
-            <PortfolioBookshelf items={projects} />
+            <PortfolioBookshelf
+              items={HOME_SHELF_SLUGS.map(
+                (slug) => projects.find((p) => p.slug === slug)!
+              ).filter(Boolean)}
+            />
           </ScrollReveal>
 
           <ScrollReveal className="pt-16 border-t border-[#d9d9dd]">
