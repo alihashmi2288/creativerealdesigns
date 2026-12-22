@@ -66,7 +66,7 @@ export default function PreFooterCta({
             <Link
               href={secondaryHref}
               prefetch={false}
-              className="group inline-flex items-center justify-center gap-1.5 text-sm text-white/90 hover:text-[#ff7759] underline underline-offset-4 decoration-white/30 hover:decoration-[#ff7759] transition-colors duration-150 min-h-[44px] px-2"
+              className="group inline-flex items-center justify-center gap-2 text-sm font-medium text-white rounded-full border border-white/45 bg-white/10 hover:bg-white/20 hover:border-white transition-colors duration-150 min-h-[48px] px-6 w-full sm:w-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759]"
             >
               <span>{secondaryLabel}</span>
               <ArrowRight size={14} className="cr-arrow-nudge" aria-hidden="true" />

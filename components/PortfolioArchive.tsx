@@ -42,9 +42,13 @@ const DISCIPLINE_TABS: { id: DisciplineId; label: string; count: string }[] = [
 
 function SeoStudyCard({
   cs,
+  index,
+  total,
   onExpandImage,
 }: {
   cs: SeoCaseStudyItem;
+  index: number;
+  total: number;
   onExpandImage: (item: LightboxItem) => void;
 }) {
   const [activeChartId, setActiveChartId] = useState<string>(
@@ -55,25 +59,33 @@ function SeoStudyCard({
   const maxBar = cs.monthlyBars
     ? Math.max(...cs.monthlyBars.map((b) => b.value))
     : 1;
+  const caseNum = String(index + 1).padStart(2, "0");
+  const totalNum = String(total).padStart(2, "0");
 
   return (
-    <article className="rounded-[16px] bg-white border border-[#d9d9dd] p-6 sm:p-8 lg:p-10 space-y-6">
+    <article
+      id={`seo-case-${cs.slug}`}
+      className="scroll-mt-28 rounded-[16px] bg-white border border-[#d9d9dd] shadow-[0_1px_3px_rgba(23,23,28,0.04)] p-6 sm:p-8 lg:p-10 space-y-6"
+    >
       {/* Header */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5 border-b border-[#d9d9dd]">
         <div className="max-w-2xl">
-          <div className="flex flex-wrap items-center gap-2 mb-2">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#003c33] text-white font-mono text-[10px] uppercase tracking-[0.04em]">
-              <TrendingUp size={11} aria-hidden="true" />
+          <div className="flex flex-wrap items-center gap-2.5 mb-3">
+            <span className="font-mono text-xs font-medium tabular-nums text-[#616161] px-2.5 py-1 rounded-full bg-[#eeece7] border border-[#d9d9dd]">
+              {caseNum} / {totalNum}
+            </span>
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#003c33] text-white font-sans text-xs font-medium tracking-[0.01em]">
+              <TrendingUp size={13} aria-hidden="true" />
               {cs.focus}
             </span>
-            <span className="font-mono text-[11px] uppercase tracking-[0.03em] text-[#616161]">
-              {cs.niche}
+            <span className="font-sans text-xs sm:text-sm font-medium text-[#616161]">
+              ({cs.niche})
             </span>
           </div>
           <h3 className="font-display text-2xl sm:text-3xl font-normal text-[#17171c] mb-2">
             {cs.title}
           </h3>
-          <p className="font-sans text-sm text-[#616161] leading-relaxed">
+          <p className="font-sans text-sm sm:text-[15px] text-[#616161] leading-relaxed">
             {cs.summary}
           </p>
         </div>
@@ -81,24 +93,26 @@ function SeoStudyCard({
           href={cs.liveUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="btn-pill-outline text-xs px-4 py-2 min-h-[40px] inline-flex items-center gap-1.5 shrink-0 self-start lg:self-auto"
+          className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[42px] rounded-full bg-[#eeece7] hover:bg-[#17171c] text-[#17171c] hover:text-white border border-[#17171c]/20 hover:border-[#17171c] text-xs font-medium font-sans transition-colors shrink-0 self-start lg:self-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759]"
         >
-          <span>{cs.domain}</span>
-          <ArrowUpRight size={13} aria-hidden="true" />
+          <span>Visit {cs.domain}</span>
+          <ArrowUpRight size={14} aria-hidden="true" />
         </a>
       </div>
 
       {/* KPI Stat Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        {cs.headlineStats.map((stat) => (
+        {cs.headlineStats.map((stat, statIdx) => (
           <div
             key={stat.label}
-            className="rounded-[10px] bg-[#eeece7] border border-[#d9d9dd] p-4"
+            className={`rounded-[10px] bg-[#eeece7] border border-[#d9d9dd] p-4 ${
+              statIdx === 0 ? "border-t-2 border-t-[#003c33]" : ""
+            }`}
           >
             <div className="font-display text-2xl sm:text-3xl font-normal text-[#003c33] tabular-nums leading-tight">
               {stat.value}
             </div>
-            <div className="font-mono text-[11px] uppercase tracking-[0.03em] text-[#212121] mt-1">
+            <div className="font-mono text-[11px] uppercase tracking-[0.03em] text-[#17171c] font-medium mt-1">
               {stat.label}
             </div>
             {stat.detail && (
@@ -114,15 +128,16 @@ function SeoStudyCard({
       {cs.monthlyBars && cs.monthlyBars.length > 0 && (
         <div className="rounded-[12px] bg-[#f8f7f5] border border-[#d9d9dd] p-4 sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-            <span className="font-mono text-[11px] uppercase tracking-[0.04em] text-[#212121]">
+            <span className="font-mono text-[11px] uppercase tracking-[0.04em] text-[#17171c] font-medium">
               Monthly Google Clicks Progression
             </span>
-            <span className="font-mono text-[11px] text-[#ff7759]">
+            <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#17171c] bg-white border border-[#d9d9dd] px-2.5 py-0.5 rounded-full">
+              <span className="size-2 rounded-full bg-[#ff7759]" aria-hidden="true" />
               Peak: {maxBar.toLocaleString()} clicks / mo
             </span>
           </div>
           <div
-            className="grid gap-1.5 sm:gap-2 items-end h-[116px] pt-5"
+            className="grid gap-1.5 sm:gap-2 items-end h-[124px] pt-6"
             style={{
               gridTemplateColumns: `repeat(${cs.monthlyBars.length}, minmax(0, 1fr))`,
             }}
@@ -149,8 +164,8 @@ function SeoStudyCard({
                         <span
                           className={`absolute -top-4 left-1/2 -translate-x-1/2 font-mono text-[9px] sm:text-[10px] tabular-nums whitespace-nowrap ${
                             bar.isPeak
-                              ? "text-[#ff7759] font-medium"
-                              : "text-[#616161]"
+                              ? "text-[#ff7759] font-semibold"
+                              : "text-[#212121]"
                           }`}
                         >
                           {bar.value.toLocaleString()}
@@ -168,9 +183,9 @@ function SeoStudyCard({
         </div>
       )}
 
-      {/* Proof Visual + Query/Ranking Table */}
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
-        <div className="xl:col-span-7 space-y-3">
+      {/* Proof Visual + Query/Ranking Table (aligned full-height, zero dead whitespace) */}
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch">
+        <div className="xl:col-span-7 flex flex-col">
           {cs.beforeImage && cs.afterImage ? (
             <BeforeAfterCompare
               beforeSrc={cs.beforeImage}
@@ -179,9 +194,9 @@ function SeoStudyCard({
               altAfter={`${cs.title} SEO snapshot after optimization`}
             />
           ) : activeChart ? (
-            <div className="space-y-3">
+            <div className="flex-1 flex flex-col gap-3">
               {cs.proofCharts && cs.proofCharts.length > 1 && (
-                <div className="inline-flex rounded-full bg-[#eeece7] border border-[#d9d9dd] p-1">
+                <div className="inline-flex self-start rounded-full bg-[#eeece7] border border-[#17171c]/15 p-1">
                   {cs.proofCharts.map((chart) => {
                     const active = chart.id === activeChart.id;
                     return (
@@ -193,7 +208,7 @@ function SeoStudyCard({
                         className={`px-3.5 py-1.5 rounded-full text-xs font-medium font-sans transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] ${
                           active
                             ? "bg-[#17171c] text-white"
-                            : "text-[#616161] hover:text-[#17171c]"
+                            : "text-[#212121] hover:bg-white/80"
                         }`}
                       >
                         {chart.label}
@@ -213,25 +228,25 @@ function SeoStudyCard({
                     category: `${cs.focus} · ${cs.domain}`,
                   })
                 }
-                aria-label={`Inspect ${cs.title} ${activeChart.label} chart`}
-                className="group relative w-full text-left rounded-[12px] overflow-hidden border border-[#d9d9dd] hover:border-[#17171c] bg-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759]"
+                aria-label={`Expand ${cs.title} ${activeChart.label} chart`}
+                className="group relative flex-1 w-full text-left rounded-[12px] overflow-hidden border border-[#d9d9dd] hover:border-[#17171c] bg-white transition-colors cursor-pointer flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759]"
               >
-                <div className="p-3 sm:p-4 bg-[#f8f7f5]">
+                <div className="flex-1 w-full bg-white flex items-center justify-center overflow-hidden">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={activeChart.image}
                     alt={`${cs.title} ${activeChart.label}`}
                     loading="lazy"
-                    className="w-full h-auto rounded-[6px] border border-[#d9d9dd]/70 bg-white block"
+                    className="w-full h-full object-contain bg-white block p-2 sm:p-3"
                   />
                 </div>
-                <div className="px-4 py-2.5 bg-white border-t border-[#d9d9dd] flex items-center justify-between gap-3">
-                  <span className="font-sans text-xs text-[#616161] truncate">
+                <div className="px-4 py-3 bg-[#f8f7f5] border-t border-[#d9d9dd] flex flex-wrap items-center justify-between gap-3 shrink-0">
+                  <span className="font-sans text-xs text-[#212121] truncate max-w-[70%]">
                     {activeChart.caption}
                   </span>
-                  <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.04em] text-[#17171c] shrink-0">
-                    <Maximize2 size={11} aria-hidden="true" />
-                    Zoom
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white group-hover:bg-[#17171c] text-[#17171c] group-hover:text-white border border-[#17171c]/25 group-hover:border-[#17171c] text-xs font-medium font-sans transition-colors shrink-0">
+                    <Maximize2 size={12} aria-hidden="true" />
+                    <span>Expand Chart</span>
                   </span>
                 </div>
               </button>
@@ -255,7 +270,7 @@ function SeoStudyCard({
               </thead>
               <tbody className="divide-y divide-[#d9d9dd] bg-white">
                 {cs.keywords.map((row) => (
-                  <tr key={row.keyword}>
+                  <tr key={row.keyword} className="hover:bg-[#f8f7f5]/70 transition-colors">
                     <td className="py-3 px-4">
                       <div className="font-sans text-xs sm:text-sm text-[#212121] font-medium">
                         {row.keyword}
@@ -272,7 +287,7 @@ function SeoStudyCard({
                           {row.value}
                         </span>
                         {row.secondaryValue && (
-                          <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#eeece7] border border-[#d9d9dd] text-[#212121] font-mono text-[11px] tabular-nums">
+                          <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#eeece7] border border-[#d9d9dd] text-[#17171c] font-mono text-[11px] tabular-nums">
                             {row.secondaryValue}
                           </span>
                         )}
@@ -285,7 +300,7 @@ function SeoStudyCard({
           </div>
 
           {cs.editorialNote && (
-            <p className="rounded-[10px] bg-[#eeece7]/75 border border-[#d9d9dd] px-4 py-3 font-sans text-xs text-[#212121] leading-relaxed">
+            <p className="rounded-[10px] bg-[#eeece7]/80 border border-[#d9d9dd] px-4 py-3 font-sans text-xs text-[#212121] leading-relaxed">
               {cs.editorialNote}
             </p>
           )}
@@ -426,7 +441,7 @@ export default function PortfolioArchive() {
                 </a>
                 <Link
                   href={`/portfolio/${spotlight.slug}`}
-                  className="btn-pill-outline text-xs sm:text-sm px-5 py-3 min-h-[44px] inline-flex items-center gap-1.5"
+                  className="inline-flex items-center gap-1.5 px-5 py-3 min-h-[44px] rounded-full bg-white border border-[#17171c]/25 hover:border-[#17171c] text-[#17171c] text-xs sm:text-sm font-medium font-sans shadow-[0_1px_2px_rgba(23,23,28,0.06)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759]"
                 >
                   <span>Inspect Project</span>
                   <ArrowRight size={14} aria-hidden="true" />
@@ -824,10 +839,12 @@ export default function PortfolioArchive() {
 
               {/* Verified SEO & AI-Search Case Studies */}
               <div className="space-y-8">
-                {filteredSeoStudies.map((cs) => (
+                {filteredSeoStudies.map((cs, idx) => (
                   <SeoStudyCard
                     key={cs.slug}
                     cs={cs}
+                    index={idx}
+                    total={filteredSeoStudies.length}
                     onExpandImage={setLightboxItem}
                   />
                 ))}
@@ -867,16 +884,19 @@ export default function PortfolioArchive() {
                           className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
                         />
                       </div>
-                      <div className="p-4">
-                        <span className="font-mono text-[10px] uppercase tracking-[0.04em] text-[#616161] block mb-1">
-                          {chart.platform}
-                        </span>
-                        <div className="font-display text-base font-medium text-[#003c33] mb-1">
-                          {chart.metricHighlight}
+                      <div className="p-4 flex flex-col justify-between gap-3">
+                        <div>
+                          <span className="font-mono text-[10px] uppercase tracking-[0.04em] text-[#616161] block mb-1">
+                            {chart.platform}
+                          </span>
+                          <div className="font-display text-base font-medium text-[#003c33]">
+                            {chart.metricHighlight}
+                          </div>
                         </div>
-                        <p className="font-sans text-xs text-[#616161]">
-                          Click to inspect full chart
-                        </p>
+                        <span className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-full bg-[#eeece7] group-hover:bg-[#17171c] text-[#17171c] group-hover:text-white border border-[#17171c]/15 group-hover:border-[#17171c] text-xs font-medium font-sans transition-colors self-start">
+                          <Maximize2 size={11} aria-hidden="true" />
+                          <span>Inspect Full Chart</span>
+                        </span>
                       </div>
                     </button>
                   ))}

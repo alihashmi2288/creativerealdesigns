@@ -8,6 +8,7 @@ import {
   SPRING_APPLE_FAST,
   SPRING_SNAPPY,
 } from "@/components/MotionPrimitives";
+import { playDeliveryStep } from "@/lib/book-sounds";
 
 export interface ProcessStepItem {
   number: string;
@@ -83,6 +84,17 @@ export default function DeliveryProcessSteps({
 
   const progressScale = (activeIndex + 1) / STANDARD_DELIVERY_STEPS.length;
 
+  const handleStepSelect = (idx: number) => {
+    setActiveIndex(idx);
+    playDeliveryStep(idx, "select");
+  };
+
+  const handleStepHover = (idx: number) => {
+    if (idx === activeIndex) return;
+    setActiveIndex(idx);
+    playDeliveryStep(idx, "hover");
+  };
+
   return (
     <div
       className={`bg-[#003c33] border border-[#195d52] rounded-[22px] p-6 sm:p-10 lg:p-14 text-white ${className}`}
@@ -133,7 +145,8 @@ export default function DeliveryProcessSteps({
                   type="button"
                   role="tab"
                   aria-selected={isActive}
-                  onClick={() => setActiveIndex(idx)}
+                  onClick={() => handleStepSelect(idx)}
+                  onMouseEnter={() => handleStepHover(idx)}
                   className={`relative inline-flex items-center gap-2 px-4 sm:px-5 py-2 min-h-[40px] rounded-full font-sans text-xs sm:text-sm font-medium border transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] ${
                     isActive
                       ? "border-white text-[#003c33]"
@@ -177,8 +190,8 @@ export default function DeliveryProcessSteps({
           return (
             <motion.article
               key={step.number}
-              onMouseEnter={() => setActiveIndex(idx)}
-              onClick={() => setActiveIndex(idx)}
+              onMouseEnter={() => handleStepHover(idx)}
+              onClick={() => handleStepSelect(idx)}
               animate={
                 shouldReduceMotion
                   ? undefined

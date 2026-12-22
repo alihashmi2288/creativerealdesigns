@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import NewsletterForm from "@/components/NewsletterForm";
 import ProposalDialog from "@/components/ProposalDialog";
 import { SocialIconButtonRow } from "@/components/SocialIcons";
@@ -85,6 +85,35 @@ export default function Footer() {
 
   const [isOpen, setIsOpen] = useState(false);
   const [isLit, setIsLit] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
+
+  const isOpenRef = useRef(false);
+  const suppressNextClickRef = useRef(false);
+  const dragRef = useRef<{
+    active: boolean;
+    pointerId: number;
+    side: "left" | "right";
+    startX: number;
+    startAngle: number;
+    lastX: number;
+    lastTime: number;
+    velocityX: number;
+    moved: boolean;
+  }>({
+    active: false,
+    pointerId: -1,
+    side: "left",
+    startX: 0,
+    startAngle: 0,
+    lastX: 0,
+    lastTime: 0,
+    velocityX: 0,
+    moved: false,
+  });
+
+  useEffect(() => {
+    isOpenRef.current = isOpen;
+  }, [isOpen]);
 
   const applyDoorVisuals = useCallback((angle: number, lit: number) => {
     angleRef.current = angle;
@@ -184,16 +213,20 @@ export default function Footer() {
     []
   );
 
-  const toggleCupboard = useCallback(() => {
-    clearScheduled();
-    const token = ++tokenRef.current;
-    const reduced =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const openCupboard = useCallback(
+    (fromDrag = false, silent = false) => {
+      clearScheduled();
+      const token = ++tokenRef.current;
+      const reduced =
+        typeof window !== "undefined" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    if (!isOpen) {
+      isOpenRef.current = true;
       setIsOpen(true);
-      playVaultOpen();
+      if (!silent) {
+        playVaultOpen();
+      }
+
       if (reduced) {
         setIsLit(true);
         applyDoorVisuals(-openDegRef.current, 1);
@@ -203,6 +236,23 @@ export default function Footer() {
       const startAngle = angleRef.current;
       const startLit = litRef.current;
       const targetAngle = -openDegRef.current;
+
+      if (fromDrag) {
+        // Already pulled partway open — swing smoothly from current dragged angle
+        const remaining = Math.min(
+          1,
+          Math.abs(targetAngle - startAngle) / Math.max(1, openDegRef.current)
+        );
+        const swingMs = Math.max(200, Math.round(420 * remaining));
+        setIsLit(true);
+        tweenValue(token, swingMs, EASE_OPEN, (e) => {
+          applyDoorVisuals(
+            startAngle + (targetAngle - startAngle) * e,
+            startLit + (1 - startLit) * e
+          );
+        });
+        return;
+      }
 
       // Phase 1: 240ms anticipation press-in (+2deg)
       tweenValue(
@@ -229,9 +279,23 @@ export default function Footer() {
           });
         }
       );
-    } else {
+    },
+    [applyDoorVisuals, clearScheduled, tweenValue]
+  );
+
+  const closeCupboard = useCallback(
+    (fromDrag = false, silent = false) => {
+      clearScheduled();
+      const token = ++tokenRef.current;
+      const reduced =
+        typeof window !== "undefined" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      isOpenRef.current = false;
       setIsOpen(false);
-      playVaultClose();
+      if (!silent) {
+        playVaultClose();
+      }
 
       if (reduced) {
         setIsLit(false);
@@ -242,14 +306,23 @@ export default function Footer() {
       const startAngle = angleRef.current;
       const startLit = litRef.current;
 
+      if (fromDrag && Math.abs(startAngle) < openDegRef.current * 0.25) {
+        // Gentle spring-back when released after a small tug
+        setIsLit(false);
+        tweenValue(token, 220, EASE_SPRING, (e) => {
+          applyDoorVisuals(startAngle * (1 - e), startLit * (1 - e));
+        });
+        return;
+      }
+
       // Slam shut with slight overshoot (+1.6deg), then spring back to 0
-      tweenValue(token, 380, EASE_FADE, (e) => {
+      tweenValue(token, 340, EASE_FADE, (e) => {
         applyDoorVisuals(angleRef.current, startLit * (1 - e));
       });
 
       tweenValue(
         token,
-        380,
+        340,
         EASE_CLOSE_IN,
         (e) => {
           applyDoorVisuals(startAngle + (1.6 - startAngle) * e, litRef.current);
@@ -261,8 +334,132 @@ export default function Footer() {
           });
         }
       );
+    },
+    [applyDoorVisuals, clearScheduled, tweenValue]
+  );
+
+  const toggleCupboard = useCallback(() => {
+    if (!isOpenRef.current) {
+      openCupboard(false, false);
+    } else {
+      closeCupboard(false, false);
     }
-  }, [applyDoorVisuals, clearScheduled, isOpen, tweenValue]);
+  }, [closeCupboard, openCupboard]);
+
+  const handlePointerDown = useCallback(
+    (side: "left" | "right", e: React.PointerEvent<HTMLButtonElement>) => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      clearScheduled();
+      tokenRef.current += 1;
+
+      try {
+        e.currentTarget.setPointerCapture(e.pointerId);
+      } catch {
+        // Safe fallback if pointer capture is unavailable
+      }
+
+      dragRef.current = {
+        active: true,
+        pointerId: e.pointerId,
+        side,
+        startX: e.clientX,
+        startAngle: angleRef.current,
+        lastX: e.clientX,
+        lastTime: performance.now(),
+        velocityX: 0,
+        moved: false,
+      };
+      setIsDragging(true);
+    },
+    [clearScheduled]
+  );
+
+  const handlePointerMove = useCallback(
+    (e: React.PointerEvent<HTMLButtonElement>) => {
+      const drag = dragRef.current;
+      if (!drag.active || drag.pointerId !== e.pointerId) return;
+
+      const now = performance.now();
+      const dt = Math.max(8, now - drag.lastTime);
+      drag.velocityX = (e.clientX - drag.lastX) / dt;
+      drag.lastX = e.clientX;
+      drag.lastTime = now;
+
+      const dx = e.clientX - drag.startX;
+      if (!drag.moved && Math.abs(dx) > 6) {
+        drag.moved = true;
+      }
+      if (!drag.moved) return;
+
+      // Pulling the left handle left OR the right handle right opens both doors
+      const outwardPx = drag.side === "left" ? -dx : dx;
+      const stageWidth = stageRef.current?.clientWidth || 1200;
+      const dragSpan = Math.min(165, Math.max(95, stageWidth * 0.135));
+      const openDeg = openDegRef.current;
+
+      const rawAngle = drag.startAngle - (outwardPx / dragSpan) * openDeg;
+      const clampedAngle = Math.max(-openDeg * 1.06, Math.min(2.5, rawAngle));
+      const progress = Math.max(0, Math.min(1, -clampedAngle / openDeg));
+
+      applyDoorVisuals(clampedAngle, progress);
+      setIsLit(progress > 0.28);
+    },
+    [applyDoorVisuals]
+  );
+
+  const finishHandleDrag = useCallback(
+    (e: React.PointerEvent<HTMLButtonElement>) => {
+      const drag = dragRef.current;
+      if (!drag.active || drag.pointerId !== e.pointerId) return;
+
+      drag.active = false;
+      setIsDragging(false);
+
+      try {
+        if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+          e.currentTarget.releasePointerCapture(e.pointerId);
+        }
+      } catch {
+        // Ignore release errors
+      }
+
+      // Suppress the browser's trailing click so pointerup owns pointer interaction
+      suppressNextClickRef.current = true;
+      window.setTimeout(() => {
+        suppressNextClickRef.current = false;
+      }, 320);
+
+      if (!drag.moved) {
+        toggleCupboard();
+        return;
+      }
+
+      const openDeg = openDegRef.current;
+      const progress = Math.max(0, Math.min(1, -angleRef.current / openDeg));
+      const outwardVel =
+        drag.side === "left" ? -drag.velocityX : drag.velocityX;
+
+      if (!isOpenRef.current) {
+        if (progress >= 0.15 || outwardVel > 0.22) {
+          openCupboard(true, false);
+        } else {
+          closeCupboard(true, true);
+        }
+      } else {
+        if (progress <= 0.84 || outwardVel < -0.22) {
+          closeCupboard(true, false);
+        } else {
+          openCupboard(true, true);
+        }
+      }
+    },
+    [closeCupboard, openCupboard, toggleCupboard]
+  );
+
+  const handleKeyboardClick = useCallback(() => {
+    if (suppressNextClickRef.current) return;
+    toggleCupboard();
+  }, [toggleCupboard]);
 
   const year = new Date().getFullYear();
 
@@ -272,6 +469,7 @@ export default function Footer() {
       role="contentinfo"
       data-open={isOpen ? "true" : "false"}
       data-lit={isLit ? "true" : "false"}
+      data-dragging={isDragging ? "true" : "false"}
       className="cr-cupboard"
       aria-label="Creative Realm Designs Footer"
     >
@@ -422,13 +620,17 @@ export default function Footer() {
 
           <button
             type="button"
-            onClick={toggleCupboard}
+            onPointerDown={(e) => handlePointerDown("left", e)}
+            onPointerMove={handlePointerMove}
+            onPointerUp={finishHandleDrag}
+            onPointerCancel={finishHandleDrag}
+            onClick={handleKeyboardClick}
             aria-controls="cr-cupboard-doors"
             aria-expanded={isOpen}
             aria-label={
               isOpen
-                ? "Close the studio vault"
-                : "Open the studio vault"
+                ? "Pull inward or tap to close the studio vault"
+                : "Pull outward or tap to open the studio vault"
             }
             className="cr-cupboard-handle"
           >
@@ -603,32 +805,6 @@ export default function Footer() {
                 </div>
               </div>
 
-              <button
-                type="button"
-                onClick={toggleCupboard}
-                className="inline-flex sm:hidden items-center gap-2 mt-7 text-[11px] font-medium text-[#5c5c66] hover:text-[#17171c] leading-snug text-left transition-colors cursor-pointer"
-              >
-                <span
-                  className="size-1.5 rounded-full bg-[#ff7759] shrink-0"
-                  aria-hidden="true"
-                />
-                <span>
-                  {isOpen ? "Tap handle to close vault" : "Tap handle to open vault"}
-                </span>
-              </button>
-
-              <button
-                type="button"
-                onClick={toggleCupboard}
-                className="hidden sm:inline-flex items-center gap-2 mt-10 text-xs font-medium text-[#616161] hover:text-[#17171c] transition-colors cursor-pointer"
-              >
-                <span className="size-1.5 rounded-full bg-[#ff7759]" aria-hidden="true" />
-                <span>
-                  {isOpen
-                    ? "Click handle to close the studio vault"
-                    : "Pull either handle to open the studio vault"}
-                </span>
-              </button>
             </div>
 
             {/* Rock-solid CSS Blind-Debossed "Realm" Wordmark */}
@@ -641,13 +817,17 @@ export default function Footer() {
 
           <button
             type="button"
-            onClick={toggleCupboard}
+            onPointerDown={(e) => handlePointerDown("right", e)}
+            onPointerMove={handlePointerMove}
+            onPointerUp={finishHandleDrag}
+            onPointerCancel={finishHandleDrag}
+            onClick={handleKeyboardClick}
             aria-controls="cr-cupboard-doors"
             aria-expanded={isOpen}
             aria-label={
               isOpen
-                ? "Close the studio vault"
-                : "Open the studio vault"
+                ? "Pull inward or tap to close the studio vault"
+                : "Pull outward or tap to open the studio vault"
             }
             className="cr-cupboard-handle"
           >
@@ -655,6 +835,33 @@ export default function Footer() {
           </button>
         </div>
       </div>
+
+      {/* Centered Vault Handle Instruction Pill — fades smoothly as doors swing open */}
+      <button
+        type="button"
+        onClick={toggleCupboard}
+        aria-controls="cr-cupboard-doors"
+        aria-expanded={isOpen}
+        tabIndex={isOpen ? -1 : 0}
+        className="cr-cupboard-hint"
+      >
+        <ChevronLeft
+          size={14}
+          strokeWidth={2.4}
+          aria-hidden="true"
+          className="cr-cupboard-hint-arrow-left"
+        />
+        <span className="hidden sm:inline">
+          Pull or tap handles to open Studio Vault
+        </span>
+        <span className="sm:hidden">Pull or tap handles to open vault</span>
+        <ChevronRight
+          size={14}
+          strokeWidth={2.4}
+          aria-hidden="true"
+          className="cr-cupboard-hint-arrow-right"
+        />
+      </button>
     </footer>
   );
 }

@@ -1231,7 +1231,7 @@
     drop-shadow(1.5px 1.5px 1px rgba(255, 255, 255, 0.9));
 }
 
-/* Tactile Raised Cabinet Pull Handles */
+/* Tactile Raised Cabinet Pull Handles (supports both Pull-Drag & Tap/Click) */
 .cr-cupboard-handle {
   position: absolute;
   top: 52%;
@@ -1240,7 +1240,10 @@
   height: 152px;
   border: 0;
   border-radius: 9999px;
-  cursor: pointer;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
   z-index: 12;
   background-color: #17171c;
   box-shadow:
@@ -1259,12 +1262,97 @@
   padding-bottom: 16px;
 }
 
+.cr-cupboard[data-dragging="true"],
+.cr-cupboard[data-dragging="true"] .cr-cupboard-handle {
+  cursor: grabbing;
+}
+
 .cr-cupboard-handle:hover {
   transform: translateY(-50%) scale(1.03);
+  box-shadow:
+    inset 2px 2px 3px rgba(255, 255, 255, 0.26),
+    inset -2px -3px 5px rgba(0, 0, 0, 0.48),
+    0 8px 18px rgba(23, 23, 28, 0.28),
+    0 0 0 2px rgba(255, 119, 89, 0.32);
 }
 
 .cr-cupboard-handle:active {
-  transform: translateY(-50%) scale(0.96);
+  transform: translateY(-50%) scale(0.97);
+}
+
+/* Centered Vault Pull/Tap Instruction Pill — aligned right below the handles */
+.cr-cupboard-hint {
+  position: absolute;
+  left: 50%;
+  top: calc(52% + 96px);
+  transform: translateX(-50%);
+  z-index: 16;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(23, 23, 28, 0.16);
+  color: #17171c;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow:
+    0 8px 22px rgba(23, 23, 28, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  transition:
+    opacity 220ms var(--ease-out),
+    transform 240ms var(--ease-out),
+    border-color 180ms var(--ease-out),
+    background-color 180ms var(--ease-out),
+    box-shadow 180ms var(--ease-out);
+}
+
+.cr-cupboard-hint-arrow-left,
+.cr-cupboard-hint-arrow-right {
+  color: #ff7759;
+  flex-shrink: 0;
+  transition: transform 200ms var(--ease-out);
+}
+
+.cr-cupboard-hint:hover {
+  background-color: #ffffff;
+  border-color: #17171c;
+  transform: translateX(-50%) translateY(-1px);
+  box-shadow: 0 10px 26px rgba(23, 23, 28, 0.13);
+}
+
+.cr-cupboard-hint:hover .cr-cupboard-hint-arrow-left {
+  transform: translateX(-2.5px);
+}
+
+.cr-cupboard-hint:hover .cr-cupboard-hint-arrow-right {
+  transform: translateX(2.5px);
+}
+
+.cr-cupboard-hint:active {
+  transform: translateX(-50%) scale(0.97);
+}
+
+.cr-cupboard-hint:focus-visible {
+  outline: 2px solid #ff7759;
+  outline-offset: 3px;
+}
+
+.cr-cupboard[data-open="true"] .cr-cupboard-hint,
+.cr-cupboard[data-lit="true"] .cr-cupboard-hint,
+.cr-cupboard[data-dragging="true"] .cr-cupboard-hint {
+  opacity: 0;
+  transform: translateX(-50%) translateY(6px) scale(0.96);
+  pointer-events: none;
 }
 
 .cr-cupboard-handle:focus-visible {
@@ -1343,6 +1431,15 @@
     left: 10px;
   }
 
+  .cr-cupboard-hint {
+    top: auto;
+    bottom: 102px;
+    padding: 8px 13px;
+    font-size: 11.5px;
+    gap: 6px;
+    max-width: calc(100% - 28px);
+  }
+
   .cr-deboss-word-left {
     left: 10px;
     bottom: 36px;
@@ -1406,6 +1503,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   .cr-cupboard-handle,
+  .cr-cupboard-hint,
+  .cr-cupboard-hint-arrow-left,
+  .cr-cupboard-hint-arrow-right,
   .cr-vault-content,
   .cr-vault-cta,
   .cr-cupboard-social-btn {

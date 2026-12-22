@@ -83,6 +83,8 @@ export function playSpineHover(enabled: boolean): void {
   if (!engine) return;
   const { ctx, out } = engine;
 
+  if (ctx.state !== "running") return;
+
   try {
     const now = ctx.currentTime;
     const osc = ctx.createOscillator();
@@ -347,6 +349,125 @@ export function playVaultClose(enabled: boolean = isSiteSoundEnabled()): void {
     clickGain.connect(out);
     clickOsc.start(impact + 0.015);
     clickOsc.stop(impact + 0.06);
+  } catch {
+    // Ignore audio errors silently.
+  }
+}
+
+let lastDeliveryHoverTs = 0;
+
+/**
+ * Ascending tactile milestone sounds for the 3-Step Delivery Process
+ * (harmonically tuned to D major to match the Studio Vault):
+ * - Step 1 (Plan & Clear Quote): crisp blueprint detent + warm D5 root tone
+ * - Step 2 (Design & Build): precision click + ascending F#5 -> A5 craft interval
+ * - Step 3 (Go Live & Handover): clean launch confirmation chime (A5 -> D6)
+ */
+export function playDeliveryStep(
+  stepIndex: number,
+  mode: "hover" | "select" = "select",
+  enabled: boolean = isSiteSoundEnabled()
+): void {
+  if (!enabled) return;
+
+  if (mode === "hover") {
+    const perfNow =
+      typeof performance !== "undefined" ? performance.now() : Date.now();
+    if (perfNow - lastDeliveryHoverTs < 95) return;
+    lastDeliveryHoverTs = perfNow;
+  }
+
+  const engine = getAudioEngine();
+  if (!engine) return;
+  const { ctx, out } = engine;
+
+  // Never queue hover ticks while the browser AudioContext is still locked before first click
+  if (mode === "hover" && ctx.state !== "running") return;
+
+  try {
+    const now = ctx.currentTime;
+    const clamped = Math.max(0, Math.min(2, Math.floor(stepIndex)));
+    const isSelect = mode === "select";
+    const level = isSelect ? 1 : 0.48;
+
+    // 1. Tactile timeline detent click (pitches subtly upward per step)
+    const detentFreqs = [360, 430, 510];
+    const detentOsc = ctx.createOscillator();
+    const detentGain = ctx.createGain();
+    const detentFilter = ctx.createBiquadFilter();
+
+    detentOsc.type = "triangle";
+    detentOsc.frequency.setValueAtTime(detentFreqs[clamped], now);
+    detentOsc.frequency.exponentialRampToValueAtTime(
+      detentFreqs[clamped] * 0.44,
+      now + 0.032
+    );
+
+    detentFilter.type = "lowpass";
+    detentFilter.frequency.setValueAtTime(1600, now);
+
+    detentGain.gain.setValueAtTime(0.0001, now);
+    detentGain.gain.linearRampToValueAtTime(0.14 * level, now + 0.004);
+    detentGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.038);
+
+    detentOsc.connect(detentFilter);
+    detentFilter.connect(detentGain);
+    detentGain.connect(out);
+    detentOsc.start(now);
+    detentOsc.stop(now + 0.044);
+
+    // 2. Step-specific warm acoustic milestone tone(s) in D major
+    const toneFilter = ctx.createBiquadFilter();
+    toneFilter.type = "lowpass";
+    toneFilter.frequency.setValueAtTime(isSelect ? 2600 : 1900, now);
+    toneFilter.connect(out);
+
+    const scheduleBell = (
+      freq: number,
+      delaySec: number,
+      peak: number,
+      decaySec: number,
+      wave: OscillatorType = "sine"
+    ) => {
+      const onset = now + delaySec;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc.type = wave;
+      osc.frequency.setValueAtTime(freq, onset);
+
+      gain.gain.setValueAtTime(0.0001, onset);
+      gain.gain.linearRampToValueAtTime(peak * level, onset + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.0001, onset + decaySec);
+
+      osc.connect(gain);
+      gain.connect(toneFilter);
+      osc.start(onset);
+      osc.stop(onset + decaySec + 0.02);
+    };
+
+    if (clamped === 0) {
+      // Step 1: Plan & Clear Quote — grounded D5 root + warm octave body
+      scheduleBell(587.33, 0.006, 0.16, isSelect ? 0.24 : 0.14, "sine");
+      if (isSelect) {
+        scheduleBell(293.66, 0.006, 0.08, 0.22, "triangle");
+      }
+    } else if (clamped === 1) {
+      // Step 2: Design & Build — ascending craft interval (F#5 -> A5)
+      scheduleBell(739.99, 0.006, 0.15, isSelect ? 0.22 : 0.14, "sine");
+      if (isSelect) {
+        scheduleBell(880.0, 0.048, 0.12, 0.26, "triangle");
+      }
+    } else {
+      // Step 3: Go Live & Handover — luminous launch confirmation (A5 -> D6 + warm D5)
+      scheduleBell(880.0, 0.006, 0.14, isSelect ? 0.26 : 0.16, "sine");
+      if (isSelect) {
+        scheduleBell(1174.66, 0.058, 0.14, 0.42, "sine");
+        scheduleBell(587.33, 0.058, 0.075, 0.38, "triangle");
+      } else {
+        scheduleBell(1174.66, 0.042, 0.08, 0.22, "sine");
+      }
+    }
   } catch {
     // Ignore audio errors silently.
   }

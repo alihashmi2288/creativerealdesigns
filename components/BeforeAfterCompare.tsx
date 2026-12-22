@@ -20,7 +20,8 @@ export default function BeforeAfterCompare({
   altBefore,
   altAfter,
 }: BeforeAfterCompareProps) {
-  const [position, setPosition] = useState<number>(62);
+  // Start at 0% (left) so client sees 100% Before SEO first, then slides left -> right to reveal After SEO
+  const [position, setPosition] = useState<number>(0);
   const [mode, setMode] = useState<"compare" | "before" | "after">("compare");
   const trackRef = useRef<HTMLDivElement>(null);
   const draggingRef = useRef<boolean>(false);
@@ -31,7 +32,7 @@ export default function BeforeAfterCompare({
     if (!el) return;
     const rect = el.getBoundingClientRect();
     const pct = ((clientX - rect.left) / rect.width) * 100;
-    setPosition(Math.max(4, Math.min(96, pct)));
+    setPosition(Math.max(0, Math.min(100, pct)));
     setMode("compare");
   }, []);
 
@@ -50,13 +51,15 @@ export default function BeforeAfterCompare({
     draggingRef.current = false;
   };
 
+  // 0% (left) = 100% Before SEO; 100% (right) = 100% After SEO
   const effectivePos = mode === "before" ? 0 : mode === "after" ? 100 : position;
+  const handleLeft = Math.max(4, Math.min(96, effectivePos));
 
   return (
-    <div className="space-y-3">
-      {/* Quick Toggle Pills */}
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="inline-flex rounded-full bg-[#eeece7] border border-[#d9d9dd] p-1">
+    <div className="h-full flex flex-col gap-3">
+      {/* Clean Minimal Controls + Single Clear Instruction */}
+      <div className="flex flex-wrap items-center justify-between gap-2.5">
+        <div className="inline-flex rounded-full bg-[#eeece7] border border-[#17171c]/15 p-1">
           {[
             { id: "before" as const, label: beforeLabel },
             { id: "compare" as const, label: "Split View" },
@@ -68,11 +71,18 @@ export default function BeforeAfterCompare({
                 key={tab.id}
                 type="button"
                 aria-pressed={active}
-                onClick={() => setMode(tab.id)}
-                className={`px-3 py-1.5 rounded-full text-xs font-medium font-sans transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] ${
+                onClick={() => {
+                  if (tab.id === "compare" && mode !== "compare") {
+                    setPosition(50);
+                  }
+                  setMode(tab.id);
+                }}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-medium font-sans transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] ${
                   active
-                    ? "bg-[#17171c] text-white"
-                    : "text-[#616161] hover:text-[#17171c]"
+                    ? tab.id === "after"
+                      ? "bg-[#003c33] text-white"
+                      : "bg-[#17171c] text-white"
+                    : "text-[#212121] hover:bg-white/75"
                 }`}
               >
                 {tab.label}
@@ -80,81 +90,106 @@ export default function BeforeAfterCompare({
             );
           })}
         </div>
+
         <label
           htmlFor={sliderId}
-          className="font-mono text-[11px] uppercase tracking-[0.03em] text-[#616161]"
+          className="font-sans text-xs text-[#616161]"
         >
-          Drag divider to compare
+          Slide left to right to reveal After SEO
         </label>
       </div>
 
-      {/* Interactive Split Stage */}
-      <div
-        ref={trackRef}
-        onPointerDown={handlePointerDown}
-        onPointerMove={handlePointerMove}
-        onPointerUp={handlePointerUp}
-        onPointerCancel={handlePointerUp}
-        className="relative w-full overflow-hidden rounded-[12px] border border-[#d9d9dd] bg-white select-none touch-pan-y cursor-ew-resize"
-      >
-        {/* Base Layer: Before */}
-        <div className="relative w-full bg-[#f8f7f5] p-3 sm:p-4">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={beforeSrc}
-            alt={altBefore}
-            draggable={false}
-            className="w-full h-auto max-h-[280px] object-contain mx-auto block"
-          />
-          <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 border border-[#d9d9dd] font-mono text-[11px] uppercase tracking-[0.03em] text-[#616161]">
+      {/* Framed Full-Height Split Stage */}
+      <div className="flex-1 rounded-[12px] border border-[#d9d9dd] bg-white overflow-hidden flex flex-col">
+        {/* Timeline Header: Before SEO (Left) -> After SEO (Right) */}
+        <div className="relative px-3.5 py-2 bg-[#f8f7f5] border-b border-[#d9d9dd] flex items-center justify-between gap-2 text-[11px] font-mono uppercase tracking-[0.03em] shrink-0">
+          <span
+            className={`inline-flex items-center gap-1.5 transition-opacity ${
+              effectivePos <= 50 ? "text-[#17171c] font-semibold opacity-100" : "text-[#616161] opacity-65"
+            }`}
+          >
+            <span className="size-2 rounded-full bg-[#17171c]" aria-hidden="true" />
             {beforeLabel}
           </span>
-        </div>
-
-        {/* Clipped Overlay: After */}
-        <div
-          style={{
-            clipPath: `inset(0 ${100 - effectivePos}% 0 0)`,
-          }}
-          className="absolute inset-0 bg-white p-3 sm:p-4 flex items-center justify-center"
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={afterSrc}
-            alt={altAfter}
-            draggable={false}
-            className="w-full h-auto max-h-[280px] object-contain mx-auto block"
-          />
-          <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-[#003c33] text-white font-mono text-[11px] uppercase tracking-[0.03em]">
+          <span
+            className={`inline-flex items-center gap-1.5 transition-opacity ${
+              effectivePos > 50 ? "text-[#003c33] font-semibold opacity-100" : "text-[#003c33] opacity-75"
+            }`}
+          >
+            <span className="size-2 rounded-full bg-[#003c33]" aria-hidden="true" />
             {afterLabel}
           </span>
+          {/* Subtle progress track from Before (left) to After (right) */}
+          <span
+            aria-hidden="true"
+            style={{ width: `${effectivePos}%` }}
+            className="absolute bottom-0 left-0 h-[2px] bg-[#003c33] transition-[width] duration-75"
+          />
         </div>
 
-        {/* Divider Handle */}
         <div
-          aria-hidden="true"
-          style={{ left: `${effectivePos}%` }}
-          className="absolute top-0 bottom-0 -translate-x-1/2 w-[2px] bg-[#17171c] pointer-events-none"
+          ref={trackRef}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerUp}
+          onPointerCancel={handlePointerUp}
+          className="relative flex-1 w-full min-h-[210px] overflow-hidden bg-white select-none touch-pan-y cursor-ew-resize flex items-center justify-center"
         >
-          <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 size-9 rounded-full bg-[#17171c] text-white border-2 border-white shadow-[0_6px_16px_rgba(23,23,28,0.28)] flex items-center justify-center">
-            <MoveHorizontal size={15} />
-          </span>
-        </div>
+          {/* Base Layer: Before SEO (100% visible initially on load) */}
+          <div className="relative w-full h-full bg-[#f8f7f5] p-3 sm:p-4 flex items-center justify-center">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={beforeSrc}
+              alt={altBefore}
+              draggable={false}
+              className="w-full h-auto max-h-[280px] object-contain mx-auto block"
+            />
+          </div>
 
-        {/* Invisible Keyboard-Accessible Range Input */}
-        <input
-          id={sliderId}
-          type="range"
-          min={4}
-          max={96}
-          value={Math.round(effectivePos)}
-          aria-label={`Compare ${beforeLabel} and ${afterLabel}`}
-          onChange={(e) => {
-            setPosition(Number(e.target.value));
-            setMode("compare");
-          }}
-          className="sr-only"
-        />
+          {/* Clipped Overlay: After SEO (wipes in from left to right as user drags right) */}
+          <div
+            style={{
+              clipPath: `inset(0 ${100 - effectivePos}% 0 0)`,
+            }}
+            className="absolute inset-0 bg-white p-3 sm:p-4 flex items-center justify-center"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={afterSrc}
+              alt={altAfter}
+              draggable={false}
+              className="w-full h-auto max-h-[280px] object-contain mx-auto block"
+            />
+          </div>
+
+          {/* Tactile Draggable Divider Handle */}
+          {mode === "compare" && (
+            <div
+              aria-hidden="true"
+              style={{ left: `${handleLeft}%` }}
+              className="absolute top-0 bottom-0 -translate-x-1/2 w-[2px] bg-[#17171c] pointer-events-none"
+            >
+              <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 size-10 rounded-full bg-[#17171c] text-white border-2 border-white shadow-[0_6px_16px_rgba(23,23,28,0.28)] flex items-center justify-center">
+                <MoveHorizontal size={16} />
+              </span>
+            </div>
+          )}
+
+          {/* Keyboard-Accessible Range Input */}
+          <input
+            id={sliderId}
+            type="range"
+            min={0}
+            max={100}
+            value={Math.round(effectivePos)}
+            aria-label={`Slide left to right to reveal ${afterLabel} over ${beforeLabel}`}
+            onChange={(e) => {
+              setPosition(Number(e.target.value));
+              setMode("compare");
+            }}
+            className="sr-only"
+          />
+        </div>
       </div>
     </div>
   );

@@ -499,7 +499,7 @@ export const seoCaseStudies: SeoCaseStudyItem[] = [
   {
     slug: "babaeven-hebrew-seo",
     title: "Baba Even",
-    niche: "Garden Stone & Nursery · Multilingual Hebrew SEO (Israel)",
+    niche: "Garden Stone & Nursery — Multilingual Hebrew SEO, Israel",
     focus: "Google Search",
     domain: "babaeven.co.il",
     liveUrl: "https://babaeven.co.il/",
@@ -570,7 +570,7 @@ export const seoCaseStudies: SeoCaseStudyItem[] = [
   {
     slug: "exode20-ai-citations",
     title: "Exode20",
-    niche: "Bilingual English & Spanish Publishing · Bing & AI Answers (GEO)",
+    niche: "English & Spanish Publishing — Bing & AI Answers",
     focus: "AI Search (GEO)",
     domain: "exode20.com",
     liveUrl: "https://exode20.com/",
@@ -611,7 +611,7 @@ export const seoCaseStudies: SeoCaseStudyItem[] = [
   {
     slug: "tesvotech-launch-indexing",
     title: "TesvoTech",
-    niche: "B2B Software Agency · Brand-New Domain Launch SEO",
+    niche: "B2B Software Agency — Brand-New Domain Launch SEO",
     focus: "Google Search",
     domain: "tesvotech.com",
     liveUrl: "https://tesvotech.com/",
@@ -648,7 +648,7 @@ export const seoCaseStudies: SeoCaseStudyItem[] = [
   {
     slug: "veteran-garage-door",
     title: "Veteran Garage Door",
-    niche: "Home Services · Dallas, Garland & Plano, TX",
+    niche: "Home Services — Dallas, Garland & Plano, TX",
     focus: "Local Authority",
     domain: "veterangaragedoor.com",
     liveUrl: "https://veterangaragedoor.com/",
@@ -676,7 +676,7 @@ export const seoCaseStudies: SeoCaseStudyItem[] = [
   {
     slug: "dg-limo-new-jersey",
     title: "D&G Limo New Jersey",
-    niche: "Private Chauffeur & Limo · New Jersey",
+    niche: "Private Chauffeur & Limo — New Jersey",
     focus: "Local Authority",
     domain: "dg-limo.com",
     liveUrl: "https://dg-limo.com/",
