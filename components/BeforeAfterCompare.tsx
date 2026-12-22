@@ -2,6 +2,7 @@
 
 import { useCallback, useId, useRef, useState } from "react";
 import { MoveHorizontal } from "lucide-react";
+import { playFilterSwitch, playSliderTick } from "@/lib/book-sounds";
 
 interface BeforeAfterCompareProps {
   beforeSrc: string;
@@ -25,6 +26,7 @@ export default function BeforeAfterCompare({
   const [mode, setMode] = useState<"compare" | "before" | "after">("compare");
   const trackRef = useRef<HTMLDivElement>(null);
   const draggingRef = useRef<boolean>(false);
+  const lastNotchRef = useRef<number>(0);
   const sliderId = useId();
 
   const updateFromClientX = useCallback((clientX: number) => {
@@ -32,7 +34,13 @@ export default function BeforeAfterCompare({
     if (!el) return;
     const rect = el.getBoundingClientRect();
     const pct = ((clientX - rect.left) / rect.width) * 100;
-    setPosition(Math.max(0, Math.min(100, pct)));
+    const clamped = Math.max(0, Math.min(100, pct));
+    const notch = Math.floor(clamped / 10);
+    if (notch !== lastNotchRef.current) {
+      lastNotchRef.current = notch;
+      playSliderTick(clamped / 100);
+    }
+    setPosition(clamped);
     setMode("compare");
   }, []);
 
@@ -64,7 +72,7 @@ export default function BeforeAfterCompare({
             { id: "before" as const, label: beforeLabel },
             { id: "compare" as const, label: "Split View" },
             { id: "after" as const, label: afterLabel },
-          ].map((tab) => {
+          ].map((tab, idx) => {
             const active = mode === tab.id;
             return (
               <button
@@ -72,6 +80,7 @@ export default function BeforeAfterCompare({
                 type="button"
                 aria-pressed={active}
                 onClick={() => {
+                  playFilterSwitch(idx);
                   if (tab.id === "compare" && mode !== "compare") {
                     setPosition(50);
                   }

@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { X } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { EASE_OUT_QUINT } from "@/components/MotionPrimitives";
+import { playLightboxClose, playLightboxOpen } from "@/lib/book-sounds";
 
 export interface LightboxItem {
   src: string;
@@ -19,11 +20,24 @@ interface ImageLightboxProps {
 
 export default function ImageLightbox({ item, onClose }: ImageLightboxProps) {
   const shouldReduceMotion = useReducedMotion();
+  const prevItemRef = useRef<LightboxItem | null>(null);
+
+  const handleClose = useCallback(() => {
+    playLightboxClose();
+    onClose();
+  }, [onClose]);
+
+  useEffect(() => {
+    if (item && !prevItemRef.current) {
+      playLightboxOpen();
+    }
+    prevItemRef.current = item;
+  }, [item]);
 
   useEffect(() => {
     if (!item) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") handleClose();
     };
     document.addEventListener("keydown", onKeyDown);
     const prevOverflow = document.body.style.overflow;
@@ -32,7 +46,7 @@ export default function ImageLightbox({ item, onClose }: ImageLightboxProps) {
       document.removeEventListener("keydown", onKeyDown);
       document.body.style.overflow = prevOverflow;
     };
-  }, [item, onClose]);
+  }, [item, handleClose]);
 
   return (
     <AnimatePresence>
@@ -45,7 +59,7 @@ export default function ImageLightbox({ item, onClose }: ImageLightboxProps) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: shouldReduceMotion ? 0.1 : 0.2, ease: EASE_OUT_QUINT }}
-          onClick={onClose}
+          onClick={handleClose}
           className="fixed inset-0 z-[1000] bg-[#17171c]/82 p-4 sm:p-8 flex items-center justify-center"
         >
           <motion.div
@@ -74,7 +88,7 @@ export default function ImageLightbox({ item, onClose }: ImageLightboxProps) {
               </div>
               <button
                 type="button"
-                onClick={onClose}
+                onClick={handleClose}
                 aria-label="Close preview"
                 className="size-9 rounded-full bg-white border border-[#d9d9dd] hover:border-[#17171c] text-[#17171c] flex items-center justify-center shrink-0 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759]"
               >

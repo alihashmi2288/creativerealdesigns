@@ -16,6 +16,7 @@ import {
   resolveProposalOption,
 } from "@/lib/proposal-options";
 import { useCurrency } from "@/src/context/CurrencyContext";
+import { playDialogOpen, playSuccessChime } from "@/lib/book-sounds";
 
 interface ProposalDialogProps {
   children?: React.ReactNode;
@@ -40,12 +41,14 @@ export default function ProposalDialog({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    playSuccessChime();
     setSubmitted(true);
   };
 
   const handleOpenChange = (nextOpen: boolean) => {
     setOpen(nextOpen);
     if (nextOpen) {
+      playDialogOpen();
       setFormData((prev) => ({
         ...prev,
         selectedService: resolveProposalOption(defaultPackage),

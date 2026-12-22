@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   ArrowLeft,
@@ -10,6 +9,7 @@ import {
 import { projects } from "@/lib/projects";
 import { SOCIAL_URLS } from "@/lib/socials";
 import { SocialIconButtonRow } from "@/components/SocialIcons";
+import SoundNavLink from "@/components/SoundNavLink";
 
 export function generateStaticParams() {
   return projects.map((project) => ({
@@ -90,13 +90,13 @@ export default async function ProjectDetail({
       />
       <div className="py-12 sm:py-20 px-4 sm:px-10 md:px-20 bg-white">
         <div className="max-w-7xl mx-auto">
-          <Link
+          <SoundNavLink
             href="/portfolio"
             className="btn-pill-outline mb-10 text-xs font-medium inline-flex items-center gap-2"
           >
             <ArrowLeft size={13} aria-hidden="true" />
             <span>Back to Portfolio</span>
-          </Link>
+          </SoundNavLink>
 
           <header className="mb-12 sm:mb-16">
             <div className="flex flex-wrap items-center gap-2.5 mb-5">
@@ -123,15 +123,16 @@ export default async function ProjectDetail({
                   {project.description}
                 </p>
               </div>
-              <a
+              <SoundNavLink
                 href={project.liveUrl}
+                external
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-primary text-sm px-6 py-3.5 min-h-[48px] inline-flex items-center gap-2 shrink-0 self-start lg:self-auto"
               >
                 <span>Visit {project.displayDomain}</span>
                 <ArrowUpRight size={15} aria-hidden="true" />
-              </a>
+              </SoundNavLink>
             </div>
           </header>
 
@@ -267,13 +268,13 @@ export default async function ProjectDetail({
                   Book a quick free call and get a tailored scope and guideline
                   quote within 24 hours.
                 </p>
-                <Link
+                <SoundNavLink
                   href="/contact"
                   className="btn-white-pill w-full text-xs font-medium py-3 inline-flex items-center justify-center gap-2"
                 >
                   <span>Book a Free Strategy Call</span>
                   <ArrowRight size={13} aria-hidden="true" />
-                </Link>
+                </SoundNavLink>
               </div>
 
               <div className="p-6 rounded-[14px] bg-[#eeece7] border border-[#d9d9dd] space-y-3">
@@ -293,7 +294,7 @@ export default async function ProjectDetail({
             aria-label="Browse other portfolio projects"
             className="mt-16 pt-8 border-t border-[#d9d9dd] flex flex-col sm:flex-row justify-between gap-4"
           >
-            <Link
+            <SoundNavLink
               href={`/portfolio/${prevProject.slug}`}
               className="group p-4 rounded-[12px] border border-[#d9d9dd] hover:border-[#17171c] bg-white transition-colors flex items-center gap-3"
             >
@@ -310,8 +311,8 @@ export default async function ProjectDetail({
                   {prevProject.title}
                 </span>
               </div>
-            </Link>
-            <Link
+            </SoundNavLink>
+            <SoundNavLink
               href={`/portfolio/${nextProject.slug}`}
               className="group p-4 rounded-[12px] border border-[#d9d9dd] hover:border-[#17171c] bg-white transition-colors flex items-center justify-between sm:justify-end gap-3 text-left sm:text-right"
             >
@@ -328,7 +329,7 @@ export default async function ProjectDetail({
                 className="text-[#616161] group-hover:text-[#17171c] shrink-0"
                 aria-hidden="true"
               />
-            </Link>
+            </SoundNavLink>
           </nav>
         </div>
       </div>

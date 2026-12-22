@@ -1,251 +1,324 @@
 "use client";
 
-import { useState, useId } from "react";
-import { CheckCircle, Clock, ShieldCheck, CheckCircle2, AlertCircle } from "lucide-react";
+import { useId, useState } from "react";
+import { AlertCircle, CheckCircle2 } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useCurrency } from "@/src/context/CurrencyContext";
+import InteractiveButton from "@/components/InteractiveButton";
+import { EASE_OUT_QUINT } from "@/components/MotionPrimitives";
+import {
+  playFilterSwitch,
+  playSoftDetent,
+  playSuccessChime,
+} from "@/lib/book-sounds";
+
+const SERVICE_OPTIONS = [
+  { id: "custom-website", label: "Custom Website" },
+  { id: "cms-store", label: "WordPress / Shopify / Wix" },
+  { id: "mobile-app", label: "Mobile App" },
+  { id: "google-seo", label: "Google SEO" },
+];
 
 export default function ContactForm() {
   const { formatPriceKey } = useCurrency();
+  const shouldReduceMotion = useReducedMotion();
+
+  const [selectedService, setSelectedService] = useState(
+    SERVICE_OPTIONS[0].label
+  );
+  const [selectedBudget, setSelectedBudget] = useState("tier-2");
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const nameHintId = useId();
   const nameErrorId = useId();
-  const emailHintId = useId();
   const emailErrorId = useId();
-  const phoneOrSiteHintId = useId();
-  const messageHintId = useId();
   const messageErrorId = useId();
+
+  const budgetOptions = [
+    {
+      id: "tier-1",
+      label: `${formatPriceKey("budget-tier-1-min")} - ${formatPriceKey("budget-tier-1-max")}`,
+    },
+    {
+      id: "tier-2",
+      label: `${formatPriceKey("budget-tier-1-max")} - ${formatPriceKey("budget-tier-2-max")}`,
+    },
+    {
+      id: "tier-3",
+      label: formatPriceKey("budget-tier-2-max", { suffix: "+" }),
+    },
+    {
+      id: "unsure",
+      label: "Not sure yet",
+    },
+  ];
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    setTimeout(() => {
+    window.setTimeout(() => {
       setIsSubmitting(false);
       setSubmitted(true);
-    }, 400);
+      playSuccessChime();
+    }, 350);
   };
 
-  if (submitted) {
-    return (
-      <div
-        className="contact-form-card p-12 text-center rounded-[22px] border border-[#d9d9dd] bg-[#eeece7] animate-in fade-in-0 zoom-in-95 duration-250 ease-[var(--ease-out)]"
-        role="status"
-        aria-live="polite"
-      >
-        <CheckCircle
-          className="w-14 h-14 text-[#003c33] mx-auto mb-5 animate-in zoom-in-90 duration-300 ease-[var(--ease-out)]"
-          aria-hidden="true"
-        />
-        <h3 className="card-heading text-3xl text-[#212121] mb-3">
-          Strategy Call Request Received
-        </h3>
-        <p className="text-[#616161] font-sans text-base mb-8 max-w-md mx-auto leading-relaxed">
-          Thank you for reaching out. A senior design and technical lead will review your project details and reply within 24 hours with available consultation slots.
-        </p>
-        <button
-          onClick={() => setSubmitted(false)}
-          className="btn-primary text-xs uppercase tracking-wider px-8 py-3 cursor-pointer"
-        >
-          Send Another Message
-        </button>
-      </div>
-    );
-  }
-
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="contact-form-card p-6 sm:p-10 space-y-6 rounded-[22px] border border-[#d9d9dd] bg-white"
-      aria-label="Free Strategy Call and Project Proposal Form"
-      noValidate={false}
-    >
-      {/* Trust Badges */}
-      <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 pb-6 border-b border-[#d9d9dd]">
-        <div className="flex items-center gap-2 text-[#616161] font-mono text-xs whitespace-nowrap">
-          <Clock className="w-4 h-4 flex-shrink-0 text-[#003c33]" aria-hidden="true" />
-          <span>24h Reply Guarantee</span>
-        </div>
-        <div className="flex items-center gap-2 text-[#616161] font-mono text-xs whitespace-nowrap">
-          <ShieldCheck className="w-4 h-4 flex-shrink-0 text-[#003c33]" aria-hidden="true" />
-          <span>Mutual NDA Available</span>
-        </div>
-        <div className="flex items-center gap-2 text-[#616161] font-mono text-xs whitespace-nowrap">
-          <CheckCircle2 className="w-4 h-4 flex-shrink-0 text-[#003c33]" aria-hidden="true" />
-          <span>Zero Sales Pressure</span>
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="form-field">
-          <label htmlFor="contact-name" className="text-xs font-medium text-[#212121] font-sans">
-            Your Full Name <span className="text-[#ff7759]" aria-hidden="true">*</span>
-          </label>
-          <span id={nameHintId} className="form-hint">
-            Enter your first and last name
-          </span>
-          <input
-            id="contact-name"
-            name="name"
-            type="text"
-            required
-            minLength={2}
-            autoComplete="name"
-            placeholder="e.g. Eleanor Vance"
-            aria-describedby={`${nameHintId} ${nameErrorId}`}
-            className="form-input"
-          />
-          <div id={nameErrorId} className="field-error" aria-live="polite">
-            <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true" />
-            <span>Please enter your name (minimum 2 characters).</span>
-          </div>
-        </div>
-
-        <div className="form-field">
-          <label htmlFor="contact-email" className="text-xs font-medium text-[#212121] font-sans">
-            Work Email <span className="text-[#ff7759]" aria-hidden="true">*</span>
-          </label>
-          <span id={emailHintId} className="form-hint">
-            Format: you@company.com
-          </span>
-          <input
-            id="contact-email"
-            name="email"
-            type="email"
-            required
-            autoComplete="email"
-            placeholder="eleanor@company.com"
-            aria-describedby={`${emailHintId} ${emailErrorId}`}
-            className="form-input"
-          />
-          <div id={emailErrorId} className="field-error" aria-live="polite">
-            <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true" />
-            <span>Please provide a valid work email address.</span>
-          </div>
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="form-field">
-          <label htmlFor="contact-phone-website" className="text-xs font-medium text-[#212121] font-sans">
-            Website or Company Domain <span className="text-[#616161] font-normal">(Optional)</span>
-          </label>
-          <span id={phoneOrSiteHintId} className="form-hint">
-            e.g. company.com
-          </span>
-          <input
-            id="contact-phone-website"
-            name="website"
-            type="text"
-            placeholder="company.com"
-            aria-describedby={phoneOrSiteHintId}
-            className="form-input"
-          />
-        </div>
-
-        <div className="form-field">
-          <label htmlFor="contact-service" className="text-xs font-medium text-[#212121] font-sans">
-            Primary Service Needed
-          </label>
-          <span className="form-hint">Select your main project objective</span>
-          <select
-            id="contact-service"
-            name="service"
-            defaultValue="Full Design, Build & SEO Package"
-            className="form-input cursor-pointer"
+    <div className="h-full rounded-[22px] border border-[#d9d9dd] bg-white p-6 sm:p-9 flex flex-col justify-between">
+      <AnimatePresence mode="wait" initial={false}>
+        {submitted ? (
+          <motion.div
+            key="submitted"
+            initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.28, ease: EASE_OUT_QUINT }}
+            role="status"
+            aria-live="polite"
+            className="my-auto py-10 text-center flex flex-col items-center"
           >
-            <option value="CMS Website Design (WordPress)">WordPress Website Design</option>
-            <option value="Shopify Store Design & Build">Shopify / E-Commerce Store</option>
-            <option value="Wix & Wix Studio Website">Wix &amp; Wix Studio Website</option>
-            <option value="Other CMS (Webflow, Squarespace, Headless)">Other CMS (Webflow / Squarespace)</option>
-            <option value="Mobile App UI/UX Design">Mobile App UI/UX Design</option>
-            <option value="Mobile App Development">Mobile App Dev (iOS &amp; Android)</option>
-            <option value="Full Design, Build & SEO Package">Custom Website &amp; Google SEO</option>
-            <option value="Google SEO & Organic Growth">Google SEO &amp; Organic Growth</option>
-            <option value="Website Speed & Conversion Review">Speed &amp; Conversion Audit</option>
-          </select>
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="form-field">
-          <label htmlFor="contact-budget" className="text-xs font-medium text-[#212121] font-sans">
-            Anticipated Investment Range
-          </label>
-          <span className="form-hint">Helps us recommend the best roadmap</span>
-          <select
-            id="contact-budget"
-            name="budget"
-            defaultValue="$1,200 - $2,500"
-            className="form-input cursor-pointer"
+            <div className="size-14 rounded-full bg-[#003c33] text-white flex items-center justify-center mb-5">
+              <CheckCircle2 size={28} aria-hidden="true" />
+            </div>
+            <h2 className="card-heading text-2xl sm:text-3xl text-[#17171c] mb-3">
+              Message Received
+            </h2>
+            <p className="text-[#616161] font-sans text-sm sm:text-base max-w-md mb-8 leading-relaxed">
+              Thank you for reaching out about{" "}
+              <strong className="font-medium text-[#17171c]">
+                {selectedService}
+              </strong>
+              . Our designer and developer will review your details and reply
+              within 24 hours with a few call times.
+            </p>
+            <InteractiveButton
+              effect="sweep"
+              variant="outline"
+              size="md"
+              onClick={() => setSubmitted(false)}
+            >
+              Send Another Message
+            </InteractiveButton>
+          </motion.div>
+        ) : (
+          <motion.form
+            key="form"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onSubmit={handleSubmit}
+            className="space-y-6"
+            aria-label="Book a free strategy call form"
+            noValidate={false}
           >
-            <option value="$300 - $1,200">
-              {formatPriceKey("budget-tier-1-min")} – {formatPriceKey("budget-tier-1-max")}
-            </option>
-            <option value="$1,200 - $2,500">
-              {formatPriceKey("budget-tier-1-max")} – {formatPriceKey("budget-tier-2-max")}
-            </option>
-            <option value="$2,500+">
-              {formatPriceKey("budget-tier-2-max", { suffix: "+" })}
-            </option>
-            <option value="Not sure yet">Not sure yet — let&apos;s discuss</option>
-          </select>
-        </div>
+            {/* Clean Form Header */}
+            <div className="pb-5 border-b border-[#eeece7]">
+              <h2 className="card-heading text-2xl text-[#17171c] mb-1">
+                Tell Us About Your Project
+              </h2>
+              <p className="font-sans text-xs sm:text-sm text-[#616161]">
+                Takes under a minute. We reply personally within 24 hours.
+              </p>
+            </div>
 
-        <div className="form-field">
-          <label htmlFor="contact-timeline" className="text-xs font-medium text-[#212121] font-sans">
-            Target Launch Window
-          </label>
-          <span className="form-hint">When do you need to go live?</span>
-          <select
-            id="contact-timeline"
-            name="timeline"
-            defaultValue="1 to 2 Months"
-            className="form-input cursor-pointer"
-          >
-            <option value="Within 3 weeks">Fast-Track (Within 3 weeks)</option>
-            <option value="1 to 2 Months">Standard (4 to 6 weeks)</option>
-            <option value="Flexible">Flexible / Strategic Planning</option>
-          </select>
-        </div>
-      </div>
+            {/* 1. Interactive Service Selector Chips */}
+            <fieldset className="space-y-2.5">
+              <legend className="text-xs font-medium text-[#17171c] font-sans">
+                What do you want to build?
+              </legend>
+              <input type="hidden" name="service" value={selectedService} />
+              <div className="flex flex-wrap gap-2">
+                {SERVICE_OPTIONS.map((option, idx) => {
+                  const active = selectedService === option.label;
+                  return (
+                    <button
+                      key={option.id}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => {
+                        if (!active) {
+                          setSelectedService(option.label);
+                          playFilterSwitch(idx);
+                        }
+                      }}
+                      className={`px-4 py-2 min-h-[40px] rounded-full text-xs sm:text-[13px] font-sans font-medium border transition-colors duration-150 cursor-pointer active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] ${
+                        active
+                          ? "bg-[#17171c] border-[#17171c] text-white"
+                          : "bg-[#f8f7f5] border-[#d9d9dd] text-[#212121] hover:border-[#17171c] hover:bg-white"
+                      }`}
+                    >
+                      {option.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </fieldset>
 
-      <div className="form-field">
-        <label htmlFor="contact-message" className="text-xs font-medium text-[#212121] font-sans">
-          Project Overview <span className="text-[#ff7759]" aria-hidden="true">*</span>
-        </label>
-        <span id={messageHintId} className="form-hint">
-          Share your current website URL (if any), main challenges, and target business goals
-        </span>
-        <textarea
-          id="contact-message"
-          name="message"
-          rows={4}
-          required
-          minLength={10}
-          placeholder="Tell us about your business, what is holding back your current website, and what commercial goals you want to achieve..."
-          aria-describedby={`${messageHintId} ${messageErrorId}`}
-          className="form-input resize-none"
-        />
-        <div id={messageErrorId} className="field-error" aria-live="polite">
-          <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true" />
-          <span>Please provide a brief description (at least 10 characters).</span>
-        </div>
-      </div>
+            {/* 2. Name & Work Email */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="form-field">
+                <label
+                  htmlFor="contact-name"
+                  className="text-xs font-medium text-[#17171c] font-sans"
+                >
+                  Your Name{" "}
+                  <span className="text-[#ff7759]" aria-hidden="true">
+                    *
+                  </span>
+                </label>
+                <input
+                  id="contact-name"
+                  name="name"
+                  type="text"
+                  required
+                  minLength={2}
+                  autoComplete="name"
+                  placeholder="Sarah Ahmed"
+                  aria-describedby={nameErrorId}
+                  className="form-input"
+                />
+                <div id={nameErrorId} className="field-error" aria-live="polite">
+                  <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>Please enter your name.</span>
+                </div>
+              </div>
 
-      <div className="pt-2">
-        <button
-          type="submit"
-          disabled={isSubmitting}
-          className="btn-primary w-full py-3.5 text-xs font-medium inline-flex items-center justify-center cursor-pointer"
-        >
-          <span>{isSubmitting ? "Sending Request..." : "Book a Free Strategy Call"}</span>
-        </button>
-        <p className="text-center text-[#616161] text-xs font-sans mt-3">
-          100% private. Your details are never shared or used for unsolicited marketing.
-        </p>
-      </div>
-    </form>
+              <div className="form-field">
+                <label
+                  htmlFor="contact-email"
+                  className="text-xs font-medium text-[#17171c] font-sans"
+                >
+                  Email Address{" "}
+                  <span className="text-[#ff7759]" aria-hidden="true">
+                    *
+                  </span>
+                </label>
+                <input
+                  id="contact-email"
+                  name="email"
+                  type="email"
+                  required
+                  autoComplete="email"
+                  placeholder="sarah@yourcompany.com"
+                  aria-describedby={emailErrorId}
+                  className="form-input"
+                />
+                <div id={emailErrorId} className="field-error" aria-live="polite">
+                  <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>Please enter a valid email address.</span>
+                </div>
+              </div>
+            </div>
+
+            {/* 3. Optional Website URL */}
+            <div className="form-field">
+              <label
+                htmlFor="contact-website"
+                className="text-xs font-medium text-[#17171c] font-sans"
+              >
+                Current Website{" "}
+                <span className="text-[#616161] font-normal">(optional)</span>
+              </label>
+              <input
+                id="contact-website"
+                name="website"
+                type="text"
+                placeholder="yourcompany.com"
+                className="form-input"
+              />
+            </div>
+
+            {/* 4. Localized Budget Guideline Chips (Zero Clunky Dropdowns) */}
+            <fieldset className="space-y-2.5">
+              <legend className="text-xs font-medium text-[#17171c] font-sans">
+                Rough Budget Range{" "}
+                <span className="text-[#616161] font-normal">
+                  (guideline only)
+                </span>
+              </legend>
+              <input
+                type="hidden"
+                name="budget"
+                value={
+                  budgetOptions.find((b) => b.id === selectedBudget)?.label ||
+                  ""
+                }
+              />
+              <div className="grid grid-cols-2 gap-2">
+                {budgetOptions.map((item) => {
+                  const active = selectedBudget === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => {
+                        if (!active) {
+                          setSelectedBudget(item.id);
+                          playSoftDetent(1.06);
+                        }
+                      }}
+                      className={`px-3.5 py-2.5 min-h-[42px] rounded-[10px] text-xs font-mono tabular-nums border text-left transition-colors duration-150 cursor-pointer active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] ${
+                        active
+                          ? "bg-[#003c33] border-[#003c33] text-white font-medium"
+                          : "bg-[#f8f7f5] border-[#d9d9dd] text-[#212121] hover:border-[#17171c] hover:bg-white"
+                      }`}
+                    >
+                      {item.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </fieldset>
+
+            {/* 5. Simple Project Summary */}
+            <div className="form-field">
+              <label
+                htmlFor="contact-message"
+                className="text-xs font-medium text-[#17171c] font-sans"
+              >
+                How can we help?{" "}
+                <span className="text-[#ff7759]" aria-hidden="true">
+                  *
+                </span>
+              </label>
+              <textarea
+                id="contact-message"
+                name="message"
+                rows={4}
+                required
+                minLength={10}
+                placeholder="Tell us a bit about your business, what you want to build, and when you hope to launch..."
+                aria-describedby={messageErrorId}
+                className="form-input resize-none"
+              />
+              <div id={messageErrorId} className="field-error" aria-live="polite">
+                <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>Please share a few words about your project.</span>
+              </div>
+            </div>
+
+            {/* 6. Primary Kinetic Submit Button */}
+            <div className="pt-1">
+              <InteractiveButton
+                type="submit"
+                effect="roll"
+                variant="primary"
+                size="lg"
+                fullWidth
+                disabled={isSubmitting}
+              >
+                {isSubmitting ? "Sending Message..." : "Book My Free Strategy Call"}
+              </InteractiveButton>
+              <p className="text-center text-[#616161] text-xs font-sans mt-3">
+                Private and confidential. Your details are never shared.
+              </p>
+            </div>
+          </motion.form>
+        )}
+      </AnimatePresence>
+    </div>
   );
 }

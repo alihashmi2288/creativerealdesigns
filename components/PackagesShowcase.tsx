@@ -19,6 +19,7 @@ import ProposalDialog from "@/components/ProposalDialog";
 import CurrencySwitcher from "@/components/CurrencySwitcher";
 import { useCurrency } from "@/src/context/CurrencyContext";
 import { PACKAGE_ID_TO_PRICE_KEY } from "@/src/config/regionalPricing";
+import { playFilterSwitch } from "@/lib/book-sounds";
 
 interface PackagesShowcaseProps {
   initialCategory?: PackageCategoryId;
@@ -29,6 +30,13 @@ interface PackagesShowcaseProps {
 }
 
 const categoryOrder: PackageCategoryId[] = ["custom-web", "cms", "mobile", "seo"];
+
+const MOBILE_CATEGORY_LABELS: Record<PackageCategoryId, string> = {
+  "custom-web": "Custom Web",
+  cms: "CMS & Stores",
+  mobile: "Mobile Apps",
+  seo: "Google SEO",
+};
 
 export default function PackagesShowcase({
   initialCategory = "custom-web",
@@ -63,9 +71,9 @@ export default function PackagesShowcase({
         <div
           role="tablist"
           aria-label="Select pricing category"
-          className="w-full lg:w-auto grid grid-cols-2 sm:inline-flex sm:flex-row gap-1 p-1.5 rounded-full bg-[#eeece7] border border-[#d9d9dd]"
+          className="w-full sm:w-auto grid grid-cols-2 sm:inline-flex sm:flex-row gap-1.5 sm:gap-1 p-1.5 rounded-[18px] sm:rounded-full bg-[#eeece7] border border-[#d9d9dd]"
         >
-          {categoryOrder.map((catId) => {
+          {categoryOrder.map((catId, idx) => {
             const cat = packageCategoryMeta[catId];
             const isSelected = activeCategory === catId;
             return (
@@ -74,8 +82,13 @@ export default function PackagesShowcase({
                 type="button"
                 role="tab"
                 aria-selected={isSelected}
-                onClick={() => setActiveCategory(catId)}
-                className={`relative w-full sm:w-auto px-4 sm:px-5 py-2.5 min-h-[42px] rounded-full text-xs font-medium font-sans whitespace-nowrap text-center transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] ${
+                onClick={() => {
+                  if (catId !== activeCategory) {
+                    playFilterSwitch(idx);
+                    setActiveCategory(catId);
+                  }
+                }}
+                className={`relative w-full sm:w-auto px-3 sm:px-5 py-2.5 min-h-[42px] rounded-[12px] sm:rounded-full text-xs font-medium font-sans text-center transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] ${
                   isSelected
                     ? "text-white"
                     : "text-[#616161] hover:text-[#17171c]"
@@ -85,11 +98,16 @@ export default function PackagesShowcase({
                   <motion.span
                     layoutId={`pricing-tab-pill-${tabPillId}`}
                     transition={SPRING_SNAPPY}
-                    className="absolute inset-0 rounded-full bg-[#17171c]"
+                    className="absolute inset-0 rounded-[12px] sm:rounded-full bg-[#17171c]"
                     aria-hidden="true"
                   />
                 )}
-                <span className="relative z-10">{cat.label}</span>
+                <span className="relative z-10 hidden sm:inline whitespace-nowrap">
+                  {cat.label}
+                </span>
+                <span className="relative z-10 sm:hidden whitespace-nowrap">
+                  {MOBILE_CATEGORY_LABELS[catId]}
+                </span>
               </button>
             );
           })}
@@ -148,18 +166,11 @@ export default function PackagesShowcase({
               }`}
             >
               <div className="min-w-0">
-                {/* Tier Header & Badge */}
-                <div className="flex items-center justify-between gap-3 mb-4">
-                  <h3
-                    className={`font-display text-2xl sm:text-[26px] font-normal tracking-[-0.02em] leading-tight ${
-                      isFeatured ? "text-white" : "text-[#212121]"
-                    }`}
-                  >
-                    {pkg.name}
-                  </h3>
+                {/* Tier Header & Badge — wraps cleanly inside card on every mobile width */}
+                <div className="flex flex-col gap-2 mb-4 min-w-0">
                   {pkg.badge && (
                     <span
-                      className={`inline-flex items-center font-sans text-[11px] font-medium px-2.5 py-1 rounded-full shrink-0 whitespace-nowrap ${
+                      className={`self-start inline-flex items-center font-sans text-[11px] font-medium px-2.5 py-1 rounded-full max-w-full leading-tight ${
                         isFeatured
                           ? "bg-[#ff7759] text-[#17171c]"
                           : "bg-white text-[#616161] border border-[#d9d9dd]"
@@ -168,6 +179,13 @@ export default function PackagesShowcase({
                       {pkg.badge}
                     </span>
                   )}
+                  <h3
+                    className={`font-display text-2xl sm:text-[26px] font-normal tracking-[-0.02em] leading-tight break-words ${
+                      isFeatured ? "text-white" : "text-[#212121]"
+                    }`}
+                  >
+                    {pkg.name}
+                  </h3>
                 </div>
 
                 <p

@@ -7,6 +7,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { RegionalPrice } from "@/components/RegionalPrice";
 import { EASE_OUT_QUINT, SPRING_SNAPPY } from "@/components/MotionPrimitives";
 import type { RegionalPriceKey } from "@/src/config/regionalPricing";
+import { playFilterSwitch, playRowHoverTick } from "@/lib/book-sounds";
 
 export interface ServiceIndexItem {
   title: string;
@@ -65,7 +66,13 @@ export default function ServiceIndexList({ items }: ServiceIndexListProps) {
               href={service.href}
               prefetch={false}
               aria-label={`${service.cta}: ${service.title}`}
-              onMouseEnter={() => setHoveredIndex(index)}
+              onMouseEnter={() => {
+                if (hoveredIndex !== index) {
+                  setHoveredIndex(index);
+                  playRowHoverTick(index);
+                }
+              }}
+              onClick={() => playFilterSwitch(index)}
               onFocus={() => setHoveredIndex(index)}
               onBlur={() => setHoveredIndex(null)}
               className="group relative block py-7 sm:py-8 px-3 sm:px-5 -mx-3 sm:-mx-5 rounded-[10px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] transition-transform duration-100 ease-[var(--ease-out)] active:scale-[0.995]"

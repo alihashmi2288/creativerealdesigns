@@ -472,3 +472,461 @@ export function playDeliveryStep(
     // Ignore audio errors silently.
   }
 }
+
+/**
+ * Ultra-subtle warm mechanical detent tick for currency selection,
+ * FAQ toggles, and interactive tab switches.
+ */
+export function playSoftDetent(
+  pitch: number = 1,
+  enabled: boolean = isSiteSoundEnabled()
+): void {
+  if (!enabled) return;
+  const engine = getAudioEngine();
+  if (!engine) return;
+  const { ctx, out } = engine;
+
+  try {
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    const filter = ctx.createBiquadFilter();
+
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(460 * pitch, now);
+    osc.frequency.exponentialRampToValueAtTime(175 * pitch, now + 0.024);
+
+    filter.type = "lowpass";
+    filter.frequency.setValueAtTime(1700, now);
+
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(0.095, now + 0.003);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.028);
+
+    osc.connect(filter);
+    filter.connect(gain);
+    gain.connect(out);
+    osc.start(now);
+    osc.stop(now + 0.032);
+  } catch {
+    // Ignore audio errors silently.
+  }
+}
+
+/**
+ * Warm ascending D-major pentatonic harmonic for the About page ValuesMeltShowcase
+ * (Direct -> Fast -> Yours -> Visible). Called only on explicit user click/key action,
+ * never on background auto-cycling.
+ */
+export function playStudioValueTone(
+  index: number,
+  enabled: boolean = isSiteSoundEnabled()
+): void {
+  if (!enabled) return;
+  const engine = getAudioEngine();
+  if (!engine) return;
+  const { ctx, out } = engine;
+
+  try {
+    const now = ctx.currentTime;
+    // D5, E5, F#5, A5 — warm, restrained D-major pentatonic steps
+    const freqs = [587.33, 659.25, 739.99, 880.0];
+    const freq = freqs[Math.max(0, Math.min(freqs.length - 1, Math.floor(index)))];
+
+    const filter = ctx.createBiquadFilter();
+    filter.type = "lowpass";
+    filter.frequency.setValueAtTime(2200, now);
+    filter.frequency.exponentialRampToValueAtTime(980, now + 0.34);
+    filter.connect(out);
+
+    // Crisp soft pluck attack
+    const tick = ctx.createOscillator();
+    const tickGain = ctx.createGain();
+    tick.type = "triangle";
+    tick.frequency.setValueAtTime(freq * 0.5, now);
+    tick.frequency.exponentialRampToValueAtTime(freq * 0.25, now + 0.028);
+    tickGain.gain.setValueAtTime(0.0001, now);
+    tickGain.gain.linearRampToValueAtTime(0.09, now + 0.004);
+    tickGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.035);
+    tick.connect(tickGain);
+    tickGain.connect(filter);
+    tick.start(now);
+    tick.stop(now + 0.04);
+
+    // Warm harmonic bell tone
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(freq, now + 0.005);
+    gain.gain.setValueAtTime(0.0001, now + 0.005);
+    gain.gain.linearRampToValueAtTime(0.145, now + 0.016);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.36);
+    osc.connect(gain);
+    gain.connect(filter);
+    osc.start(now + 0.005);
+    osc.stop(now + 0.38);
+
+    // Subtle fifth shimmer
+    const overtone = ctx.createOscillator();
+    const overtoneGain = ctx.createGain();
+    overtone.type = "triangle";
+    overtone.frequency.setValueAtTime(freq * 1.5, now + 0.014);
+    overtoneGain.gain.setValueAtTime(0.0001, now + 0.014);
+    overtoneGain.gain.linearRampToValueAtTime(0.042, now + 0.028);
+    overtoneGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.26);
+    overtone.connect(overtoneGain);
+    overtoneGain.connect(filter);
+    overtone.start(now + 0.014);
+    overtone.stop(now + 0.28);
+  } catch {
+    // Ignore audio errors silently.
+  }
+}
+
+/**
+ * Tactile wooden studio pod focus click for switching between
+ * UI/UX Design Lead, Web & Mobile Engineering Lead, and SEO & AI Search Lead.
+ */
+export function playPodSelectTone(
+  index: number,
+  enabled: boolean = isSiteSoundEnabled()
+): void {
+  if (!enabled) return;
+  const engine = getAudioEngine();
+  if (!engine) return;
+  const { ctx, out } = engine;
+
+  try {
+    const now = ctx.currentTime;
+    const baseFreqs = [392.0, 440.0, 523.25]; // G4, A4, C5 woody marimba focus
+    const freq = baseFreqs[Math.max(0, Math.min(2, Math.floor(index)))];
+
+    const filter = ctx.createBiquadFilter();
+    filter.type = "lowpass";
+    filter.frequency.setValueAtTime(1750, now);
+    filter.connect(out);
+
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(freq, now);
+    osc.frequency.exponentialRampToValueAtTime(freq * 0.72, now + 0.075);
+
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(0.13, now + 0.005);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.11);
+
+    osc.connect(gain);
+    gain.connect(filter);
+    osc.start(now);
+    osc.stop(now + 0.12);
+  } catch {
+    // Ignore audio errors silently.
+  }
+}
+
+/** Crisp navigation tap for navbar links, mobile drawer, and project detail navigation. */
+export function playNavTap(enabled: boolean = isSiteSoundEnabled()): void {
+  if (!enabled) return;
+  const engine = getAudioEngine();
+  if (!engine) return;
+  const { ctx, out } = engine;
+
+  try {
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    const filter = ctx.createBiquadFilter();
+
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(560, now);
+    osc.frequency.exponentialRampToValueAtTime(235, now + 0.028);
+
+    filter.type = "lowpass";
+    filter.frequency.setValueAtTime(2000, now);
+
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(0.11, now + 0.003);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.032);
+
+    osc.connect(filter);
+    filter.connect(gain);
+    gain.connect(out);
+    osc.start(now);
+    osc.stop(now + 0.038);
+  } catch {
+    // Ignore audio errors silently.
+  }
+}
+
+/** Musical pill switch sound for Portfolio tabs, industry filters, and Pricing categories. */
+export function playFilterSwitch(
+  index: number = 0,
+  enabled: boolean = isSiteSoundEnabled()
+): void {
+  if (!enabled) return;
+  const engine = getAudioEngine();
+  if (!engine) return;
+  const { ctx, out } = engine;
+
+  try {
+    const now = ctx.currentTime;
+    const notes = [587.33, 659.25, 739.99, 880.0, 987.77]; // D5, E5, F#5, A5, B5
+    const freq = notes[Math.abs(Math.floor(index)) % notes.length];
+
+    const filter = ctx.createBiquadFilter();
+    filter.type = "lowpass";
+    filter.frequency.setValueAtTime(2200, now);
+    filter.connect(out);
+
+    // Tight mechanical switch click
+    const click = ctx.createOscillator();
+    const clickGain = ctx.createGain();
+    click.type = "triangle";
+    click.frequency.setValueAtTime(420, now);
+    click.frequency.exponentialRampToValueAtTime(160, now + 0.022);
+    clickGain.gain.setValueAtTime(0.0001, now);
+    clickGain.gain.linearRampToValueAtTime(0.1, now + 0.003);
+    clickGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.026);
+    click.connect(clickGain);
+    clickGain.connect(filter);
+    click.start(now);
+    click.stop(now + 0.03);
+
+    // Clear tonal bell pop
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(freq, now + 0.004);
+    gain.gain.setValueAtTime(0.0001, now + 0.004);
+    gain.gain.linearRampToValueAtTime(0.125, now + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
+    osc.connect(gain);
+    gain.connect(filter);
+    osc.start(now + 0.004);
+    osc.stop(now + 0.16);
+  } catch {
+    // Ignore audio errors silently.
+  }
+}
+
+/** Airy two-note lift chime when expanding a portfolio mockup, mobile screen, or SEO chart. */
+export function playLightboxOpen(enabled: boolean = isSiteSoundEnabled()): void {
+  if (!enabled) return;
+  const engine = getAudioEngine();
+  if (!engine) return;
+  const { ctx, out } = engine;
+
+  try {
+    const now = ctx.currentTime;
+    const filter = ctx.createBiquadFilter();
+    filter.type = "lowpass";
+    filter.frequency.setValueAtTime(2600, now);
+    filter.connect(out);
+
+    [
+      { freq: 587.33, delay: 0, peak: 0.11, decay: 0.16 },
+      { freq: 880.0, delay: 0.042, peak: 0.12, decay: 0.24 },
+    ].forEach(({ freq, delay, peak, decay }) => {
+      const onset = now + delay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, onset);
+      gain.gain.setValueAtTime(0.0001, onset);
+      gain.gain.linearRampToValueAtTime(peak, onset + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001, onset + decay);
+      osc.connect(gain);
+      gain.connect(filter);
+      osc.start(onset);
+      osc.stop(onset + decay + 0.02);
+    });
+  } catch {
+    // Ignore audio errors silently.
+  }
+}
+
+/** Soft descending settle tone when closing a lightbox preview. */
+export function playLightboxClose(enabled: boolean = isSiteSoundEnabled()): void {
+  if (!enabled) return;
+  const engine = getAudioEngine();
+  if (!engine) return;
+  const { ctx, out } = engine;
+
+  try {
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(740, now);
+    osc.frequency.exponentialRampToValueAtTime(440, now + 0.1);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(0.1, now + 0.008);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.12);
+    osc.connect(gain);
+    gain.connect(out);
+    osc.start(now);
+    osc.stop(now + 0.14);
+  } catch {
+    // Ignore audio errors silently.
+  }
+}
+
+let lastSliderTickTs = 0;
+
+/** Subtle precision ruler tick when dragging the Before/After SEO comparison slider. */
+export function playSliderTick(
+  progress01: number = 0.5,
+  enabled: boolean = isSiteSoundEnabled()
+): void {
+  if (!enabled) return;
+  const perfNow =
+    typeof performance !== "undefined" ? performance.now() : Date.now();
+  if (perfNow - lastSliderTickTs < 55) return;
+  lastSliderTickTs = perfNow;
+
+  const engine = getAudioEngine();
+  if (!engine) return;
+  const { ctx, out } = engine;
+
+  try {
+    const now = ctx.currentTime;
+    const p = Math.max(0, Math.min(1, progress01));
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(420 + p * 320, now);
+    osc.frequency.exponentialRampToValueAtTime(220 + p * 120, now + 0.018);
+
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(0.085, now + 0.002);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.022);
+
+    osc.connect(gain);
+    gain.connect(out);
+    osc.start(now);
+    osc.stop(now + 0.026);
+  } catch {
+    // Ignore audio errors silently.
+  }
+}
+
+/** Warm studio modal bloom when opening the strategy call / proposal dialog. */
+export function playDialogOpen(enabled: boolean = isSiteSoundEnabled()): void {
+  if (!enabled) return;
+  const engine = getAudioEngine();
+  if (!engine) return;
+  const { ctx, out } = engine;
+
+  try {
+    const now = ctx.currentTime;
+    const filter = ctx.createBiquadFilter();
+    filter.type = "lowpass";
+    filter.frequency.setValueAtTime(1850, now);
+    filter.connect(out);
+
+    [
+      { freq: 293.66, delay: 0, peak: 0.1, wave: "sine" as OscillatorType },
+      { freq: 440.0, delay: 0.032, peak: 0.095, wave: "triangle" as OscillatorType },
+    ].forEach(({ freq, delay, peak, wave }) => {
+      const onset = now + delay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = wave;
+      osc.frequency.setValueAtTime(freq, onset);
+      gain.gain.setValueAtTime(0.0001, onset);
+      gain.gain.linearRampToValueAtTime(peak, onset + 0.014);
+      gain.gain.exponentialRampToValueAtTime(0.0001, onset + 0.24);
+      osc.connect(gain);
+      gain.connect(filter);
+      osc.start(onset);
+      osc.stop(onset + 0.26);
+    });
+  } catch {
+    // Ignore audio errors silently.
+  }
+}
+
+/** Clear 3-note ascending D-major confirmation chord when a form or newsletter succeeds. */
+export function playSuccessChime(enabled: boolean = isSiteSoundEnabled()): void {
+  if (!enabled) return;
+  const engine = getAudioEngine();
+  if (!engine) return;
+  const { ctx, out } = engine;
+
+  try {
+    const now = ctx.currentTime;
+    const filter = ctx.createBiquadFilter();
+    filter.type = "lowpass";
+    filter.frequency.setValueAtTime(2600, now);
+    filter.connect(out);
+
+    [
+      { freq: 587.33, delay: 0, peak: 0.12, decay: 0.28 }, // D5
+      { freq: 739.99, delay: 0.065, peak: 0.12, decay: 0.32 }, // F#5
+      { freq: 880.0, delay: 0.13, peak: 0.14, decay: 0.44 }, // A5
+    ].forEach(({ freq, delay, peak, decay }) => {
+      const onset = now + delay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, onset);
+      gain.gain.setValueAtTime(0.0001, onset);
+      gain.gain.linearRampToValueAtTime(peak, onset + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001, onset + decay);
+      osc.connect(gain);
+      gain.connect(filter);
+      osc.start(onset);
+      osc.stop(onset + decay + 0.02);
+    });
+  } catch {
+    // Ignore audio errors silently.
+  }
+}
+
+let lastRowHoverTs = 0;
+
+/** Refined soft woody hover tap for Homepage service rows (only fires once audio is unlocked). */
+export function playRowHoverTick(
+  index: number = 0,
+  enabled: boolean = isSiteSoundEnabled()
+): void {
+  if (!enabled) return;
+  const perfNow =
+    typeof performance !== "undefined" ? performance.now() : Date.now();
+  if (perfNow - lastRowHoverTs < 85) return;
+  lastRowHoverTs = perfNow;
+
+  const engine = getAudioEngine();
+  if (!engine) return;
+  const { ctx, out } = engine;
+  if (ctx.state !== "running") return;
+
+  try {
+    const now = ctx.currentTime;
+    const base = 300 + (Math.abs(index) % 6) * 34;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    const filter = ctx.createBiquadFilter();
+
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(base, now);
+    osc.frequency.exponentialRampToValueAtTime(base * 0.52, now + 0.028);
+
+    filter.type = "lowpass";
+    filter.frequency.setValueAtTime(1350, now);
+
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(0.08, now + 0.004);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.032);
+
+    osc.connect(filter);
+    filter.connect(gain);
+    gain.connect(out);
+    osc.start(now);
+    osc.stop(now + 0.038);
+  } catch {
+    // Ignore audio errors silently.
+  }
+}

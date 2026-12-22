@@ -1,42 +1,39 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
-import {
-  Palette,
-  Code2,
-  Search,
-  ShieldCheck,
-  CheckCircle2,
-  ArrowRight,
-  Plus,
-} from "lucide-react";
 import { SOCIAL_URLS } from "@/lib/socials";
-import { SocialCardGrid } from "@/components/SocialIcons";
+import { SocialIconButtonRow } from "@/components/SocialIcons";
 import ProposalDialog from "@/components/ProposalDialog";
 import DeliveryProcessSteps from "@/components/DeliveryProcessSteps";
 import PreFooterCta from "@/components/PreFooterCta";
 import ValuesMeltShowcase from "@/components/ValuesMeltShowcase";
-import { HeroEntrance } from "@/components/MotionPrimitives";
+import AboutStudioPod from "@/components/AboutStudioPod";
+import AnimatedFaqList from "@/components/AnimatedFaqList";
+import InteractiveButton from "@/components/InteractiveButton";
+import {
+  HeroEntrance,
+  ScrollReveal,
+  SplitHeadlineReveal,
+} from "@/components/MotionPrimitives";
 
 export const metadata: Metadata = {
-  title: "About Our Studio & Approach",
+  title: "About Creative Realm Designs",
   description:
-    "Meet Creative Realm Designs—an independent digital agency crafting custom websites, WordPress/Shopify/Wix stores, mobile apps, and Google SEO systems.",
+    "Meet Creative Realm Designs. We build fast custom websites, WordPress, Shopify, and Wix stores, mobile apps, and Google SEO for growing businesses.",
   alternates: {
     canonical: "/about",
   },
   openGraph: {
-    title: "About Our Studio & Approach | Creative Realm Designs",
+    title: "About Creative Realm Designs",
     description:
-      "Meet Creative Realm Designs—an independent digital agency crafting custom websites, WordPress/Shopify/Wix stores, mobile apps, and Google SEO systems.",
+      "Meet Creative Realm Designs. We build fast custom websites, WordPress, Shopify, and Wix stores, mobile apps, and Google SEO for growing businesses.",
     url: "/about",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "About Our Studio & Approach | Creative Realm Designs",
+    title: "About Creative Realm Designs",
     description:
-      "Meet Creative Realm Designs—an independent digital agency crafting custom websites, WordPress/Shopify/Wix stores, mobile apps, and Google SEO systems.",
+      "Meet Creative Realm Designs. We build fast custom websites, WordPress, Shopify, and Wix stores, mobile apps, and Google SEO for growing businesses.",
   },
 };
 
@@ -45,20 +42,20 @@ const baseUrl =
 
 const aboutFaqs = [
   {
-    q: "Who builds my website or mobile app at Creative Realm Designs?",
-    a: "Every project is designed and built directly by senior specialists. We eliminated middle management and account executives—you speak directly with the senior design and technical leads shaping your product.",
+    q: "Who will actually build my website or mobile app?",
+    a: "Your project is designed and built directly by our senior designer and developer. You speak straight with the people doing the work from day one until launch.",
   },
   {
-    q: "Do you work with international clients?",
-    a: "Yes. We work remotely with ambitious founders and business owners across the United Kingdom, North America, Europe, the Middle East, and Australia with scheduled milestone reviews and transparent updates.",
+    q: "Do you work with clients outside your country?",
+    a: "Yes. We work remotely with business owners across the United States, United Kingdom, Canada, Europe, the Middle East, Australia, and Pakistan, with regular video calls and weekly preview links.",
   },
   {
-    q: "Do you build CMS websites (WordPress, Shopify, Wix) as well as custom-coded sites and mobile apps?",
-    a: "Yes. We recommend the right architecture for your goals: bespoke builds on WordPress, Shopify, Wix Studio, Webflow, or Squarespace when easy self-editing or e-commerce operations matter most; custom hand-coded websites when sub-800ms speed and tailored portals are essential; and end-to-end iOS & Android mobile app design and development.",
+    q: "Can you build on WordPress, Shopify, or Wix as well as custom websites?",
+    a: "Yes. We recommend Shopify for online stores, WordPress or Wix if your team likes editing pages often, and a custom website if you want the fastest mobile speed or custom features. We also design and build iPhone and Android mobile apps.",
   },
   {
-    q: "What is your policy on code, CMS account, and design ownership?",
-    a: "You own 100% of all intellectual property, Figma design files, web or mobile source code, and full admin control of your WordPress, Shopify, Wix, and app store accounts the moment final payment is complete.",
+    q: "Will I own my website, design files, and accounts?",
+    a: "Yes, 100 percent. Once your project is finished, you receive full ownership of your domain, design files, website code, and admin logins for WordPress, Shopify, Wix, and app store accounts.",
   },
 ];
 
@@ -71,14 +68,14 @@ const aboutSchema = {
       url: `${baseUrl}/about`,
       name: "About Creative Realm Designs",
       description:
-        "Custom websites, WordPress/Shopify/Wix stores, and mobile apps built to win clients and build authority.",
+        "Websites, online stores, mobile apps, and Google SEO built directly by senior designers and developers.",
       mainEntity: {
         "@type": "Organization",
         name: "Creative Realm Designs",
         url: baseUrl,
         logo: `${baseUrl}/brand/creative-realm-logo.svg`,
         description:
-          "Independent digital studio building custom websites, CMS stores, mobile apps, and Google SEO systems.",
+          "Independent digital studio building fast custom websites, WordPress, Shopify, and Wix stores, mobile apps, and Google SEO.",
         sameAs: SOCIAL_URLS,
       },
     },
@@ -103,77 +100,107 @@ export default function AboutPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutSchema) }}
       />
+
       <div className="bg-white">
-        <div className="py-20 px-4 sm:px-10 md:px-20">
+        <div className="pt-16 pb-20 sm:pt-20 px-4 sm:px-10 md:px-20">
           <div className="max-w-7xl mx-auto">
-            {/* 1. Full-Agency Positioned Hero */}
-            <header className="mb-20 flex flex-col md:flex-row gap-12 items-center">
-              <HeroEntrance className="w-full md:w-1/2">
-                <span className="mono-label text-[#ff7759] mb-3 block">
-                  Direct Studio Partnership
-                </span>
-                <h1 className="product-display text-[2.25rem] sm:text-5xl lg:text-[3.75rem] text-[#212121] mb-6">
-                  Websites, Stores &amp; Mobile Apps{" "}
-                  <span className="text-[#ff7759]">
-                    Built to Win Clients and Authority
+            {/* 1. Clear, Customer-Friendly Hero */}
+            <header className="mb-20 lg:mb-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+              <div className="lg:col-span-6">
+                <HeroEntrance delay={0} y={10}>
+                  <span className="mono-label text-[#ff7759] mb-3 block">
+                    About Creative Realm Designs
                   </span>
-                </h1>
-                <p className="text-[#616161] text-base sm:text-lg font-sans leading-relaxed mb-5">
-                  Creative Realm Designs is an independent digital product
-                  agency specializing in Custom Websites, WordPress, Shopify &amp;
-                  Wix platforms, and iOS &amp; Android Mobile Apps. We partner
-                  directly with founders and growing businesses to replace slow,
-                  cluttered digital experiences with fast, conversion-ready
-                  platforms.
-                </p>
-                <p className="text-[#616161] text-sm sm:text-base font-sans leading-relaxed mb-8">
-                  We stripped away typical agency bloat. You will never deal
-                  with commission-driven account managers or junior handoffs. You
-                  collaborate directly with the senior designers and engineers
-                  focused on your commercial growth.
-                </p>
+                </HeroEntrance>
 
-                <div className="flex flex-wrap gap-5 items-center">
+                <SplitHeadlineReveal
+                  as="h1"
+                  className="product-display text-[2.15rem] sm:text-5xl lg:text-[3.05rem] xl:text-[3.3rem] leading-[1.12] text-[#17171c] mb-5"
+                  lines={[
+                    { text: "Websites, Stores & Apps" },
+                    {
+                      text: "Built to Win Customers",
+                      className: "text-[#ff7759]",
+                    },
+                  ]}
+                />
+
+                <HeroEntrance delay={0.14} y={12}>
+                  <p className="text-[#616161] text-base sm:text-lg font-sans leading-relaxed mb-8 max-w-xl">
+                    Creative Realm Designs builds fast websites, WordPress,
+                    Shopify, and Wix stores, mobile apps, and Google SEO for
+                    growing businesses. You talk directly with the designer and
+                    developer building your project, so your ideas get built
+                    right the first time.
+                  </p>
+                </HeroEntrance>
+
+                <HeroEntrance
+                  delay={0.18}
+                  y={12}
+                  className="flex flex-wrap items-center gap-5 sm:gap-6"
+                >
                   <ProposalDialog>
-                    <button
-                      type="button"
-                      className="btn-primary text-sm px-8 py-3 min-h-[44px] font-medium cursor-pointer"
+                    <InteractiveButton
+                      effect="roll"
+                      variant="primary"
+                      size="lg"
                     >
-                      Book a Free Strategy Call
-                    </button>
+                      Book a Free 15-Min Call
+                    </InteractiveButton>
                   </ProposalDialog>
-                  <Link
+                  <InteractiveButton
                     href="/portfolio"
-                    className="btn-secondary group text-sm inline-flex items-center gap-1.5"
+                    effect="editorial"
+                    variant="primary"
+                    size="lg"
                   >
-                    <span>View Case Studies</span>
-                    <ArrowRight size={13} className="inline cr-arrow-nudge" aria-hidden="true" />
-                  </Link>
-                </div>
-              </HeroEntrance>
+                    See Our Work
+                  </InteractiveButton>
+                </HeroEntrance>
+              </div>
 
-              <HeroEntrance delay={0.08} className="w-full md:w-1/2 md:pl-8">
-                <div className="p-3 aspect-[4/5] relative rounded-[16px] overflow-hidden bg-[#eeece7] border border-[#d9d9dd]">
-                  <div className="relative w-full h-full rounded-[12px] overflow-hidden">
+              <HeroEntrance delay={0.1} y={14} className="lg:col-span-6">
+                <div className="group p-3 rounded-[20px] bg-[#eeece7] border border-[#d9d9dd]">
+                  <div className="relative aspect-[5/4] sm:aspect-[16/12] w-full rounded-[14px] overflow-hidden bg-[#17171c]">
                     <Image
                       src="/about-hero.png"
                       alt="Creative Realm studio workspace and design collaboration"
                       fill
                       priority
-                      sizes="(max-width: 768px) 100vw, 50vw"
-                      className="object-cover"
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.02] motion-reduce:transition-none"
                     />
                     <div
-                      className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent"
+                      className="absolute inset-0 bg-gradient-to-t from-[#17171c]/75 via-[#17171c]/15 to-transparent"
                       aria-hidden="true"
                     />
-                    <div className="absolute bottom-6 left-6 right-6 p-5 rounded-[8px] bg-white border border-[#d9d9dd] text-[#212121]">
-                      <div className="font-mono text-xs uppercase tracking-[0.02em] text-[#ff7759] mb-1">
-                        Our Studio Benchmark
+
+                    {/* Crisp 3-Metric Studio Proof Strip */}
+                    <div className="absolute bottom-4 left-4 right-4 rounded-[12px] bg-white/95 backdrop-blur-sm border border-[#d9d9dd] px-4 py-3.5 grid grid-cols-3 divide-x divide-[#d9d9dd] text-center">
+                      <div className="px-2">
+                        <div className="font-display text-lg sm:text-xl text-[#003c33] tabular-nums leading-none">
+                          Under 1s
+                        </div>
+                        <div className="font-mono text-[10px] uppercase tracking-[0.03em] text-[#616161] mt-1">
+                          Phone Load Speed
+                        </div>
                       </div>
-                      <div className="text-[#212121] font-sans text-xs sm:text-sm">
-                        Every interface, store, and mobile flow is purposefully
-                        crafted to convert visitors into booked client inquiries.
+                      <div className="px-2">
+                        <div className="font-display text-lg sm:text-xl text-[#17171c] tabular-nums leading-none">
+                          24 Hours
+                        </div>
+                        <div className="font-mono text-[10px] uppercase tracking-[0.03em] text-[#616161] mt-1">
+                          Written Quote
+                        </div>
+                      </div>
+                      <div className="px-2">
+                        <div className="font-display text-lg sm:text-xl text-[#003c33] tabular-nums leading-none">
+                          100%
+                        </div>
+                        <div className="font-mono text-[10px] uppercase tracking-[0.03em] text-[#616161] mt-1">
+                          Full Ownership
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -181,251 +208,113 @@ export default function AboutPage() {
               </HeroEntrance>
             </header>
 
-            {/* 2. Studio Values — Interactive Melting Word Showcase */}
+            {/* 2. Studio Values — Interactive Melting Word Showcase (with D-Major Tones) */}
             <section
-              className="py-16 sm:py-20 border-y border-[#d9d9dd] mb-20 cv-auto"
+              className="mb-20 lg:mb-24 cv-auto"
               aria-labelledby="values-heading"
             >
-              <div className="text-center mb-10 sm:mb-12">
+              <ScrollReveal className="text-center mb-10">
                 <span className="mono-label text-[#ff7759] mb-2 block">
-                  Why Founders Choose Us
+                  How We Work
                 </span>
                 <h2
                   id="values-heading"
-                  className="section-heading text-3xl sm:text-4xl text-[#212121]"
+                  className="section-heading text-3xl sm:text-5xl text-[#17171c]"
                 >
-                  Why Business Owners Work With Us Directly
+                  Why Business Owners Choose Us
                 </h2>
-              </div>
+              </ScrollReveal>
 
               <ValuesMeltShowcase />
             </section>
 
-            {/* 3. Standardized 3-Step Delivery Process */}
+            {/* 3. Your Project Team (Balanced 3-Column Interactive Grid) */}
             <section
-              className="mb-20 cv-auto"
+              className="mb-20 lg:mb-24 cv-auto"
+              aria-labelledby="team-heading"
+            >
+              <ScrollReveal className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+                <span className="mono-label text-[#ff7759] mb-2 block">
+                  Your Project Team
+                </span>
+                <h2
+                  id="team-heading"
+                  className="section-heading text-3xl sm:text-5xl text-[#17171c] mb-3"
+                >
+                  Three Specialists Behind Every Project
+                </h2>
+                <p className="text-[#616161] font-sans text-sm sm:text-base leading-relaxed">
+                  Every project includes a dedicated designer, developer, and
+                  Google SEO specialist working directly with you from start to
+                  launch.
+                </p>
+              </ScrollReveal>
+
+              <AboutStudioPod />
+            </section>
+
+            {/* 4. Unified 3-Step Delivery Process (with D-Major Milestone Sounds) */}
+            <section
+              className="mb-20 lg:mb-24 cv-auto"
               aria-labelledby="about-process-heading"
             >
               <DeliveryProcessSteps
                 headingId="about-process-heading"
-                eyebrow="How It Works"
-                heading="Simple 3-Step Delivery Process"
-                description="Predictable milestones, weekly live previews, and clear timelines across Custom Websites, WordPress/Shopify/Wix, and Mobile Apps."
+                eyebrow="Step by Step"
+                heading="From First Call to Launch in Three Simple Steps"
+                description="You know what happens at every stage, review real progress each week, and launch with full ownership."
               />
             </section>
 
-            {/* 4. Dedicated Specialists on Every Project */}
+            {/* 5. Spring-Animated Studio FAQs */}
             <section
-              className="mb-20 cv-auto"
-              aria-labelledby="team-heading"
-            >
-              <div className="text-center mb-12 sm:mb-14">
-                <span className="mono-label text-[#ff7759] mb-2 block">
-                  Direct Accountability
-                </span>
-                <h2
-                  id="team-heading"
-                  className="section-heading text-3xl sm:text-5xl text-[#212121]"
-                >
-                  Dedicated Senior Leads on Every Project
-                </h2>
-                <p className="text-[#616161] font-sans text-sm sm:text-base max-w-xl mx-auto mt-3">
-                  Every project is delivered directly by senior specialists across
-                  UI/UX design, web &amp; mobile engineering, and organic search
-                  growth.
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-                {[
-                  {
-                    role: "UI/UX Design Lead",
-                    lead: "Visual Architecture",
-                    icon: Palette,
-                    focus: "Web & App Prototypes · Conversion Flow",
-                    desc: "Shapes clean, authoritative websites, stores, and mobile app experiences that establish immediate credibility and drive inquiries.",
-                  },
-                  {
-                    role: "Web & Mobile Engineering Lead",
-                    lead: "Technical Development",
-                    icon: Code2,
-                    focus: "Custom Web · CMS Stores · iOS & Android",
-                    desc: "Builds sub-second custom websites, lean WordPress/Shopify/Wix stores, and smooth cross-platform mobile applications.",
-                  },
-                  {
-                    role: "SEO & Growth Lead",
-                    lead: "Organic Search Growth",
-                    icon: Search,
-                    focus: "Google Indexing · Regional Search · Speed",
-                    desc: "Structures site architecture and technical signals so your business ranks at the top of Google searches for high-intent client queries.",
-                  },
-                ].map((discipline) => (
-                  <div
-                    key={discipline.role}
-                    className="p-7 sm:p-8 rounded-[8px] bg-white border border-[#d9d9dd] flex flex-col justify-between hover:border-[#17171c] transition-colors"
-                  >
-                    <div>
-                      <div className="w-12 h-12 rounded-[8px] bg-[#eeece7] border border-[#d9d9dd] flex items-center justify-center text-[#212121] mb-6">
-                        <discipline.icon className="w-6 h-6" aria-hidden="true" />
-                      </div>
-                      <span className="font-mono text-xs uppercase tracking-[0.02em] text-[#ff7759] block mb-1.5">
-                        {discipline.lead}
-                      </span>
-                      <h3 className="feature-heading text-2xl text-[#212121] mb-3">
-                        {discipline.role}
-                      </h3>
-                      <p className="text-[#616161] text-sm font-sans leading-relaxed mb-6">
-                        {discipline.desc}
-                      </p>
-                    </div>
-                    <div className="pt-4 border-t border-[#d9d9dd]">
-                      <div className="text-xs font-mono text-[#616161]">
-                        {discipline.focus}
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </section>
-
-            {/* 5. Agency Commitments: Soft Stone Band (#eeece7) with #ffffff Cards */}
-            <section
-              className="p-6 sm:p-14 rounded-[22px] bg-[#eeece7] border border-[#d9d9dd] text-[#212121] mb-20 cv-auto"
-              aria-labelledby="commitments-heading"
-            >
-              <div className="max-w-4xl mx-auto text-center">
-                <div className="w-14 h-14 rounded-full bg-white border border-[#d9d9dd] flex items-center justify-center text-[#003c33] mx-auto mb-4">
-                  <ShieldCheck className="w-7 h-7" aria-hidden="true" />
-                </div>
-                <h2
-                  id="commitments-heading"
-                  className="section-heading text-2xl sm:text-4xl text-[#212121] mb-4"
-                >
-                  Our 4 Binding Studio Commitments
-                </h2>
-                <p className="text-[#616161] text-sm sm:text-base font-sans max-w-xl mx-auto mb-8">
-                  Clear contractual standards protecting your investment, your
-                  ownership, and your launch timeline.
-                </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left mt-8">
-                  {[
-                    {
-                      title: "100% Code, Account & Asset Ownership",
-                      desc: "You own all source code, Figma design files, and full admin accounts upon completion. Zero monthly agency lock-in.",
-                    },
-                    {
-                      title: "98+ Speed & Smooth UX Benchmark",
-                      desc: "We refuse to ship sluggish builds. Every custom site opens in under a second, and every CMS store or app is tuned for mobile.",
-                    },
-                    {
-                      title: "Transparent & Flexible Pricing",
-                      desc: "Clear baseline pricing with open discussion. We align deliverables, timelines, and investment collaboratively before work begins.",
-                    },
-                    {
-                      title: "Direct Senior Communication",
-                      desc: "Speak directly with senior designers and engineers. No account managers or game of telephone.",
-                    },
-                  ].map((item) => (
-                    <div
-                      key={item.title}
-                      className="flex items-start gap-3 p-5 rounded-[8px] bg-white border border-[#d9d9dd]"
-                    >
-                      <CheckCircle2
-                        className="text-[#003c33] w-5 h-5 flex-shrink-0 mt-0.5"
-                        aria-hidden="true"
-                      />
-                      <div>
-                        <h3 className="text-[#212121] font-medium font-sans text-sm">
-                          {item.title}
-                        </h3>
-                        <p className="text-[#616161] text-xs font-sans mt-1 leading-relaxed">
-                          {item.desc}
-                        </p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </section>
-
-            {/* 6. FAQs */}
-            <section
-              className="max-w-4xl mx-auto mb-20 cv-auto"
+              className="max-w-4xl mx-auto mb-16 cv-auto"
               aria-labelledby="about-faq-heading"
             >
-              <div className="text-center mb-12">
+              <ScrollReveal className="text-center mb-10">
                 <span className="mono-label text-[#ff7759] mb-2 block">
-                  Studio Background
+                  Quick Answers
                 </span>
                 <h2
                   id="about-faq-heading"
-                  className="section-heading text-3xl sm:text-4xl text-[#212121]"
+                  className="section-heading text-3xl sm:text-4xl text-[#17171c]"
                 >
-                  Frequently Asked Questions About Our Studio
+                  Common Questions About Working With Us
                 </h2>
-              </div>
+              </ScrollReveal>
 
-              <div className="space-y-3.5">
-                {aboutFaqs.map((faq, i) => (
-                  <details
-                    key={i}
-                    className="group rounded-[8px] border border-[#d9d9dd] hover:border-[#17171c] bg-white transition-colors"
-                  >
-                    <summary className="p-5 sm:p-6 cursor-pointer flex justify-between items-center list-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] rounded-[8px]">
-                      <h3 className="text-[#212121] font-medium font-sans text-base sm:text-lg pr-4">
-                        {faq.q}
-                      </h3>
-                      <div
-                        className="size-7 rounded-full bg-[#eeece7] border border-[#d9d9dd] text-[#212121] group-open:bg-[#17171c] group-open:border-[#17171c] group-open:text-white flex items-center justify-center flex-shrink-0 transition-colors"
-                        aria-hidden="true"
-                      >
-                        <Plus className="size-3.5 text-current group-open:rotate-45 transition-transform duration-200" />
-                      </div>
-                    </summary>
-                    <div className="px-5 sm:px-6 pb-5 sm:pb-6 text-[#616161] text-sm font-sans leading-relaxed border-t border-[#d9d9dd] pt-4">
-                      {faq.a}
-                    </div>
-                  </details>
-                ))}
-              </div>
+              <AnimatedFaqList items={aboutFaqs} defaultOpenIndex={0} />
             </section>
 
-            {/* 7. Follow Studio Channels */}
-            <section
-              className="p-6 sm:p-12 rounded-[22px] bg-white border border-[#d9d9dd]"
-              aria-labelledby="about-social-heading"
-            >
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
-                <div>
-                  <span className="mono-label text-[#ff7759] mb-2 block">
-                    Connect &amp; Follow
+            {/* 6. Sleek Single-Row Studio Connect Strip */}
+            <ScrollReveal>
+              <div className="max-w-4xl mx-auto rounded-[16px] bg-[#eeece7] border border-[#d9d9dd] px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div className="text-center sm:text-left">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.04em] text-[#ff7759] block">
+                    Follow Our Studio
                   </span>
-                  <h2
-                    id="about-social-heading"
-                    className="card-heading text-2xl sm:text-3xl text-[#212121]"
-                  >
-                    Follow Our Design Drops &amp; Studio Updates
-                  </h2>
+                  <span className="font-sans text-sm font-medium text-[#17171c]">
+                    See recent launches, website tips, and design updates
+                  </span>
                 </div>
-                <p className="text-[#616161] text-sm font-sans max-w-md">
-                  We share design breakdowns, website speed &amp; conversion
-                  tips, and agency insights across our official verified profiles.
-                </p>
+                <SocialIconButtonRow
+                  className="flex items-center gap-2.5"
+                  buttonClassName="cr-cupboard-social-btn"
+                />
               </div>
-              <SocialCardGrid />
-            </section>
+            </ScrollReveal>
           </div>
         </div>
 
-        {/* 8. Unified Deep Green Pre-Footer CTA */}
+        {/* 7. Unified Deep Green Pre-Footer CTA (Untouched Component for Homepage Consistency) */}
         <PreFooterCta
           headingId="about-cta-heading"
           eyebrow="Get Started"
-          headlineStart="Ready to Build a Platform "
-          headlineAccent="That Drives Real Inquiries?"
-          description="Tell us about your website, online store, or mobile app goals. We'll map out your fastest path to launch with a clear, tailored quote in 24 hours."
+          headlineStart="Ready for a Website "
+          headlineAccent="That Brings In Real Calls?"
+          description="Tell us what you want to build. We will suggest the clearest path forward and send a written quote within 24 hours."
           secondaryHref="/portfolio"
-          secondaryLabel="View Client Case Studies"
+          secondaryLabel="See Our Portfolio"
         />
       </div>
     </>

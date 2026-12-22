@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
+import { playSuccessChime } from "@/lib/book-sounds";
 
 interface NewsletterFormProps {
   variant?: "light" | "dark";
@@ -36,6 +37,7 @@ export default function NewsletterForm({
     <form
       onSubmit={(e) => {
         e.preventDefault();
+        playSuccessChime();
         setSubscribed(true);
       }}
     >

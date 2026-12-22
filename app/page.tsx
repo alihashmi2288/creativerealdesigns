@@ -163,11 +163,11 @@ export default function HomePage() {
           >
             <MagneticWrap className="w-full sm:w-auto max-w-[320px]">
               <Link
-                href="/packages"
+                href="/portfolio"
                 prefetch={false}
                 className="inline-flex items-center justify-center w-full sm:w-auto h-[56px] px-8 rounded-full bg-[#17171c] text-white text-[15px] font-medium font-sans hover:bg-black hover:-translate-y-0.5 hover:shadow-[0_6px_22px_rgba(23,23,28,0.14)] active:scale-[0.97] transition-[background-color,transform,box-shadow] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759]"
               >
-                View Packages
+                Explore Portfolio
               </Link>
             </MagneticWrap>
 
@@ -213,21 +213,6 @@ export default function HomePage() {
                 </button>
               </ProposalDialog>
             </MagneticWrap>
-          </HeroEntrance>
-
-          <HeroEntrance delay={0.31} y={8} className="mt-5">
-            <Link
-              href="/portfolio"
-              prefetch={false}
-              className="btn-secondary group text-sm inline-flex items-center gap-1.5"
-              aria-label="Explore our selected portfolio"
-            >
-              <span>Explore portfolio</span>
-              <ArrowRight
-                className="w-3.5 h-3.5 inline shrink-0 cr-arrow-nudge"
-                aria-hidden="true"
-              />
-            </Link>
           </HeroEntrance>
 
           {/* High-Contrast Trust Strip (#616161 text + #212121 icons) */}

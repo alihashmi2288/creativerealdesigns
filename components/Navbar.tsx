@@ -16,6 +16,7 @@ import {
 import ProposalDialog from "@/components/ProposalDialog";
 import BrandLogo from "@/components/BrandLogo";
 import { SocialIconButtonRow } from "@/components/SocialIcons";
+import { playNavTap } from "@/lib/book-sounds";
 
 const navLinks = [
   { name: "Home", href: "/" },
@@ -76,6 +77,9 @@ export default function Navbar() {
                 key={link.name}
                 href={link.href}
                 prefetch={false}
+                onClick={() => {
+                  if (!isActive) playNavTap();
+                }}
                 aria-current={isActive ? "page" : undefined}
                 className={`relative px-3 lg:px-4 py-2 rounded-[32px] font-sans text-xs font-medium transition-colors duration-150 flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] ${
                   isActive 
@@ -108,7 +112,13 @@ export default function Navbar() {
             </button>
           </ProposalDialog>
 
-          <Sheet open={isOpen} onOpenChange={setIsOpen}>
+          <Sheet
+            open={isOpen}
+            onOpenChange={(next) => {
+              playNavTap();
+              setIsOpen(next);
+            }}
+          >
             <SheetTrigger asChild>
               <button 
                 className="md:hidden text-[#212121] p-2.5 size-11 min-h-[44px] min-w-[44px] rounded-full bg-[#eeece7] border border-[#d9d9dd] flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] transition-[background-color,transform] duration-150 ease-[var(--ease-out)] active:scale-95 cursor-pointer"
@@ -137,7 +147,10 @@ export default function Navbar() {
                         key={link.name}
                         href={link.href}
                         prefetch={false}
-                        onClick={() => setIsOpen(false)}
+                        onClick={() => {
+                          playNavTap();
+                          setIsOpen(false);
+                        }}
                         aria-current={isActive ? "page" : undefined}
                         className={`text-2xl font-normal font-display tracking-[-0.02em] transition-colors py-2 border-b border-[#d9d9dd] ${
                           isActive ? "text-[#ff7759]" : "text-[#212121] hover:text-[#ff7759]"

@@ -5,6 +5,7 @@ import { Plus } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { LocalizedPriceText } from "@/components/RegionalPrice";
 import { EASE_OUT_QUINT } from "@/components/MotionPrimitives";
+import { playSoftDetent } from "@/lib/book-sounds";
 
 export interface FaqItem {
   q: string;
@@ -41,7 +42,10 @@ export default function FaqAccordion({ items }: FaqAccordionProps) {
                 type="button"
                 aria-expanded={isOpen}
                 aria-controls={panelId}
-                onClick={() => setOpenIndex(isOpen ? null : i)}
+                onClick={() => {
+                  playSoftDetent(isOpen ? 0.92 : 1.08);
+                  setOpenIndex(isOpen ? null : i);
+                }}
                 className="w-full p-5 sm:p-6 cursor-pointer flex justify-between items-center text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] rounded-[8px]"
               >
                 <span className="text-[#212121] font-medium font-sans text-base sm:text-lg pr-4">

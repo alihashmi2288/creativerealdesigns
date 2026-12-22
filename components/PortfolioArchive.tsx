@@ -26,6 +26,7 @@ import {
 import { EASE_OUT_QUINT, SPRING_SNAPPY } from "@/components/MotionPrimitives";
 import BeforeAfterCompare from "@/components/BeforeAfterCompare";
 import ImageLightbox, { type LightboxItem } from "@/components/ImageLightbox";
+import { playFilterSwitch, playNavTap } from "@/lib/book-sounds";
 
 type DisciplineId = "websites" | "ui-design" | "mobile-apps" | "seo";
 
@@ -197,14 +198,19 @@ function SeoStudyCard({
             <div className="flex-1 flex flex-col gap-3">
               {cs.proofCharts && cs.proofCharts.length > 1 && (
                 <div className="inline-flex self-start rounded-full bg-[#eeece7] border border-[#17171c]/15 p-1">
-                  {cs.proofCharts.map((chart) => {
+                  {cs.proofCharts.map((chart, idx) => {
                     const active = chart.id === activeChart.id;
                     return (
                       <button
                         key={chart.id}
                         type="button"
                         aria-pressed={active}
-                        onClick={() => setActiveChartId(chart.id)}
+                        onClick={() => {
+                          if (!active) {
+                            playFilterSwitch(idx);
+                            setActiveChartId(chart.id);
+                          }
+                        }}
                         className={`px-3.5 py-1.5 rounded-full text-xs font-medium font-sans transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] ${
                           active
                             ? "bg-[#17171c] text-white"
@@ -470,9 +476,9 @@ export default function PortfolioArchive() {
           <div
             role="tablist"
             aria-label="Filter portfolio by discipline"
-            className="w-full lg:w-auto grid grid-cols-2 sm:inline-flex gap-1 p-1.5 rounded-full bg-[#eeece7] border border-[#d9d9dd]"
+            className="w-full sm:w-auto grid grid-cols-2 sm:inline-flex gap-1.5 sm:gap-1 p-1.5 rounded-[18px] sm:rounded-full bg-[#eeece7] border border-[#d9d9dd]"
           >
-            {DISCIPLINE_TABS.map((tab) => {
+            {DISCIPLINE_TABS.map((tab, idx) => {
               const active = activeDiscipline === tab.id;
               return (
                 <button
@@ -480,8 +486,13 @@ export default function PortfolioArchive() {
                   type="button"
                   role="tab"
                   aria-selected={active}
-                  onClick={() => setActiveDiscipline(tab.id)}
-                  className={`relative px-4 sm:px-5 py-2.5 min-h-[42px] rounded-full text-xs font-medium font-sans whitespace-nowrap cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] inline-flex items-center justify-center gap-1.5 ${
+                  onClick={() => {
+                    if (tab.id !== activeDiscipline) {
+                      playFilterSwitch(idx);
+                      setActiveDiscipline(tab.id);
+                    }
+                  }}
+                  className={`relative px-3 sm:px-5 py-2.5 min-h-[42px] rounded-[12px] sm:rounded-full text-xs font-medium font-sans whitespace-nowrap cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] inline-flex items-center justify-center gap-1.5 ${
                     active ? "text-white" : "text-[#616161] hover:text-[#17171c]"
                   }`}
                 >
@@ -489,7 +500,7 @@ export default function PortfolioArchive() {
                     <motion.span
                       layoutId={`portfolio-discipline-pill-${disciplinePillId}`}
                       transition={SPRING_SNAPPY}
-                      className="absolute inset-0 rounded-full bg-[#17171c] z-0"
+                      className="absolute inset-0 rounded-[12px] sm:rounded-full bg-[#17171c] z-0"
                       aria-hidden="true"
                     />
                   )}
@@ -525,14 +536,19 @@ export default function PortfolioArchive() {
                 className="flex flex-wrap gap-2"
                 aria-label="Filter websites by industry"
               >
-                {WEBSITE_FILTER_CATEGORIES.map((cat) => {
+                {WEBSITE_FILTER_CATEGORIES.map((cat, idx) => {
                   const selected = websiteCategory === cat;
                   return (
                     <button
                       key={cat}
                       type="button"
                       aria-pressed={selected}
-                      onClick={() => setWebsiteCategory(cat)}
+                      onClick={() => {
+                        if (cat !== websiteCategory) {
+                          playFilterSwitch(idx);
+                          setWebsiteCategory(cat);
+                        }
+                      }}
                       className={`relative px-4 py-2 min-h-[38px] rounded-full text-xs font-sans font-medium border cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] ${
                         selected
                           ? "border-[#003c33] text-white"
@@ -617,6 +633,7 @@ export default function PortfolioArchive() {
                       <div className="pt-4 border-t border-[#eeece7] flex flex-wrap items-center justify-between gap-3">
                         <Link
                           href={`/portfolio/${site.slug}`}
+                          onClick={() => playNavTap()}
                           className="text-xs font-medium font-sans text-[#17171c] hover:text-[#ff7759] inline-flex items-center gap-1.5 transition-colors"
                         >
                           <span>View Project Details</span>
@@ -626,6 +643,7 @@ export default function PortfolioArchive() {
                           href={site.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
+                          onClick={() => playNavTap()}
                           className="text-xs font-mono text-[#616161] hover:text-[#17171c] inline-flex items-center gap-1 transition-colors"
                         >
                           <span>Live Site</span>
@@ -809,14 +827,19 @@ export default function PortfolioArchive() {
                 className="flex flex-wrap gap-2"
                 aria-label="Filter SEO case studies by focus"
               >
-                {SEO_FOCUS_TAGS.map((tag) => {
+                {SEO_FOCUS_TAGS.map((tag, idx) => {
                   const selected = seoFocus === tag;
                   return (
                     <button
                       key={tag}
                       type="button"
                       aria-pressed={selected}
-                      onClick={() => setSeoFocus(tag)}
+                      onClick={() => {
+                        if (tag !== seoFocus) {
+                          playFilterSwitch(idx);
+                          setSeoFocus(tag);
+                        }
+                      }}
                       className={`relative px-4 py-2 min-h-[38px] rounded-full text-xs font-sans font-medium border cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] ${
                         selected
                           ? "border-[#003c33] text-white"
