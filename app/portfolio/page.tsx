@@ -45,8 +45,8 @@ const portfolioFaqs = [
     a: "Yes. Every website listed in our portfolio includes a direct live link alongside clean desktop, mobile, and footer previews so you can test loading speed and layout quality yourself.",
   },
   {
-    q: "How do you verify the SEO growth snapshots?",
-    a: "The SEO case studies pair historical before-and-after Semrush and Ahrefs snapshots with target local rankings and anonymized Google Search Console, Business Profile, and GA4 charts.",
+    q: "How do you verify the SEO & AI search growth snapshots?",
+    a: "Our SEO case studies pair live Google Search Console, Bing Webmaster Tools, Microsoft Copilot AI citation charts, and before-and-after Semrush & Ahrefs snapshots with real target query performance.",
   },
   {
     q: "Will my project be built to the same speed and ownership standards?",

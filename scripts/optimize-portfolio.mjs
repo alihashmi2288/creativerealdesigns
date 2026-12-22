@@ -7,6 +7,8 @@ const MAKEUP_CAPTURE_DIR =
   "C:\\Users\\umerh\\.gemini\\antigravity\\brain\\1fb4127d-6de7-464e-ac1e-1858c0c3fdce\\scratch\\makeup-capture";
 const LROOM_MOBILE_SRC =
   "C:\\Users\\umerh\\.gemini\\antigravity\\brain\\1fb4127d-6de7-464e-ac1e-1858c0c3fdce\\scratch\\lroom-capture\\mobile.png";
+const SEO_PDF_EXTRACT_DIR =
+  "C:\\Users\\umerh\\.gemini\\antigravity\\brain\\1fb4127d-6de7-464e-ac1e-1858c0c3fdce\\scratch\\seo-pdf-extract";
 const OUT_ROOT = path.resolve("public/portfolio");
 
 function ensureDir(dir) {
@@ -100,6 +102,13 @@ const SEO_CASES = [
     before: "SEO/Case_Studies/DG_Limo_New_Jersey/before.jpg",
     after: "SEO/Case_Studies/DG_Limo_New_Jersey/after.jpg",
   },
+];
+
+const SEO_PDF_CHARTS = [
+  { src: "page1_img1.png", dest: "seo/case-studies/babaeven/gsc-performance.webp" },
+  { src: "page2_img1.png", dest: "seo/case-studies/exode20/bing-performance.webp" },
+  { src: "page2_img2.png", dest: "seo/case-studies/exode20/ai-citations.webp" },
+  { src: "page3_img1.png", dest: "seo/case-studies/tesvotech/gsc-indexing.webp" },
 ];
 
 const SEO_ANALYTICS = [
@@ -200,6 +209,16 @@ async function main() {
       path.join(OUT_ROOT, "seo", "case-studies", cs.slug, "after.webp"),
       { maxWidth: 1200, quality: 84 }
     );
+  }
+
+  for (const shot of SEO_PDF_CHARTS) {
+    const srcPath = path.join(SEO_PDF_EXTRACT_DIR, shot.src);
+    if (fs.existsSync(srcPath)) {
+      await convertToWebp(srcPath, path.join(OUT_ROOT, shot.dest), {
+        maxWidth: 1280,
+        quality: 84,
+      });
+    }
   }
 
   for (const shot of SEO_ANALYTICS) {

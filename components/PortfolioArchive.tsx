@@ -12,12 +12,15 @@ import {
 } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
+  SEO_FOCUS_TAGS,
   WEBSITE_FILTER_CATEGORIES,
   appShowcases,
   approvedWebsites,
   seoAnalyticsCharts,
   seoCaseStudies,
   uiMockups,
+  type SeoCaseStudyItem,
+  type SeoFocusTag,
   type WebsiteFilterCategory,
 } from "@/lib/portfolio";
 import { EASE_OUT_QUINT, SPRING_SNAPPY } from "@/components/MotionPrimitives";
@@ -37,15 +40,277 @@ const DISCIPLINE_TABS: { id: DisciplineId; label: string; count: string }[] = [
   },
 ];
 
+function SeoStudyCard({
+  cs,
+  onExpandImage,
+}: {
+  cs: SeoCaseStudyItem;
+  onExpandImage: (item: LightboxItem) => void;
+}) {
+  const [activeChartId, setActiveChartId] = useState<string>(
+    cs.proofCharts?.[0]?.id ?? ""
+  );
+  const activeChart =
+    cs.proofCharts?.find((c) => c.id === activeChartId) ?? cs.proofCharts?.[0];
+  const maxBar = cs.monthlyBars
+    ? Math.max(...cs.monthlyBars.map((b) => b.value))
+    : 1;
+
+  return (
+    <article className="rounded-[16px] bg-white border border-[#d9d9dd] p-6 sm:p-8 lg:p-10 space-y-6">
+      {/* Header */}
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5 border-b border-[#d9d9dd]">
+        <div className="max-w-2xl">
+          <div className="flex flex-wrap items-center gap-2 mb-2">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#003c33] text-white font-mono text-[10px] uppercase tracking-[0.04em]">
+              <TrendingUp size={11} aria-hidden="true" />
+              {cs.focus}
+            </span>
+            <span className="font-mono text-[11px] uppercase tracking-[0.03em] text-[#616161]">
+              {cs.niche}
+            </span>
+          </div>
+          <h3 className="font-display text-2xl sm:text-3xl font-normal text-[#17171c] mb-2">
+            {cs.title}
+          </h3>
+          <p className="font-sans text-sm text-[#616161] leading-relaxed">
+            {cs.summary}
+          </p>
+        </div>
+        <a
+          href={cs.liveUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn-pill-outline text-xs px-4 py-2 min-h-[40px] inline-flex items-center gap-1.5 shrink-0 self-start lg:self-auto"
+        >
+          <span>{cs.domain}</span>
+          <ArrowUpRight size={13} aria-hidden="true" />
+        </a>
+      </div>
+
+      {/* KPI Stat Cards */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        {cs.headlineStats.map((stat) => (
+          <div
+            key={stat.label}
+            className="rounded-[10px] bg-[#eeece7] border border-[#d9d9dd] p-4"
+          >
+            <div className="font-display text-2xl sm:text-3xl font-normal text-[#003c33] tabular-nums leading-tight">
+              {stat.value}
+            </div>
+            <div className="font-mono text-[11px] uppercase tracking-[0.03em] text-[#212121] mt-1">
+              {stat.label}
+            </div>
+            {stat.detail && (
+              <div className="font-sans text-[11px] text-[#616161] mt-0.5">
+                {stat.detail}
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+
+      {/* Optional Monthly Click Progression Bar Chart */}
+      {cs.monthlyBars && cs.monthlyBars.length > 0 && (
+        <div className="rounded-[12px] bg-[#f8f7f5] border border-[#d9d9dd] p-4 sm:p-5">
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span className="font-mono text-[11px] uppercase tracking-[0.04em] text-[#212121]">
+              Monthly Google Clicks Progression
+            </span>
+            <span className="font-mono text-[11px] text-[#ff7759]">
+              Peak: {maxBar.toLocaleString()} clicks / mo
+            </span>
+          </div>
+          <div
+            className="grid gap-1.5 sm:gap-2 items-end h-[116px] pt-5"
+            style={{
+              gridTemplateColumns: `repeat(${cs.monthlyBars.length}, minmax(0, 1fr))`,
+            }}
+            aria-label="Monthly organic click progression chart"
+          >
+            {cs.monthlyBars.map((bar, i) => {
+              const pct = Math.max(12, Math.round((bar.value / maxBar) * 100));
+              const showValue =
+                bar.isPeak || i === 0 || i === cs.monthlyBars!.length - 1;
+              return (
+                <div
+                  key={`${bar.month}-${i}`}
+                  className="flex flex-col items-center justify-end h-full gap-1.5"
+                >
+                  <div className="w-full flex-1 flex flex-col justify-end items-center">
+                    <div
+                      style={{ height: `${pct}%` }}
+                      title={`${bar.month}: ${bar.value.toLocaleString()} clicks`}
+                      className={`relative w-full max-w-[34px] rounded-t-[4px] transition-opacity ${
+                        bar.isPeak ? "bg-[#ff7759]" : "bg-[#003c33]/85"
+                      }`}
+                    >
+                      {showValue && (
+                        <span
+                          className={`absolute -top-4 left-1/2 -translate-x-1/2 font-mono text-[9px] sm:text-[10px] tabular-nums whitespace-nowrap ${
+                            bar.isPeak
+                              ? "text-[#ff7759] font-medium"
+                              : "text-[#616161]"
+                          }`}
+                        >
+                          {bar.value.toLocaleString()}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                  <span className="font-mono text-[9px] sm:text-[10px] text-[#616161] uppercase">
+                    {bar.month}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* Proof Visual + Query/Ranking Table */}
+      <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+        <div className="xl:col-span-7 space-y-3">
+          {cs.beforeImage && cs.afterImage ? (
+            <BeforeAfterCompare
+              beforeSrc={cs.beforeImage}
+              afterSrc={cs.afterImage}
+              altBefore={`${cs.title} SEO snapshot before optimization`}
+              altAfter={`${cs.title} SEO snapshot after optimization`}
+            />
+          ) : activeChart ? (
+            <div className="space-y-3">
+              {cs.proofCharts && cs.proofCharts.length > 1 && (
+                <div className="inline-flex rounded-full bg-[#eeece7] border border-[#d9d9dd] p-1">
+                  {cs.proofCharts.map((chart) => {
+                    const active = chart.id === activeChart.id;
+                    return (
+                      <button
+                        key={chart.id}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => setActiveChartId(chart.id)}
+                        className={`px-3.5 py-1.5 rounded-full text-xs font-medium font-sans transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] ${
+                          active
+                            ? "bg-[#17171c] text-white"
+                            : "text-[#616161] hover:text-[#17171c]"
+                        }`}
+                      >
+                        {chart.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+
+              <button
+                type="button"
+                onClick={() =>
+                  onExpandImage({
+                    src: activeChart.image,
+                    title: `${cs.title} — ${activeChart.label}`,
+                    caption: activeChart.caption,
+                    category: `${cs.focus} · ${cs.domain}`,
+                  })
+                }
+                aria-label={`Inspect ${cs.title} ${activeChart.label} chart`}
+                className="group relative w-full text-left rounded-[12px] overflow-hidden border border-[#d9d9dd] hover:border-[#17171c] bg-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759]"
+              >
+                <div className="p-3 sm:p-4 bg-[#f8f7f5]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={activeChart.image}
+                    alt={`${cs.title} ${activeChart.label}`}
+                    loading="lazy"
+                    className="w-full h-auto rounded-[6px] border border-[#d9d9dd]/70 bg-white block"
+                  />
+                </div>
+                <div className="px-4 py-2.5 bg-white border-t border-[#d9d9dd] flex items-center justify-between gap-3">
+                  <span className="font-sans text-xs text-[#616161] truncate">
+                    {activeChart.caption}
+                  </span>
+                  <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.04em] text-[#17171c] shrink-0">
+                    <Maximize2 size={11} aria-hidden="true" />
+                    Zoom
+                  </span>
+                </div>
+              </button>
+            </div>
+          ) : null}
+        </div>
+
+        {/* Query / Ranking Table */}
+        <div className="xl:col-span-5 space-y-3">
+          <div className="rounded-[12px] border border-[#d9d9dd] overflow-hidden">
+            <table className="w-full text-left border-collapse">
+              <thead className="bg-[#17171c] text-white">
+                <tr>
+                  <th className="py-3 px-4 font-mono text-[11px] uppercase tracking-[0.03em] font-medium">
+                    {cs.tableTitle}
+                  </th>
+                  <th className="py-3 px-3 font-mono text-[11px] uppercase tracking-[0.03em] font-medium text-right whitespace-nowrap">
+                    {cs.tableValueLabel}
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#d9d9dd] bg-white">
+                {cs.keywords.map((row) => (
+                  <tr key={row.keyword}>
+                    <td className="py-3 px-4">
+                      <div className="font-sans text-xs sm:text-sm text-[#212121] font-medium">
+                        {row.keyword}
+                      </div>
+                      {row.subtitle && (
+                        <div className="font-sans text-[11px] text-[#616161] mt-0.5">
+                          {row.subtitle}
+                        </div>
+                      )}
+                    </td>
+                    <td className="py-3 px-3 text-right whitespace-nowrap align-middle">
+                      <div className="inline-flex items-center gap-1.5">
+                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#003c33] text-white font-mono text-[11px] tabular-nums">
+                          {row.value}
+                        </span>
+                        {row.secondaryValue && (
+                          <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#eeece7] border border-[#d9d9dd] text-[#212121] font-mono text-[11px] tabular-nums">
+                            {row.secondaryValue}
+                          </span>
+                        )}
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          {cs.editorialNote && (
+            <p className="rounded-[10px] bg-[#eeece7]/75 border border-[#d9d9dd] px-4 py-3 font-sans text-xs text-[#212121] leading-relaxed">
+              {cs.editorialNote}
+            </p>
+          )}
+        </div>
+      </div>
+
+      {/* Honest Data Source Caption */}
+      <div className="pt-4 border-t border-[#eeece7] font-mono text-[11px] text-[#616161]">
+        {cs.sourceNote}
+      </div>
+    </article>
+  );
+}
+
 export default function PortfolioArchive() {
   const [activeDiscipline, setActiveDiscipline] =
     useState<DisciplineId>("websites");
   const [websiteCategory, setWebsiteCategory] =
     useState<WebsiteFilterCategory>("All");
+  const [seoFocus, setSeoFocus] = useState<SeoFocusTag>("All");
   const [lightboxItem, setLightboxItem] = useState<LightboxItem | null>(null);
 
   const disciplinePillId = useId();
   const websitePillId = useId();
+  const seoPillId = useId();
   const shouldReduceMotion = useReducedMotion();
 
   const spotlight = approvedWebsites[0]; // makeupbyandee.com
@@ -53,6 +318,10 @@ export default function PortfolioArchive() {
     websiteCategory === "All"
       ? approvedWebsites
       : approvedWebsites.filter((w) => w.category === websiteCategory);
+  const filteredSeoStudies =
+    seoFocus === "All"
+      ? seoCaseStudies
+      : seoCaseStudies.filter((cs) => cs.focus === seoFocus);
 
   return (
     <div className="space-y-16 sm:space-y-20">
@@ -520,95 +789,47 @@ export default function PortfolioArchive() {
               transition={{ duration: 0.24, ease: EASE_OUT_QUINT }}
               className="space-y-12"
             >
-              {/* Paired Before / After Case Studies */}
-              <div className="space-y-8">
-                {seoCaseStudies.map((cs) => (
-                  <article
-                    key={cs.slug}
-                    className="rounded-[16px] bg-white border border-[#d9d9dd] p-6 sm:p-8 lg:p-10 space-y-6"
-                  >
-                    <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5 border-b border-[#d9d9dd]">
-                      <div className="max-w-2xl">
-                        <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.04em] text-[#ff7759] mb-2">
-                          <TrendingUp size={13} aria-hidden="true" />
-                          Verified SEO Growth · {cs.niche}
-                        </span>
-                        <h3 className="font-display text-2xl sm:text-3xl font-normal text-[#17171c] mb-2">
-                          {cs.title}
-                        </h3>
-                        <p className="font-sans text-sm text-[#616161] leading-relaxed">
-                          {cs.summary}
-                        </p>
-                      </div>
-                      <a
-                        href={cs.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn-pill-outline text-xs px-4 py-2 min-h-[40px] inline-flex items-center gap-1.5 shrink-0 self-start lg:self-auto"
-                      >
-                        <span>{cs.domain}</span>
-                        <ArrowUpRight size={13} aria-hidden="true" />
-                      </a>
-                    </div>
-
-                    {/* Headline Metrics */}
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                      {cs.headlineStats.map((stat) => (
-                        <div
-                          key={stat.label}
-                          className="rounded-[10px] bg-[#eeece7] border border-[#d9d9dd] p-4"
-                        >
-                          <div className="font-display text-2xl sm:text-3xl font-normal text-[#003c33] tabular-nums">
-                            {stat.value}
-                          </div>
-                          <div className="font-mono text-[11px] uppercase tracking-[0.03em] text-[#616161] mt-1">
-                            {stat.label}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-
-                    {/* Before/After Interactive Split + Keyword Table */}
-                    <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
-                      <div className="xl:col-span-7">
-                        <BeforeAfterCompare
-                          beforeSrc={cs.beforeImage}
-                          afterSrc={cs.afterImage}
-                          altBefore={`${cs.title} SEO snapshot before optimization`}
-                          altAfter={`${cs.title} SEO snapshot after optimization`}
+              {/* SEO Focus Sub-Filters */}
+              <div
+                className="flex flex-wrap gap-2"
+                aria-label="Filter SEO case studies by focus"
+              >
+                {SEO_FOCUS_TAGS.map((tag) => {
+                  const selected = seoFocus === tag;
+                  return (
+                    <button
+                      key={tag}
+                      type="button"
+                      aria-pressed={selected}
+                      onClick={() => setSeoFocus(tag)}
+                      className={`relative px-4 py-2 min-h-[38px] rounded-full text-xs font-sans font-medium border cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] ${
+                        selected
+                          ? "border-[#003c33] text-white"
+                          : "bg-white border-[#d9d9dd] text-[#212121] hover:border-[#17171c]"
+                      }`}
+                    >
+                      {selected && (
+                        <motion.span
+                          layoutId={`seo-filter-pill-${seoPillId}`}
+                          transition={SPRING_SNAPPY}
+                          className="absolute inset-0 rounded-full bg-[#003c33] z-0"
+                          aria-hidden="true"
                         />
-                      </div>
+                      )}
+                      <span className="relative z-10">{tag}</span>
+                    </button>
+                  );
+                })}
+              </div>
 
-                      <div className="xl:col-span-5 rounded-[12px] border border-[#d9d9dd] overflow-hidden">
-                        <table className="w-full text-left border-collapse">
-                          <thead className="bg-[#17171c] text-white">
-                            <tr>
-                              <th className="py-3 px-4 font-mono text-[11px] uppercase tracking-[0.03em] font-medium">
-                                Target Keyword
-                              </th>
-                              <th className="py-3 px-3 font-mono text-[11px] uppercase tracking-[0.03em] font-medium text-right whitespace-nowrap">
-                                Rank
-                              </th>
-                            </tr>
-                          </thead>
-                          <tbody className="divide-y divide-[#d9d9dd] bg-white">
-                            {cs.keywords.map((row) => (
-                              <tr key={row.keyword}>
-                                <td className="py-3 px-4 font-sans text-xs sm:text-sm text-[#212121]">
-                                  {row.keyword}
-                                </td>
-                                <td className="py-3 px-3 text-right whitespace-nowrap">
-                                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#003c33] text-white font-mono text-[11px] tabular-nums">
-                                    {row.after}
-                                  </span>
-                                </td>
-                              </tr>
-                            ))}
-                          </tbody>
-                        </table>
-                      </div>
-                    </div>
-                  </article>
+              {/* Verified SEO & AI-Search Case Studies */}
+              <div className="space-y-8">
+                {filteredSeoStudies.map((cs) => (
+                  <SeoStudyCard
+                    key={cs.slug}
+                    cs={cs}
+                    onExpandImage={setLightboxItem}
+                  />
                 ))}
               </div>
 
