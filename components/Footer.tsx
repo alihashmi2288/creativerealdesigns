@@ -766,6 +766,15 @@ export default function Footer() {
                         Google SEO
                       </Link>
                     </li>
+                    <li>
+                      <Link
+                        href="/white-label"
+                        prefetch={false}
+                        className="inline-block leading-[1.5] hover:text-[#17171c] transition-colors duration-200 focus-visible:outline-none focus-visible:underline"
+                      >
+                        White-Label Agencies
+                      </Link>
+                    </li>
                   </ul>
                 </div>
 

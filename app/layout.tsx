@@ -243,7 +243,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" dir="ltr" className="light" suppressHydrationWarning>
+    <html
+      lang="en"
+      dir="ltr"
+      className="light"
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <head>
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Context" />
         <link rel="alternate" type="text/plain" href="/llms-full.txt" title="Complete Studio Context" />
@@ -253,7 +259,10 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(agencySchema) }}
         />
       </head>
-      <body className={`${inter.variable} ${spaceGrotesk.variable} ${ibmPlexMono.variable} font-sans bg-white text-[#212121] min-h-screen flex flex-col relative antialiased selection:bg-[#17171c] selection:text-white`}>
+      <body
+        suppressHydrationWarning
+        className={`${inter.variable} ${spaceGrotesk.variable} ${ibmPlexMono.variable} font-sans bg-white text-[#212121] min-h-screen flex flex-col relative antialiased selection:bg-[#17171c] selection:text-white`}
+      >
         <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[10001] focus:px-6 focus:py-3 focus:bg-[#17171c] focus:text-white focus:font-medium focus:rounded-full">
           Skip to main content
         </a>

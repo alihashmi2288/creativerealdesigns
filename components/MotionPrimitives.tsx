@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   motion,
   MotionConfig,
@@ -10,6 +10,23 @@ import {
   useMotionValue,
   useReducedMotion,
 } from "motion/react";
+
+/**
+ * Hydration-safe wrapper around motion's useReducedMotion().
+ * Returns false on SSR and the initial client hydration pass so server and client
+ * trees, styles, and React useId() indices match 100%, then immediately reflects
+ * the user's OS prefers-reduced-motion setting right after mount.
+ */
+export function useHydratedReducedMotion(): boolean {
+  const prefersReduced = useReducedMotion();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  return mounted ? Boolean(prefersReduced) : false;
+}
 
 /**
  * Apple WWDC "Designing Fluid Interfaces" + animations.dev motion tokens
@@ -52,7 +69,7 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
  * Runs purely on GPU transform (scaleX) via MotionValues — zero React re-renders per frame.
  */
 export function ScrollProgressBar() {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydratedReducedMotion();
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 280,
@@ -60,14 +77,10 @@ export function ScrollProgressBar() {
     restDelta: 0.001,
   });
 
-  if (shouldReduceMotion) {
-    return null;
-  }
-
   return (
     <motion.div
       aria-hidden="true"
-      style={{ scaleX }}
+      style={shouldReduceMotion ? { scaleX: 0, opacity: 0 } : { scaleX }}
       className="fixed top-0 left-0 right-0 h-[2px] bg-[#ff7759] origin-left z-[200] pointer-events-none"
     />
   );
@@ -92,18 +105,20 @@ export function ScrollReveal({
   y = 16,
   duration = 0.45,
 }: ScrollRevealProps) {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydratedReducedMotion();
 
   return (
     <motion.div
       initial={shouldReduceMotion ? false : { opacity: 0, y }}
+      animate={shouldReduceMotion ? { opacity: 1, y: 0 } : undefined}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.16 }}
+      viewport={{ once: true, amount: "some" }}
       transition={{
-        duration,
-        delay,
+        duration: shouldReduceMotion ? 0 : duration,
+        delay: shouldReduceMotion ? 0 : delay,
         ease: EASE_OUT_QUINT,
       }}
+      style={shouldReduceMotion ? { opacity: 1, transform: "none" } : undefined}
       className={className}
     >
       {children}
@@ -125,13 +140,14 @@ export function StaggerGrid({
   className = "",
   staggerDelay = 0.055,
 }: StaggerGridProps) {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydratedReducedMotion();
 
   return (
     <motion.div
       initial={shouldReduceMotion ? false : "hidden"}
+      animate={shouldReduceMotion ? "visible" : undefined}
       whileInView="visible"
-      viewport={{ once: true, amount: 0.12 }}
+      viewport={{ once: true, amount: "some" }}
       variants={{
         hidden: {},
         visible: {
@@ -158,7 +174,7 @@ export function StaggerItem({
   className = "",
   y = 14,
 }: StaggerItemProps) {
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydratedReducedMotion();
 
   return (
     <motion.div
@@ -196,21 +212,18 @@ export function HeroEntrance({
   delay = 0,
   y = 12,
 }: HeroEntranceProps) {
-  const shouldReduceMotion = useReducedMotion();
-
   return (
-    <motion.div
-      initial={shouldReduceMotion ? false : { opacity: 0, y }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{
-        duration: 0.42,
-        delay,
-        ease: EASE_OUT_QUINT,
-      }}
-      className={className}
+    <div
+      style={
+        {
+          animationDelay: `${delay}s`,
+          "--cr-hero-y": `${y}px`,
+        } as React.CSSProperties
+      }
+      className={`cr-hero-rise ${className}`.trim()}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }
 
@@ -229,8 +242,8 @@ interface SplitHeadlineRevealProps {
 /**
  * Editorial word-by-word masked reveal (Awwwards quality bar + accessibility):
  * - Preserves an unsplit sr-only heading for screen readers.
- * - Visual words slide smoothly out of line masks with critically-damped Apple springs.
- * - Instant static render under prefers-reduced-motion: reduce.
+ * - Pure CSS compositor animation with zero SSR hydration mismatch.
+ * - Instant static visible render under prefers-reduced-motion: reduce.
  */
 export function SplitHeadlineReveal({
   lines,
@@ -238,7 +251,6 @@ export function SplitHeadlineReveal({
   className = "",
   as = "h1",
 }: SplitHeadlineRevealProps) {
-  const shouldReduceMotion = useReducedMotion();
   const fullText = lines.map((l) => l.text).join(" ");
   const HeadingTag = as;
 
@@ -259,23 +271,14 @@ export function SplitHeadlineReveal({
                     key={`${lineIdx}-${wordIdx}`}
                     className="inline-block overflow-hidden align-top pb-[0.06em] -mb-[0.06em]"
                   >
-                    <motion.span
-                      className="inline-block"
-                      initial={
-                        shouldReduceMotion
-                          ? false
-                          : { y: "105%", opacity: 0.01 }
-                      }
-                      animate={{ y: "0%", opacity: 1 }}
-                      transition={{
-                        type: "spring",
-                        duration: 0.52,
-                        bounce: 0,
-                        delay: shouldReduceMotion ? 0 : 0.04 + index * 0.032,
+                    <span
+                      className="inline-block cr-word-rise"
+                      style={{
+                        animationDelay: `${(0.04 + index * 0.032).toFixed(3)}s`,
                       }}
                     >
                       {word}
-                    </motion.span>
+                    </span>
                     {wordIdx < words.length - 1 ? "\u00A0" : ""}
                   </span>
                 );
@@ -303,7 +306,7 @@ export function ScrollScaleBand({
   className = "",
 }: ScrollScaleBandProps) {
   const ref = useRef<HTMLDivElement | null>(null);
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydratedReducedMotion();
 
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -319,15 +322,11 @@ export function ScrollScaleBand({
   const scale = useTransform(smoothProgress, [0, 1], [0.975, 1]);
   const opacity = useTransform(smoothProgress, [0, 1], [0.88, 1]);
 
-  if (shouldReduceMotion) {
-    return <div className={className}>{children}</div>;
-  }
-
   return (
     <motion.div
       ref={ref}
-      style={{ scale, opacity }}
-      className={className}
+      style={shouldReduceMotion ? undefined : { scale, opacity }}
+      className={`relative ${className}`.trim()}
     >
       {children}
     </motion.div>
@@ -351,7 +350,7 @@ export function MagneticWrap({
   strength = 4,
 }: MagneticWrapProps) {
   const ref = useRef<HTMLDivElement | null>(null);
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydratedReducedMotion();
 
   const rawX = useMotionValue(0);
   const rawY = useMotionValue(0);
@@ -373,14 +372,10 @@ export function MagneticWrap({
     rawY.set(0);
   };
 
-  if (shouldReduceMotion) {
-    return <div className={className}>{children}</div>;
-  }
-
   return (
     <motion.div
       ref={ref}
-      style={{ x, y }}
+      style={shouldReduceMotion ? undefined : { x, y }}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
       className={className}
@@ -401,16 +396,12 @@ interface TactileCardProps {
  * - Critically damped (bounce: 0) — crisp architectural lift, never floaty.
  */
 export function TactileCard({ children, className = "" }: TactileCardProps) {
-  const shouldReduceMotion = useReducedMotion();
-
-  if (shouldReduceMotion) {
-    return <div className={className}>{children}</div>;
-  }
+  const shouldReduceMotion = useHydratedReducedMotion();
 
   return (
     <motion.div
-      whileHover={{ y: -3 }}
-      whileTap={{ scale: 0.992 }}
+      whileHover={shouldReduceMotion ? undefined : { y: -3 }}
+      whileTap={shouldReduceMotion ? undefined : { scale: 0.992 }}
       transition={SPRING_APPLE_FAST}
       className={className}
     >

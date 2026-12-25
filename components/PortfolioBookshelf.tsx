@@ -3,14 +3,18 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check, Volume2, VolumeX } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import type { Project } from "@/lib/projects";
 import {
   playBookPull,
   playBookShelve,
   playSpineHover,
 } from "@/lib/book-sounds";
-import { EASE_OUT_QUINT, SPRING_APPLE } from "@/components/MotionPrimitives";
+import {
+  EASE_OUT_QUINT,
+  SPRING_APPLE,
+  useHydratedReducedMotion,
+} from "@/components/MotionPrimitives";
 
 const SOUND_PREF_KEY = "crd_bookshelf_sound";
 
@@ -67,7 +71,7 @@ interface PortfolioBookshelfProps {
 export default function PortfolioBookshelf({ items }: PortfolioBookshelfProps) {
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydratedReducedMotion();
   const touchStartXRef = useRef<number | null>(null);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 

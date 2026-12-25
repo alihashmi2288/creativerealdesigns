@@ -14,7 +14,7 @@ import {
   Sparkles,
   TrendingUp,
 } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { cmsPlatforms } from "@/lib/services";
 import ProposalDialog from "@/components/ProposalDialog";
 import InteractiveButton from "@/components/InteractiveButton";
@@ -23,6 +23,7 @@ import {
   SPRING_SNAPPY,
   StaggerGrid,
   StaggerItem,
+  useHydratedReducedMotion,
 } from "@/components/MotionPrimitives";
 import { playSoftDetent } from "@/lib/book-sounds";
 
@@ -167,7 +168,7 @@ function hashToDiscipline(hash: string): ServiceDisciplineId | null {
 export default function ServicesExplorer() {
   const [activeTab, setActiveTab] = useState<ServiceDisciplineId>("custom");
   const tabPillId = useId();
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydratedReducedMotion();
 
   useEffect(() => {
     const syncFromHash = () => {

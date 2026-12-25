@@ -1,8 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { EASE_OUT_QUINT, SPRING_SNAPPY } from "@/components/MotionPrimitives";
+import { AnimatePresence, motion } from "motion/react";
+import {
+  EASE_OUT_QUINT,
+  SPRING_SNAPPY,
+  useHydratedReducedMotion,
+} from "@/components/MotionPrimitives";
 import { playStudioValueTone } from "@/lib/book-sounds";
 
 interface StudioValue {
@@ -58,7 +62,7 @@ const CYCLE_DURATION_MS = 4500;
 export default function ValuesMeltShowcase() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydratedReducedMotion();
 
   useEffect(() => {
     if (shouldReduceMotion || isPaused) return;

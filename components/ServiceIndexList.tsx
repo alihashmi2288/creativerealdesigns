@@ -3,9 +3,13 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { RegionalPrice } from "@/components/RegionalPrice";
-import { EASE_OUT_QUINT, SPRING_SNAPPY } from "@/components/MotionPrimitives";
+import {
+  EASE_OUT_QUINT,
+  SPRING_SNAPPY,
+  useHydratedReducedMotion,
+} from "@/components/MotionPrimitives";
 import type { RegionalPriceKey } from "@/src/config/regionalPricing";
 import { playFilterSwitch, playRowHoverTick } from "@/lib/book-sounds";
 
@@ -23,7 +27,7 @@ interface ServiceIndexListProps {
 
 export default function ServiceIndexList({ items }: ServiceIndexListProps) {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydratedReducedMotion();
 
   return (
     <motion.div
