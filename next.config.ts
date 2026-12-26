@@ -24,6 +24,30 @@ const nextConfig: NextConfig = {
   experimental: {
     optimizePackageImports: ["lucide-react"],
   },
+  async redirects() {
+    return [
+      {
+        source: "/services/website-design",
+        destination: "/services/websites",
+        permanent: true,
+      },
+      {
+        source: "/services/website-development",
+        destination: "/services/websites",
+        permanent: true,
+      },
+      {
+        source: "/services/mobile-app-design",
+        destination: "/services/mobile-apps",
+        permanent: true,
+      },
+      {
+        source: "/services/mobile-app-development",
+        destination: "/services/mobile-apps",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

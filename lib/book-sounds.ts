@@ -930,3 +930,67 @@ export function playRowHoverTick(
     // Ignore audio errors silently.
   }
 }
+
+/** Tactile airy double-tone pop when opening the dark Services command dropdown. */
+export function playMenuOpen(
+  fromHover: boolean = false,
+  enabled: boolean = isSiteSoundEnabled()
+): void {
+  if (!enabled) return;
+  const engine = getAudioEngine();
+  if (!engine) return;
+  const { ctx, out } = engine;
+  if (fromHover && ctx.state !== "running") return;
+
+  try {
+    const now = ctx.currentTime;
+    const level = fromHover ? 0.65 : 1;
+
+    // 1. Crisp soft latch release tick
+    const tick = ctx.createOscillator();
+    const tickGain = ctx.createGain();
+    const tickFilter = ctx.createBiquadFilter();
+
+    tick.type = "triangle";
+    tick.frequency.setValueAtTime(520, now);
+    tick.frequency.exponentialRampToValueAtTime(220, now + 0.025);
+    tickFilter.type = "lowpass";
+    tickFilter.frequency.setValueAtTime(1900, now);
+
+    tickGain.gain.setValueAtTime(0.0001, now);
+    tickGain.gain.linearRampToValueAtTime(0.095 * level, now + 0.003);
+    tickGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.03);
+
+    tick.connect(tickFilter);
+    tickFilter.connect(tickGain);
+    tickGain.connect(out);
+    tick.start(now);
+    tick.stop(now + 0.036);
+
+    // 2. Gentle D5 -> A5 airy bloom
+    const bellFilter = ctx.createBiquadFilter();
+    bellFilter.type = "lowpass";
+    bellFilter.frequency.setValueAtTime(2300, now);
+    bellFilter.connect(out);
+
+    [
+      { freq: 587.33, delay: 0.005, peak: 0.075 * level, decay: 0.14 },
+      { freq: 880.0, delay: 0.042, peak: 0.068 * level, decay: 0.19 },
+    ].forEach(({ freq, delay, peak, decay }) => {
+      const onset = now + delay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, onset);
+      gain.gain.setValueAtTime(0.0001, onset);
+      gain.gain.linearRampToValueAtTime(peak, onset + 0.009);
+      gain.gain.exponentialRampToValueAtTime(0.0001, onset + decay);
+      osc.connect(gain);
+      gain.connect(bellFilter);
+      osc.start(onset);
+      osc.stop(onset + decay + 0.02);
+    });
+  } catch {
+    // Ignore audio errors silently.
+  }
+}

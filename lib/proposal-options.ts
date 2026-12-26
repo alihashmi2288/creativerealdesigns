@@ -87,6 +87,27 @@ export const proposalOptionGroups: ProposalOptionGroup[] = [
       },
     ],
   },
+  {
+    label: "Growth Services (Post-Launch)",
+    options: [
+      {
+        value: "Paid Ads (Google & Meta)",
+        label: "Paid Ads — Google & Meta ([PRICE TO BE FINALIZED])",
+      },
+      {
+        value: "Social Media Marketing & Management",
+        label: "Social Media Marketing & Management ([PRICE TO BE FINALIZED])",
+      },
+      {
+        value: "2D Animation & Motion",
+        label: "2D Animation & Motion ([PRICE TO BE FINALIZED])",
+      },
+      {
+        value: "Brand Identity",
+        label: "Brand Identity ([PRICE TO BE FINALIZED])",
+      },
+    ],
+  },
 ];
 
 const allOptionValues = proposalOptionGroups.flatMap((g) => g.options.map((o) => o.value));
@@ -152,6 +173,18 @@ export function resolveProposalOption(input?: string): string {
   if (lower.includes("growth seo")) return "Growth SEO Retainer ($750/mo)";
   if (lower.includes("seo") || lower.includes("conversion")) {
     return "Technical SEO & Speed Audit";
+  }
+  if (lower.includes("paid ads") || lower.includes("google ads") || lower.includes("meta ads")) {
+    return "Paid Ads (Google & Meta)";
+  }
+  if (lower.includes("social media")) {
+    return "Social Media Marketing & Management";
+  }
+  if (lower.includes("animation") || lower.includes("motion")) {
+    return "2D Animation & Motion";
+  }
+  if (lower.includes("brand identity") || lower.includes("branding")) {
+    return "Brand Identity";
   }
   if (lower.includes("care") || lower.includes("maintenance")) {
     return "Ongoing Care & Maintenance ($150/mo)";

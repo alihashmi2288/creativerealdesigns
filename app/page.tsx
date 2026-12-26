@@ -13,6 +13,7 @@ import HeroTicker from "@/components/HeroTicker";
 import ProposalDialog from "@/components/ProposalDialog";
 import PackagesShowcase from "@/components/PackagesShowcase";
 import DeliveryProcessSteps from "@/components/DeliveryProcessSteps";
+import GrowthServicesSection from "@/components/GrowthServicesSection";
 import PortfolioBookshelf from "@/components/PortfolioBookshelf";
 import PreFooterCta from "@/components/PreFooterCta";
 import TestimonialMarquee from "@/components/TestimonialMarquee";
@@ -90,29 +91,29 @@ const coreServices: ServiceIndexItem[] = [
     title: "Custom websites",
     priceKey: "service-web-development",
     desc: "Hand-coded sites built around your brand so pages open in under a second with zero monthly builder fees.",
-    href: "/services#comparison",
-    cta: "Explore Custom Websites",
+    href: "/services/websites",
+    cta: "Explore Websites",
   },
   {
     title: "WordPress, Shopify & Wix",
     priceKey: "service-cms-website-design",
     desc: "Custom-branded stores and business sites your team can edit easily, delivered with short walkthrough videos.",
-    href: "/services#cms-platforms",
-    cta: "Explore Website Platforms",
+    href: "/services/websites",
+    cta: "Explore Website Builds",
   },
   {
     title: "iOS & Android apps",
     priceKey: "service-mobile-app-design",
     desc: "Clickable phone prototypes before code, followed by full engineering and App Store / Google Play launch.",
-    href: "/services#mobile-apps",
+    href: "/services/mobile-apps",
     cta: "Explore Mobile Apps",
   },
   {
-    title: "Google SEO & speed",
+    title: "SEO & AI search (GEO)",
     priceKey: "service-seo-services",
-    desc: "Technical site structure and mobile speed fixes built around what local and online buyers actually search.",
-    href: "/services#seo-growth",
-    cta: "Explore Google SEO",
+    desc: "Google Search, local maps, and AI citation optimization so buyers find you on Google, ChatGPT, and Copilot.",
+    href: "/services/seo",
+    cta: "Explore SEO & AI Search",
   },
 ];
 
@@ -287,6 +288,9 @@ export default function HomePage() {
           </ScrollReveal>
         </div>
       </section>
+
+      {/* 2b. Dedicated Growth Services Section (Secondary — Right After Core, Above Packages) */}
+      <GrowthServicesSection />
 
       {/* 3. How It Works + Transparent Pricing in Deep Green Band (#003c33) */}
       <section

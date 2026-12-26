@@ -723,47 +723,38 @@ export default function Footer() {
                   <ul className="space-y-2 text-xs sm:text-sm text-[#5c5c66]">
                     <li>
                       <Link
-                        href="/services#comparison"
+                        href="/services/websites"
                         prefetch={false}
                         className="inline-block leading-[1.5] hover:text-[#17171c] transition-colors duration-200"
                       >
-                        Custom Websites
+                        Websites (Design &amp; Dev)
                       </Link>
                     </li>
                     <li>
                       <Link
-                        href="/services#cms-platforms"
+                        href="/services/mobile-apps"
                         prefetch={false}
                         className="inline-block leading-[1.5] hover:text-[#17171c] transition-colors duration-200"
                       >
-                        WordPress &amp; Wix
+                        Mobile Apps (iOS &amp; Android)
                       </Link>
                     </li>
                     <li>
                       <Link
-                        href="/services#cms-platforms"
+                        href="/services/seo"
                         prefetch={false}
                         className="inline-block leading-[1.5] hover:text-[#17171c] transition-colors duration-200"
                       >
-                        Shopify Stores
+                        SEO &amp; AI Search (GEO)
                       </Link>
                     </li>
                     <li>
                       <Link
-                        href="/services#mobile-apps"
+                        href="/services#growth-services"
                         prefetch={false}
                         className="inline-block leading-[1.5] hover:text-[#17171c] transition-colors duration-200"
                       >
-                        Mobile Apps
-                      </Link>
-                    </li>
-                    <li>
-                      <Link
-                        href="/services#seo-growth"
-                        prefetch={false}
-                        className="inline-block leading-[1.5] hover:text-[#17171c] transition-colors duration-200"
-                      >
-                        Google SEO
+                        Growth Services
                       </Link>
                     </li>
                     <li>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Plus } from "lucide-react";
 import PortfolioArchive from "@/components/PortfolioArchive";
+import GrowthPortfolioShowcase from "@/components/GrowthPortfolioShowcase";
 import PreFooterCta from "@/components/PreFooterCta";
 import { HeroEntrance } from "@/components/MotionPrimitives";
 import {
@@ -138,8 +139,11 @@ export default function PortfolioPage() {
               </div>
             </header>
 
-            {/* Spotlight + Multi-Discipline Interactive Archive */}
+            {/* Spotlight + Multi-Discipline Interactive Core Archive */}
             <PortfolioArchive />
+
+            {/* Dedicated Growth Services Portfolio with Discipline Switcher */}
+            <GrowthPortfolioShowcase />
 
             {/* Agency Standards */}
             <section

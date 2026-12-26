@@ -1,5 +1,7 @@
 import type { MetadataRoute } from "next";
 import { projects } from "@/lib/projects";
+import { CORE_SERVICES_PAGES } from "@/lib/core-services";
+import { getEnabledGrowthServices } from "@/lib/growth-services";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const rawBaseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://creativerealmdesigns.com";
@@ -63,6 +65,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
+  const coreServiceRoutes: MetadataRoute.Sitemap = CORE_SERVICES_PAGES.map(
+    (service) => ({
+      url: `${baseUrl}/services/${service.slug}`,
+      lastModified: currentDate,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    })
+  );
+
+  const growthServiceRoutes: MetadataRoute.Sitemap =
+    getEnabledGrowthServices().map((service) => ({
+      url: `${baseUrl}/services/${service.slug}`,
+      lastModified: currentDate,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    }));
+
   const projectRoutes: MetadataRoute.Sitemap = projects.map((project) => ({
     url: `${baseUrl}/portfolio/${project.slug}`,
     lastModified: currentDate,
@@ -70,5 +89,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...staticRoutes, ...projectRoutes];
+  return [
+    ...staticRoutes,
+    ...coreServiceRoutes,
+    ...growthServiceRoutes,
+    ...projectRoutes,
+  ];
 }

@@ -10,7 +10,7 @@ import {
   Smartphone,
   TrendingUp,
 } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import {
   SEO_FOCUS_TAGS,
   WEBSITE_FILTER_CATEGORIES,
@@ -23,7 +23,11 @@ import {
   type SeoFocusTag,
   type WebsiteFilterCategory,
 } from "@/lib/portfolio";
-import { EASE_OUT_QUINT, SPRING_SNAPPY } from "@/components/MotionPrimitives";
+import {
+  EASE_OUT_QUINT,
+  SPRING_SNAPPY,
+  useHydratedReducedMotion,
+} from "@/components/MotionPrimitives";
 import BeforeAfterCompare from "@/components/BeforeAfterCompare";
 import ImageLightbox, { type LightboxItem } from "@/components/ImageLightbox";
 import { playFilterSwitch, playNavTap } from "@/lib/book-sounds";
@@ -332,7 +336,7 @@ export default function PortfolioArchive() {
   const disciplinePillId = useId();
   const websitePillId = useId();
   const seoPillId = useId();
-  const shouldReduceMotion = useReducedMotion();
+  const shouldReduceMotion = useHydratedReducedMotion();
 
   const spotlight = approvedWebsites[0]; // makeupbyandee.com
   const filteredWebsites =

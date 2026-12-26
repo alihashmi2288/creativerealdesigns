@@ -1550,3 +1550,116 @@
     transition: none;
   }
 }
+
+/* ========================================================================= */
+/* SERVICES VISUAL-FIRST STAGES & RUNNING WORK REEL (A + C HYBRID)           */
+/* ========================================================================= */
+@keyframes cr-reel-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes cr-phone-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes cr-geo-dash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+@keyframes cr-pulse-dot {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.45);
+    opacity: 0.55;
+  }
+}
+
+.cr-reel-mask {
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 6%,
+    #000 94%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 6%,
+    #000 94%,
+    transparent 100%
+  );
+}
+
+.cr-reel-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: cr-reel-scroll 36s linear infinite;
+}
+
+.cr-reel-mask:hover .cr-reel-track,
+.cr-reel-mask:focus-within .cr-reel-track {
+  animation-play-state: paused;
+}
+
+.cr-phone-float {
+  animation: cr-phone-float 5.5s ease-in-out infinite;
+}
+
+.cr-geo-flow-line {
+  stroke-dasharray: 6 6;
+  animation: cr-geo-dash 1.6s linear infinite;
+}
+
+.cr-pulse-dot {
+  animation: cr-pulse-dot 2.2s ease-in-out infinite;
+}
+
+@keyframes cr-gauge-pulse {
+  from {
+    stroke-dashoffset: 48;
+  }
+  to {
+    stroke-dashoffset: 16;
+  }
+}
+
+.cr-gauge-arc {
+  stroke-dasharray: 220;
+  stroke-dashoffset: 22;
+  animation: cr-gauge-pulse 3.2s cubic-bezier(0.23, 1, 0.32, 1) infinite
+    alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cr-reel-track,
+  .cr-phone-float,
+  .cr-geo-flow-line,
+  .cr-pulse-dot,
+  .cr-gauge-arc {
+    animation: none !important;
+  }
+  .cr-reel-mask {
+    overflow-x: auto;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+}
