@@ -1,13 +1,12 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
   Check,
   Maximize2,
-  Smartphone,
   TrendingUp,
 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
@@ -29,6 +28,8 @@ import {
   useHydratedReducedMotion,
 } from "@/components/MotionPrimitives";
 import BeforeAfterCompare from "@/components/BeforeAfterCompare";
+import AppShowcaseCard from "@/components/AppShowcaseCard";
+import UiMockupCard from "@/components/UiMockupCard";
 import ImageLightbox, { type LightboxItem } from "@/components/ImageLightbox";
 import { playFilterSwitch, playNavTap } from "@/lib/book-sounds";
 
@@ -44,6 +45,9 @@ const DISCIPLINE_TABS: { id: DisciplineId; label: string; count: string }[] = [
     count: `${seoCaseStudies.length + seoAnalyticsCharts.length}`,
   },
 ];
+
+/** Apps shown before "Show more", so the tab stays easy to scan. */
+const INITIAL_APPS = 4;
 
 function SeoStudyCard({
   cs,
@@ -167,7 +171,7 @@ function SeoStudyCard({
                     >
                       {showValue && (
                         <span
-                          className={`absolute -top-4 left-1/2 -translate-x-1/2 font-mono text-[9px] sm:text-[10px] tabular-nums whitespace-nowrap ${
+                          className={`absolute -top-4 left-1/2 -translate-x-1/2 font-mono text-[10px] sm:text-[11px] tabular-nums whitespace-nowrap ${
                             bar.isPeak
                               ? "text-[#ff7759] font-semibold"
                               : "text-[#212121]"
@@ -178,7 +182,7 @@ function SeoStudyCard({
                       )}
                     </div>
                   </div>
-                  <span className="font-mono text-[9px] sm:text-[10px] text-[#616161] uppercase">
+                  <span className="font-mono text-[10px] sm:text-[11px] text-[#616161] uppercase">
                     {bar.month}
                   </span>
                 </div>
@@ -233,7 +237,7 @@ function SeoStudyCard({
                 onClick={() =>
                   onExpandImage({
                     src: activeChart.image,
-                    title: `${cs.title} — ${activeChart.label}`,
+                    title: `${cs.title}: ${activeChart.label}`,
                     caption: activeChart.caption,
                     category: `${cs.focus} · ${cs.domain}`,
                   })
@@ -331,7 +335,30 @@ export default function PortfolioArchive() {
   const [websiteCategory, setWebsiteCategory] =
     useState<WebsiteFilterCategory>("All");
   const [seoFocus, setSeoFocus] = useState<SeoFocusTag>("All");
+  const tabsRef = useRef<HTMLDivElement>(null);
   const [lightboxItem, setLightboxItem] = useState<LightboxItem | null>(null);
+
+  const [appFilter, setAppFilter] = useState("all");
+  const [showAllApps, setShowAllApps] = useState(false);
+  const visibleApps =
+    appFilter !== "all"
+      ? appShowcases.filter((app) => app.id === appFilter)
+      : showAllApps
+        ? appShowcases
+        : appShowcases.slice(0, INITIAL_APPS);
+
+  // Links such as /portfolio#mobile-apps open straight on that tab.
+  useEffect(() => {
+    const openFromHash = () => {
+      const tab = DISCIPLINE_TABS.find((t) => `#${t.id}` === window.location.hash);
+      if (!tab) return;
+      setActiveDiscipline(tab.id);
+      tabsRef.current?.scrollIntoView({ block: "start" });
+    };
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash);
+    return () => window.removeEventListener("hashchange", openFromHash);
+  }, []);
 
   const disciplinePillId = useId();
   const websitePillId = useId();
@@ -471,16 +498,17 @@ export default function PortfolioArchive() {
             </span>
             <h2
               id="portfolio-archive-heading"
-              className="section-heading text-2xl sm:text-4xl text-[#212121]"
+              className="section-heading text-3xl sm:text-5xl text-[#212121]"
             >
               Browse by Discipline
             </h2>
           </div>
 
           <div
+            ref={tabsRef}
             role="tablist"
             aria-label="Filter portfolio by discipline"
-            className="w-full sm:w-auto grid grid-cols-2 sm:inline-flex gap-1.5 sm:gap-1 p-1.5 rounded-[18px] sm:rounded-full bg-[#eeece7] border border-[#d9d9dd]"
+            className="scroll-mt-44 lg:scroll-mt-28 w-full sm:w-auto grid grid-cols-2 sm:inline-flex gap-1.5 sm:gap-1 p-1.5 rounded-[18px] sm:rounded-full bg-[#eeece7] border border-[#d9d9dd]"
           >
             {DISCIPLINE_TABS.map((tab, idx) => {
               const active = activeDiscipline === tab.id;
@@ -510,7 +538,7 @@ export default function PortfolioArchive() {
                   )}
                   <span className="relative z-10">{tab.label}</span>
                   <span
-                    className={`relative z-10 font-mono text-[10px] px-1.5 py-0.5 rounded-full tabular-nums ${
+                    className={`relative z-10 font-mono text-[11px] px-1.5 py-0.5 rounded-full tabular-nums ${
                       active
                         ? "bg-white/15 text-white"
                         : "bg-white text-[#616161] border border-[#d9d9dd]"
@@ -590,7 +618,7 @@ export default function PortfolioArchive() {
                       <span className="font-mono text-[11px] text-[#616161] truncate">
                         {site.displayDomain}
                       </span>
-                      <span className="font-mono text-[10px] uppercase tracking-[0.04em] text-[#003c33] shrink-0">
+                      <span className="font-mono text-[11px] uppercase tracking-[0.04em] text-[#003c33] shrink-0">
                         {site.badge === "Client Website" ? "Client" : "Live"}
                       </span>
                     </div>
@@ -669,62 +697,53 @@ export default function PortfolioArchive() {
               animate={{ opacity: 1, y: 0 }}
               exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
               transition={{ duration: 0.24, ease: EASE_OUT_QUINT }}
-              className="grid grid-cols-1 lg:grid-cols-3 gap-6"
+              className="space-y-12"
             >
-              {uiMockups.map((mockup) => (
-                <article
-                  key={mockup.id}
-                  className="group rounded-[14px] bg-white border border-[#d9d9dd] hover:border-[#17171c] transition-colors overflow-hidden flex flex-col"
-                >
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setLightboxItem({
-                        src: mockup.image,
-                        title: mockup.title,
-                        caption: mockup.summary,
-                        category: mockup.category,
-                      })
-                    }
-                    className="relative aspect-[4/3] w-full overflow-hidden bg-[#eeece7] border-b border-[#d9d9dd] cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759]"
-                    aria-label={`Expand ${mockup.title}`}
-                  >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={mockup.image}
-                      alt={mockup.title}
-                      loading="lazy"
-                      className="w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.03]"
-                    />
-                    <span className="absolute bottom-3 right-3 size-8 rounded-full bg-white/95 border border-[#d9d9dd] text-[#17171c] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                      <Maximize2 size={14} aria-hidden="true" />
-                    </span>
-                  </button>
-                  <div className="p-5 flex flex-col flex-1 justify-between gap-4">
-                    <div>
-                      <span className="font-mono text-[11px] uppercase tracking-[0.03em] text-[#ff7759] block mb-1.5">
-                        {mockup.category}
-                      </span>
-                      <h3 className="font-display text-xl font-normal text-[#17171c] mb-2">
-                        {mockup.title}
-                      </h3>
-                      <p className="font-sans text-sm text-[#616161] leading-relaxed">
-                        {mockup.summary}
-                      </p>
-                    </div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {mockup.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="font-mono text-[11px] px-2.5 py-1 rounded-full bg-[#eeece7] border border-[#d9d9dd] text-[#212121]"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </article>
-              ))}
+              <div>
+                <h3 className="font-display text-2xl sm:text-3xl font-normal text-[#17171c]">
+                  Studio concepts
+                </h3>
+                <p className="mt-2 mb-6 max-w-xl font-sans text-sm sm:text-[15px] text-[#616161] leading-relaxed">
+                  Designs we set ourselves, for businesses we made up. This is
+                  how we work when the brief is wide open.
+                </p>
+                {/* Two large, then three across. Tablets get pairs. */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-6">
+                  {uiMockups
+                    .filter((mockup) => mockup.studioConcept)
+                    .map((mockup, i) => (
+                      <UiMockupCard
+                        key={mockup.id}
+                        mockup={mockup}
+                        onOpen={setLightboxItem}
+                        className={
+                          i === 0
+                            ? "sm:col-span-2 lg:col-span-3"
+                            : i === 1
+                              ? "lg:col-span-3"
+                              : "lg:col-span-2"
+                        }
+                      />
+                    ))}
+                </div>
+              </div>
+
+              <div>
+                <h3 className="mb-6 font-display text-2xl sm:text-3xl font-normal text-[#17171c]">
+                  Portfolio designs
+                </h3>
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                  {uiMockups
+                    .filter((mockup) => !mockup.studioConcept)
+                    .map((mockup) => (
+                      <UiMockupCard
+                        key={mockup.id}
+                        mockup={mockup}
+                        onOpen={setLightboxItem}
+                      />
+                    ))}
+                </div>
+              </div>
             </motion.div>
           )}
 
@@ -736,83 +755,57 @@ export default function PortfolioArchive() {
               animate={{ opacity: 1, y: 0 }}
               exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
               transition={{ duration: 0.24, ease: EASE_OUT_QUINT }}
-              className="space-y-10"
+              className="space-y-7"
             >
-              {appShowcases.map((app) => (
-                <article
-                  key={app.id}
-                  className="rounded-[16px] bg-[#eeece7] border border-[#d9d9dd] p-6 sm:p-8 lg:p-10 space-y-6"
-                >
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                    <div className="lg:col-span-5">
-                      <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.04em] text-[#ff7759] mb-2">
-                        <Smartphone size={13} aria-hidden="true" />
-                        {app.category}
-                      </span>
-                      <h3 className="font-display text-2xl sm:text-3xl font-normal text-[#17171c] mb-2">
-                        {app.title}
-                      </h3>
-                      <p className="font-sans text-sm sm:text-[15px] text-[#212121] leading-relaxed mb-3">
-                        {app.summary}
-                      </p>
-                      <p className="font-sans text-xs text-[#616161]">
-                        {app.statusNote}
-                      </p>
-                    </div>
-                    <ul className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-3">
-                      {app.highlights.map((h) => (
-                        <li
-                          key={h}
-                          className="rounded-[10px] bg-white border border-[#d9d9dd] p-4 font-sans text-xs sm:text-sm text-[#212121] leading-snug"
-                        >
-                          <span
-                            className="size-4 rounded-full bg-[#003c33] text-white inline-flex items-center justify-center mb-2"
-                            aria-hidden="true"
-                          >
-                            <Check size={10} strokeWidth={3} />
-                          </span>
-                          <div>{h}</div>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+              <div
+                role="group"
+                aria-label="Choose an app"
+                className="no-scrollbar flex sm:flex-wrap gap-2 overflow-x-auto -mx-4 px-4 py-1 sm:mx-0 sm:px-0"
+              >
+                {["all", ...appShowcases.map((app) => app.id)].map((id, idx) => {
+                  const selected = appFilter === id;
+                  return (
+                    <button
+                      key={id}
+                      type="button"
+                      aria-pressed={selected}
+                      onClick={() => {
+                        if (!selected) {
+                          playFilterSwitch(idx);
+                          setAppFilter(id);
+                        }
+                      }}
+                      className={`shrink-0 px-4 py-2 min-h-11 sm:min-h-[38px] rounded-full text-xs font-sans font-medium border cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] ${
+                        selected
+                          ? "bg-[#003c33] border-[#003c33] text-white"
+                          : "bg-white border-[#d9d9dd] text-[#212121] hover:border-[#17171c]"
+                      }`}
+                    >
+                      {id === "all"
+                        ? "All apps"
+                        : appShowcases.find((app) => app.id === id)?.title}
+                    </button>
+                  );
+                })}
+              </div>
 
-                  {/* Horizontal Phone Screen Gallery */}
-                  <div className="overflow-x-auto pb-2 -mx-2 px-2">
-                    <div className="flex gap-4 min-w-max">
-                      {app.screens.map((screenSrc, idx) => (
-                        <button
-                          key={screenSrc}
-                          type="button"
-                          onClick={() =>
-                            setLightboxItem({
-                              src: screenSrc,
-                              title: `${app.title} — Screen 0${idx + 1}`,
-                              category: app.category,
-                            })
-                          }
-                          aria-label={`View ${app.title} screen ${idx + 1}`}
-                          className="w-[180px] sm:w-[200px] shrink-0 rounded-[22px] bg-[#17171c] p-2 border border-[#2d2d36] shadow-[0_12px_26px_rgba(23,23,28,0.18)] hover:-translate-y-1 transition-transform duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759]"
-                        >
-                          <div
-                            className="w-10 h-1 rounded-full bg-white/25 mx-auto mb-1.5"
-                            aria-hidden="true"
-                          />
-                          <div className="rounded-[14px] overflow-hidden bg-white aspect-[9/19]">
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img
-                              src={screenSrc}
-                              alt={`${app.title} app screen ${idx + 1}`}
-                              loading="lazy"
-                              className="w-full h-full object-cover object-top"
-                            />
-                          </div>
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                </article>
-              ))}
+              <div className="space-y-8 sm:space-y-10">
+                {visibleApps.map((app) => (
+                  <AppShowcaseCard key={app.id} app={app} onOpen={setLightboxItem} />
+                ))}
+              </div>
+
+              {appFilter === "all" && !showAllApps && (
+                <div className="flex justify-center">
+                  <button
+                    type="button"
+                    onClick={() => setShowAllApps(true)}
+                    className="inline-flex items-center px-6 min-h-12 rounded-full bg-[#17171c] text-white font-sans text-sm font-medium cursor-pointer transition-[transform,background-color] duration-150 ease-out hover:bg-[#003c33] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] focus-visible:ring-offset-2"
+                  >
+                    Show {appShowcases.length - INITIAL_APPS} more apps
+                  </button>
+                </div>
+              )}
             </motion.div>
           )}
 
@@ -913,7 +906,7 @@ export default function PortfolioArchive() {
                       </div>
                       <div className="p-4 flex flex-col justify-between gap-3">
                         <div>
-                          <span className="font-mono text-[10px] uppercase tracking-[0.04em] text-[#616161] block mb-1">
+                          <span className="font-mono text-[11px] uppercase tracking-[0.04em] text-[#616161] block mb-1">
                             {chart.platform}
                           </span>
                           <div className="font-display text-base font-medium text-[#003c33]">
@@ -934,7 +927,11 @@ export default function PortfolioArchive() {
         </AnimatePresence>
       </section>
 
-      <ImageLightbox item={lightboxItem} onClose={() => setLightboxItem(null)} />
+      <ImageLightbox
+        item={lightboxItem}
+        onClose={() => setLightboxItem(null)}
+        onChange={setLightboxItem}
+      />
     </div>
   );
 }

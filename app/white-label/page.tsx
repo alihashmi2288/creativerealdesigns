@@ -348,7 +348,7 @@ export default function WhiteLabelPage() {
                     <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#ffad9b]">
                       White-Label Operating Model
                     </span>
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#064a40] border border-[#195d52] font-mono text-[11px] text-[#e4f2ee]">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#064a40] border border-[#195d52] font-mono text-[11px] text-[#e4f2ee] whitespace-nowrap">
                       <Lock size={11} aria-hidden="true" className="text-[#ffad9b]" />
                       NDA Protected
                     </span>
@@ -362,10 +362,10 @@ export default function WhiteLabelPage() {
                           <Building2 size={15} aria-hidden="true" />
                         </span>
                         <span className="font-display text-base font-medium text-[#17171c]">
-                          Your Agency (Client-Facing)
+                          Your Agency
                         </span>
                       </div>
-                      <span className="font-mono text-[11px] text-[#003c33] bg-[#eeece7] px-2 py-0.5 rounded-full">
+                      <span className="font-mono text-[11px] text-[#003c33] bg-[#eeece7] px-2 py-0.5 rounded-full whitespace-nowrap">
                         100% Your Brand
                       </span>
                     </div>
@@ -380,7 +380,7 @@ export default function WhiteLabelPage() {
                     <span className="h-[1px] flex-1 bg-[#195d52]" />
                     <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#064a40] border border-[#195d52] text-[#d9ebe6]">
                       <ArrowDown size={11} aria-hidden="true" className="text-[#ff7759]" />
-                      Dedicated Coordinator · Zero Client Contact
+                      One dedicated coordinator
                     </span>
                     <span className="h-[1px] flex-1 bg-[#195d52]" />
                   </div>
@@ -808,7 +808,7 @@ export default function WhiteLabelPage() {
               <div className="bg-[#003c33] border border-[#195d52] rounded-[22px] px-6 sm:px-12 lg:px-16 py-14 sm:py-16 lg:py-20 text-center text-white">
                 <h2
                   id="partner-cta-heading"
-                  className="section-display text-3xl sm:text-5xl text-white mb-5 max-w-2xl mx-auto"
+                  className="section-display text-3xl sm:text-5xl lg:text-[3.5rem] text-white mb-5 max-w-3xl mx-auto"
                 >
                   Let&apos;s Build Something Together.
                 </h2>

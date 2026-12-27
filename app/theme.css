@@ -28,6 +28,15 @@
   --color-surface-container-high: #d9d9dd;
 }
 
+/* Swipeable rows that show their own arrows or cut-off edge instead of a bar */
+@utility no-scrollbar {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 @layer base {
   :root {
     color-scheme: light;
@@ -809,7 +818,8 @@
 .cr-hero-arc-top {
   left: 50%;
   top: 0;
-  transform: translateX(-50%);
+  /* `translate`, not `transform`: the pulse animation owns `transform`. */
+  translate: -50% 0;
   border-top: none;
   border-radius: 0 0 80% 80%;
   transform-origin: top center;
@@ -1536,6 +1546,20 @@
   .cr-vault-metrics > div > div:last-child {
     font-size: 11px;
     line-height: 1.2;
+  }
+}
+
+/* The door content sits on top of a fixed height, so narrow phones, where the
+   links wrap onto more lines, need extra room above the vault label. */
+@media (max-width: 480px) {
+  .cr-cupboard {
+    min-height: 812px;
+  }
+}
+
+@media (max-width: 372px) {
+  .cr-cupboard {
+    min-height: 836px;
   }
 }
 

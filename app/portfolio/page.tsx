@@ -14,7 +14,7 @@ import {
 export const metadata: Metadata = {
   title: "Portfolio — Websites, UI Design, Mobile Apps & SEO",
   description:
-    "Explore selected websites, UI mockups, mobile app screens, and SEO growth snapshots built by Creative Realm Designs—led by live client work like makeupbyandee.com.",
+    "Explore selected websites, UI mockups, mobile app screens, and SEO growth snapshots built by Creative Realm Designs, led by live client work like makeupbyandee.com.",
   alternates: {
     canonical: "/portfolio",
   },
@@ -39,7 +39,7 @@ const baseUrl =
 const portfolioFaqs = [
   {
     q: "Which projects are direct client websites vs. studio / white-label builds?",
-    a: "Makeup by Andee (makeupbyandee.com) is labeled clearly as a direct Client Website. Other live websites and SEO results represent curated white-label builds and growth campaigns delivered across B2B, e-commerce, property, and local service sectors.",
+    a: "Makeup by Andee (makeupbyandee.com) is labeled clearly as a direct Client Website. Other live websites and SEO results represent curated white-label builds and growth campaigns delivered across B2B, e-commerce, property, and local service sectors. The mobile apps are shown as interface designs, not live app store listings.",
   },
   {
     q: "Can I click through and verify the live websites listed here?",
@@ -110,16 +110,16 @@ export default function PortfolioPage() {
                     <span className="text-[#ff7759]">SEO Results</span>
                   </h1>
                   <p className="body-large text-[#616161]">
-                    Only clean, verified work makes the cut—live client builds,
-                    white-label websites, UI mockups, cropped mobile app
-                    screens, and before-and-after search growth snapshots.
+                    Live client sites, white-label builds, interface designs, ten
+                    mobile apps, and before-and-after search results. Open any
+                    piece to look closer.
                   </p>
                 </HeroEntrance>
 
                 <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-3 shrink-0">
                   {[
                     { value: `${approvedWebsites.length}`, label: "Live Websites" },
-                    { value: `${uiMockups.length}`, label: "UI Mockups" },
+                    { value: `${uiMockups.length}`, label: "UI Designs" },
                     { value: `${appShowcases.length}`, label: "Mobile Apps" },
                     { value: `${seoCaseStudies.length}`, label: "SEO Studies" },
                   ].map((stat) => (
@@ -130,7 +130,7 @@ export default function PortfolioPage() {
                       <div className="font-display text-2xl font-normal text-[#003c33] tabular-nums leading-none mb-1">
                         {stat.value}
                       </div>
-                      <div className="font-mono text-[10px] uppercase tracking-[0.03em] text-[#616161]">
+                      <div className="font-mono text-[11px] uppercase tracking-[0.03em] text-[#616161]">
                         {stat.label}
                       </div>
                     </div>
@@ -156,7 +156,7 @@ export default function PortfolioPage() {
                 </span>
                 <h2
                   id="standards-heading"
-                  className="section-heading text-[#212121]"
+                  className="section-heading text-3xl sm:text-5xl text-[#212121]"
                 >
                   Every Website We Deliver Includes
                 </h2>
@@ -208,7 +208,7 @@ export default function PortfolioPage() {
                 </span>
                 <h2
                   id="portfolio-faq-heading"
-                  className="section-heading text-[#212121]"
+                  className="section-heading text-3xl sm:text-5xl text-[#212121]"
                 >
                   Frequently Asked Questions
                 </h2>

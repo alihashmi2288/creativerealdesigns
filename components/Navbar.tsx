@@ -198,7 +198,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Links + High-Contrast Dark Two-Group Services Dropdown */}
-        <div className="hidden md:flex gap-0.5 lg:gap-1 items-center">
+        <div className="hidden lg:flex gap-1 items-center">
           {navLinks.map((link) => {
             if (link.hasDropdown) {
               return (
@@ -301,10 +301,10 @@ export default function Navbar() {
                             >
                               <div>
                                 <div className="flex items-center justify-between gap-2 mb-4 px-2">
-                                  <span className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-[#ffad9b] font-medium">
+                                  <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#ffad9b] font-medium">
                                     Core Services
                                   </span>
-                                  <span className="px-2.5 py-0.5 rounded-full bg-white text-[#17171c] font-mono text-[9.5px] font-medium uppercase tracking-[0.05em]">
+                                  <span className="px-2.5 py-0.5 rounded-full bg-white text-[#17171c] font-mono text-[11px] font-medium uppercase tracking-[0.05em]">
                                     Primary
                                   </span>
                                 </div>
@@ -400,10 +400,10 @@ export default function Navbar() {
                             >
                               <div>
                                 <div className="flex items-center justify-between gap-2 mb-4 px-2">
-                                  <span className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-[#ff7759] font-medium">
+                                  <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#ff7759] font-medium">
                                     Growth Services
                                   </span>
-                                  <span className="px-2.5 py-0.5 rounded-full bg-white/8 border border-white/12 text-[#c8c8d2] font-mono text-[9.5px] uppercase tracking-[0.05em]">
+                                  <span className="px-2.5 py-0.5 rounded-full bg-white/8 border border-white/12 text-[#c8c8d2] font-mono text-[11px] uppercase tracking-[0.05em]">
                                     After Launch
                                   </span>
                                 </div>
@@ -477,7 +477,7 @@ export default function Navbar() {
                                                   }`}
                                                 />
                                               ) : (
-                                                <span className="font-mono text-[9.5px] uppercase text-[#a9a9b5] bg-white/[0.06] border border-white/10 px-1.5 py-0.5 rounded-full shrink-0">
+                                                <span className="font-mono text-[11px] uppercase text-[#a9a9b5] bg-white/[0.06] border border-white/10 px-1.5 py-0.5 rounded-full shrink-0">
                                                   Inquire
                                                 </span>
                                               )}
@@ -573,7 +573,7 @@ export default function Navbar() {
           >
             <SheetTrigger asChild>
               <button
-                className="md:hidden text-[#212121] p-2.5 size-11 min-h-[44px] min-w-[44px] rounded-full bg-[#eeece7] border border-[#d9d9dd] flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] transition-[background-color,transform] duration-150 ease-[var(--ease-out)] active:scale-95 cursor-pointer"
+                className="lg:hidden text-[#212121] p-2.5 size-11 min-h-[44px] min-w-[44px] rounded-full bg-[#eeece7] border border-[#d9d9dd] flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] transition-[background-color,transform] duration-150 ease-[var(--ease-out)] active:scale-95 cursor-pointer"
                 aria-label="Open navigation menu"
               >
                 <Menu size={20} aria-hidden="true" />
@@ -646,10 +646,10 @@ export default function Navbar() {
                               {/* Dark Deep Forest Green Core Panel */}
                               <div className="rounded-[14px] bg-[#003c33] border border-[#195d52] p-4 text-white">
                                 <div className="flex items-center justify-between mb-2">
-                                  <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#ffad9b]">
+                                  <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#ffad9b]">
                                     Core Services
                                   </span>
-                                  <span className="px-2 py-0.5 rounded-full bg-white text-[#17171c] font-mono text-[9px] uppercase">
+                                  <span className="px-2 py-0.5 rounded-full bg-white text-[#17171c] font-mono text-[11px] uppercase">
                                     Primary
                                   </span>
                                 </div>
@@ -689,10 +689,10 @@ export default function Navbar() {
                               {/* Dark Obsidian Growth Panel */}
                               <div className="rounded-[14px] bg-[#17171c] border border-white/10 p-4 text-white">
                                 <div className="flex items-center justify-between mb-2">
-                                  <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#ff7759]">
+                                  <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#ff7759]">
                                     Growth Services
                                   </span>
-                                  <span className="font-mono text-[9.5px] text-[#a9a9b5]">
+                                  <span className="font-mono text-[11px] text-[#a9a9b5]">
                                     After Launch
                                   </span>
                                 </div>

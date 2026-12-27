@@ -1,0 +1,37 @@
+<!doctype html><meta charset=utf8><link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Albert+Sans:wght@400;500;600&family=Chonburi&family=Outfit:wght@400;500&family=Tenor+Sans&display=block">
+<style>*{box-sizing:border-box;margin:0}body{width:1600px}.b{width:1600px;height:1200px;display:grid;overflow:hidden;margin-bottom:20px}.b>div{position:relative;overflow:hidden}.c{display:grid;place-items:center}.p{padding:40px}.a{position:absolute}
+.tea{font-family:'Albert Sans';grid-template:repeat(12,100px)/repeat(16,100px)}.tea b{font-family:'Bodoni Moda';font-weight:500;letter-spacing:-.02em;font-variation-settings:'opsz' 26}
+.ho{font-family:Outfit;grid-template:repeat(12,100px)/repeat(16,100px)}.ho b{font-family:Chonburi;font-weight:400}
+.we{font-family:'Tenor Sans';grid-template:repeat(12,100px)/repeat(16,100px)}img{display:block}</style><body><script type=module>
+import {terrain,leafSvg,pmark,slats,dial,T,W,sky} from "./brand.js";window.__wait=1;
+const g=(c1,c2,r1,r2,st,h,cl="")=>`<div class="${cl}" style="grid-area:${r1}/${c1}/${r2}/${c2};${st}">${h}</div>`;
+const A="#381028",P="#f3cfe0",G1="#17402f",M="#dfeadb",O="#ef652a";
+const step=(cols,w,h)=>cols.map((c,i)=>`<div class=a style="left:${i*w}px;right:0;bottom:0;height:${h-(cols.length-1-i)*h/cols.length*1}px;background:${c}"></div>`).join("");
+const alt=()=>{let s="";[["first",410],["fifth",1120],["ninth",1860]].forEach(([k,m],i)=>{const t=T[k],h=m/2100*430;s+=`<div style="flex:1;position:relative;height:100%"><svg class=a style="left:0;bottom:0" width=208 height=${h}>${`<rect width=208 height=${h} fill="${t.c[7]}"/>`+t.c.slice(0,7).map((c,j)=>`<rect width=208 y=${j*13} height=13 fill="${c}"/>`).join("")}</svg><div class=a style="left:0;bottom:${h+14}px;color:${G1};font-weight:500;font-size:22px;line-height:1.25">${t.n}<br>${t.m}</div></div>`});return s};
+let H=`<div class="b tea" data-shot="b-tea">`+
+g(1,8,1,8,`background:${A}`,leafSvg(P,A,400),"c")+
+g(8,17,1,5,`background:${P};color:${A}`,`<b style="font-size:158px;line-height:.9">Ninth<br>Terrace</b>`,"p")+
+g(8,12,5,9,"",`<img src="out/tea-poster.png" class=a style="width:100%;top:0">`)+
+g(12,17,5,9,`background:${O}`,`<svg class=a width=500 height=400>${terrain(500,400,77,["#f58045","#fb9a63","#ffb488","#ffcfae","#ffe3cf"],{lift:.62,hills:6})}</svg><div class=a style="left:36px;top:32px;color:#4a1206;font-size:27px;line-height:1.3;font-weight:500;width:330px">Nine terraces, one leaf. The mark is a hill seen from above.</div>`)+
+g(1,8,8,13,`background:${M};padding:36px 38px 0`,`<div style="display:flex;gap:14px;height:100%">${alt()}</div>`)+
+g(8,12,9,13,`background:#fff;color:${G1}`,`<b style="font-size:210px;line-height:.86">Aa</b><div style="font-size:22px;line-height:1.35;margin-top:30px;font-weight:500">Bodoni Moda for names.<br><span style="font-weight:400">Albert Sans for everything you need to read before the kettle boils.</span></div>`,"p")+
+g(12,17,9,13,`background:${G1}`,`<div style="display:flex;height:100%">${[["#381028","#f3cfe0"],["#ad4b80","#fff"],["#ef652a","#4a1206"],["#ffd9b8","#6b1d0c"],["#84b48c","#17402f"]].map((c,i)=>`<div style="flex:1;margin-top:${(4-i)*72}px;background:${c[0]}"></div>`).join("")}</div>`)+`</div>`;
+const G="#0f5c45",S="#ffc23c",K="#f6bfae",L="#fff5e9",N="#12352b",B="#2b4fa8";
+const day=[["05",.92,360,"#1b2a5c","#f6bfae"],["07",.68,250,"#f6bfae",S],["12",.14,110,"#ffe08f","#fff5e9"],["18",.5,235,"#f39a7c",S],["22",.95,370,"#12352b","#f6bfae"]].map(([t,k,y,bg,sun])=>`<div style="flex:1;position:relative;background:${bg};overflow:hidden"><svg class=a width=230 height=400><circle cx=115 cy=${y} r=72 fill="${sun}"/>${slats(230,320,10,G,k,k)}<rect y=320 width=230 height=80 fill="${L}"/></svg><b class=a style="left:18px;bottom:12px;font-size:44px;color:${G}">${t}</b></div>`).join("");
+H+=`<div class="b ho" data-shot="b-hotel">`+
+g(1,7,1,9,`background:${K}`,pmark(G,S,430),"c")+
+g(7,17,1,5,`background:${G};color:${L}`,`<svg class=a style="right:0;top:0" width=1000 height=400>${slats(1000,400,9,"#0c523e",.04,.62)}</svg><div class=a style="left:48px;bottom:34px"><b style="font-size:150px;line-height:.98">Hotel<br>Persiana</b></div>`)+
+g(7,13,5,9,`background:${S};color:${N}`,`<div style="font-size:31px;line-height:1.3;font-weight:500;width:420px">Persiana is the word for a slatted shutter. Ours open and close across everything the hotel makes.</div><div class=a style="right:0;left:0;bottom:0;height:120px"><svg width=600 height=120>${slats(600,120,6,G,.12,.9)}</svg></div>`,"p")+
+g(13,17,5,9,`background:${L};color:${G}`,`<b style="font-size:200px;line-height:.9">Rr</b><div style="font-size:24px;line-height:1.35;margin-top:36px">Chonburi sets the signs.<br>Outfit does the talking.</div>`,"p")+
+g(1,10,9,13,"display:flex",day)+
+g(10,17,9,13,`background:${L}`,`<div style="height:100%;display:flex;flex-direction:column">${[[G,5],[K,3.2],[S,2.2],[B,1.3],[N,.8]].map(c=>`<div style="flex:${c[1]};background:${c[0]};margin-bottom:9px"></div>`).join("")}</div>`)+`</div>`;
+const I="#232a47";
+H+=`<div class="b we" data-shot="b-weather">`+
+["fog","downpour","heatwave"].map((k,i)=>g([1,5,9][i],[5,9,13][i],1,9,"",`<svg class=a width=400 height=800>${sky(k,400,800,5)}</svg><div class=a style="left:0;right:0;top:120px;color:${W[k].ink};text-align:center"><div style="display:grid;place-items:center">${dial(W[k].ink,W[k].deg,250,{sw:1.4})}</div><div style="font-size:58px;margin-top:26px">${W[k].n}</div></div>`)).join("")+
+g(13,17,1,5,`background:${I};color:#fff`,dial("#fff",0,260,{sw:1.6}),"c")+
+g(13,17,5,9,`background:#f7dccb;color:${I}`,`<div style="font-size:29px;line-height:1.36">The needle is the logo. It moves to the pressure of the weather in the bottle.</div>`,"p")+
+g(1,9,9,13,`background:#f4eef0;color:${I}`,`<div class=a style="left:48px;bottom:36px;font-size:112px;letter-spacing:-.04em;line-height:1">Weatherhouse</div><div class=a style="left:54px;top:44px;font-size:26px;line-height:1.4">Perfumes named for<br>the day outside.</div>`)+
+g(9,13,9,13,`background:#fff;color:${I};padding:36px 40px`,`<div style="font-size:170px;line-height:.95;letter-spacing:-.03em">Ww</div><div style="font-size:25px;line-height:1.4;margin-top:44px">Tenor Sans, one weight, set large and left alone.</div>`)+
+g(13,17,9,13,`background:#fff;display:grid;grid-template:1fr 1fr 1fr/1fr`,[["#b9bfd0,#f3e9e6"],["#141d42,#2f4a96,#7d9fd8"],["#ff5a36,#ff9a5c,#ffc9c9"]].map(c=>`<div style="background:linear-gradient(90deg,${c})"></div>`).join(""))+`</div>`;
+document.body.innerHTML=H;await document.fonts.ready;window.__done=true;
+</script>

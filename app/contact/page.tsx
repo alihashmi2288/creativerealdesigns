@@ -149,7 +149,7 @@ export default function ContactPage() {
               </span>
               <h2
                 id="contact-faq-heading"
-                className="section-heading text-3xl sm:text-4xl text-[#17171c]"
+                className="section-heading text-3xl sm:text-5xl text-[#17171c]"
               >
                 Common Questions Before Booking
               </h2>

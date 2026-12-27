@@ -86,8 +86,8 @@ export default function ServicesVisualOverview() {
               id="services-hero-heading"
               className="product-display text-[2.35rem] sm:text-[3.2rem] lg:text-[3.6rem] leading-[1.03] text-[#17171c] mb-5"
               lines={[
-                { text: "Websites, Apps &" },
-                { text: "Search Shown Live.", className: "text-[#003c33]" },
+                { text: "Websites, apps" },
+                { text: "and search.", className: "text-[#003c33]" },
               ]}
             />
 
@@ -126,8 +126,8 @@ export default function ServicesVisualOverview() {
 
               <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 font-mono text-[11.5px] text-[#616161] tabular-nums">
                 <span>
-                  <strong className="text-[#17171c] font-semibold">0.7s</strong>{" "}
-                  avg load
+                  <strong className="text-[#17171c] font-semibold">0.8s</strong>{" "}
+                  load target
                 </span>
                 <span>
                   <strong className="text-[#17171c] font-semibold">12+</strong>{" "}
@@ -159,7 +159,7 @@ export default function ServicesVisualOverview() {
       {/* ================================================================= */}
       <section
         id="custom-websites"
-        className="py-18 sm:py-22 px-4 sm:px-10 md:px-20 bg-white border-b border-[#eeece7] scroll-mt-24 cv-auto"
+        className="py-16 sm:py-20 px-4 sm:px-10 md:px-20 bg-white border-b border-[#eeece7] scroll-mt-24 cv-auto"
         aria-labelledby="ch-websites-heading"
       >
         <span id="cms-platforms" className="sr-only" aria-hidden="true" />
@@ -241,7 +241,7 @@ export default function ServicesVisualOverview() {
                   height={900}
                   loading="lazy"
                   decoding="async"
-                  className="w-full h-full object-cover object-top block transition-transform duration-300 group-hover:scale-[1.02]"
+                  className="w-full h-full object-cover object-left-top block transition-transform duration-300 group-hover:scale-[1.02]"
                 />
               </button>
 
@@ -308,7 +308,7 @@ export default function ServicesVisualOverview() {
       {/* ================================================================= */}
       <section
         id="mobile-apps"
-        className="py-18 sm:py-22 px-4 sm:px-10 md:px-20 bg-[#003c33] text-white scroll-mt-24 cv-auto"
+        className="py-16 sm:py-20 px-4 sm:px-10 md:px-20 bg-[#003c33] text-white scroll-mt-24 cv-auto"
         aria-labelledby="ch-apps-heading"
       >
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
@@ -364,7 +364,7 @@ export default function ServicesVisualOverview() {
       {/* ================================================================= */}
       <section
         id="seo-growth"
-        className="py-18 sm:py-22 px-4 sm:px-10 md:px-20 bg-white border-b border-[#eeece7] scroll-mt-24 cv-auto"
+        className="py-16 sm:py-20 px-4 sm:px-10 md:px-20 bg-white border-b border-[#eeece7] scroll-mt-24 cv-auto"
         aria-labelledby="ch-seo-heading"
       >
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
@@ -417,7 +417,7 @@ export default function ServicesVisualOverview() {
       {/* ================================================================= */}
       <section
         id="growth-services"
-        className="py-18 sm:py-22 px-4 sm:px-10 md:px-20 bg-[#eeece7] border-b border-[#d9d9dd] scroll-mt-24 cv-auto"
+        className="py-16 sm:py-20 px-4 sm:px-10 md:px-20 bg-[#eeece7] border-b border-[#d9d9dd] scroll-mt-24 cv-auto"
         aria-labelledby="services-growth-heading"
       >
         <div className="max-w-7xl mx-auto">
@@ -435,7 +435,7 @@ export default function ServicesVisualOverview() {
             </div>
             <p className="text-sm text-[#616161] font-sans max-w-sm">
               Optional post-launch services that support your website, app, and
-              SEO. Pricing: <span className="font-mono text-xs text-[#17171c]">[PRICE TO BE FINALIZED]</span>.
+              SEO. Each one is quoted per project.
             </p>
           </ScrollReveal>
 
@@ -457,7 +457,9 @@ export default function ServicesVisualOverview() {
                     height={card.height}
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-full object-cover block transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.03]"
+                    className={`w-full h-full object-cover block transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.03] ${
+                      card.slug === "paid-ads" ? "object-[24%_100%]" : ""
+                    }`}
                   />
                   {card.isVideo && (
                     <span
@@ -480,7 +482,7 @@ export default function ServicesVisualOverview() {
                   </div>
 
                   <div className="pt-2.5 border-t border-[#eeece7] flex items-center justify-between text-[11.5px] font-sans">
-                    <span className="font-mono text-[10.5px] text-[#003c33]">
+                    <span className="font-mono text-[11px] text-[#003c33]">
                       {card.metric}
                     </span>
                     <ArrowRight

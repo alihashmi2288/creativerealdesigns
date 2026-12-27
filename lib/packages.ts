@@ -77,7 +77,7 @@ export const packageCategoryMeta: Record<PackageCategoryId, PackageCategoryMeta>
     eyebrow: "WordPress · Shopify · Wix · Webflow & Squarespace",
     heading: "WordPress, Shopify & Wix Packages",
     description:
-      "Custom-designed business websites and online stores built on platforms your team can update anytime—clean, fast, and easy to manage.",
+      "Custom-designed business websites and online stores built on platforms your team can update anytime. Clean, fast, and easy to manage.",
     tierHeaders: [
       { name: "CMS Launch", price: "$300" },
       { name: "Shopify & Growth CMS", price: "$1,200" },
@@ -216,7 +216,7 @@ export const cmsPackagesData: PackageTier[] = [
     recommended: false,
     deliverables: [
       "Up to 5 custom pages on WordPress, Wix, or Webflow",
-      "Tailored to your brand — never a generic template",
+      "Tailored to your brand, never a generic template",
       "Fast mobile layout & clean Google SEO setup",
       "Contact, booking, or newsletter forms connected",
       "Short video guide showing how to edit anything",
@@ -613,7 +613,7 @@ export const addOnServices: AddOnService[] = [
     name: "CMS Speed Overhaul & Migration",
     price: "$250",
     cadence: "One-time",
-    description: "Fix a slow WordPress, Shopify, or Wix site—or migrate cleanly between platforms without losing Google rankings—by removing heavy scripts and optimizing Core Web Vitals.",
+    description: "Fix a slow WordPress, Shopify, or Wix site, or move to a new platform without losing Google rankings. We remove heavy scripts and improve Core Web Vitals.",
     deliverables: [
       "Complete speed audit and bloated plugin/app cleanup",
       "Image, font, and asset compression for mobile",

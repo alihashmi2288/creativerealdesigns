@@ -5,6 +5,8 @@ import { AlertCircle, CheckCircle2 } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useCurrency } from "@/src/context/CurrencyContext";
 import InteractiveButton from "@/components/InteractiveButton";
+import { Honeypot, LeadFailed } from "@/components/LeadFormParts";
+import { sendLead, type Lead } from "@/lib/send-lead";
 import { EASE_OUT_QUINT } from "@/components/MotionPrimitives";
 import {
   playFilterSwitch,
@@ -29,6 +31,7 @@ export default function ContactForm() {
   const [selectedBudget, setSelectedBudget] = useState("tier-2");
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [failedLead, setFailedLead] = useState<Lead | null>(null);
 
   const nameErrorId = useId();
   const emailErrorId = useId();
@@ -53,15 +56,31 @@ export default function ContactForm() {
     },
   ];
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setIsSubmitting(true);
+    const data = new FormData(e.currentTarget);
+    const field = (name: string) => String(data.get(name) ?? "");
+    const lead: Lead = {
+      kind: "contact",
+      name: field("name"),
+      email: field("email"),
+      service: field("service"),
+      budget: field("budget"),
+      website: field("website"),
+      message: field("message"),
+      company_fax: field("company_fax"),
+    };
 
-    window.setTimeout(() => {
-      setIsSubmitting(false);
+    setFailedLead(null);
+    setIsSubmitting(true);
+    const sent = await sendLead(lead);
+    setIsSubmitting(false);
+    if (sent) {
       setSubmitted(true);
       playSuccessChime();
-    }, 350);
+    } else {
+      setFailedLead(lead);
+    }
   };
 
   return (
@@ -301,6 +320,8 @@ export default function ContactForm() {
             </div>
 
             {/* 6. Primary Kinetic Submit Button */}
+            <Honeypot />
+            {failedLead && <LeadFailed lead={failedLead} />}
             <div className="pt-1">
               <InteractiveButton
                 type="submit"

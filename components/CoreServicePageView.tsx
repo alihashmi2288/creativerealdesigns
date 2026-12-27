@@ -107,71 +107,71 @@ const SERVICE_REEL_MAP: Record<string, ReelSlide[]> = {
   ],
   "mobile-apps": [
     {
-      id: "m-ludo-1",
-      label: "Lobby Flow",
-      title: "Ludo Safari — Lobby",
-      src: "/portfolio/apps/ludo-safari/screen-01.webp",
-      alt: "Ludo Safari lobby screen",
+      id: "m-marisol-key",
+      label: "Digital Room Key",
+      title: "Marisol Bay hotel app",
+      src: "/portfolio/apps/marisol-bay/05-digital-key.webp",
+      alt: "Marisol Bay hotel app digital key screen",
       width: 720,
-      height: 1280,
-      objectPosition: "center",
+      height: 1565,
+      objectPosition: "50% 38%",
     },
     {
-      id: "m-tm-1",
-      label: "Quiz UI",
-      title: "Test Master — Guided Quiz",
-      src: "/portfolio/apps/test-master/screen-01.webp",
-      alt: "Test Master quiz screen",
+      id: "m-oriel-spending",
+      label: "Spending View",
+      title: "Oriel banking app",
+      src: "/portfolio/apps/oriel/02-spending.webp",
+      alt: "Oriel banking app spending screen",
       width: 720,
-      height: 1280,
-      objectPosition: "top",
+      height: 1565,
+      objectPosition: "50% 34%",
     },
     {
-      id: "m-ludo-3",
-      label: "Multiplayer Room",
-      title: "Ludo Safari — Room",
-      src: "/portfolio/apps/ludo-safari/screen-03.webp",
-      alt: "Ludo Safari multiplayer room screen",
+      id: "m-nocto-seats",
+      label: "Seat Picker",
+      title: "Nocto events app",
+      src: "/portfolio/apps/nocto/03-choose-seats.webp",
+      alt: "Nocto events app seat map screen",
       width: 720,
-      height: 1280,
-      objectPosition: "center",
+      height: 1565,
+      objectPosition: "50% 40%",
     },
     {
-      id: "m-tm-3",
-      label: "Score Summary",
-      title: "Test Master — Results",
-      src: "/portfolio/apps/test-master/screen-03.webp",
-      alt: "Test Master score summary screen",
+      id: "m-halden-product",
+      label: "Product Page",
+      title: "Halden shopping app",
+      src: "/portfolio/apps/halden/03-product.webp",
+      alt: "Halden shopping app product screen",
       width: 720,
-      height: 1280,
-      objectPosition: "top",
+      height: 1565,
+      objectPosition: "50% 22%",
     },
     {
-      id: "m-ludo-5",
-      label: "Live Match",
-      title: "Ludo Safari — Active Match",
-      src: "/portfolio/apps/ludo-safari/screen-05.webp",
-      alt: "Ludo Safari active match screen",
+      id: "m-ampwell-live",
+      label: "Live Charging",
+      title: "Ampwell EV app",
+      src: "/portfolio/apps/ampwell/05-live-charging.webp",
+      alt: "Ampwell EV charging app live charging screen",
       width: 720,
-      height: 1280,
-      objectPosition: "center",
+      height: 1565,
+      objectPosition: "50% 26%",
     },
     {
-      id: "m-tm-4",
-      label: "Answer Review",
-      title: "Test Master — Answer Review",
-      src: "/portfolio/apps/test-master/screen-04.webp",
-      alt: "Test Master answer review screen",
+      id: "m-saffra-dish",
+      label: "Dish Builder",
+      title: "Saffra restaurant app",
+      src: "/portfolio/apps/saffra/02-dish.webp",
+      alt: "Saffra restaurant app dish screen",
       width: 720,
-      height: 1280,
-      objectPosition: "top",
+      height: 1565,
+      objectPosition: "50% 12%",
     },
   ],
   seo: [
     {
       id: "s-exode",
       label: "3.6K AI Citations",
-      title: "Exode20 — AI Search (GEO)",
+      title: "Exode20: AI Search (GEO)",
       src: "/portfolio/seo/case-studies/exode20/ai-citations.webp",
       alt: "Exode20 3.6K AI citations proof",
       width: 1400,
@@ -181,7 +181,7 @@ const SERVICE_REEL_MAP: Record<string, ReelSlide[]> = {
     {
       id: "s-baba",
       label: "11.7K Google Clicks",
-      title: "Baba Even — Search Console",
+      title: "Baba Even: Search Console",
       src: "/portfolio/seo/case-studies/babaeven/gsc-performance.webp",
       alt: "Baba Even 11.7K Google clicks chart",
       width: 1400,
@@ -191,7 +191,7 @@ const SERVICE_REEL_MAP: Record<string, ReelSlide[]> = {
     {
       id: "s-tesvo",
       label: "3-Day First Index",
-      title: "TesvoTech — New Domain Launch",
+      title: "TesvoTech: New Domain Launch",
       src: "/portfolio/seo/case-studies/tesvotech/gsc-indexing.webp",
       alt: "TesvoTech new domain Google indexing chart",
       width: 1400,
@@ -201,7 +201,7 @@ const SERVICE_REEL_MAP: Record<string, ReelSlide[]> = {
     {
       id: "s-vet",
       label: "25.9K Visits/Mo",
-      title: "Veteran Garage Door — Local SEO",
+      title: "Veteran Garage Door: Local SEO",
       src: "/portfolio/seo/case-studies/veteran-garage-door/after.webp",
       alt: "Veteran Garage Door Semrush authority growth",
       width: 1200,
@@ -360,22 +360,23 @@ export default function CoreServicePageView({
                   type="button"
                   onClick={() =>
                     setLightboxItem({
-                      src: "/portfolio/apps/ludo-safari/screen-01.webp",
-                      title: "Ludo Safari — Lobby Flow",
-                      category: "Multiplayer Mobile UI",
+                      src: "/portfolio/apps/pulsehaus/01-today.webp",
+                      title: "Pulsehaus: Today",
+                      category: "Gym and training app",
+                      portrait: true,
                       caption:
-                        "Clear game mode selection and one-thumb controls.",
+                        "Today's workout and next class, one tap away.",
                     })
                   }
-                  aria-label="Inspect Ludo Safari lobby screen"
+                  aria-label="View Pulsehaus gym app screen"
                   className="w-[30%] max-w-[205px] rounded-t-[24px] border-[3px] sm:border-[4px] border-b-0 border-white/20 overflow-hidden shadow-[0_-12px_40px_rgba(0,0,0,0.3)] transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-2.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759]"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/portfolio/apps/ludo-safari/screen-01.webp"
-                    alt="Ludo Safari mobile app lobby"
+                    src="/portfolio/apps/pulsehaus/01-today.webp"
+                    alt="Pulsehaus gym app home screen"
                     width={720}
-                    height={1280}
+                    height={1565}
                     className="w-full h-auto block"
                   />
                 </button>
@@ -384,22 +385,23 @@ export default function CoreServicePageView({
                   type="button"
                   onClick={() =>
                     setLightboxItem({
-                      src: "/portfolio/apps/test-master/screen-01.webp",
-                      title: "Test Master — Guided Quiz",
-                      category: "Education Android App",
+                      src: "/portfolio/apps/marisol-bay/04-my-stay.webp",
+                      title: "Marisol Bay: My stay",
+                      category: "Hotel and resort app",
+                      portrait: true,
                       caption:
-                        "Clean student exam flow built for fast daily sessions.",
+                        "The room, the key and the day's plan on one screen.",
                     })
                   }
-                  aria-label="Inspect Test Master quiz screen"
+                  aria-label="View Marisol Bay hotel app screen"
                   className="w-[36%] max-w-[240px] rounded-t-[26px] border-[3px] sm:border-[4px] border-b-0 border-[#ffad9b] overflow-hidden shadow-[0_-16px_48px_rgba(0,0,0,0.38)] cr-phone-float cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759]"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/portfolio/apps/test-master/screen-01.webp"
-                    alt="Test Master Android quiz app screen"
+                    src="/portfolio/apps/marisol-bay/04-my-stay.webp"
+                    alt="Marisol Bay hotel app my stay screen"
                     width={720}
-                    height={1280}
+                    height={1565}
                     className="w-full h-auto block"
                   />
                 </button>
@@ -408,22 +410,23 @@ export default function CoreServicePageView({
                   type="button"
                   onClick={() =>
                     setLightboxItem({
-                      src: "/portfolio/apps/ludo-safari/screen-05.webp",
-                      title: "Ludo Safari — Live Match Room",
-                      category: "Real-Time Gameplay UI",
+                      src: "/portfolio/apps/oriel/01-home.webp",
+                      title: "Oriel: Home",
+                      category: "Personal banking app",
+                      portrait: true,
                       caption:
-                        "Readable live board controls on compact smartphones.",
+                        "Balance, card and latest payments at a glance.",
                     })
                   }
-                  aria-label="Inspect Ludo Safari live match screen"
+                  aria-label="View Oriel banking app screen"
                   className="w-[30%] max-w-[205px] rounded-t-[24px] border-[3px] sm:border-[4px] border-b-0 border-white/20 overflow-hidden shadow-[0_-12px_40px_rgba(0,0,0,0.3)] transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-2.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759]"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/portfolio/apps/ludo-safari/screen-05.webp"
-                    alt="Ludo Safari mobile live game room"
+                    src="/portfolio/apps/oriel/01-home.webp"
+                    alt="Oriel banking app home screen"
                     width={720}
-                    height={1280}
+                    height={1565}
                     className="w-full h-auto block"
                   />
                 </button>
@@ -694,7 +697,7 @@ export default function CoreServicePageView({
               <ProposalDialog defaultPackage={service.proposalPackage}>
                 <button
                   type="button"
-                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium font-sans text-[#003c33] hover:text-[#ff7759] transition-colors shrink-0 self-start md:self-auto cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] rounded"
+                  className="inline-flex items-center gap-1.5 min-h-11 -my-2 text-sm font-medium font-sans text-[#003c33] hover:text-[#ff7759] transition-colors shrink-0 self-start md:self-auto cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] rounded"
                 >
                   <span>Ask about your scope</span>
                   <ArrowRight size={14} aria-hidden="true" />
@@ -710,7 +713,7 @@ export default function CoreServicePageView({
       {/* ================================================================= */}
       <section
         id="real-work"
-        className="py-18 sm:py-22 px-4 sm:px-10 md:px-20 bg-white scroll-mt-24 cv-auto"
+        className="py-16 sm:py-20 px-4 sm:px-10 md:px-20 bg-white scroll-mt-24 cv-auto"
         aria-labelledby="core-work-heading"
       >
         <div className="max-w-7xl mx-auto">
@@ -728,7 +731,7 @@ export default function CoreServicePageView({
             </div>
 
             <InteractiveButton
-              href="/portfolio"
+              href={service.slug === "websites" ? "/portfolio" : `/portfolio#${service.slug}`}
               effect="editorial"
               variant="forest"
               size="md"
@@ -739,10 +742,10 @@ export default function CoreServicePageView({
           </div>
 
           <div
-            className={`grid grid-cols-1 gap-6 ${
+            className={`grid ${
               service.workItems[0]?.aspect === "portrait"
-                ? "sm:grid-cols-2 lg:grid-cols-4"
-                : "md:grid-cols-2"
+                ? "grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4"
+                : "grid-cols-1 gap-6 md:grid-cols-2"
             }`}
           >
             {service.workItems.map((item) => (
@@ -760,6 +763,7 @@ export default function CoreServicePageView({
                         ? `${item.metricBadge} - ${item.summary}`
                         : item.summary,
                       category: item.tag,
+                      portrait: item.aspect === "portrait",
                     })
                   }
                   aria-label={`Inspect ${item.title}`}
@@ -768,7 +772,7 @@ export default function CoreServicePageView({
                   <div
                     className={
                       item.aspect === "portrait"
-                        ? "p-4 bg-[#f4f3ef] flex items-center justify-center"
+                        ? "p-3 sm:p-5 bg-[#f4f3ef] flex items-center justify-center"
                         : "p-3 sm:p-4 bg-[#f8f7f5]"
                     }
                   >
@@ -782,18 +786,20 @@ export default function CoreServicePageView({
                       decoding="async"
                       className={
                         item.aspect === "portrait"
-                          ? "w-full max-w-[230px] h-auto rounded-[12px] border border-[#d9d9dd] transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.02]"
+                          ? "w-full max-w-[210px] h-auto rounded-[14px] sm:rounded-[18px] border border-[#d9d9dd] transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.02]"
                           : "w-full h-auto block rounded-[8px] border border-[#eeece7] transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.012]"
                       }
                     />
                   </div>
-                  <span className="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#17171c]/88 text-white font-sans text-[11px]">
-                    <Maximize2 size={11} aria-hidden="true" />
-                    <span>Inspect</span>
-                  </span>
+                  {item.aspect !== "portrait" && (
+                    <span className="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#17171c]/88 text-white font-sans text-[11px]">
+                      <Maximize2 size={11} aria-hidden="true" />
+                      <span>Inspect</span>
+                    </span>
+                  )}
                 </button>
 
-                <div className="p-5 flex-1 flex flex-col justify-between gap-3">
+                <div className="p-3.5 sm:p-5 flex-1 flex flex-col justify-between gap-3">
                   <div>
                     <div className="flex flex-wrap items-center gap-2 mb-2">
                       <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#003c33] text-white font-sans text-[11px] font-medium">
@@ -805,10 +811,10 @@ export default function CoreServicePageView({
                         </span>
                       )}
                     </div>
-                    <h3 className="font-display text-xl text-[#17171c] mb-1 leading-snug">
+                    <h3 className="font-display text-base sm:text-xl text-[#17171c] mb-1 leading-snug">
                       {item.title}
                     </h3>
-                    <p className="text-xs sm:text-sm text-[#616161] font-sans leading-relaxed">
+                    <p className={`text-[13px] sm:text-sm text-[#616161] font-sans leading-relaxed ${item.aspect === "portrait" ? "max-sm:hidden" : ""}`}>
                       {item.summary}
                     </p>
                   </div>
@@ -820,7 +826,7 @@ export default function CoreServicePageView({
                           href={item.caseHref}
                           prefetch={false}
                           onClick={() => playNavTap()}
-                          className="text-[#17171c] hover:text-[#ff7759] inline-flex items-center gap-1 transition-colors"
+                          className="min-h-11 -my-3 text-[#17171c] hover:text-[#ff7759] inline-flex items-center gap-1 transition-colors"
                         >
                           <span>Project Details</span>
                           <ArrowRight size={12} aria-hidden="true" />
@@ -833,7 +839,7 @@ export default function CoreServicePageView({
                           href={item.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-[#003c33] hover:text-[#ff7759] inline-flex items-center gap-1 transition-colors"
+                          className="min-h-11 -my-3 text-[#003c33] hover:text-[#ff7759] inline-flex items-center gap-1 transition-colors"
                         >
                           <span>Visit Live</span>
                           <ArrowUpRight size={12} aria-hidden="true" />
@@ -858,10 +864,10 @@ export default function CoreServicePageView({
         <div className="max-w-7xl mx-auto">
           <ScrollScaleBand>
             <div className="bg-[#003c33] border border-[#195d52] rounded-[22px] p-6 sm:p-10 lg:p-12 text-white">
-              <div className="max-w-xl mx-auto text-center mb-8 sm:mb-10">
+              <div className="max-w-2xl mx-auto text-center mb-8 sm:mb-10">
                 <h2
                   id="core-process-heading"
-                  className="section-display text-3xl sm:text-4xl text-white mb-2.5"
+                  className="section-display text-3xl sm:text-5xl text-white mb-3"
                 >
                   {service.processHeading}
                 </h2>
@@ -870,7 +876,7 @@ export default function CoreServicePageView({
                 </p>
               </div>
 
-              <div className="relative mb-7">
+              <div className="relative mb-7 max-sm:hidden">
                 <div
                   aria-hidden="true"
                   className="hidden md:block absolute left-14 right-14 top-1/2 -translate-y-1/2 h-[2px] bg-[#195d52] rounded-full overflow-hidden pointer-events-none"
@@ -926,7 +932,7 @@ export default function CoreServicePageView({
                           />
                         )}
                         <span
-                          className={`relative z-10 font-mono text-[11px] tabular-nums ${
+                          className={`relative z-10 hidden font-mono text-[11px] tabular-nums sm:inline ${
                             isActive ? "text-[#b84229]" : "text-[#ffad9b]"
                           }`}
                         >
@@ -941,7 +947,7 @@ export default function CoreServicePageView({
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
                 {service.steps.map((step, idx) => {
                   const isActive = idx === activeStep;
                   return (
@@ -1043,7 +1049,7 @@ export default function CoreServicePageView({
                         playRowHoverTick(idx);
                       }
                     }}
-                    className="relative border-b border-[#d9d9dd] py-5 sm:py-6 px-3 sm:px-4 -mx-3 sm:-mx-4 rounded-[12px]"
+                    className="relative border-b border-[#d9d9dd] py-5 sm:py-6 px-3 sm:px-4 -mx-3 sm:-mx-4"
                   >
                     {isHovered && !shouldReduceMotion && (
                       <motion.span
@@ -1083,7 +1089,7 @@ export default function CoreServicePageView({
           <ScrollReveal className="text-center mb-10">
             <h2
               id="core-faq-heading"
-              className="section-display text-3xl sm:text-4xl text-[#17171c]"
+              className="section-display text-3xl sm:text-5xl text-[#17171c]"
             >
               Common Questions
             </h2>
@@ -1127,7 +1133,7 @@ export default function CoreServicePageView({
             <div className="bg-[#003c33] border border-[#195d52] rounded-[22px] px-6 sm:px-12 lg:px-16 py-14 sm:py-16 text-center text-white">
               <h2
                 id="core-cta-heading"
-                className="section-display text-3xl sm:text-5xl text-white mb-4 max-w-2xl mx-auto"
+                className="section-display text-3xl sm:text-5xl lg:text-[3.5rem] text-white mb-4 max-w-3xl mx-auto"
               >
                 {service.ctaHeadline}
               </h2>

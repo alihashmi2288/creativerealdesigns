@@ -177,7 +177,7 @@ export default function ServiceComparisonDeck() {
             <div className="divide-y divide-[#eeece7] text-xs font-sans">
               {focus === "all" && (
                 <div className="p-4 bg-[#f8f7f5]">
-                  <div className="font-mono text-[10px] uppercase tracking-[0.04em] text-[#616161] mb-1">
+                  <div className="font-mono text-[11px] uppercase tracking-[0.04em] text-[#616161] mb-1">
                     Generic Templates
                   </div>
                   <div className="text-[#616161] leading-relaxed">
@@ -187,7 +187,7 @@ export default function ServiceComparisonDeck() {
               )}
               {(focus === "all" || focus === "cms") && (
                 <div className="p-4 bg-white">
-                  <div className="font-mono text-[10px] uppercase tracking-[0.04em] text-[#17171c] font-semibold mb-1">
+                  <div className="font-mono text-[11px] uppercase tracking-[0.04em] text-[#17171c] font-semibold mb-1">
                     WordPress, Shopify &amp; Wix
                   </div>
                   <div className="text-[#212121] leading-relaxed">
@@ -197,7 +197,7 @@ export default function ServiceComparisonDeck() {
               )}
               {(focus === "all" || focus === "custom") && (
                 <div className="p-4 bg-[#003c33]/[0.04]">
-                  <div className="font-mono text-[10px] uppercase tracking-[0.04em] text-[#003c33] font-semibold mb-1">
+                  <div className="font-mono text-[11px] uppercase tracking-[0.04em] text-[#003c33] font-semibold mb-1">
                     Custom Websites
                   </div>
                   <div className="text-[#003c33] font-medium leading-relaxed">

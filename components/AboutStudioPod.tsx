@@ -59,7 +59,7 @@ export default function AboutStudioPod() {
     <div
       role="list"
       aria-label="Your project team"
-      className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 items-stretch"
+      className="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6 items-stretch"
     >
       {TEAM_ROLES.map((member, idx) => {
         const isActive = idx === activeIdx;
@@ -123,7 +123,7 @@ export default function AboutStudioPod() {
 
             {/* Single Concrete Client Outcome */}
             <div className="pt-4 border-t border-[#d9d9dd]">
-              <span className="font-mono text-[10px] uppercase tracking-[0.05em] text-[#003c33] font-medium block mb-1">
+              <span className="font-mono text-[11px] uppercase tracking-[0.05em] text-[#003c33] font-medium block mb-1">
                 What you get
               </span>
               <span className="font-sans text-xs sm:text-sm font-medium text-[#17171c] leading-snug block">

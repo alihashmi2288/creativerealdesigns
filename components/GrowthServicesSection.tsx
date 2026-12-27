@@ -1,32 +1,21 @@
 "use client";
 
-import {
-  CheckCircle2,
-  Clapperboard,
-  Megaphone,
-  Palette,
-  Share2,
-} from "lucide-react";
-import InteractiveButton from "@/components/InteractiveButton";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { ScrollReveal } from "@/components/MotionPrimitives";
-import {
-  GROWTH_SERVICES,
-  getGrowthServiceHref,
-  type GrowthServiceIconId,
-} from "@/lib/growth-services";
+import { GROWTH_SERVICES, getGrowthServiceHref } from "@/lib/growth-services";
+import { playNavTap } from "@/lib/book-sounds";
 
-function GrowthIcon({ icon }: { icon: GrowthServiceIconId }) {
-  switch (icon) {
-    case "paid-ads":
-      return <Megaphone size={18} strokeWidth={1.8} aria-hidden="true" />;
-    case "social-media":
-      return <Share2 size={18} strokeWidth={1.8} aria-hidden="true" />;
-    case "animation":
-      return <Clapperboard size={18} strokeWidth={1.8} aria-hidden="true" />;
-    case "brand-identity":
-      return <Palette size={18} strokeWidth={1.8} aria-hidden="true" />;
-  }
-}
+/** Work shown on each card. Paid Ads uses the framing that keeps its figures readable. */
+const COVERS: Record<string, { src: string; position?: string }> = {
+  "paid-ads": {
+    src: "/portfolio/growth/paid-ads/google-ads-541k-spend.webp",
+    position: "object-[30%_50%]",
+  },
+  "social-media": { src: "/portfolio/growth/social-media/botanical-hospitality-grid.webp" },
+  "2d-animation": { src: "/portfolio/growth/2d-animation/studio-character-animation-poster.webp" },
+  "brand-identity": { src: "/portfolio/growth/brand-identity/studio/ninth-terrace-packaging.webp" },
+};
 
 interface GrowthServicesSectionProps {
   id?: string;
@@ -34,9 +23,8 @@ interface GrowthServicesSectionProps {
 }
 
 /**
- * Dedicated secondary Growth Services band used on the Homepage and /services.
- * Always kept strictly separate from Core Services (Website Design & Development,
- * Mobile App Design & Development, and SEO). Zero heavy media — 0 KB image overhead.
+ * Secondary Growth Services band. Kept separate from Core Services
+ * (websites, mobile apps and SEO).
  */
 export default function GrowthServicesSection({
   id = "growth-services",
@@ -49,122 +37,58 @@ export default function GrowthServicesSection({
       className="py-20 px-4 sm:px-10 md:px-20 bg-[#eeece7] border-y border-[#d9d9dd] scroll-mt-24 cv-auto"
     >
       <div className="max-w-7xl mx-auto">
-        <ScrollReveal className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10 items-end mb-12">
-          <div className="lg:col-span-6">
-            <span className="mono-label text-[#ff7759] mb-2.5 block">
-              Growth Services · After Launch
-            </span>
-            <h2
-              id={headingId}
-              className="section-display text-3xl sm:text-5xl text-[#17171c]"
-            >
-              Keep Growing Once You Go Live
-            </h2>
-          </div>
-
-          <p className="lg:col-span-6 lg:text-right text-[#616161] font-sans text-sm sm:text-base leading-relaxed max-w-xl lg:ml-auto">
-            Our Growth Services sit alongside your website, mobile app, and SEO
-            foundation — helping bring in targeted traffic, sharpen your brand,
-            and keep customers engaged.
+        <ScrollReveal className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-10 items-end mb-10 sm:mb-12">
+          <h2 id={headingId} className="lg:col-span-7 section-display text-[#17171c]">
+            Keep growing once you go live
+          </h2>
+          <p className="lg:col-span-5 lg:ml-auto max-w-md text-[#616161] text-sm sm:text-base leading-relaxed">
+            When your site or app is live, we can bring it traffic and keep your
+            brand consistent everywhere else.
           </p>
         </ScrollReveal>
 
-        {/* 2x2 Architectural Growth Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-10 lg:gap-x-8 lg:gap-y-12">
           {GROWTH_SERVICES.map((service) => {
-            const href = getGrowthServiceHref(service);
-
+            const cover = COVERS[service.slug];
             return (
-              <article
+              <Link
                 key={service.slug}
-                className="rounded-[16px] bg-white border border-[#d9d9dd] hover:border-[#17171c]/55 p-6 sm:p-8 flex flex-col justify-between transition-colors duration-200"
+                href={getGrowthServiceHref(service)}
+                prefetch={false}
+                onClick={() => playNavTap()}
+                className="group block rounded-[16px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] focus-visible:ring-offset-4 focus-visible:ring-offset-[#eeece7]"
               >
-                <div>
-                  {/* Card Top Meta */}
-                  <div className="flex items-center justify-between gap-3 pb-5 mb-5 border-b border-[#eeece7]">
-                    <div className="flex items-center gap-3 min-w-0">
-                      <span className="size-10 rounded-[10px] bg-[#003c33] text-white flex items-center justify-center shrink-0">
-                        <GrowthIcon icon={service.icon} />
-                      </span>
-                      <span className="font-mono text-[11px] uppercase tracking-[0.04em] text-[#616161] truncate">
-                        {service.cardTagline}
-                      </span>
-                    </div>
-                    <span className="font-mono text-xs text-[#75758a] tabular-nums shrink-0">
-                      {service.order}
-                    </span>
-                  </div>
-
-                  {/* Title & Plain-English Summary */}
-                  <h3 className="font-display text-2xl sm:text-[26px] font-normal leading-[1.2] tracking-[-0.015em] text-[#17171c] mb-3">
-                    {service.title}
-                  </h3>
-                  <p className="text-sm sm:text-[15px] text-[#616161] font-sans leading-relaxed mb-6">
-                    {service.cardSummary}
-                  </p>
-
-                  {/* 3 Concrete Highlights */}
-                  <ul className="space-y-2.5 text-sm text-[#212121] font-sans mb-7">
-                    {service.cardHighlights.map((point) => (
-                      <li key={point} className="flex items-start gap-2.5">
-                        <CheckCircle2
-                          size={15}
-                          strokeWidth={2}
-                          aria-hidden="true"
-                          className="text-[#003c33] shrink-0 mt-0.5"
-                        />
-                        <span className="leading-snug">{point}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* Bottom Pricing Placeholder + Page Link */}
-                <div className="pt-5 border-t border-[#eeece7] flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
-                  <div>
-                    <div className="font-mono text-[10px] uppercase tracking-[0.06em] text-[#75758a]">
-                      Starting Rate
-                    </div>
-                    <div className="font-mono text-xs text-[#17171c] mt-0.5">
-                      {service.priceLabel}
-                    </div>
-                  </div>
-
-                  <InteractiveButton
-                    href={href}
-                    effect="sweep"
-                    variant="outline"
-                    size="sm"
-                    className="self-start sm:self-auto"
+                {cover && (
+                  <span className="block aspect-[16/9] overflow-hidden rounded-[16px] bg-white">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={cover.src}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      className={`h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.03] ${cover.position ?? ""}`}
+                    />
+                  </span>
+                )}
+                <span className="mt-5 flex items-start justify-between gap-5">
+                  <span className="min-w-0">
+                    <h3 className="font-display text-2xl leading-tight text-[#17171c]">
+                      {service.title}
+                    </h3>
+                    <p className="mt-2 max-w-[52ch] text-sm sm:text-[15px] leading-relaxed text-[#616161]">
+                      {service.cardSummary}
+                    </p>
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="flex size-11 shrink-0 items-center justify-center rounded-full border border-[#c9c7c1] text-[#17171c] transition-colors duration-200 group-hover:border-[#003c33] group-hover:bg-[#003c33] group-hover:text-white"
                   >
-                    {service.pageReady
-                      ? `Explore ${service.shortTitle}`
-                      : `Inquire About ${service.shortTitle}`}
-                  </InteractiveButton>
-                </div>
-              </article>
+                    <ArrowUpRight size={17} />
+                  </span>
+                </span>
+              </Link>
             );
           })}
-        </div>
-
-        {/* Clean Structural Reminder: Growth Supports Core */}
-        <div className="mt-8 pt-6 border-t border-[#d9d9dd] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs sm:text-sm text-[#616161] font-sans">
-          <p>
-            Need the core foundation first? Explore our primary{" "}
-            <strong className="font-medium text-[#17171c]">
-              Website Design &amp; Development, Mobile Apps, and SEO
-            </strong>{" "}
-            capabilities.
-          </p>
-          <InteractiveButton
-            href="/services"
-            effect="editorial"
-            variant="forest"
-            size="sm"
-            className="shrink-0"
-          >
-            View Core Services
-          </InteractiveButton>
         </div>
       </div>
     </section>

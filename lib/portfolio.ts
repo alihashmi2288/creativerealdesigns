@@ -34,6 +34,13 @@ export interface UiMockupItem {
   summary: string;
   image: string;
   tags: string[];
+  /** Self-initiated design, not a client project. Always labelled on the page. */
+  studioConcept?: boolean;
+}
+
+export interface AppScreen {
+  name: string;
+  src: string;
 }
 
 export interface AppShowcaseItem {
@@ -41,9 +48,8 @@ export interface AppShowcaseItem {
   title: string;
   category: string;
   summary: string;
-  statusNote: string;
   highlights: string[];
-  screens: string[];
+  screens: AppScreen[];
 }
 
 export type SeoFocusTag =
@@ -415,6 +421,56 @@ export const homeShelfWebsites: WebsitePortfolioItem[] = HOME_SHELF_SLUGS.map(
 
 export const uiMockups: UiMockupItem[] = [
   {
+    id: "duskwell-store",
+    title: "Duskwell: lamp shop",
+    category: "Online store",
+    summary:
+      "A product page lit by the product. Turn the dimmer down and the lamp, the wall and the page dim with it.",
+    image: "/portfolio/web-design/studio/duskwell-store.webp",
+    tags: ["E-commerce", "Product page", "3D render"],
+    studioConcept: true,
+  },
+  {
+    id: "vesper-rail",
+    title: "Vesper Rail: night train app",
+    category: "Travel app",
+    summary:
+      "Book a cabin, see the bed you will sleep in, and get a knock with coffee before your stop.",
+    image: "/portfolio/web-design/studio/vesper-rail.webp",
+    tags: ["Mobile app", "Booking flow", "Illustration"],
+    studioConcept: true,
+  },
+  {
+    id: "halle-nord",
+    title: "Halle Nord: concert seats",
+    category: "Ticket booking",
+    summary:
+      "Every seat in the hall on one screen, with the view and the sound from the one you pick.",
+    image: "/portfolio/web-design/studio/halle-nord.webp",
+    tags: ["Booking", "Seat map", "Responsive web"],
+    studioConcept: true,
+  },
+  {
+    id: "slopebook",
+    title: "Slopebook: vineyard planner",
+    category: "Operations dashboard",
+    summary:
+      "A map that tells a grower which rows to pick first, and why, before the rain arrives.",
+    image: "/portfolio/web-design/studio/slopebook.webp",
+    tags: ["Dashboard", "Data map", "Web app"],
+    studioConcept: true,
+  },
+  {
+    id: "duskwell-app",
+    title: "Duskwell: lamp control",
+    category: "Smart home app",
+    summary:
+      "Three lighting moods, one dimmer. Each screen glows at the level the lamp is set to.",
+    image: "/portfolio/web-design/studio/duskwell-app.webp",
+    tags: ["Mobile app", "Controls", "Dark UI"],
+    studioConcept: true,
+  },
+  {
     id: "epl-saas-dashboard",
     title: "EPL SaaS Overview Dashboard",
     category: "SaaS Dashboard UI",
@@ -425,7 +481,7 @@ export const uiMockups: UiMockupItem[] = [
   },
   {
     id: "pure-lite-branding",
-    title: "Pure Lite — Brand Identity System",
+    title: "Pure Lite: Brand Identity System",
     category: "Visual Identity & UI",
     summary:
       "Bold dark-mode beverage identity system spanning social templates, packaging art direction, and typography rules.",
@@ -434,7 +490,7 @@ export const uiMockups: UiMockupItem[] = [
   },
   {
     id: "pure-lite-web",
-    title: "Pure Lite — Web & Mobile Flow",
+    title: "Pure Lite: Web & Mobile Flow",
     category: "Web Design Concept",
     summary:
       "Coordinated desktop and mobile commerce layout extending the Pure Lite identity into product highlights, reviews, and newsletter signup.",
@@ -445,45 +501,224 @@ export const uiMockups: UiMockupItem[] = [
 
 export const appShowcases: AppShowcaseItem[] = [
   {
-    id: "ludo-safari",
-    title: "Ludo Safari",
-    category: "Multiplayer Gaming App · Mobile UI",
+    id: "marisol-bay",
+    title: "Marisol Bay",
+    category: "Hotel and resort app",
     summary:
-      "Vibrant multiplayer board game interface spanning splash, lobby, game rooms, and social flows—cropped clean for crisp mobile preview.",
-    statusNote: "Presented as a curated mobile UI gallery (original domain is offline).",
+      "One app for the whole stay. Guests pick dates by price, open the door with their phone, order to the pool, and check out without visiting the front desk.",
     highlights: [
-      "Custom illustrated splash, lobby & mode-selection screens",
-      "Readable board state, avatars & tactile game controls",
-      "Cleanly cropped status-bar-free presentation gallery",
+      "Digital room key that works without signal",
+      "Lights, cooling and curtains on one screen",
+      "Room service charged straight to the room",
     ],
     screens: [
-      "/portfolio/apps/ludo-safari/screen-01.webp",
-      "/portfolio/apps/ludo-safari/screen-02.webp",
-      "/portfolio/apps/ludo-safari/screen-03.webp",
-      "/portfolio/apps/ludo-safari/screen-04.webp",
-      "/portfolio/apps/ludo-safari/screen-05.webp",
-      "/portfolio/apps/ludo-safari/screen-06.webp",
+      { name: "Welcome", src: "/portfolio/apps/marisol-bay/01-welcome.webp" },
+      { name: "Choose dates", src: "/portfolio/apps/marisol-bay/02-choose-dates.webp" },
+      { name: "Rooms", src: "/portfolio/apps/marisol-bay/03-rooms.webp" },
+      { name: "My stay", src: "/portfolio/apps/marisol-bay/04-my-stay.webp" },
+      { name: "Digital key", src: "/portfolio/apps/marisol-bay/05-digital-key.webp" },
+      { name: "Room control", src: "/portfolio/apps/marisol-bay/06-room-control.webp" },
+      { name: "Room service", src: "/portfolio/apps/marisol-bay/07-room-service.webp" },
+      { name: "Plan the day", src: "/portfolio/apps/marisol-bay/08-plan-the-day.webp" },
+      { name: "Express checkout", src: "/portfolio/apps/marisol-bay/09-express-checkout.webp" },
     ],
   },
   {
-    id: "test-master",
-    title: "Test Master",
-    category: "Educational MCQ Quiz App · Android",
+    id: "pulsehaus",
+    title: "Pulsehaus",
+    category: "Gym and training app",
     summary:
-      "Student exam-prep Android app structured around guided quizzes, instant score breakdowns, answer explanations, and progress tracking.",
-    statusNote: "Curated screen set (draft/typo screen excluded during quality audit).",
+      "Everything a gym member needs, from booking a class to logging the last set. Big type and high contrast keep it readable in the middle of a workout.",
     highlights: [
-      "Clean score summaries & percentage review cards",
-      "Simple study guide & test-taking instructions",
-      "Lightweight Android UI designed for quick phone sessions",
+      "Pick your exact bike before class starts",
+      "Weight, reps and rest timer in one view",
+      "Team challenges that bring members back",
     ],
     screens: [
-      "/portfolio/apps/test-master/screen-01.webp",
-      "/portfolio/apps/test-master/screen-02.webp",
-      "/portfolio/apps/test-master/screen-03.webp",
-      "/portfolio/apps/test-master/screen-04.webp",
-      "/portfolio/apps/test-master/screen-05.webp",
-      "/portfolio/apps/test-master/screen-06.webp",
+      { name: "Today", src: "/portfolio/apps/pulsehaus/01-today.webp" },
+      { name: "Classes", src: "/portfolio/apps/pulsehaus/02-classes.webp" },
+      { name: "Pick your spot", src: "/portfolio/apps/pulsehaus/03-pick-your-spot.webp" },
+      { name: "Check in", src: "/portfolio/apps/pulsehaus/04-check-in.webp" },
+      { name: "Live workout", src: "/portfolio/apps/pulsehaus/05-live-workout.webp" },
+      { name: "Workout summary", src: "/portfolio/apps/pulsehaus/06-workout-summary.webp" },
+      { name: "Progress", src: "/portfolio/apps/pulsehaus/07-progress.webp" },
+      { name: "Team challenge", src: "/portfolio/apps/pulsehaus/08-team-challenge.webp" },
+    ],
+  },
+  {
+    id: "oriel",
+    title: "Oriel",
+    category: "Personal banking app",
+    summary:
+      "A calm banking app that shows where the money goes. It flags unused subscriptions, splits bills from a photo, and warns before a tight week.",
+    highlights: [
+      "Scan a receipt and split it by dish",
+      "Card limits and freeze in one tap",
+      "A month-ahead view of the lowest balance",
+    ],
+    screens: [
+      { name: "Home", src: "/portfolio/apps/oriel/01-home.webp" },
+      { name: "Spending", src: "/portfolio/apps/oriel/02-spending.webp" },
+      { name: "Card controls", src: "/portfolio/apps/oriel/03-card-controls.webp" },
+      { name: "Send money", src: "/portfolio/apps/oriel/04-send-money.webp" },
+      { name: "Split a receipt", src: "/portfolio/apps/oriel/05-split-a-receipt.webp" },
+      { name: "Savings goals", src: "/portfolio/apps/oriel/06-savings-goals.webp" },
+      { name: "Subscriptions", src: "/portfolio/apps/oriel/07-subscriptions.webp" },
+      { name: "Month ahead", src: "/portfolio/apps/oriel/08-month-ahead.webp" },
+    ],
+  },
+  {
+    id: "saffra",
+    title: "Saffra",
+    category: "Restaurant ordering app",
+    summary:
+      "Delivery, table booking and paying at the table for one restaurant. Friends can order together and still pay only for their own food.",
+    highlights: [
+      "Group orders where everyone pays their share",
+      "Live courier tracking with a clear arrival time",
+      "Table booking on a real floor plan",
+    ],
+    screens: [
+      { name: "Home", src: "/portfolio/apps/saffra/01-home.webp" },
+      { name: "Dish", src: "/portfolio/apps/saffra/02-dish.webp" },
+      { name: "Group order", src: "/portfolio/apps/saffra/03-group-order.webp" },
+      { name: "Checkout", src: "/portfolio/apps/saffra/04-checkout.webp" },
+      { name: "Live tracking", src: "/portfolio/apps/saffra/05-live-tracking.webp" },
+      { name: "Book a table", src: "/portfolio/apps/saffra/06-book-a-table.webp" },
+      { name: "Pay at table", src: "/portfolio/apps/saffra/07-pay-at-table.webp" },
+      { name: "Rewards", src: "/portfolio/apps/saffra/08-rewards.webp" },
+    ],
+  },
+  {
+    id: "halden",
+    title: "Halden",
+    category: "Homeware shopping app",
+    summary:
+      "A quiet store that lets the products lead. Shoppers can place furniture in their own room or find an item by pointing the camera at it.",
+    highlights: [
+      "See furniture at true size in your room",
+      "Search the shop with a photo",
+      "Shared gift lists for friends and family",
+    ],
+    screens: [
+      { name: "Shop", src: "/portfolio/apps/halden/01-shop.webp" },
+      { name: "Browse", src: "/portfolio/apps/halden/02-browse.webp" },
+      { name: "Product", src: "/portfolio/apps/halden/03-product.webp" },
+      { name: "View in room", src: "/portfolio/apps/halden/04-view-in-room.webp" },
+      { name: "Snap to find", src: "/portfolio/apps/halden/05-snap-to-find.webp" },
+      { name: "Bag", src: "/portfolio/apps/halden/06-bag.webp" },
+      { name: "Track order", src: "/portfolio/apps/halden/07-track-order.webp" },
+      { name: "Shared list", src: "/portfolio/apps/halden/08-shared-list.webp" },
+    ],
+  },
+  {
+    id: "nocto",
+    title: "Nocto",
+    category: "Live events and ticketing app",
+    summary:
+      "From finding a show to the set list afterwards. Fans see the view from a seat before they buy, and order drinks without leaving it.",
+    highlights: [
+      "Preview the stage from your exact seat",
+      "Send tickets to friends inside the app",
+      "Food and drinks brought to your row",
+    ],
+    screens: [
+      { name: "Discover", src: "/portfolio/apps/nocto/01-discover.webp" },
+      { name: "Event", src: "/portfolio/apps/nocto/02-event.webp" },
+      { name: "Choose seats", src: "/portfolio/apps/nocto/03-choose-seats.webp" },
+      { name: "View from seat", src: "/portfolio/apps/nocto/04-view-from-seat.webp" },
+      { name: "Ticket", src: "/portfolio/apps/nocto/05-ticket.webp" },
+      { name: "Send a ticket", src: "/portfolio/apps/nocto/06-send-a-ticket.webp" },
+      { name: "Order to seat", src: "/portfolio/apps/nocto/07-order-to-seat.webp" },
+      { name: "After the show", src: "/portfolio/apps/nocto/08-after-the-show.webp" },
+    ],
+  },
+  {
+    id: "keystead",
+    title: "Keystead",
+    category: "Property search app",
+    summary:
+      "House hunting without the spreadsheets. Buyers draw their own search area, compare homes side by side, and follow the offer through to the keys.",
+    highlights: [
+      "Draw a search area right on the map",
+      "Mortgage cost updates as you slide",
+      "Every step of the offer in one timeline",
+    ],
+    screens: [
+      { name: "Discover", src: "/portfolio/apps/keystead/01-discover.webp" },
+      { name: "Draw to search", src: "/portfolio/apps/keystead/02-draw-to-search.webp" },
+      { name: "Home details", src: "/portfolio/apps/keystead/03-home-details.webp" },
+      { name: "Floor plan", src: "/portfolio/apps/keystead/04-floor-plan.webp" },
+      { name: "Mortgage", src: "/portfolio/apps/keystead/05-mortgage.webp" },
+      { name: "Book a viewing", src: "/portfolio/apps/keystead/06-book-a-viewing.webp" },
+      { name: "Compare", src: "/portfolio/apps/keystead/07-compare.webp" },
+      { name: "Offer tracker", src: "/portfolio/apps/keystead/08-offer-tracker.webp" },
+    ],
+  },
+  {
+    id: "careloom",
+    title: "Careloom",
+    category: "Healthcare app",
+    summary:
+      "Care that is easy to follow, from the first symptom to the prescription. Plain words and large controls help patients of any age.",
+    highlights: [
+      "Tap where it hurts to describe a symptom",
+      "Live queue that says when to leave home",
+      "Test results explained in plain language",
+    ],
+    screens: [
+      { name: "Home", src: "/portfolio/apps/careloom/01-home.webp" },
+      { name: "Symptom check", src: "/portfolio/apps/careloom/02-symptom-check.webp" },
+      { name: "Find a doctor", src: "/portfolio/apps/careloom/03-find-a-doctor.webp" },
+      { name: "Book a time", src: "/portfolio/apps/careloom/04-book-a-time.webp" },
+      { name: "Live queue", src: "/portfolio/apps/careloom/05-live-queue.webp" },
+      { name: "Video visit", src: "/portfolio/apps/careloom/06-video-visit.webp" },
+      { name: "Results", src: "/portfolio/apps/careloom/07-results.webp" },
+      { name: "Medicines", src: "/portfolio/apps/careloom/08-medicines.webp" },
+    ],
+  },
+  {
+    id: "ampwell",
+    title: "Ampwell",
+    category: "EV charging app",
+    summary:
+      "Find a free charger, start it and see the cost as the car fills. At home, it picks the cheapest hours of the night on its own.",
+    highlights: [
+      "Chargers shown as free or busy right now",
+      "Trips planned around charging stops",
+      "Home charging timed for the lowest price",
+    ],
+    screens: [
+      { name: "Map", src: "/portfolio/apps/ampwell/01-map.webp" },
+      { name: "Station", src: "/portfolio/apps/ampwell/02-station.webp" },
+      { name: "Route planner", src: "/portfolio/apps/ampwell/03-route-planner.webp" },
+      { name: "Start charging", src: "/portfolio/apps/ampwell/04-start-charging.webp" },
+      { name: "Live charging", src: "/portfolio/apps/ampwell/05-live-charging.webp" },
+      { name: "Receipt", src: "/portfolio/apps/ampwell/06-receipt.webp" },
+      { name: "Home charging", src: "/portfolio/apps/ampwell/07-home-charging.webp" },
+      { name: "My car", src: "/portfolio/apps/ampwell/08-my-car.webp" },
+    ],
+  },
+  {
+    id: "fettle",
+    title: "Fettle",
+    category: "Home repair app",
+    summary:
+      "Show the problem, see a fixed price and book a time. Homeowners know who is coming, what it costs and when it is finished.",
+    highlights: [
+      "A photo becomes a fixed price",
+      "Track the pro on the way to your door",
+      "Extra work needs your approval first",
+    ],
+    screens: [
+      { name: "Home", src: "/portfolio/apps/fettle/01-home.webp" },
+      { name: "Show the problem", src: "/portfolio/apps/fettle/02-show-the-problem.webp" },
+      { name: "Instant price", src: "/portfolio/apps/fettle/03-instant-price.webp" },
+      { name: "Pick a time", src: "/portfolio/apps/fettle/04-pick-a-time.webp" },
+      { name: "Pro on the way", src: "/portfolio/apps/fettle/05-pro-on-the-way.webp" },
+      { name: "Job progress", src: "/portfolio/apps/fettle/06-job-progress.webp" },
+      { name: "Pay", src: "/portfolio/apps/fettle/07-pay.webp" },
+      { name: "Home care plan", src: "/portfolio/apps/fettle/08-home-care-plan.webp" },
     ],
   },
 ];
@@ -499,12 +734,12 @@ export const seoCaseStudies: SeoCaseStudyItem[] = [
   {
     slug: "babaeven-hebrew-seo",
     title: "Baba Even",
-    niche: "Garden Stone & Nursery — Multilingual Hebrew SEO, Israel",
+    niche: "Garden Stone & Nursery, Multilingual Hebrew SEO, Israel",
     focus: "Google Search",
     domain: "babaeven.co.il",
     liveUrl: "https://babaeven.co.il/",
     summary:
-      "Hebrew-language organic search campaign for a garden stone shop and nursery in Israel—scaling monthly Google clicks 4x to a 1,381/mo peak and securing page-one average positions across core product queries.",
+      "Hebrew-language organic search campaign for a garden stone shop and nursery in Israel, scaling monthly Google clicks 4x to a 1,381/mo peak and securing page-one average positions across core product queries.",
     sourceNote:
       "Verified via Google Search Console (27 Sep 2025 – 19 Dec 2026). Full-month bar chart; positions reflect period averages.",
     headlineStats: [
@@ -570,7 +805,7 @@ export const seoCaseStudies: SeoCaseStudyItem[] = [
   {
     slug: "exode20-ai-citations",
     title: "Exode20",
-    niche: "English & Spanish Publishing — Bing & AI Answers",
+    niche: "English & Spanish Publishing, Bing & AI Answers",
     focus: "AI Search (GEO)",
     domain: "exode20.com",
     liveUrl: "https://exode20.com/",
@@ -611,12 +846,12 @@ export const seoCaseStudies: SeoCaseStudyItem[] = [
   {
     slug: "tesvotech-launch-indexing",
     title: "TesvoTech",
-    niche: "B2B Software Agency — Brand-New Domain Launch SEO",
+    niche: "B2B Software Agency, Brand-New Domain Launch SEO",
     focus: "Google Search",
     domain: "tesvotech.com",
     liveUrl: "https://tesvotech.com/",
     summary:
-      "Clean technical launch architecture for a brand-new B2B software domain registered 8 November 2026—earning its first Google impression in 3 days and surfacing 48 pages for commercial MVP buyer searches within six weeks.",
+      "Clean technical launch architecture for a brand-new B2B software domain registered 8 November 2026, earning its first Google impression in 3 days and surfacing 48 pages for commercial MVP buyer searches within six weeks.",
     editorialNote:
       "Early-stage launch proof: Google is already matching 48 pages to high-intent founder queries at six weeks old, building the indexing foundation before page-one clicks compound.",
     sourceNote:
@@ -648,7 +883,7 @@ export const seoCaseStudies: SeoCaseStudyItem[] = [
   {
     slug: "veteran-garage-door",
     title: "Veteran Garage Door",
-    niche: "Home Services — Dallas, Garland & Plano, TX",
+    niche: "Home Services, Dallas, Garland & Plano, TX",
     focus: "Local Authority",
     domain: "veterangaragedoor.com",
     liveUrl: "https://veterangaragedoor.com/",
@@ -676,7 +911,7 @@ export const seoCaseStudies: SeoCaseStudyItem[] = [
   {
     slug: "dg-limo-new-jersey",
     title: "D&G Limo New Jersey",
-    niche: "Private Chauffeur & Limo — New Jersey",
+    niche: "Private Chauffeur & Limo, New Jersey",
     focus: "Local Authority",
     domain: "dg-limo.com",
     liveUrl: "https://dg-limo.com/",
@@ -706,42 +941,42 @@ export const seoCaseStudies: SeoCaseStudyItem[] = [
 export const seoAnalyticsCharts: SeoAnalyticsChart[] = [
   {
     id: "gsc-212k",
-    title: "Google Search Console — Long-Term Organic Scale",
+    title: "Google Search Console: Long-Term Organic Scale",
     platform: "Google Search Console",
     metricHighlight: "212K Clicks · 11.1M Impressions",
     image: "/portfolio/seo/analytics/gsc-212k-clicks.webp",
   },
   {
     id: "gbp-23k",
-    title: "Google Business Profile — Local Customer Actions",
+    title: "Google Business Profile: Local Customer Actions",
     platform: "Google Business Profile",
     metricHighlight: "23,737 Interactions",
     image: "/portfolio/seo/analytics/gbp-23k-interactions.webp",
   },
   {
     id: "gsc-5k",
-    title: "Google Search Console — 12-Month Growth",
+    title: "Google Search Console: 12-Month Growth",
     platform: "Google Search Console",
     metricHighlight: "5.85K Clicks · 2.3M Impressions",
     image: "/portfolio/seo/analytics/gsc-5k-clicks.webp",
   },
   {
     id: "ahrefs-curve",
-    title: "Ahrefs — 1-Year DR & Organic Traffic Climb",
+    title: "Ahrefs: 1-Year DR & Organic Traffic Climb",
     platform: "Ahrefs",
     metricHighlight: "Steady YoY Growth",
     image: "/portfolio/seo/analytics/ahrefs-growth-curve.webp",
   },
   {
     id: "organic-kw",
-    title: "Keyword Progression — Top 1–3, 4–10 & 11–20",
+    title: "Keyword Progression: Top 1–3, 4–10 & 11–20",
     platform: "Rank Tracking",
     metricHighlight: "Top-3 Visibility Climb",
     image: "/portfolio/seo/analytics/organic-keywords-growth.webp",
   },
   {
     id: "ga4-users",
-    title: "Google Analytics 4 — Engagement Snapshot",
+    title: "Google Analytics 4: Engagement Snapshot",
     platform: "GA4",
     metricHighlight: "6.5K Active Users · 57K Events",
     image: "/portfolio/seo/analytics/ga4-active-users.webp",

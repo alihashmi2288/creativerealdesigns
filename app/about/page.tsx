@@ -179,27 +179,27 @@ export default function AboutPage() {
                     {/* Crisp 3-Metric Studio Proof Strip */}
                     <div className="absolute bottom-4 left-4 right-4 rounded-[12px] bg-white/95 backdrop-blur-sm border border-[#d9d9dd] px-4 py-3.5 grid grid-cols-3 divide-x divide-[#d9d9dd] text-center">
                       <div className="px-2">
-                        <div className="font-display text-lg sm:text-xl text-[#003c33] tabular-nums leading-none">
+                        <div className="font-display text-base sm:text-xl whitespace-nowrap text-[#003c33] tabular-nums leading-none">
                           Under 1s
                         </div>
-                        <div className="font-mono text-[10px] uppercase tracking-[0.03em] text-[#616161] mt-1">
-                          Phone Load Speed
+                        <div className="font-sans text-[11px] leading-tight text-[#616161] mt-1">
+                          Phone load speed
                         </div>
                       </div>
                       <div className="px-2">
-                        <div className="font-display text-lg sm:text-xl text-[#17171c] tabular-nums leading-none">
+                        <div className="font-display text-base sm:text-xl whitespace-nowrap text-[#17171c] tabular-nums leading-none">
                           24 Hours
                         </div>
-                        <div className="font-mono text-[10px] uppercase tracking-[0.03em] text-[#616161] mt-1">
-                          Written Quote
+                        <div className="font-sans text-[11px] leading-tight text-[#616161] mt-1">
+                          Written quote
                         </div>
                       </div>
                       <div className="px-2">
-                        <div className="font-display text-lg sm:text-xl text-[#003c33] tabular-nums leading-none">
+                        <div className="font-display text-base sm:text-xl whitespace-nowrap text-[#003c33] tabular-nums leading-none">
                           100%
                         </div>
-                        <div className="font-mono text-[10px] uppercase tracking-[0.03em] text-[#616161] mt-1">
-                          Full Ownership
+                        <div className="font-sans text-[11px] leading-tight text-[#616161] mt-1">
+                          Full ownership
                         </div>
                       </div>
                     </div>
@@ -277,7 +277,7 @@ export default function AboutPage() {
                 </span>
                 <h2
                   id="about-faq-heading"
-                  className="section-heading text-3xl sm:text-4xl text-[#17171c]"
+                  className="section-heading text-3xl sm:text-5xl text-[#17171c]"
                 >
                   Common Questions About Working With Us
                 </h2>

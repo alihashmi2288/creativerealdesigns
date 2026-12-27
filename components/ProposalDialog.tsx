@@ -16,6 +16,8 @@ import {
   resolveProposalOption,
 } from "@/lib/proposal-options";
 import { useCurrency } from "@/src/context/CurrencyContext";
+import { Honeypot, LeadFailed } from "@/components/LeadFormParts";
+import { sendLead, type Lead } from "@/lib/send-lead";
 import { playDialogOpen, playSuccessChime } from "@/lib/book-sounds";
 
 interface ProposalDialogProps {
@@ -32,6 +34,8 @@ export default function ProposalDialog({
   const { localizeCopy } = useCurrency();
   const [open, setOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [failedLead, setFailedLead] = useState<Lead | null>(null);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -39,16 +43,34 @@ export default function ProposalDialog({
     message: "",
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    playSuccessChime();
-    setSubmitted(true);
+    const lead: Lead = {
+      kind: "proposal",
+      name: formData.name,
+      email: formData.email,
+      service: formData.selectedService,
+      message: formData.message,
+      company_fax: String(new FormData(e.currentTarget).get("company_fax") ?? ""),
+    };
+
+    setFailedLead(null);
+    setIsSubmitting(true);
+    const sent = await sendLead(lead);
+    setIsSubmitting(false);
+    if (sent) {
+      playSuccessChime();
+      setSubmitted(true);
+    } else {
+      setFailedLead(lead);
+    }
   };
 
   const handleOpenChange = (nextOpen: boolean) => {
     setOpen(nextOpen);
     if (nextOpen) {
       playDialogOpen();
+      setFailedLead(null);
       setFormData((prev) => ({
         ...prev,
         selectedService: resolveProposalOption(defaultPackage),
@@ -75,14 +97,11 @@ export default function ProposalDialog({
 
       <DialogContent className="sm:max-w-xl bg-white border border-[#d9d9dd] text-[#212121] p-6 sm:p-8 rounded-[22px]">
         <DialogHeader className="text-left space-y-2">
-          <div className="mono-label text-[#ff7759]">
-            Direct Proposal Request
-          </div>
           <DialogTitle className="card-heading text-2xl sm:text-3xl text-[#212121] text-balance">
             Book a Free Strategy Call
           </DialogTitle>
           <DialogDescription className="text-sm text-[#616161]">
-            Tell us about your website, CMS platform, or mobile app goals. You&apos;ll receive a tailored scope outline and transparent quote within 24 business hours.
+            Tell us what you need. We reply within 24 hours with next steps and a written quote.
           </DialogDescription>
         </DialogHeader>
 
@@ -96,7 +115,7 @@ export default function ProposalDialog({
               <CheckCircle2 className="w-7 h-7" aria-hidden="true" />
             </div>
             <h3 className="feature-heading text-2xl text-[#212121]">
-              Proposal Request Received
+              Request received
             </h3>
             <p className="text-sm text-[#616161] max-w-sm">
               Thank you, <strong className="font-medium text-[#212121]">{formData.name}</strong>. Our senior team will review your{" "}
@@ -120,6 +139,7 @@ export default function ProposalDialog({
                 </label>
                 <input
                   id="proposal-name"
+                  autoComplete="name"
                   required
                   placeholder="Alex Wright"
                   value={formData.name}
@@ -134,6 +154,7 @@ export default function ProposalDialog({
                 </label>
                 <input
                   id="proposal-email"
+                  autoComplete="email"
                   type="email"
                   required
                   placeholder="alex@company.com"
@@ -146,7 +167,7 @@ export default function ProposalDialog({
 
             <div className="flex flex-col gap-1.5 text-left">
               <label htmlFor="proposal-service" className="text-xs font-medium text-[#212121]">
-                Service Scope
+                What do you need?
               </label>
               <select
                 id="proposal-service"
@@ -170,27 +191,31 @@ export default function ProposalDialog({
 
             <div className="flex flex-col gap-1.5 text-left">
               <label htmlFor="proposal-notes" className="text-xs font-medium text-[#212121]">
-                Current Website, CMS Platform or App Idea (Optional)
+                Anything we should know? (optional)
               </label>
               <input
                 id="proposal-notes"
-                placeholder="e.g. Shopify store redesign, WordPress site, or iOS/Android app brief..."
+                placeholder="Your website link, or a line about your idea"
                 value={formData.message}
                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                 className="form-input"
               />
             </div>
 
+            <Honeypot />
+            {failedLead && <LeadFailed lead={failedLead} />}
+
             <div className="pt-3 flex flex-col sm:flex-row gap-3 items-center justify-between border-t border-[#d9d9dd] mt-2">
               <span className="text-xs text-[#616161] font-normal">
-                Zero spam. Strict NDA confidentiality.
+                Free, private, no obligation.
               </span>
               <Button
                 type="submit"
+                disabled={isSubmitting}
                 className="w-full sm:w-auto btn-primary min-h-[44px] px-8 text-xs font-medium"
               >
                 <Send className="w-4 h-4 mr-2" aria-hidden="true" />
-                Submit Scope Request
+                {isSubmitting ? "Sending..." : "Send Request"}
               </Button>
             </div>
           </form>

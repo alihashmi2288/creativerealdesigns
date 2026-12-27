@@ -71,25 +71,9 @@ const UI_MOCKUPS = [
   { src: "Web_Design/pure_lite_web_mockup.jpg", dest: "web-design/pure-lite-web.webp" },
 ];
 
-const APP_SCREENS = {
-  "ludo-safari": [
-    "App_Development/Ludo_Safari/IMG_025_ludo_safari.jpg",
-    "App_Development/Ludo_Safari/IMG_026_ludo_safari.jpg",
-    "App_Development/Ludo_Safari/IMG_027_ludo_safari.jpg",
-    "App_Development/Ludo_Safari/IMG_028_ludo_safari.jpg",
-    "App_Development/Ludo_Safari/IMG_030_ludo_safari.jpg",
-    "App_Development/Ludo_Safari/IMG_032_ludo_safari.jpg",
-  ],
-  "test-master": [
-    // IMG_042 intentionally excluded due to "Introuction" typo
-    "App_Development/Test_Master/IMG_017_test_master.jpg",
-    "App_Development/Test_Master/IMG_018_test_master.jpg",
-    "App_Development/Test_Master/IMG_019_test_master.jpg",
-    "App_Development/Test_Master/IMG_020_test_master.jpg",
-    "App_Development/Test_Master/IMG_021_test_master.jpg",
-    "App_Development/Test_Master/IMG_022_test_master.jpg",
-  ],
-};
+// Each folder is "NN App name" and each file is "N - Screen name.png".
+const APP_SCREENS_DIR = path.join(PORTFOLIO_ROOT, "All 81 screens");
+const slugify = (name) => name.toLowerCase().replace(/ /g, "-");
 
 const SEO_CASES = [
   {
@@ -188,12 +172,15 @@ async function main() {
     );
   }
 
-  for (const [appSlug, screens] of Object.entries(APP_SCREENS)) {
-    for (let i = 0; i < screens.length; i++) {
+  for (const folder of fs.readdirSync(APP_SCREENS_DIR)) {
+    const appSlug = slugify(folder.replace(/^\d+ /, ""));
+    for (const file of fs.readdirSync(path.join(APP_SCREENS_DIR, folder))) {
+      const match = file.match(/^(\d+) - (.+)\.png$/);
+      if (!match) continue;
       await convertToWebp(
-        path.join(PORTFOLIO_ROOT, screens[i]),
-        path.join(OUT_ROOT, "apps", appSlug, `screen-0${i + 1}.webp`),
-        { maxWidth: 520, quality: 80, cropTop: 68 }
+        path.join(APP_SCREENS_DIR, folder, file),
+        path.join(OUT_ROOT, "apps", appSlug, `${match[1].padStart(2, "0")}-${slugify(match[2])}.webp`),
+        { maxWidth: 720, quality: 84 }
       );
     }
   }

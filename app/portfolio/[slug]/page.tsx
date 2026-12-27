@@ -106,7 +106,7 @@ export default async function ProjectDetail({
               <span className="px-3 py-1 rounded-full bg-white border border-[#d9d9dd] text-[#003c33] font-mono text-[11px] uppercase tracking-[0.04em]">
                 {project.category}
               </span>
-              <span className="text-[#93939f] text-xs" aria-hidden="true">
+              <span className="max-sm:hidden text-[#93939f] text-xs" aria-hidden="true">
                 •
               </span>
               <span className="mono-label text-[#616161]">
@@ -304,7 +304,7 @@ export default async function ProjectDetail({
                 aria-hidden="true"
               />
               <div>
-                <span className="font-mono text-[10px] uppercase tracking-[0.04em] text-[#616161] block">
+                <span className="font-mono text-[11px] uppercase tracking-[0.04em] text-[#616161] block">
                   Previous Project
                 </span>
                 <span className="font-display text-base font-medium text-[#17171c]">
@@ -317,7 +317,7 @@ export default async function ProjectDetail({
               className="group p-4 rounded-[12px] border border-[#d9d9dd] hover:border-[#17171c] bg-white transition-colors flex items-center justify-between sm:justify-end gap-3 text-left sm:text-right"
             >
               <div>
-                <span className="font-mono text-[10px] uppercase tracking-[0.04em] text-[#616161] block">
+                <span className="font-mono text-[11px] uppercase tracking-[0.04em] text-[#616161] block">
                   Next Project
                 </span>
                 <span className="font-display text-base font-medium text-[#17171c]">

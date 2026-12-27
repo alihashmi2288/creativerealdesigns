@@ -44,6 +44,8 @@ export interface GrowthSampleItem {
   width: number;
   height: number;
   alt: string;
+  /** Self-initiated design, not a client project. Always labelled on the page. */
+  studioConcept?: boolean;
 }
 
 export interface RelatedCoreLink {
@@ -140,20 +142,20 @@ export const GROWTH_SERVICES: GrowthServiceConfig[] = [
       "Meta (Facebook & Instagram) lead funnels",
       "Conversion tracking & clear weekly reporting",
     ],
-    priceLabel: "[PRICE TO BE FINALIZED]",
+    priceLabel: "Quoted per project",
     pageReady: true,
     heroEyebrow: "Growth Service · Google Ads & Meta Ads",
-    heroHeadlineLine1: "Paid Ads Built for",
-    heroHeadlineLine2: "Qualified Inquiries.",
+    heroHeadlineLine1: "Ads that bring",
+    heroHeadlineLine2: "real inquiries.",
     whatItIsLead:
-      "Put your offer in front of buyers who are actively searching on Google or scrolling on Instagram and Facebook — with clean tracking on every dollar spent.",
+      "Google and Meta campaigns that put your offer in front of buyers, with tracking that shows what each lead cost you.",
     whatItIsBody:
-      "Paid Ads work best once your website or online store is ready to convert. We structure, launch, and manage Google Ads and Meta Ads campaigns focused on real leads, booked calls, and store sales — never vanity impressions or bloated agency retainers.",
+      "Paid Ads work best once your website or online store is ready to convert. We structure, launch, and manage Google Ads and Meta Ads campaigns focused on real leads, booked calls, and store sales, never vanity impressions or bloated agency retainers.",
     scopeSummaryPoints: [
       { label: "Platforms", value: "Google Ads & Meta Ads" },
       { label: "Tracking", value: "GA4, Tag Manager & Meta Pixel" },
       { label: "Reporting", value: "Clear Cost-Per-Lead Summary" },
-      { label: "Pricing", value: "[PRICE TO BE FINALIZED]" },
+      { label: "Pricing", value: "Quoted per project" },
     ],
     included: [
       {
@@ -226,14 +228,14 @@ export const GROWTH_SERVICES: GrowthServiceConfig[] = [
         mobileTitle: "Report",
         title: "Transparent Performance Reviews",
         description:
-          "You see exact spend, clicks, conversions, and cost per conversion straight from your own ad accounts — with 100% account ownership.",
+          "You see exact spend, clicks, conversions, and cost per conversion straight from your own ad accounts, with 100% account ownership.",
       },
     ],
-    sampleWorkHeading: "Verified Google Ads Account Snapshots",
+    sampleWorkHeading: "Numbers from real ad accounts",
     sampleWorkSubtitle:
-      "Real white-label Google Ads performance dashboards from our portfolio archive. Click any dashboard to inspect full metrics.",
+      "Six Google Ads dashboards from our portfolio. Pick an account, then open the screenshot to read it in full.",
     sampleWorkNote:
-      "All 6 dashboards above are verified white-label Google Ads exports from our portfolio folder. Meta Ads campaign management is offered within this same service; clean white-label Meta Ads case snapshots will be added as new partner exports are cleared.",
+      "These are white-label Google Ads accounts, shown without client names. Meta Ads is part of the same service.",
     sampleWork: [
       {
         id: "ads-541k",
@@ -315,7 +317,7 @@ export const GROWTH_SERVICES: GrowthServiceConfig[] = [
       },
     ],
     relatedCoreIntro:
-      "Paid traffic only performs as well as the website it lands on — and pairs best with organic search to reduce cost per lead over time.",
+      "Paid traffic only performs as well as the website it lands on, and pairs best with organic search to reduce cost per lead over time.",
     relatedCoreServices: [
       {
         title: "Website Design & Development",
@@ -339,7 +341,7 @@ export const GROWTH_SERVICES: GrowthServiceConfig[] = [
       },
       {
         q: "Is ad spend included in your management fee?",
-        a: "No. Ad spend is paid directly to Google and Meta from your billing profile. Our management fee is separate ([PRICE TO BE FINALIZED]) and confirmed clearly in writing before launch.",
+        a: "No. Ad spend is paid directly to Google and Meta from your billing profile. Our management fee is separate, quoted for your scope and confirmed in writing before launch.",
       },
       {
         q: "Should I start with Google Ads, Meta Ads, or both?",
@@ -373,20 +375,20 @@ export const GROWTH_SERVICES: GrowthServiceConfig[] = [
       "Content calendar & consistent scheduling",
       "Aligned with your website & visual identity",
     ],
-    priceLabel: "[PRICE TO BE FINALIZED]",
+    priceLabel: "Quoted per project",
     pageReady: true,
     heroEyebrow: "Growth Service · Social Media Marketing & Management",
-    heroHeadlineLine1: "Consistent Social",
-    heroHeadlineLine2: "That Earns Trust.",
+    heroHeadlineLine1: "A feed that looks",
+    heroHeadlineLine2: "like your business.",
     whatItIsLead:
-      "Turn quiet or mismatched social profiles into clean, consistent brand channels that reinforce your website and keep your business top of mind.",
+      "We plan, design and publish your posts, so anyone who checks your profile sees a business that is open and paying attention.",
     whatItIsBody:
       "Most buyers check your Instagram, LinkedIn, or Facebook right before booking a call or placing an order. We plan, design, and manage custom feed grids, carousels, and promotional graphics aligned directly with your website and brand voice.",
     scopeSummaryPoints: [
       { label: "Channels", value: "Instagram, LinkedIn & Facebook" },
       { label: "Formats", value: "Carousels, Feed Grids & Promo Posts" },
       { label: "Approval", value: "Full Calendar Review Before Posting" },
-      { label: "Pricing", value: "[PRICE TO BE FINALIZED]" },
+      { label: "Pricing", value: "Quoted per project" },
     ],
     included: [
       {
@@ -399,7 +401,7 @@ export const GROWTH_SERVICES: GrowthServiceConfig[] = [
         num: "02",
         title: "Custom Feed Grids & Campaign Graphics",
         description:
-          "Bespoke static posts, product showcases, and promotional layouts crafted to match your website typography and palette — never recycled templates.",
+          "Bespoke static posts, product showcases, and promotional layouts crafted to match your website typography and palette, never recycled templates.",
       },
       {
         num: "03",
@@ -462,9 +464,9 @@ export const GROWTH_SERVICES: GrowthServiceConfig[] = [
           "We publish consistently on schedule and use real engagement data to sharpen next month's content mix.",
       },
     ],
-    sampleWorkHeading: "Selected Social Media Campaigns",
+    sampleWorkHeading: "Feeds and carousels we designed",
     sampleWorkSubtitle:
-      "Real high-resolution social media grids and carousel campaigns from our portfolio archive. Click any showcase to inspect full detail.",
+      "Eight grids and carousel series from our portfolio. Click one to see it full size.",
     sampleWork: [
       {
         id: "social-b2b-carousel",
@@ -572,7 +574,7 @@ export const GROWTH_SERVICES: GrowthServiceConfig[] = [
       },
     ],
     relatedCoreIntro:
-      "Consistent social content builds familiarity every week — then sends warm prospects straight to a fast website and strong Google search profile.",
+      "Consistent social content builds familiarity every week, then sends warm prospects straight to a fast website and strong Google search profile.",
     relatedCoreServices: [
       {
         title: "Website Design & Development",
@@ -596,7 +598,7 @@ export const GROWTH_SERVICES: GrowthServiceConfig[] = [
       },
       {
         q: "Which platforms do you design and manage for?",
-        a: "We primarily support Instagram, LinkedIn, and Facebook — tailoring aspect ratios and tone for each platform rather than blasting identical graphics everywhere.",
+        a: "We primarily support Instagram, LinkedIn, and Facebook, tailoring aspect ratios and tone for each platform rather than blasting identical graphics everywhere.",
       },
       {
         q: "Can you match our existing website or brand guidelines?",
@@ -608,7 +610,7 @@ export const GROWTH_SERVICES: GrowthServiceConfig[] = [
       },
       {
         q: "How is pricing structured?",
-        a: "Pricing ([PRICE TO BE FINALIZED]) depends on monthly post volume, carousel count, and number of channels — sent clearly in writing before we start.",
+        a: "It depends on monthly post volume, carousel count, and number of channels. You get the quote in writing before we start.",
       },
     ],
     ctaHeadline: "Ready for Social Channels That Match Your Craft?",
@@ -630,20 +632,20 @@ export const GROWTH_SERVICES: GrowthServiceConfig[] = [
       "Clean animated logo reveals & intros",
       "Web-optimized exports for fast playback",
     ],
-    priceLabel: "[PRICE TO BE FINALIZED]",
+    priceLabel: "Quoted per project",
     pageReady: true,
     heroEyebrow: "Growth Service · 2D Animation & Motion",
-    heroHeadlineLine1: "Clear 2D Motion",
-    heroHeadlineLine2: "Built to Explain.",
+    heroHeadlineLine1: "Explain it in",
+    heroHeadlineLine2: "under a minute.",
     whatItIsLead:
-      "Explain complex services, product workflows, and brand stories in seconds with custom 2D vector animation and crisp logo reveals.",
+      "Custom 2D explainers and logo reveals that show how your product works, built to load fast on your site and play well on social.",
     whatItIsBody:
       "Whether you are launching a SaaS feature, walking clients through how your service works, or giving your brand mark a signature motion intro, we craft clean 2D animations exported specifically for fast web and social playback.",
     scopeSummaryPoints: [
       { label: "Formats", value: "2D Explainers & Logo Reveals" },
       { label: "Optimization", value: "Web-Ready Faststart MP4 Exports" },
       { label: "Review Stages", value: "Storyboard, Style Frame & Motion Cut" },
-      { label: "Pricing", value: "[PRICE TO BE FINALIZED]" },
+      { label: "Pricing", value: "Quoted per project" },
     ],
     included: [
       {
@@ -719,11 +721,9 @@ export const GROWTH_SERVICES: GrowthServiceConfig[] = [
           "Once approved, we deliver compressed web-faststart MP4s and high-resolution master files ready to publish anywhere.",
       },
     ],
-    sampleWorkHeading: "Selected 2D Explainers & Logo Animations",
+    sampleWorkHeading: "Explainers and logo reveals",
     sampleWorkSubtitle:
-      "Every clip loads on demand — zero heavy background video downloads. Click Play on any preview below to watch.",
-    sampleWorkNote:
-      "All 6 previews use lightweight WebP poster frames (<31 KB) and stream faststart MP4s only when you click Play — the exact same speed-first technique we use when embedding motion on client websites.",
+      "Six clips from our portfolio. Press play on any of them.",
     sampleWork: [
       {
         id: "anim-eco-energy",
@@ -769,7 +769,7 @@ export const GROWTH_SERVICES: GrowthServiceConfig[] = [
       {
         id: "anim-friendly-logo",
         kind: "video",
-        title: "Friendly — Geometric Logo Reveal",
+        title: "Friendly: Geometric Logo Reveal",
         platform: "Logo Animation",
         caption:
           "Minimalist geometric logo animation morphing playful icon strokes cleanly into the final wordmark lockup.",
@@ -783,7 +783,7 @@ export const GROWTH_SERVICES: GrowthServiceConfig[] = [
       {
         id: "anim-status-chance",
         kind: "video",
-        title: "Status Chance — Kinetic Mark Reveal",
+        title: "Status Chance: Kinetic Mark Reveal",
         platform: "Logo Animation",
         caption:
           "High-contrast yellow and black geometric S-mark animation with rhythmic line choreography and bold typography.",
@@ -797,7 +797,7 @@ export const GROWTH_SERVICES: GrowthServiceConfig[] = [
       {
         id: "anim-esports-emblem",
         kind: "video",
-        title: "Know Your Place — Emblem Reveal",
+        title: "Know Your Place: Emblem Reveal",
         platform: "Logo Animation",
         caption:
           "Dynamic dark emblem animation assembling shield geometry, typography, and accent ribbons for broadcast intros.",
@@ -846,12 +846,12 @@ export const GROWTH_SERVICES: GrowthServiceConfig[] = [
       },
       {
         q: "How is pricing calculated?",
-        a: "Pricing ([PRICE TO BE FINALIZED]) depends on video duration, illustration complexity, and whether you need a logo reveal or a full custom explainer.",
+        a: "It depends on video length, illustration detail, and whether you need a logo reveal or a full explainer. You get the quote in writing first.",
       },
     ],
     ctaHeadline: "Ready to Explain Your Product in Seconds?",
     ctaDescription:
-      "Tell us what you want to animate and where it will live — we'll reply within 24 hours with a clear timeline and quote.",
+      "Tell us what you want to animate and where it will live. We'll reply within 24 hours with a clear timeline and quote.",
   },
   {
     slug: "brand-identity",
@@ -868,20 +868,20 @@ export const GROWTH_SERVICES: GrowthServiceConfig[] = [
       "Color palette, typography & brand book",
       "Stationery, packaging & digital templates",
     ],
-    priceLabel: "[PRICE TO BE FINALIZED]",
+    priceLabel: "Quoted per project",
     pageReady: true,
     heroEyebrow: "Growth Service · Brand Identity",
-    heroHeadlineLine1: "Brand Identity",
-    heroHeadlineLine2: "Made to Last.",
+    heroHeadlineLine1: "One identity,",
+    heroHeadlineLine2: "used everywhere.",
     whatItIsLead:
-      "Give your business a cohesive, memorable visual identity system across your website, mobile app, print collateral, packaging, and social channels.",
+      "Logo, color, type and guidelines that keep your website, app, packaging and social looking like the same company.",
     whatItIsBody:
-      "A strong brand is far more than a lone icon file. We build practical, scalable identity systems — primary marks, color rules, typography hierarchies, real-world mockups, and clear brand guidelines your entire team can apply effortlessly.",
+      "A strong brand is far more than a lone icon file. We build practical, scalable identity systems: primary marks, color rules, typography hierarchies, real-world mockups, and clear brand guidelines your entire team can apply effortlessly.",
     scopeSummaryPoints: [
       { label: "Core Kit", value: "Logo Suite, Palette, Type & Brand Book" },
       { label: "Deliverables", value: "SVG, Print-Ready PDF & Social Avatars" },
       { label: "Applications", value: "Digital UI, Stationery & Packaging" },
-      { label: "Pricing", value: "[PRICE TO BE FINALIZED]" },
+      { label: "Pricing", value: "Quoted per project" },
     ],
     included: [
       {
@@ -957,14 +957,98 @@ export const GROWTH_SERVICES: GrowthServiceConfig[] = [
           "You receive your complete brand book, editable vectors, social avatars, and production-ready exports with 100% ownership.",
       },
     ],
-    sampleWorkHeading: "Selected Brand Identity Systems",
+    sampleWorkHeading: "Identity systems we designed",
     sampleWorkSubtitle:
-      "Curated identity systems, brand books, packaging, and print collateral from our portfolio. Click any showcase to inspect full detail.",
+      "Brand books, packaging and print. Pieces marked studio concept are our own designs, not client projects.",
     sampleWork: [
+      {
+        id: "brand-ninth-terrace-packaging",
+        kind: "image",
+        title: "Ninth Terrace: tea packaging",
+        platform: "Packaging",
+        metricHighlight: "Studio concept",
+        caption:
+          "The higher the tea is grown, the higher the hillside climbs up the tin.",
+        src: "/portfolio/growth/brand-identity/studio/ninth-terrace-packaging.webp",
+        width: 1920,
+        height: 1440,
+        alt: "Three tea tins in green, plum and orange with layered hillside artwork, standing on stepped green terraces",
+        studioConcept: true,
+      },
+      {
+        id: "brand-ninth-terrace-identity",
+        kind: "image",
+        title: "Ninth Terrace: brand kit",
+        platform: "Brand identity",
+        metricHighlight: "Studio concept",
+        caption:
+          "A leaf drawn as a terraced hill, with the colors, type and altitude chart built from the same steps.",
+        src: "/portfolio/growth/brand-identity/studio/ninth-terrace-identity.webp",
+        width: 1920,
+        height: 1440,
+        alt: "Ninth Terrace brand sheet with leaf mark, wordmark, altitude chart, type sample and color steps",
+        studioConcept: true,
+      },
+      {
+        id: "brand-hotel-persiana-identity",
+        kind: "image",
+        title: "Hotel Persiana: brand kit",
+        platform: "Brand identity",
+        metricHighlight: "Studio concept",
+        caption:
+          "The logo is a window shutter with the sun behind it. The slats open and close through the day.",
+        src: "/portfolio/growth/brand-identity/studio/hotel-persiana-identity.webp",
+        width: 1920,
+        height: 1440,
+        alt: "Hotel Persiana brand sheet with a striped letter P, a yellow sun, green shutters and color bands",
+        studioConcept: true,
+      },
+      {
+        id: "brand-hotel-persiana-collateral",
+        kind: "image",
+        title: "Hotel Persiana: in the room",
+        platform: "Print and stationery",
+        metricHighlight: "Studio concept",
+        caption:
+          "Poster, key cards, door signs and matchboxes, all made from the same shutter.",
+        src: "/portfolio/growth/brand-identity/studio/hotel-persiana-collateral.webp",
+        width: 1920,
+        height: 1440,
+        alt: "Hotel poster, key cards, door signs and matchboxes on pink plaster in striped shutter light",
+        studioConcept: true,
+      },
+      {
+        id: "brand-weatherhouse-packaging",
+        kind: "image",
+        title: "Weatherhouse: perfume packaging",
+        platform: "Packaging",
+        metricHighlight: "Studio concept",
+        caption:
+          "Three perfumes named for the weather. The needle on each box points to that day's air pressure.",
+        src: "/portfolio/growth/brand-identity/studio/weatherhouse-packaging.webp",
+        width: 1920,
+        height: 1440,
+        alt: "Three perfume boxes and bottles named Fog, Downpour and Heatwave on pale steps",
+        studioConcept: true,
+      },
+      {
+        id: "brand-weatherhouse-identity",
+        kind: "image",
+        title: "Weatherhouse: brand kit",
+        platform: "Brand identity",
+        metricHighlight: "Studio concept",
+        caption:
+          "A barometer for a logo. It moves with the perfume, so the mark is never the same twice.",
+        src: "/portfolio/growth/brand-identity/studio/weatherhouse-identity.webp",
+        width: 1920,
+        height: 1440,
+        alt: "Weatherhouse brand sheet with three sky panels, barometer marks, wordmark and gradient colors",
+        studioConcept: true,
+      },
       {
         id: "brand-pure-lite",
         kind: "image",
-        title: "Pure Lite — Dark Beverage Brand System",
+        title: "Pure Lite: Dark Beverage Brand System",
         platform: "Visual Identity & Art Direction",
         metricHighlight: "Typography, Packaging & Social Kit",
         caption:
@@ -977,7 +1061,7 @@ export const GROWTH_SERVICES: GrowthServiceConfig[] = [
       {
         id: "brand-coinac",
         kind: "image",
-        title: "Coinac — Brand Guidelines & Collateral",
+        title: "Coinac: Brand Guidelines & Collateral",
         platform: "Brand Book & Identity",
         metricHighlight: "Dark-Mode Tech Identity",
         caption:
@@ -990,7 +1074,7 @@ export const GROWTH_SERVICES: GrowthServiceConfig[] = [
       {
         id: "brand-gillain",
         kind: "image",
-        title: "Gillain & Kollia — Editorial Stationery Suite",
+        title: "Gillain & Kollia: Editorial Stationery Suite",
         platform: "Print & Corporate Identity",
         metricHighlight: "Minimal Forest-Green Print System",
         caption:
@@ -1016,7 +1100,7 @@ export const GROWTH_SERVICES: GrowthServiceConfig[] = [
       {
         id: "brand-polka",
         kind: "image",
-        title: "Polka Chocolate Co. — Packaging Identity",
+        title: "Polka Chocolate Co.: Packaging Identity",
         platform: "Packaging & Retail Brand",
         metricHighlight: "Shelf-Ready Color & Typography",
         caption:
@@ -1061,7 +1145,7 @@ export const GROWTH_SERVICES: GrowthServiceConfig[] = [
     faqs: [
       {
         q: "Is Brand Identity just a logo, or a full visual system?",
-        a: "We build complete, usable brand systems — including your primary logo and icon variants, color palette, font pairings, usage guidelines, and core digital/print templates.",
+        a: "We build complete, usable brand systems, including your primary logo and icon variants, color palette, font pairings, usage guidelines, and core digital/print templates.",
       },
       {
         q: "Can you refresh our existing logo instead of starting from scratch?",
@@ -1069,7 +1153,7 @@ export const GROWTH_SERVICES: GrowthServiceConfig[] = [
       },
       {
         q: "Can you build our website right after finalizing our Brand Identity?",
-        a: "Yes — that's our smoothest workflow. Because Website Design & Development are our Core Services, the exact same team moves seamlessly from brand book to live website.",
+        a: "Yes, that's our smoothest workflow. Because Website Design & Development are our Core Services, the exact same team moves seamlessly from brand book to live website.",
       },
       {
         q: "Will we receive editable vector source files?",
@@ -1077,12 +1161,12 @@ export const GROWTH_SERVICES: GrowthServiceConfig[] = [
       },
       {
         q: "How long does a Brand Identity project take?",
-        a: "Most full brand identity systems take 2 to 3 weeks from discovery through final guidelines and production asset handover. Pricing ([PRICE TO BE FINALIZED]) is quoted clearly before we begin.",
+        a: "Most full brand identity systems take 2 to 3 weeks from discovery through final guidelines and file handover. You get a written quote before we begin.",
       },
     ],
     ctaHeadline: "Ready for an Identity Your Customers Remember?",
     ctaDescription:
-      "Tell us where your brand is today and what you're launching next — we'll reply within 24 hours with a tailored Brand Identity scope.",
+      "Tell us where your brand is today and what you're launching next. We'll reply within 24 hours with a tailored Brand Identity scope.",
   },
 ];
 

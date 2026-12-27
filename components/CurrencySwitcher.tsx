@@ -218,10 +218,10 @@ export default function CurrencySwitcher({
           >
             {/* Header */}
             <div className="px-3.5 py-2.5 bg-[#f8f7f5] border-b border-[#eeece7] flex items-center justify-between gap-2">
-              <span className="font-mono text-[10px] uppercase tracking-[0.06em] text-[#616161]">
+              <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#616161]">
                 Display Currency
               </span>
-              <span className="font-mono text-[10px] uppercase tracking-[0.04em] text-[#003c33] font-medium">
+              <span className="font-mono text-[11px] uppercase tracking-[0.04em] text-[#003c33] font-medium">
                 {statusLabel}
               </span>
             </div>
@@ -285,7 +285,7 @@ export default function CurrencySwitcher({
                     </div>
 
                     <div className="relative z-10 flex items-center gap-1.5 shrink-0">
-                      <span className="font-mono text-[10px] text-[#616161]">
+                      <span className="font-mono text-[11px] text-[#616161]">
                         {opt.flag}
                       </span>
                       {isSelected && (
@@ -312,7 +312,7 @@ export default function CurrencySwitcher({
                     resetToAuto();
                     setOpen(false);
                   }}
-                  className="w-full inline-flex items-center justify-center gap-1.5 py-1 rounded-[8px] font-mono text-[10px] uppercase tracking-[0.04em] text-[#003c33] hover:bg-[#eeece7] transition-colors cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-1.5 py-1 rounded-[8px] font-mono text-[11px] uppercase tracking-[0.04em] text-[#003c33] hover:bg-[#eeece7] transition-colors cursor-pointer"
                 >
                   <RotateCcw size={11} aria-hidden="true" />
                   <span>

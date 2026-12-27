@@ -77,7 +77,7 @@ export function WhiteLabelReasonsList({
                 playRowHoverTick(idx);
               }
             }}
-            className="relative border-b border-[#d9d9dd] py-6 sm:py-7 px-3 sm:px-5 -mx-3 sm:-mx-5 rounded-[12px]"
+            className="relative border-b border-[#d9d9dd] py-6 sm:py-7 px-3 sm:px-5 -mx-3 sm:-mx-5"
           >
             {isHovered && !shouldReduceMotion && (
               <motion.span

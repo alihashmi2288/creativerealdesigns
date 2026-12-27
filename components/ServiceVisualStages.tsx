@@ -21,7 +21,8 @@ export interface ReelSlide {
   alt: string;
   width: number;
   height: number;
-  objectPosition?: "top" | "center";
+  /** Any CSS object-position, chosen so the crop shows the best part. */
+  objectPosition?: string;
 }
 
 export const STUDIO_REEL_SLIDES: ReelSlide[] = [
@@ -38,7 +39,7 @@ export const STUDIO_REEL_SLIDES: ReelSlide[] = [
   {
     id: "reel-exode",
     label: "3.6K AI Citations",
-    title: "Exode20 — AI Search (GEO)",
+    title: "Exode20: AI Search (GEO)",
     src: "/portfolio/seo/case-studies/exode20/ai-citations.webp",
     alt: "Exode20 AI Search citations chart showing 3.6K citations",
     width: 1400,
@@ -56,14 +57,14 @@ export const STUDIO_REEL_SLIDES: ReelSlide[] = [
     objectPosition: "top",
   },
   {
-    id: "reel-ludo",
+    id: "reel-app",
     label: "Mobile App UI",
-    title: "Ludo Safari — Mobile App",
-    src: "/portfolio/apps/ludo-safari/screen-01.webp",
-    alt: "Ludo Safari mobile game interface",
+    title: "Halden shopping app",
+    src: "/portfolio/apps/halden/01-shop.webp",
+    alt: "Halden homeware shopping app home screen",
     width: 720,
-    height: 1280,
-    objectPosition: "center",
+    height: 1565,
+    objectPosition: "50% 22%",
   },
   {
     id: "reel-smartkoshk",
@@ -111,7 +112,7 @@ const WEBSITE_STAGE_MODES = [
   {
     id: "custom",
     label: "Custom Web",
-    metric: "0.7s Custom Load",
+    metric: "0.8s Load Target",
     title: "Makeup by Andee",
     desktopSrc: "/portfolio/websites/makeup-by-andee/hero.webp",
     mobileSrc: "/portfolio/websites/makeup-by-andee/mobile.webp",
@@ -268,24 +269,24 @@ export function MobileAppPhoneFan({
 }) {
   const phones = [
     {
-      title: "Ludo Safari — Lobby",
-      category: "Multiplayer Mobile UI",
-      src: "/portfolio/apps/ludo-safari/screen-01.webp",
-      alt: "Ludo Safari mobile app lobby screen",
+      title: "Saffra: Home",
+      category: "Restaurant ordering app",
+      src: "/portfolio/apps/saffra/01-home.webp",
+      alt: "Saffra restaurant app home screen",
       elevated: false,
     },
     {
-      title: "Test Master — Guided Quiz",
-      category: "Education Android App",
-      src: "/portfolio/apps/test-master/screen-01.webp",
-      alt: "Test Master mobile app quiz screen",
+      title: "Keystead: Discover",
+      category: "Property search app",
+      src: "/portfolio/apps/keystead/01-discover.webp",
+      alt: "Keystead property app discover screen",
       elevated: true,
     },
     {
-      title: "Ludo Safari — Live Match",
-      category: "Real-Time Gameplay UI",
-      src: "/portfolio/apps/ludo-safari/screen-05.webp",
-      alt: "Ludo Safari live gameplay screen",
+      title: "Nocto: Ticket",
+      category: "Live events app",
+      src: "/portfolio/apps/nocto/05-ticket.webp",
+      alt: "Nocto events app ticket screen",
       elevated: false,
     },
   ];
@@ -307,7 +308,7 @@ export function MobileAppPhoneFan({
               src: phone.src,
               title: phone.title,
               category: phone.category,
-              caption: phone.alt,
+              portrait: true,
             })
           }
           aria-label={`Inspect ${phone.title}`}
@@ -322,7 +323,7 @@ export function MobileAppPhoneFan({
             src={phone.src}
             alt={phone.alt}
             width={720}
-            height={1280}
+            height={1565}
             loading="lazy"
             decoding="async"
             className="w-full h-auto block"
@@ -346,10 +347,10 @@ export function SeoGeoCitationStage({
       {/* Live Kinetic SVG Signal Flow (Zero heavy Lottie runtime overhead!) */}
       <div className="rounded-[16px] bg-[#17171c] p-4 sm:p-5 text-white overflow-hidden">
         <div className="flex items-center justify-between gap-2 mb-2.5">
-          <span className="font-mono text-[10.5px] uppercase tracking-[0.06em] text-[#ffad9b]">
+          <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#ffad9b]">
             Live Citation Signal · Google + AI Search
           </span>
-          <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-[#9cd3c5]">
+          <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#9cd3c5]">
             <span
               aria-hidden="true"
               className="size-1.5 rounded-full bg-[#7dd3c0] cr-pulse-dot"
@@ -487,7 +488,7 @@ export function SeoGeoCitationStage({
         onClick={() =>
           onInspect?.({
             src: "/portfolio/seo/case-studies/exode20/ai-citations.webp",
-            title: "Exode20 — Verified AI Citations",
+            title: "Exode20: Verified AI Citations",
             category: "AI Search (GEO) · Bing Webmaster Tools",
             caption:
               "3.6K citations across Microsoft Copilot & partner AI answers · 45% top share · 3.7x Bing lift.",
@@ -561,6 +562,7 @@ export function WorkReelMarquee({
                   title: slide.title,
                   category: slide.label,
                   caption: slide.alt,
+                  portrait: slide.height > slide.width,
                 })
               }
               className="group relative w-[250px] sm:w-[310px] h-[168px] sm:h-[200px] rounded-[16px] overflow-hidden border border-[#d9d9dd] hover:border-[#17171c] bg-[#eeece7] shrink-0 text-left cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759]"
@@ -573,13 +575,10 @@ export function WorkReelMarquee({
                 height={slide.height}
                 loading="lazy"
                 decoding="async"
-                className={`w-full h-full object-cover block transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.03] ${
-                  slide.objectPosition === "center"
-                    ? "object-center"
-                    : "object-top"
-                }`}
+                style={{ objectPosition: slide.objectPosition ?? "top" }}
+                className="w-full h-full object-cover block transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.03]"
               />
-              <span className="absolute left-2.5 bottom-2.5 inline-flex items-center px-2.5 py-1 rounded-full bg-[#17171c]/88 text-white font-mono text-[10.5px]">
+              <span className="absolute left-2.5 bottom-2.5 inline-flex items-center px-2.5 py-1 rounded-full bg-[#17171c]/88 text-white font-mono text-[11px]">
                 {slide.label}
               </span>
             </button>
@@ -796,10 +795,10 @@ export function WebsiteBenchmarkAndScopeBand() {
       {/* Left: Live Performance Benchmark Animated Gauge (#003c33) */}
       <div className="lg:col-span-5 rounded-[18px] bg-[#003c33] border border-[#195d52] p-6 sm:p-7 text-white flex flex-col justify-between">
         <div className="flex items-center justify-between gap-2 mb-3">
-          <span className="font-mono text-[10.5px] uppercase tracking-[0.08em] text-[#ffad9b]">
+          <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#ffad9b]">
             Live Performance Benchmark
           </span>
-          <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-[#9cd3c5]">
+          <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#9cd3c5]">
             <span
               aria-hidden="true"
               className="size-1.5 rounded-full bg-[#ff7759] cr-pulse-dot"
@@ -868,7 +867,7 @@ export function WebsiteBenchmarkAndScopeBand() {
       <div className="lg:col-span-7 rounded-[18px] bg-[#17171c] border border-white/10 p-6 sm:p-8 text-white flex flex-col justify-between">
         <div>
           <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-            <span className="font-mono text-[10.5px] uppercase tracking-[0.08em] text-[#ff7759]">
+            <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#ff7759]">
               Flexible Scope
             </span>
 

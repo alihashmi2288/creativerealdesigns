@@ -160,7 +160,7 @@ export default function PortfolioBookshelf({ items }: PortfolioBookshelfProps) {
           {/* Shelf Header Controls */}
           <div className="flex items-center justify-between gap-3 mb-6 text-xs text-[#616161] font-sans">
             <span className="truncate">
-              Select a spine (or use arrow keys / swipe)
+              Pick a project
             </span>
             <div className="flex items-center gap-2.5 shrink-0">
               <button

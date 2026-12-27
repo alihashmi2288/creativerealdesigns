@@ -38,6 +38,21 @@ const MOBILE_CATEGORY_LABELS: Record<PackageCategoryId, string> = {
   seo: "Google SEO",
 };
 
+function PlanValue({ value }: { value: boolean | string }) {
+  if (typeof value === "string") return <span>{value}</span>;
+  return value ? (
+    <CheckCircle2
+      size={16}
+      className="text-[#003c33] mx-auto"
+      aria-label="Included"
+    />
+  ) : (
+    <span className="text-[#93939f]" role="img" aria-label="Not included">
+      —
+    </span>
+  );
+}
+
 export default function PackagesShowcase({
   initialCategory = "custom-web",
   showComparison = true,
@@ -47,6 +62,8 @@ export default function PackagesShowcase({
 }: PackagesShowcaseProps) {
   const [activeCategory, setActiveCategory] =
     useState<PackageCategoryId>(initialCategory);
+  // The middle plan is the most popular one, so phones start there.
+  const [phonePlan, setPhonePlan] = useState(1);
   const tabPillId = useId();
   const shouldReduceMotion = useReducedMotion();
 
@@ -71,7 +88,7 @@ export default function PackagesShowcase({
         <div
           role="tablist"
           aria-label="Select pricing category"
-          className="w-full sm:w-auto grid grid-cols-2 sm:inline-flex sm:flex-row gap-1.5 sm:gap-1 p-1.5 rounded-[18px] sm:rounded-full bg-[#eeece7] border border-[#d9d9dd]"
+          className="w-full lg:w-auto grid grid-cols-2 sm:grid-cols-4 lg:inline-flex lg:flex-row gap-1.5 lg:gap-1 p-1.5 rounded-[18px] lg:rounded-full bg-[#eeece7] border border-[#d9d9dd]"
         >
           {categoryOrder.map((catId, idx) => {
             const cat = packageCategoryMeta[catId];
@@ -88,7 +105,7 @@ export default function PackagesShowcase({
                     setActiveCategory(catId);
                   }
                 }}
-                className={`relative w-full sm:w-auto px-3 sm:px-5 py-2.5 min-h-[42px] rounded-[12px] sm:rounded-full text-xs font-medium font-sans text-center transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] ${
+                className={`relative w-full lg:w-auto px-3 lg:px-5 py-2.5 min-h-[42px] rounded-[12px] lg:rounded-full text-xs font-medium font-sans text-center transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] ${
                   isSelected
                     ? "text-white"
                     : "text-[#616161] hover:text-[#17171c]"
@@ -98,14 +115,14 @@ export default function PackagesShowcase({
                   <motion.span
                     layoutId={`pricing-tab-pill-${tabPillId}`}
                     transition={SPRING_SNAPPY}
-                    className="absolute inset-0 rounded-[12px] sm:rounded-full bg-[#17171c]"
+                    className="absolute inset-0 rounded-[12px] lg:rounded-full bg-[#17171c]"
                     aria-hidden="true"
                   />
                 )}
-                <span className="relative z-10 hidden sm:inline whitespace-nowrap">
+                <span className="relative z-10 hidden lg:inline whitespace-nowrap">
                   {cat.label}
                 </span>
-                <span className="relative z-10 sm:hidden whitespace-nowrap">
+                <span className="relative z-10 lg:hidden whitespace-nowrap">
                   {MOBILE_CATEGORY_LABELS[catId]}
                 </span>
               </button>
@@ -121,7 +138,7 @@ export default function PackagesShowcase({
           <span className="mono-label text-[#ff7759] mb-2 block">
             {meta.eyebrow}
           </span>
-          <h2 className="section-heading text-3xl sm:text-4xl text-[#212121] mb-3">
+          <h2 className="section-heading text-3xl sm:text-5xl text-[#212121] mb-3">
             {meta.heading}
           </h2>
           <p className="text-[#616161] font-sans text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
@@ -132,7 +149,7 @@ export default function PackagesShowcase({
 
       {/* Quiet Flexible Guideline Note */}
       <p className="max-w-2xl mx-auto text-center text-xs sm:text-[13px] font-sans text-[#616161] mb-9 leading-relaxed">
-        Prices shown are guidelines only, not fixed prices—final scope and quote
+        Prices shown are guidelines only, not fixed prices. Final scope and quote
         are tailored after one short call.
       </p>
 
@@ -349,19 +366,40 @@ export default function PackagesShowcase({
             </p>
           </div>
 
+          {/* Phones compare one plan at a time instead of scrolling sideways */}
+          <div
+            role="group"
+            aria-label="Plan shown in the comparison"
+            className="sm:hidden mb-3 grid grid-cols-3 gap-1 rounded-[14px] bg-[#eeece7] border border-[#d9d9dd] p-1"
+          >
+            {meta.tierHeaders.map((tier, idx) => (
+              <button
+                key={tier.name}
+                type="button"
+                aria-pressed={phonePlan === idx}
+                onClick={() => setPhonePlan(idx)}
+                className={`min-h-11 px-1.5 rounded-[10px] font-sans text-[13px] font-medium leading-tight cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] ${
+                  phonePlan === idx ? "bg-[#17171c] text-white" : "text-[#616161]"
+                }`}
+              >
+                {tier.name}
+              </button>
+            ))}
+          </div>
+
           <div className="overflow-x-auto rounded-[8px] border border-[#d9d9dd] bg-white">
-            <table className="w-full text-left border-collapse min-w-[720px]">
+            <table className="w-full text-left border-collapse sm:min-w-[720px]">
               <thead>
                 <tr className="border-b border-[#d9d9dd] bg-[#eeece7]">
                   <th
                     scope="col"
-                    className="p-5 font-mono text-xs uppercase tracking-[0.02em] font-normal text-[#616161] w-2/5"
+                    className="p-4 sm:p-5 font-mono text-xs uppercase tracking-[0.02em] font-normal text-[#616161] w-1/2 sm:w-2/5"
                   >
                     Scope &amp; Capabilities
                   </th>
                   <th
                     scope="col"
-                    className="p-5 text-center font-mono text-xs uppercase tracking-[0.02em] font-normal text-[#212121] w-1/5"
+                    className={`p-4 sm:p-5 text-center font-mono text-xs uppercase tracking-[0.02em] font-normal text-[#212121] sm:w-1/5 ${phonePlan === 0 ? "" : "max-sm:hidden"}`}
                   >
                     {meta.tierHeaders[0].name}
                     <span className="block text-[#212121] font-sans font-medium text-sm mt-1 tabular-nums normal-case">
@@ -372,7 +410,7 @@ export default function PackagesShowcase({
                   </th>
                   <th
                     scope="col"
-                    className="p-5 text-center font-mono text-xs uppercase tracking-[0.02em] font-medium text-white w-1/5 bg-[#003c33] border-x border-[#195d52]"
+                    className={`p-4 sm:p-5 text-center font-mono text-xs uppercase tracking-[0.02em] font-medium text-white sm:w-1/5 bg-[#003c33] sm:border-x border-[#195d52] ${phonePlan === 1 ? "" : "max-sm:hidden"}`}
                   >
                     {meta.tierHeaders[1].name}
                     <span className="block text-white font-sans font-medium text-sm mt-1 tabular-nums normal-case">
@@ -383,7 +421,7 @@ export default function PackagesShowcase({
                   </th>
                   <th
                     scope="col"
-                    className="p-5 text-center font-mono text-xs uppercase tracking-[0.02em] font-normal text-[#212121] w-1/5"
+                    className={`p-4 sm:p-5 text-center font-mono text-xs uppercase tracking-[0.02em] font-normal text-[#212121] sm:w-1/5 ${phonePlan === 2 ? "" : "max-sm:hidden"}`}
                   >
                     {meta.tierHeaders[2].name}
                     <span className="block text-[#212121] font-sans font-medium text-sm mt-1 tabular-nums normal-case">
@@ -418,68 +456,20 @@ export default function PackagesShowcase({
                           {feature.name}
                         </th>
 
-                        <td className="p-4 text-center font-sans text-sm text-[#616161]">
-                          {typeof feature.starter === "boolean" ? (
-                            feature.starter ? (
-                              <CheckCircle2
-                                size={16}
-                                className="text-[#003c33] mx-auto"
-                                aria-label="Included"
-                              />
-                            ) : (
-                              <span
-                                className="text-[#93939f]"
-                                aria-label="Not included"
-                              >
-                                —
-                              </span>
-                            )
-                          ) : (
-                            <span>{feature.starter}</span>
-                          )}
-                        </td>
-
-                        <td className="p-4 text-center font-sans text-sm text-[#003c33] font-medium bg-white border-x border-[#003c33]/25">
-                          {typeof feature.growth === "boolean" ? (
-                            feature.growth ? (
-                              <CheckCircle2
-                                size={16}
-                                className="text-[#003c33] mx-auto"
-                                aria-label="Included"
-                              />
-                            ) : (
-                              <span
-                                className="text-[#93939f]"
-                                aria-label="Not included"
-                              >
-                                —
-                              </span>
-                            )
-                          ) : (
-                            <span>{feature.growth}</span>
-                          )}
-                        </td>
-
-                        <td className="p-4 text-center font-sans text-sm text-[#616161]">
-                          {typeof feature.scale === "boolean" ? (
-                            feature.scale ? (
-                              <CheckCircle2
-                                size={16}
-                                className="text-[#003c33] mx-auto"
-                                aria-label="Included"
-                              />
-                            ) : (
-                              <span
-                                className="text-[#93939f]"
-                                aria-label="Not included"
-                              >
-                                —
-                              </span>
-                            )
-                          ) : (
-                            <span>{feature.scale}</span>
-                          )}
-                        </td>
+                        {[feature.starter, feature.growth, feature.scale].map(
+                          (value, planIdx) => (
+                            <td
+                              key={meta.tierHeaders[planIdx].name}
+                              className={`p-4 text-center font-sans text-sm ${
+                                planIdx === 1
+                                  ? "text-[#003c33] font-medium bg-white sm:border-x border-[#003c33]/25"
+                                  : "text-[#616161]"
+                              } ${planIdx === phonePlan ? "" : "max-sm:hidden"}`}
+                            >
+                              <PlanValue value={value} />
+                            </td>
+                          )
+                        )}
                       </tr>
                     ))}
                   </Fragment>
@@ -492,10 +482,10 @@ export default function PackagesShowcase({
         <div className="text-center px-2">
           <Link
             href={`/packages?category=${activeCategory}`}
-            className="btn-secondary text-sm inline-flex flex-wrap items-center justify-center gap-1.5 text-center"
+            className="btn-secondary text-sm inline-flex items-center justify-center gap-1.5"
           >
             <span className={comparisonLinkLabelClassName || undefined}>
-              View Full Side-by-Side Comparison &amp; Add-Ons
+              Compare all packages and add-ons
             </span>
             <ArrowRight size={15} className="shrink-0" aria-hidden="true" />
           </Link>

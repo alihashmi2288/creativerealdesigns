@@ -91,26 +91,26 @@ export default function ServiceIndexList({ items }: ServiceIndexListProps) {
                 />
               )}
 
-              <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 items-baseline">
+              <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-8 items-baseline">
                 {/* Title */}
-                <div className="md:col-span-4 flex items-baseline justify-between gap-4">
+                <div className="lg:col-span-4 flex items-baseline justify-between gap-4">
                   <h3 className="font-display text-[22px] sm:text-[26px] font-normal leading-[1.2] tracking-[-0.015em] text-[#212121] transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:translate-x-1">
                     {service.title}
                   </h3>
 
                   {/* Mobile inline price */}
-                  <span className="md:hidden font-display text-lg font-medium text-[#212121] tabular-nums whitespace-nowrap shrink-0">
+                  <span className="lg:hidden font-display text-lg font-medium text-[#212121] tabular-nums whitespace-nowrap shrink-0">
                     <RegionalPrice priceKey={service.priceKey} />
                   </span>
                 </div>
 
                 {/* Plain-English Description */}
-                <p className="md:col-span-5 text-[#616161] text-sm sm:text-[15px] leading-[1.55] font-sans">
+                <p className="lg:col-span-5 text-[#616161] text-sm sm:text-[15px] leading-[1.55] font-sans">
                   {service.desc}
                 </p>
 
                 {/* Desktop Price + Subtle Coral Arrow */}
-                <div className="hidden md:flex md:col-span-3 items-center justify-end gap-3">
+                <div className="hidden lg:flex lg:col-span-3 items-center justify-end gap-3">
                   <span className="font-display text-lg lg:text-[20px] font-medium text-[#212121] tabular-nums whitespace-nowrap">
                     <RegionalPrice priceKey={service.priceKey} />
                   </span>

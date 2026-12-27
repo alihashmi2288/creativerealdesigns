@@ -184,7 +184,7 @@ export default function DeliveryProcessSteps({
       </div>
 
       {/* Checklist Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 items-stretch">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6 items-stretch">
         {STANDARD_DELIVERY_STEPS.map((step, idx) => {
           const isActive = idx === activeIndex;
           return (

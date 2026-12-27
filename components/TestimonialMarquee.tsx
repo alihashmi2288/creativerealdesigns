@@ -76,12 +76,12 @@ function TestimonialCard({ item }: { item: Testimonial }) {
         </p>
       </div>
 
-      <div className="pt-4 border-t border-[#d9d9dd] flex items-end justify-between gap-3">
+      <div className="pt-4 border-t border-[#d9d9dd] flex flex-col items-start gap-3">
         <div className="min-w-0">
-          <div className="text-[#212121] font-medium text-sm tracking-tight truncate">
+          <div className="text-[#212121] font-medium text-sm tracking-tight">
             {item.name}
           </div>
-          <div className="text-[#616161] text-xs truncate">
+          <div className="text-[#616161] text-[13px] mt-0.5">
             {item.role}, {item.company}
           </div>
         </div>

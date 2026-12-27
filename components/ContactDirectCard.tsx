@@ -86,7 +86,7 @@ export default function ContactDirectCard() {
           <div className="font-display text-base sm:text-lg text-white tabular-nums leading-none">
             Under 1s
           </div>
-          <div className="font-mono text-[9.5px] uppercase tracking-[0.04em] text-[#bdd5ce] mt-1">
+          <div className="font-mono text-[11px] uppercase tracking-[0.04em] text-[#bdd5ce] mt-1">
             Phone Speed
           </div>
         </div>
@@ -94,7 +94,7 @@ export default function ContactDirectCard() {
           <div className="font-display text-base sm:text-lg text-[#ffad9b] tabular-nums leading-none">
             24 Hours
           </div>
-          <div className="font-mono text-[9.5px] uppercase tracking-[0.04em] text-[#bdd5ce] mt-1">
+          <div className="font-mono text-[11px] uppercase tracking-[0.04em] text-[#bdd5ce] mt-1">
             Written Quote
           </div>
         </div>
@@ -102,7 +102,7 @@ export default function ContactDirectCard() {
           <div className="font-display text-base sm:text-lg text-white tabular-nums leading-none">
             100%
           </div>
-          <div className="font-mono text-[9.5px] uppercase tracking-[0.04em] text-[#bdd5ce] mt-1">
+          <div className="font-mono text-[11px] uppercase tracking-[0.04em] text-[#bdd5ce] mt-1">
             Ownership
           </div>
         </div>
@@ -112,7 +112,7 @@ export default function ContactDirectCard() {
       <div className="pt-5 border-t border-[#195d52] space-y-4">
         <div className="rounded-[12px] bg-[#064a40] border border-[#195d52] p-4 space-y-2">
           <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.05em] text-[#bdd5ce]">
+            <span className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.05em] text-[#bdd5ce]">
               <Mail size={13} className="text-[#ff7759]" aria-hidden="true" />
               <span>Direct Email</span>
             </span>
@@ -163,7 +163,7 @@ export default function ContactDirectCard() {
         </div>
 
         <div className="flex items-center justify-between gap-3 pt-1">
-          <span className="font-mono text-[10px] uppercase tracking-[0.05em] text-[#bdd5ce]">
+          <span className="font-mono text-[11px] uppercase tracking-[0.05em] text-[#bdd5ce]">
             Official Channels
           </span>
           <SocialIconButtonRow

@@ -20,7 +20,7 @@ export default function PreFooterCta({
   headlineStart = "Let's build something ",
   headlineAccent = "your customers trust.",
   headlineEnd = "",
-  description = "Tell us about your business goals. You will speak directly with the senior designer and developer building your website, CMS store, mobile app, or SEO roadmap — with a clear, tailored quote in 24 hours.",
+  description = "Tell us about your business goals. You will speak directly with the senior designer and developer building your website, CMS store, mobile app, or SEO roadmap, with a clear, tailored quote in 24 hours.",
   secondaryHref = "/packages",
   secondaryLabel = "Compare Packages",
   defaultPackage,

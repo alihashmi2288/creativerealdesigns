@@ -276,7 +276,7 @@ export default function ServicesExplorer() {
                   {tab.shortLabel}
                 </span>
                 <span
-                  className={`relative z-10 inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full font-mono text-[10px] tabular-nums transition-colors ${
+                  className={`relative z-10 inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full font-mono text-[11px] tabular-nums transition-colors ${
                     selected
                       ? "bg-[#ff7759] text-[#17171c] font-semibold"
                       : "bg-[#eeece7] text-[#616161]"

@@ -92,7 +92,7 @@ function PortfolioVideoFacadeCard({ item }: { item: GrowthSampleItem }) {
 
       <div className="p-5 flex-1 flex flex-col justify-between gap-2">
         <div>
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#003c33] text-white font-mono text-[10px] uppercase tracking-[0.04em]">
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#003c33] text-white font-mono text-[11px] uppercase tracking-[0.04em]">
             {item.platform}
           </span>
           <h3 className="font-display text-lg text-[#17171c] mt-2 leading-snug">
@@ -155,7 +155,7 @@ export default function GrowthPortfolioShowcase() {
         <div
           role="tablist"
           aria-label="Filter Growth Services portfolio"
-          className="w-full xl:w-auto grid grid-cols-2 sm:inline-flex items-center gap-1.5 sm:gap-1 p-1.5 rounded-[18px] sm:rounded-full bg-[#17171c] border border-[#17171c] shrink-0"
+          className="w-full xl:w-auto grid grid-cols-2 lg:inline-flex items-center gap-1.5 lg:gap-1 p-1.5 rounded-[18px] lg:rounded-full bg-[#17171c] border border-[#17171c] shrink-0"
         >
           {GROWTH_SERVICES.map((service, idx) => {
             const isActive = service.slug === activeService.slug;
@@ -171,7 +171,7 @@ export default function GrowthPortfolioShowcase() {
                     playFilterSwitch(idx);
                   }
                 }}
-                className={`relative px-3 sm:px-4 py-2.5 min-h-[42px] rounded-[12px] sm:rounded-full text-xs sm:text-[13px] font-sans font-medium transition-colors duration-150 inline-flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] ${
+                className={`relative px-3 sm:px-4 py-2.5 min-h-[42px] rounded-[12px] lg:rounded-full text-xs sm:text-[13px] font-sans font-medium transition-colors duration-150 inline-flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] ${
                   isActive
                     ? "text-[#17171c]"
                     : "text-[#c8c8d2] hover:text-white"
@@ -184,7 +184,7 @@ export default function GrowthPortfolioShowcase() {
                       shouldReduceMotion ? { duration: 0 } : SPRING_SNAPPY
                     }
                     aria-hidden="true"
-                    className="absolute inset-0 rounded-[12px] sm:rounded-full bg-white shadow-[0_6px_16px_rgba(0,0,0,0.22)] z-0"
+                    className="absolute inset-0 rounded-[12px] lg:rounded-full bg-white shadow-[0_6px_16px_rgba(0,0,0,0.22)] z-0"
                   />
                 )}
                 <span className="relative z-10 inline-flex items-center gap-1.5 whitespace-nowrap">
@@ -197,7 +197,7 @@ export default function GrowthPortfolioShowcase() {
                   </span>
                   <span>{service.shortTitle}</span>
                   <span
-                    className={`font-mono text-[10.5px] tabular-nums ${
+                    className={`font-mono text-[11px] tabular-nums ${
                       isActive ? "text-[#616161]" : "text-[#8e8e9a]"
                     }`}
                   >
@@ -221,7 +221,7 @@ export default function GrowthPortfolioShowcase() {
               <h3 className="font-display text-lg sm:text-xl text-[#17171c] leading-tight">
                 {activeService.title}
               </h3>
-              <span className="font-mono text-[10.5px] uppercase tracking-[0.04em] text-[#616161] bg-[#eeece7] px-2.5 py-0.5 rounded-full">
+              <span className="font-mono text-[11px] uppercase tracking-[0.04em] text-[#616161] bg-[#eeece7] px-2.5 py-0.5 rounded-full">
                 {activeService.cardTagline}
               </span>
             </div>
@@ -268,7 +268,7 @@ export default function GrowthPortfolioShowcase() {
                         src: item.src,
                         title: item.title,
                         caption: item.metricHighlight
-                          ? `${item.metricHighlight} — ${item.caption}`
+                          ? `${item.metricHighlight}. ${item.caption}`
                           : item.caption,
                         category: item.platform,
                       })
@@ -289,7 +289,7 @@ export default function GrowthPortfolioShowcase() {
                       />
                     </div>
 
-                    <span className="absolute top-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#17171c]/88 text-white font-mono text-[10.5px] opacity-90 group-hover:opacity-100 transition-opacity">
+                    <span className="absolute top-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#17171c]/88 text-white font-mono text-[11px] opacity-90 group-hover:opacity-100 transition-opacity">
                       <Maximize2 size={11} aria-hidden="true" />
                       <span>Inspect</span>
                     </span>
@@ -298,7 +298,7 @@ export default function GrowthPortfolioShowcase() {
                   <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-3">
                     <div>
                       <div className="flex flex-wrap items-center gap-2 mb-2">
-                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#003c33] text-white font-mono text-[10px] uppercase tracking-[0.04em]">
+                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#003c33] text-white font-mono text-[11px] uppercase tracking-[0.04em]">
                           {item.platform}
                         </span>
                         {item.metricHighlight && (

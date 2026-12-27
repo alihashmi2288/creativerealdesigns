@@ -115,7 +115,7 @@ export default function ServicesPage() {
               <div>
                 <h2
                   id="comparison-table-heading"
-                  className="section-heading text-3xl sm:text-4xl text-[#17171c]"
+                  className="section-heading text-3xl sm:text-5xl text-[#17171c]"
                 >
                   WordPress, Shopify &amp; Wix vs. Custom Websites
                 </h2>
@@ -131,7 +131,7 @@ export default function ServicesPage() {
                 size="md"
                 className="shrink-0 self-start md:self-auto"
               >
-                Compare Local Packages
+                Compare Packages
               </InteractiveButton>
             </ScrollReveal>
 
@@ -148,7 +148,7 @@ export default function ServicesPage() {
             <ScrollReveal className="text-center mb-10">
               <h2
                 id="faq-heading"
-                className="section-heading text-3xl sm:text-4xl text-[#17171c]"
+                className="section-heading text-3xl sm:text-5xl text-[#17171c]"
               >
                 Common Questions
               </h2>

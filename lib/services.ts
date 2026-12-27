@@ -59,7 +59,7 @@ export const servicesData: ServiceItem[] = [
     subtitle: "Custom Design · Simple Self-Editing",
     startingPrice: "From $300",
     turnaround: "1–4 Weeks",
-    desc: "Custom-designed websites built on WordPress, Wix, Webflow, or Squarespace—so your site looks unique and your team can update text or photos in minutes.",
+    desc: "Custom-designed websites built on WordPress, Wix, Webflow, or Squarespace, so your site looks unique and your team can update text or photos in minutes.",
     icon: "layers",
     platforms: ["WordPress", "Wix & Wix Studio", "Webflow", "Squarespace"],
     deliverables: [
@@ -110,7 +110,7 @@ export const servicesData: ServiceItem[] = [
     subtitle: "Full iPhone & Android Build + Launch",
     startingPrice: "From $2,000",
     turnaround: "5–12 Weeks",
-    desc: "Smooth, reliable iPhone and Android apps built from scratch—including logins, payments, notifications, and Apple App Store & Google Play launch.",
+    desc: "Smooth, reliable iPhone and Android apps built from scratch, including logins, payments, notifications, and Apple App Store & Google Play launch.",
     icon: "cpu",
     platforms: ["iPhone (iOS)", "Android", "App Store & Google Play"],
     deliverables: [
@@ -127,10 +127,10 @@ export const servicesData: ServiceItem[] = [
     subtitle: "Stand-Out Brand Visuals",
     startingPrice: "From $300",
     turnaround: "2–3 Weeks",
-    desc: "Every page is designed around your business from scratch—clear typography, strong visual trust, and obvious buttons that guide visitors to reach out.",
+    desc: "Every page is designed around your business from scratch, with clear typography, strong visual trust, and obvious buttons that guide visitors to reach out.",
     icon: "palette",
     deliverables: [
-      "Custom brand layout — never copied from a template",
+      "Custom brand layout, never copied from a template",
       "Full visual preview approved by you before building",
       "Easy one-thumb browsing tested on real smartphones",
     ],
@@ -143,7 +143,7 @@ export const servicesData: ServiceItem[] = [
     subtitle: "Under-1-Second Speed · Full Ownership",
     startingPrice: "From $300",
     turnaround: "2–6 Weeks",
-    desc: "Hand-built websites engineered to open in under a second on mobile phones—with zero monthly website-builder fees and 100% ownership.",
+    desc: "Hand-built websites engineered to open in under a second on mobile phones, with zero monthly website-builder fees and 100% ownership.",
     icon: "code",
     deliverables: [
       "Opens in under 1 second so mobile visitors never leave",
@@ -191,7 +191,7 @@ export const servicesData: ServiceItem[] = [
     subtitle: "Updates, Backups & Peace of Mind",
     startingPrice: "From $150/mo",
     turnaround: "Monthly",
-    desc: "Keep your website, store, or mobile app fast, backed up, and up to date every month—plus dedicated time for copy, image, or small layout updates.",
+    desc: "Keep your website, store, or mobile app fast, backed up, and up to date every month, plus dedicated time for copy, image, or small layout updates.",
     icon: "wrench",
     deliverables: [
       "Regular speed checks, security updates & weekly backups",
@@ -259,7 +259,7 @@ export const cmsPlatforms: CmsPlatformItem[] = [
     turnaround: "2–4 Weeks",
     bestFor: "Startups, creative studios, portfolios & content teams",
     description:
-      "Custom design, polish, or zero-downtime migration on Webflow, Squarespace, or Framer—protecting your Google traffic.",
+      "Custom design, polish, or zero-downtime migration on Webflow, Squarespace, or Framer, protecting your Google traffic.",
     highlights: [
       "Custom Webflow & Framer sites with refined motion",
       "Clean Squarespace builds for studios & hospitality",

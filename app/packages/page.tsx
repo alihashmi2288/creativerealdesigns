@@ -171,7 +171,7 @@ export default async function PackagesPage({
                 </h2>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 <div className="flex items-start gap-4">
                   <div
                     className="size-12 rounded-[8px] bg-white border border-[#d9d9dd] flex items-center justify-center text-[#003c33] flex-shrink-0"
@@ -184,7 +184,7 @@ export default async function PackagesPage({
                       Performance-First Engineering
                     </h3>
                     <p className="text-[#616161] text-sm font-sans leading-relaxed">
-                      Sub-800ms speeds on custom builds, lean optimized themes on
+                      Load times under 0.8s on custom builds, lean optimized themes on
                       WordPress, Shopify &amp; Wix, and smooth 60fps interactions
                       on every iOS and Android app.
                     </p>
@@ -241,7 +241,9 @@ export default async function PackagesPage({
                   id="addons-heading"
                   className="section-heading text-3xl sm:text-5xl text-[#212121]"
                 >
-                  Strategic Add-Ons &amp; Retainers
+                  Strategic{" "}
+                  <span className="whitespace-nowrap">Add-Ons</span>{" "}
+                  &amp; Retainers
                 </h2>
                 <p className="text-[#616161] font-sans text-sm sm:text-base max-w-xl mx-auto mt-3">
                   Enhance your web, CMS, or mobile build with ongoing care, a
@@ -257,11 +259,11 @@ export default async function PackagesPage({
                     className="p-6 sm:p-8 min-w-0 rounded-[8px] bg-[#eeece7] border border-[#d9d9dd] flex flex-col justify-between hover:border-[#17171c] transition-colors"
                   >
                     <div className="min-w-0">
-                      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline gap-1.5 sm:gap-4 mb-3">
+                      <div className="flex flex-col lg:flex-row lg:justify-between lg:items-baseline gap-1.5 lg:gap-4 mb-3">
                         <h3 className="feature-heading text-2xl text-[#212121]">
                           {addon.name}
                         </h3>
-                        <div className="sm:text-right sm:shrink-0 tabular-nums">
+                        <div className="lg:text-right lg:shrink-0 tabular-nums">
                           <span className="text-xl sm:text-2xl font-normal font-display text-[#212121]">
                             {ADDON_NAME_TO_PRICE_KEY[addon.name] ? (
                               <RegionalPrice priceKey={ADDON_NAME_TO_PRICE_KEY[addon.name]} />
@@ -298,7 +300,9 @@ export default async function PackagesPage({
                         type="button"
                         className="btn-pill-outline bg-white justify-between w-full min-h-[44px] py-2.5 px-5 text-xs font-medium cursor-pointer"
                       >
-                        <span>Inquire About {addon.name}</span>
+                        <span>
+                          Ask about this<span className="sr-only">: {addon.name}</span>
+                        </span>
                         <ArrowRight size={14} aria-hidden="true" />
                       </button>
                     </ProposalDialog>

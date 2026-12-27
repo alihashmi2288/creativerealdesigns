@@ -61,7 +61,7 @@ const homeFaqs = [
   },
   {
     q: "Should I pick WordPress / Shopify / Wix or a Custom Website?",
-    a: "Pick Shopify for an online store, or WordPress or Wix if you want a familiar editor to update pages yourself. Pick a Custom Website if you want maximum speed, unique features, and zero monthly builder fees—we'll recommend the honest best fit on your free call.",
+    a: "Pick Shopify for an online store, or WordPress or Wix if you want a familiar editor to update pages yourself. Pick a Custom Website if you want maximum speed, unique features, and zero monthly builder fees. We'll recommend the honest best fit on your free call.",
   },
   {
     q: "How long does it take to launch?",
@@ -69,7 +69,7 @@ const homeFaqs = [
   },
   {
     q: "Will I fully own my website, store, or app?",
-    a: "Yes—100%. Once complete, you own your domain, design files, code, and full admin logins for WordPress, Shopify, Wix, and app store accounts with zero lock-in.",
+    a: "Yes, 100%. Once complete, you own your domain, design files, code, and full admin logins for WordPress, Shopify, Wix, and app store accounts with zero lock-in.",
   },
 ];
 
@@ -289,10 +289,49 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2b. Dedicated Growth Services Section (Secondary — Right After Core, Above Packages) */}
+      {/* 3. Portfolio shelf: real work before the pitch */}
+      <section
+        className="py-20 px-4 sm:px-10 md:px-20 bg-white border-t border-[#d9d9dd] cv-auto"
+        aria-labelledby="portfolio-teaser-heading"
+      >
+        <div className="max-w-7xl mx-auto">
+          <ScrollReveal className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">
+            <div className="max-w-xl">
+              <span className="mono-label text-[#ff7759] mb-2.5 block">
+                Selected Portfolio
+              </span>
+              <h2
+                id="portfolio-teaser-heading"
+                className="section-display text-3xl md:text-5xl text-[#212121]"
+              >
+                Explore Our Portfolio Shelf
+              </h2>
+            </div>
+            <Link
+              href="/portfolio"
+              prefetch={false}
+              className="btn-pill-outline text-xs px-6 py-2.5 min-h-[44px] group flex items-center gap-2 font-medium"
+              aria-label="View Full Portfolio"
+            >
+              <span>View Full Portfolio</span>
+              <ArrowRight size={13} className="cr-arrow-nudge" aria-hidden="true" />
+            </Link>
+          </ScrollReveal>
+
+          <ScrollReveal>
+            <PortfolioBookshelf
+              items={HOME_SHELF_SLUGS.map(
+                (slug) => projects.find((p) => p.slug === slug)!
+              ).filter(Boolean)}
+            />
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* 4. Dedicated Growth Services Section (Secondary — Right After Core, Above Packages) */}
       <GrowthServicesSection />
 
-      {/* 3. How It Works + Transparent Pricing in Deep Green Band (#003c33) */}
+      {/* 5. How It Works + Transparent Pricing in Deep Green Band (#003c33) */}
       <section
         className="py-20 px-4 sm:px-10 md:px-20 bg-[#003c33] text-white cv-auto"
         aria-labelledby="milestones-heading"
@@ -300,9 +339,9 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto">
           <DeliveryProcessSteps
             headingId="milestones-heading"
-            eyebrow="How We Works"
+            eyebrow="How We Work"
             heading="From First Call to Live Launch in Three Simple Steps"
-            description="No guesswork and no surprise bills—you review working progress every week until launch."
+            description="No guesswork and no surprise bills. You review working progress every week until launch."
             className="!p-0 !border-0 !rounded-none"
           >
             {/* Flat White Pricing Container Inside Deep Green Band */}
@@ -322,9 +361,8 @@ export default function HomePage() {
                   Clear Starting Prices, Tailored to Your Goals
                 </h3>
                 <p className="text-[#616161] font-sans text-sm max-w-xl mx-auto">
-                  Switch tabs below to compare guideline ranges across custom
-                  websites, CMS stores, mobile apps, and Google SEO in your
-                  local currency. Prices are guidelines only, not fixed prices.
+                  Starting prices for websites, stores, apps, and SEO, shown in
+                  your local currency.
                 </p>
               </div>
 
@@ -360,51 +398,20 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. Interactive 3D Bookshelf Portfolio Showcase & Client Reviews */}
+      {/* 6. Client reviews, right after pricing */}
       <section
         className="py-20 px-4 sm:px-10 md:px-20 bg-white border-b border-[#d9d9dd] cv-auto"
-        aria-labelledby="portfolio-teaser-heading"
+        aria-labelledby="reviews-heading"
       >
         <div className="max-w-7xl mx-auto">
-          <ScrollReveal className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">
-            <div className="max-w-xl">
-              <span className="mono-label text-[#ff7759] mb-2.5 block">
-                Selected Portfolio
-              </span>
-              <h2
-                id="portfolio-teaser-heading"
-                className="section-display text-3xl md:text-5xl text-[#212121]"
-              >
-                Explore Our Portfolio Shelf
-              </h2>
-            </div>
-            <Link
-              href="/portfolio"
-              prefetch={false}
-              className="btn-pill-outline text-xs px-6 py-2.5 min-h-[44px] group flex items-center gap-2 font-medium"
-              aria-label="View Full Portfolio"
-            >
-              <span>View Full Portfolio</span>
-              <ArrowRight size={13} className="cr-arrow-nudge" aria-hidden="true" />
-            </Link>
-          </ScrollReveal>
-
-          <ScrollReveal className="mb-20">
-            <PortfolioBookshelf
-              items={HOME_SHELF_SLUGS.map(
-                (slug) => projects.find((p) => p.slug === slug)!
-              ).filter(Boolean)}
-            />
-          </ScrollReveal>
-
-          <ScrollReveal className="pt-16 border-t border-[#d9d9dd]">
+          <ScrollReveal>
             <div className="text-center mb-10">
               <span className="mono-label text-[#ff7759] mb-2 block">
                 Client Reviews
               </span>
-              <h3 className="section-heading text-2xl md:text-4xl text-[#212121]">
+              <h2 id="reviews-heading" className="section-heading text-3xl sm:text-5xl text-[#212121]">
                 What Our Clients Say
-              </h3>
+              </h2>
             </div>
             <div className="w-full overflow-hidden">
               <TestimonialMarquee />
@@ -413,7 +420,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. Top 4 FAQs */}
+      {/* 7. Top 4 FAQs */}
       <section
         className="py-20 px-4 sm:px-10 md:px-20 bg-white cv-auto"
         aria-labelledby="home-faq-heading"
@@ -437,7 +444,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6. Unified Deep Green Pre-Footer CTA */}
+      {/* 8. Unified Deep Green Pre-Footer CTA */}
       <PreFooterCta
         headingId="cta-heading"
         eyebrow="Start Your Project"

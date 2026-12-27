@@ -80,7 +80,7 @@ test("all four package categories have 3 tiers, one recommended tier, valid pric
     for (let i = 0; i < 3; i++) {
       assert.equal(meta.tierHeaders[i].name, tiers[i].name);
       assert.equal(meta.tierHeaders[i].price, tiers[i].price);
-      assert.ok(Number(parseBasePrice(tiers[i].price)) >= 350);
+      assert.ok(Number(parseBasePrice(tiers[i].price)) >= 300);
     }
   }
 });

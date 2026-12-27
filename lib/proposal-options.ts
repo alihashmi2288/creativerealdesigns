@@ -92,19 +92,19 @@ export const proposalOptionGroups: ProposalOptionGroup[] = [
     options: [
       {
         value: "Paid Ads (Google & Meta)",
-        label: "Paid Ads — Google & Meta ([PRICE TO BE FINALIZED])",
+        label: "Paid Ads — Google & Meta",
       },
       {
         value: "Social Media Marketing & Management",
-        label: "Social Media Marketing & Management ([PRICE TO BE FINALIZED])",
+        label: "Social Media Marketing & Management",
       },
       {
         value: "2D Animation & Motion",
-        label: "2D Animation & Motion ([PRICE TO BE FINALIZED])",
+        label: "2D Animation & Motion",
       },
       {
         value: "Brand Identity",
-        label: "Brand Identity ([PRICE TO BE FINALIZED])",
+        label: "Brand Identity",
       },
     ],
   },
