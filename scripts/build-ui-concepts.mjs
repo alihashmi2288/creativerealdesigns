@@ -24,7 +24,8 @@ for (const [slug, { folder, stage }] of Object.entries(CONCEPTS)) {
   const strips = [];
   for (const [i, file] of files.entries()) {
     const source = sharp(path.join(dir, file));
-    for (const width of [1200, 2400]) {
+    // Only first screens are shown small, in the homepage hero and on cards.
+    for (const width of i === 0 ? [640, 1200, 2400] : [1200, 2400]) {
       await source.clone().resize(width).webp({ quality: width > 2000 ? 76 : 82, effort: 5 })
         .toFile(path.join(out, `${i + 1}-${width}.webp`));
     }

@@ -157,12 +157,17 @@ export const getUiConcept = (slug: string) =>
 
 export const uiConceptHref = (concept: UiConcept) => `/portfolio/ui-ux/${concept.slug}`;
 
+/** Shown in the opening screen of the homepage, in this order. */
+export const heroConcepts = ["odile-verran", "burrowe", "sunhold", "muckabout"]
+  .map(getUiConcept)
+  .filter((concept) => concept !== undefined);
+
 /** Every screen is 16:10. `index` starts at 0. */
 export const uiConceptScreenImage = (concept: UiConcept, index: number) => {
   const base = `/portfolio/ui-ux/${concept.slug}/${index + 1}`;
   return {
     src: `${base}-1200.webp`,
-    srcSet: `${base}-1200.webp 1200w, ${base}-2400.webp 2400w`,
+    srcSet: `${index === 0 ? `${base}-640.webp 640w, ` : ""}${base}-1200.webp 1200w, ${base}-2400.webp 2400w`,
     zoom: `${base}-2400.webp`,
   };
 };

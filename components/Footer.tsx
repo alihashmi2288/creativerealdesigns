@@ -567,9 +567,9 @@ export default function Footer() {
               </p>
 
               <p className="font-sans text-sm sm:text-[15px] leading-[1.45] text-[#44444d] mb-5">
-                Built for speed.
+                Built to rank.
                 <br />
-                Crafted to convert.
+                Designed to win&nbsp;clients.
               </p>
 
               <a

@@ -125,7 +125,7 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
-      {/* 1. Hero: headline, two actions, then real client sites in the first screen */}
+      {/* 1. Hero: headline, two actions, then our best designs in the first screen */}
       <section
         className="relative text-center px-4 sm:px-10 md:px-20 overflow-hidden pt-14 pb-14 sm:pt-20 sm:pb-20 bg-white"
         aria-labelledby="hero-title"
