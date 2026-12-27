@@ -658,12 +658,12 @@ export default function Footer() {
                   <h3 className="font-sans text-sm font-medium text-[#17171c] leading-none mb-3.5">
                     Navigation
                   </h3>
-                  <ul className="space-y-0.5 sm:space-y-2 text-xs sm:text-sm text-[#5c5c66]">
+                  <ul className="sm:space-y-2 text-[13px] sm:text-sm text-[#5c5c66]">
                     <li>
                       <Link
                         href="/"
                         prefetch={false}
-                        className="inline-block py-1 sm:py-0 leading-[1.5] hover:text-[#17171c] transition-colors duration-200 focus-visible:outline-none focus-visible:underline"
+                        className="inline-block py-2 sm:py-0 leading-[1.5] hover:text-[#17171c] transition-colors duration-200 focus-visible:outline-none focus-visible:underline"
                       >
                         Home
                       </Link>
@@ -672,7 +672,7 @@ export default function Footer() {
                       <Link
                         href="/about"
                         prefetch={false}
-                        className="inline-block py-1 sm:py-0 leading-[1.5] hover:text-[#17171c] transition-colors duration-200 focus-visible:outline-none focus-visible:underline"
+                        className="inline-block py-2 sm:py-0 leading-[1.5] hover:text-[#17171c] transition-colors duration-200 focus-visible:outline-none focus-visible:underline"
                       >
                         About Agency
                       </Link>
@@ -681,7 +681,7 @@ export default function Footer() {
                       <Link
                         href="/services"
                         prefetch={false}
-                        className="inline-block py-1 sm:py-0 leading-[1.5] hover:text-[#17171c] transition-colors duration-200 focus-visible:outline-none focus-visible:underline"
+                        className="inline-block py-2 sm:py-0 leading-[1.5] hover:text-[#17171c] transition-colors duration-200 focus-visible:outline-none focus-visible:underline"
                       >
                         Services
                       </Link>
@@ -690,7 +690,7 @@ export default function Footer() {
                       <Link
                         href="/packages"
                         prefetch={false}
-                        className="inline-block py-1 sm:py-0 leading-[1.5] hover:text-[#17171c] transition-colors duration-200 focus-visible:outline-none focus-visible:underline"
+                        className="inline-block py-2 sm:py-0 leading-[1.5] hover:text-[#17171c] transition-colors duration-200 focus-visible:outline-none focus-visible:underline"
                       >
                         Packages
                       </Link>
@@ -699,7 +699,7 @@ export default function Footer() {
                       <Link
                         href="/portfolio"
                         prefetch={false}
-                        className="inline-block py-1 sm:py-0 leading-[1.5] hover:text-[#17171c] transition-colors duration-200 focus-visible:outline-none focus-visible:underline"
+                        className="inline-block py-2 sm:py-0 leading-[1.5] hover:text-[#17171c] transition-colors duration-200 focus-visible:outline-none focus-visible:underline"
                       >
                         Portfolio
                       </Link>
@@ -708,7 +708,7 @@ export default function Footer() {
                       <Link
                         href="/contact"
                         prefetch={false}
-                        className="inline-block py-1 sm:py-0 leading-[1.5] hover:text-[#17171c] transition-colors duration-200 focus-visible:outline-none focus-visible:underline"
+                        className="inline-block py-2 sm:py-0 leading-[1.5] hover:text-[#17171c] transition-colors duration-200 focus-visible:outline-none focus-visible:underline"
                       >
                         Contact
                       </Link>
@@ -720,12 +720,12 @@ export default function Footer() {
                   <h3 className="font-sans text-sm font-medium text-[#17171c] leading-none mb-3.5">
                     Capabilities
                   </h3>
-                  <ul className="space-y-0.5 sm:space-y-2 text-xs sm:text-sm text-[#5c5c66]">
+                  <ul className="sm:space-y-2 text-[13px] sm:text-sm text-[#5c5c66]">
                     <li>
                       <Link
                         href="/services/websites"
                         prefetch={false}
-                        className="inline-block py-1 sm:py-0 leading-[1.5] hover:text-[#17171c] transition-colors duration-200"
+                        className="inline-block py-2 sm:py-0 leading-[1.5] hover:text-[#17171c] transition-colors duration-200"
                       >
                         Websites (Design &amp; Dev)
                       </Link>
@@ -734,7 +734,7 @@ export default function Footer() {
                       <Link
                         href="/services/mobile-apps"
                         prefetch={false}
-                        className="inline-block py-1 sm:py-0 leading-[1.5] hover:text-[#17171c] transition-colors duration-200"
+                        className="inline-block py-2 sm:py-0 leading-[1.5] hover:text-[#17171c] transition-colors duration-200"
                       >
                         Mobile Apps (iOS &amp; Android)
                       </Link>
@@ -743,7 +743,7 @@ export default function Footer() {
                       <Link
                         href="/services/seo"
                         prefetch={false}
-                        className="inline-block py-1 sm:py-0 leading-[1.5] hover:text-[#17171c] transition-colors duration-200"
+                        className="inline-block py-2 sm:py-0 leading-[1.5] hover:text-[#17171c] transition-colors duration-200"
                       >
                         SEO &amp; AI Search (GEO)
                       </Link>
@@ -752,7 +752,7 @@ export default function Footer() {
                       <Link
                         href="/services#growth-services"
                         prefetch={false}
-                        className="inline-block py-1 sm:py-0 leading-[1.5] hover:text-[#17171c] transition-colors duration-200"
+                        className="inline-block py-2 sm:py-0 leading-[1.5] hover:text-[#17171c] transition-colors duration-200"
                       >
                         Growth Services
                       </Link>
@@ -761,7 +761,7 @@ export default function Footer() {
                       <Link
                         href="/white-label"
                         prefetch={false}
-                        className="inline-block py-1 sm:py-0 leading-[1.5] hover:text-[#17171c] transition-colors duration-200 focus-visible:outline-none focus-visible:underline"
+                        className="inline-block py-2 sm:py-0 leading-[1.5] hover:text-[#17171c] transition-colors duration-200 focus-visible:outline-none focus-visible:underline"
                       >
                         White-Label Agencies
                       </Link>
@@ -773,21 +773,21 @@ export default function Footer() {
                   <h3 className="font-sans text-sm font-medium text-[#17171c] leading-none mb-3.5">
                     Legal
                   </h3>
-                  <ul className="space-y-0.5 sm:space-y-2 text-xs sm:text-sm text-[#5c5c66]">
+                  <ul className="sm:space-y-2 text-[13px] sm:text-sm text-[#5c5c66]">
                     <li>
                       <Link
                         href="/contact"
                         prefetch={false}
-                        className="inline-block py-1 sm:py-0 leading-[1.5] hover:text-[#17171c] transition-colors duration-200"
+                        className="inline-block py-2 sm:py-0 leading-[1.5] hover:text-[#17171c] transition-colors duration-200"
                       >
-                        Start a Project
+                        Book a free call
                       </Link>
                     </li>
                     <li>
                       <Link
                         href="/privacy-policy"
                         prefetch={false}
-                        className="inline-block py-1 sm:py-0 leading-[1.5] hover:text-[#17171c] transition-colors duration-200 focus-visible:outline-none focus-visible:underline"
+                        className="inline-block py-2 sm:py-0 leading-[1.5] hover:text-[#17171c] transition-colors duration-200 focus-visible:outline-none focus-visible:underline"
                       >
                         Privacy policy
                       </Link>
@@ -796,7 +796,7 @@ export default function Footer() {
                       <Link
                         href="/terms-and-conditions"
                         prefetch={false}
-                        className="inline-block py-1 sm:py-0 leading-[1.5] hover:text-[#17171c] transition-colors duration-200 focus-visible:outline-none focus-visible:underline"
+                        className="inline-block py-2 sm:py-0 leading-[1.5] hover:text-[#17171c] transition-colors duration-200 focus-visible:outline-none focus-visible:underline"
                       >
                         Terms of service
                       </Link>

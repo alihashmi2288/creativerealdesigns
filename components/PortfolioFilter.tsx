@@ -64,7 +64,7 @@ export default function PortfolioFilter({ projects, categories }: PortfolioFilte
           className="text-center py-20 px-6 rounded-[8px] bg-[#eeece7] border border-[#d9d9dd] max-w-xl mx-auto my-12"
         >
           <h3 className="card-heading text-2xl text-[#17171c] mb-3">
-            No Projects in &ldquo;{activeCategory}&rdquo;
+            No projects in &ldquo;{activeCategory}&rdquo;
           </h3>
           <p className="text-[#616161] font-sans text-sm mb-6 leading-relaxed">
             We have not published a public case study under this filter yet. Explore our other client deliverables or view all projects.
@@ -74,7 +74,7 @@ export default function PortfolioFilter({ projects, categories }: PortfolioFilte
             onClick={() => setActiveCategory("All")}
             className="btn-primary min-h-[44px] text-xs px-6 py-2.5 cursor-pointer"
           >
-            Reset to All Projects
+            Reset to all projects
           </button>
         </motion.div>
       ) : (
@@ -148,7 +148,7 @@ export default function PortfolioFilter({ projects, categories }: PortfolioFilte
                     aria-label={`Read full case study for ${project.title}`}
                     className="btn-primary text-xs inline-flex items-center gap-2 font-medium"
                   >
-                    <span>Read Full Case Study</span>
+                    <span>Read full case study</span>
                     <ArrowUpRight size={14} aria-hidden="true" />
                   </Link>
                 </div>

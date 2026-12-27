@@ -108,7 +108,7 @@ export default function ServicesCatalog() {
                   </div>
                 </div>
 
-                <span className="mono-label text-xs text-[#ff7759] block mb-1.5">
+                <span className="mono-label text-xs text-coral-ink block mb-1.5">
                   {service.subtitle}
                 </span>
                 <h3 className="feature-heading text-2xl text-[#212121] mb-2.5">
@@ -135,7 +135,7 @@ export default function ServicesCatalog() {
 
                 <div className="pt-4 border-t border-[#d9d9dd] mb-6">
                   <div className="mono-label text-xs text-[#616161] mb-2.5">
-                    What&apos;s Included
+                    What&apos;s included
                   </div>
                   <ul className="space-y-2">
                     {service.deliverables.map((item) => (
@@ -161,7 +161,7 @@ export default function ServicesCatalog() {
                   aria-label={`Discuss your project: Inquire about ${service.title}`}
                   className="btn-pill-outline w-full justify-between min-h-[44px] py-2.5 px-5 text-xs font-medium cursor-pointer group"
                 >
-                  <span>Discuss Your Project</span>
+                  <span>Discuss your project</span>
                   <ArrowRight
                     size={14}
                     className="group-hover:translate-x-1 transition-transform"

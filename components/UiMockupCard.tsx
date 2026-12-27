@@ -4,7 +4,7 @@ import { Maximize2 } from "lucide-react";
 import type { LightboxItem } from "@/components/ImageLightbox";
 import type { UiMockupItem } from "@/lib/portfolio";
 
-/** One interface design in the portfolio. Studio concepts always carry their label. */
+/** One interface design in the portfolio. These always carry their studio concept label. */
 export default function UiMockupCard({
   mockup,
   onOpen,
@@ -14,9 +14,7 @@ export default function UiMockupCard({
   onOpen: (item: LightboxItem) => void;
   className?: string;
 }) {
-  const category = mockup.studioConcept
-    ? `Studio concept, ${mockup.category.toLowerCase()}`
-    : mockup.category;
+  const category = `Studio concept, ${mockup.category.toLowerCase()}`;
 
   return (
     <article
@@ -49,7 +47,7 @@ export default function UiMockupCard({
       </button>
       <div className="p-5 flex flex-col flex-1 justify-between gap-4">
         <div>
-          <span className="font-mono text-[11px] uppercase tracking-[0.03em] text-[#ff7759] block mb-1.5">
+          <span className="font-mono text-[11px] uppercase tracking-[0.03em] text-coral-ink block mb-1.5">
             {category}
           </span>
           <h3 className="font-display text-xl font-normal text-[#17171c] mb-2">

@@ -108,7 +108,7 @@ export default function ServicesVisualOverview() {
                       size="md"
                       className="whitespace-nowrap"
                     >
-                      Book a Free Call
+                      Book a free call
                     </InteractiveButton>
                   </ProposalDialog>
                 </MagneticWrap>
@@ -120,7 +120,7 @@ export default function ServicesVisualOverview() {
                   size="md"
                   className="whitespace-nowrap"
                 >
-                  View Packages
+                  View packages
                 </InteractiveButton>
               </div>
 
@@ -165,14 +165,14 @@ export default function ServicesVisualOverview() {
         <span id="cms-platforms" className="sr-only" aria-hidden="true" />
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <ScrollReveal className="lg:col-span-5">
-            <div className="font-mono text-xs text-[#ff7759] mb-2.5">
+            <div className="font-mono text-xs text-coral-ink mb-2.5">
               01 · Core Service
             </div>
             <h2
               id="ch-websites-heading"
               className="section-display text-3xl sm:text-[2.75rem] leading-[1.08] text-[#17171c] mb-3.5"
             >
-              Website Design &amp; Development
+              Website design &amp; development
             </h2>
             <p className="text-[15.5px] text-[#616161] font-sans leading-relaxed max-w-[40ch] mb-5">
               Approve a clickable Figma preview first. Then we build it cleanly
@@ -202,7 +202,7 @@ export default function ServicesVisualOverview() {
                 variant="primary"
                 size="md"
               >
-                Explore Websites
+                Explore websites
               </InteractiveButton>
               <ProposalDialog defaultPackage="Growth Engine ($1,200)">
                 <InteractiveButton
@@ -210,7 +210,7 @@ export default function ServicesVisualOverview() {
                   variant="forest"
                   size="md"
                 >
-                  Get a Quote
+                  Get a quote
                 </InteractiveButton>
               </ProposalDialog>
             </div>
@@ -276,22 +276,23 @@ export default function ServicesVisualOverview() {
                   type="button"
                   onClick={() =>
                     setLightboxItem({
-                      src: "/portfolio/web-design/epl-saas-dashboard.webp",
-                      title: "EPL SaaS Dashboard",
-                      category: "Web App Interface Design",
+                      src: "/portfolio/ui-ux/burrowe/1-2400.webp",
+                      title: "Burrowe",
+                      category: "Studio concept, website design",
                       caption:
-                        "Calm healthcare analytics dashboard with filterable tables.",
+                        "Home page for a camper trailer workshop, with the product as the hero.",
+                      landscape: true,
                     })
                   }
-                  aria-label="Inspect EPL SaaS Dashboard UI"
+                  aria-label="View the Burrowe home page design"
                   className="rounded-[16px] overflow-hidden border border-[#d9d9dd] hover:border-[#17171c] bg-white transition-colors cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759]"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/portfolio/web-design/epl-saas-dashboard.webp"
-                    alt="EPL SaaS overview dashboard interface"
-                    width={1600}
-                    height={1200}
+                    src="/portfolio/ui-ux/burrowe/1-1200.webp"
+                    alt="Burrowe camper trailer home page design"
+                    width={1200}
+                    height={750}
                     loading="lazy"
                     decoding="async"
                     className="w-full h-full object-cover object-top block transition-transform duration-300 group-hover:scale-[1.02]"
@@ -327,7 +328,7 @@ export default function ServicesVisualOverview() {
               id="ch-apps-heading"
               className="section-display text-3xl sm:text-[2.75rem] leading-[1.08] text-white mb-3.5"
             >
-              Mobile App Design &amp; Development
+              Mobile app design &amp; development
             </h2>
             <p className="text-[15.5px] text-[#d4e6e1] font-sans leading-relaxed max-w-[40ch] mb-5">
               Tap through a real phone prototype in 2 weeks. Ship one smooth
@@ -353,7 +354,7 @@ export default function ServicesVisualOverview() {
               variant="light"
               size="md"
             >
-              Explore Mobile Apps
+              Explore mobile apps
             </InteractiveButton>
           </ScrollReveal>
         </div>
@@ -369,14 +370,14 @@ export default function ServicesVisualOverview() {
       >
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <ScrollReveal className="lg:col-span-5">
-            <div className="font-mono text-xs text-[#ff7759] mb-2.5">
+            <div className="font-mono text-xs text-coral-ink mb-2.5">
               03 · Core Service
             </div>
             <h2
               id="ch-seo-heading"
               className="section-display text-3xl sm:text-[2.75rem] leading-[1.08] text-[#17171c] mb-3.5"
             >
-              SEO &amp; AI Search (GEO)
+              SEO &amp; AI search (GEO)
             </h2>
             <p className="text-[15.5px] text-[#616161] font-sans leading-relaxed max-w-[40ch] mb-5">
               Rank on Google and local maps while getting cited inside ChatGPT,
@@ -402,7 +403,7 @@ export default function ServicesVisualOverview() {
               variant="primary"
               size="md"
             >
-              Explore SEO &amp; AI Search
+              Explore SEO &amp; AI search
             </InteractiveButton>
           </ScrollReveal>
 
@@ -423,14 +424,14 @@ export default function ServicesVisualOverview() {
         <div className="max-w-7xl mx-auto">
           <ScrollReveal className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-10">
             <div>
-              <div className="font-mono text-xs text-[#ff7759] mb-2">
+              <div className="font-mono text-xs text-coral-ink mb-2">
                 After Launch · Growth Services
               </div>
               <h2
                 id="services-growth-heading"
                 className="section-display text-3xl sm:text-5xl text-[#17171c]"
               >
-                Keep Growing Once You Go Live
+                Keep growing once you go live
               </h2>
             </div>
             <p className="text-sm text-[#616161] font-sans max-w-sm">

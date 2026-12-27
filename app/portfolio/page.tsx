@@ -10,6 +10,7 @@ import {
   seoCaseStudies,
   uiMockups,
 } from "@/lib/portfolio";
+import { uiConcepts } from "@/lib/ui-concepts";
 
 export const metadata: Metadata = {
   title: "Portfolio — Websites, UI Design, Mobile Apps & SEO",
@@ -39,7 +40,7 @@ const baseUrl =
 const portfolioFaqs = [
   {
     q: "Which projects are direct client websites vs. studio / white-label builds?",
-    a: "Makeup by Andee (makeupbyandee.com) is labeled clearly as a direct Client Website. Other live websites and SEO results represent curated white-label builds and growth campaigns delivered across B2B, e-commerce, property, and local service sectors. The mobile apps are shown as interface designs, not live app store listings.",
+    a: "Makeup by Andee (makeupbyandee.com) is labeled clearly as a direct Client Website. Other live websites and SEO results represent curated white-label builds and growth campaigns delivered across B2B, e-commerce, property, and local service sectors. The UI/UX designs are studio concepts for businesses we made up, and the mobile apps are shown as interface designs, not live app store listings.",
   },
   {
     q: "Can I click through and verify the live websites listed here?",
@@ -102,12 +103,12 @@ export default function PortfolioPage() {
             <header className="mb-12 sm:mb-16">
               <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
                 <HeroEntrance className="max-w-3xl">
-                  <span className="mono-label text-[#ff7759] mb-3 block">
+                  <span className="mono-label text-coral-ink mb-3 block">
                     Selected Work &amp; Proof
                   </span>
                   <h1 className="product-display text-[#212121] mb-5">
-                    Real Websites, Apps &amp;{" "}
-                    <span className="text-[#ff7759]">SEO Results</span>
+                    Real websites, apps &amp;{" "}
+                    <span className="text-[#ff7759]">SEO results</span>
                   </h1>
                   <p className="body-large text-[#616161]">
                     Live client sites, white-label builds, interface designs, ten
@@ -119,7 +120,10 @@ export default function PortfolioPage() {
                 <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-3 shrink-0">
                   {[
                     { value: `${approvedWebsites.length}`, label: "Live Websites" },
-                    { value: `${uiMockups.length}`, label: "UI Designs" },
+                    {
+                      value: `${uiConcepts.length + uiMockups.length}`,
+                      label: "UI/UX Designs",
+                    },
                     { value: `${appShowcases.length}`, label: "Mobile Apps" },
                     { value: `${seoCaseStudies.length}`, label: "SEO Studies" },
                   ].map((stat) => (
@@ -151,20 +155,20 @@ export default function PortfolioPage() {
               aria-labelledby="standards-heading"
             >
               <div className="text-center mb-12">
-                <span className="mono-label text-[#ff7759] block mb-2">
+                <span className="mono-label text-coral-ink block mb-2">
                   Build Standards
                 </span>
                 <h2
                   id="standards-heading"
                   className="section-heading text-3xl sm:text-5xl text-[#212121]"
                 >
-                  Every Website We Deliver Includes
+                  Every website we deliver includes
                 </h2>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 text-center">
                 {[
                   {
-                    title: "Fast Mobile Performance",
+                    title: "Fast mobile performance",
                     value: "98+",
                     desc: "Optimized images and lean layouts so pages open quickly on everyday phone connections.",
                   },
@@ -203,14 +207,14 @@ export default function PortfolioPage() {
               aria-labelledby="portfolio-faq-heading"
             >
               <div className="text-center mb-12">
-                <span className="mono-label text-[#ff7759] mb-2 block">
+                <span className="mono-label text-coral-ink mb-2 block">
                   Questions &amp; Transparency
                 </span>
                 <h2
                   id="portfolio-faq-heading"
                   className="section-heading text-3xl sm:text-5xl text-[#212121]"
                 >
-                  Frequently Asked Questions
+                  Frequently asked questions
                 </h2>
               </div>
 
@@ -244,11 +248,11 @@ export default function PortfolioPage() {
         <PreFooterCta
           headingId="portfolio-cta-heading"
           eyebrow="Start Your Project"
-          headlineStart="Want a Website Like These "
-          headlineAccent="Built for Your Brand?"
+          headlineStart="Want a website like these "
+          headlineAccent="built for your brand?"
           description="Book a free 15-minute call. We'll walk through your goals and send a clear, tailored quote within 24 hours."
           secondaryHref="/packages"
-          secondaryLabel="View Packages & Pricing"
+          secondaryLabel="View packages & pricing"
         />
       </div>
     </>

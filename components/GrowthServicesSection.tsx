@@ -6,15 +6,12 @@ import { ScrollReveal } from "@/components/MotionPrimitives";
 import { GROWTH_SERVICES, getGrowthServiceHref } from "@/lib/growth-services";
 import { playNavTap } from "@/lib/book-sounds";
 
-/** Work shown on each card. Paid Ads uses the framing that keeps its figures readable. */
-const COVERS: Record<string, { src: string; position?: string }> = {
-  "paid-ads": {
-    src: "/portfolio/growth/paid-ads/google-ads-541k-spend.webp",
-    position: "object-[30%_50%]",
-  },
-  "social-media": { src: "/portfolio/growth/social-media/botanical-hospitality-grid.webp" },
-  "2d-animation": { src: "/portfolio/growth/2d-animation/studio-character-animation-poster.webp" },
-  "brand-identity": { src: "/portfolio/growth/brand-identity/studio/ninth-terrace-packaging.webp" },
+/** Work shown on each card. Every image is framed for the shared 4:3 card. */
+const COVERS: Record<string, { title: string; src: string }> = {
+  "paid-ads": { title: "Paid ads (Google & Meta)", src: "/portfolio/growth/paid-ads/home-cover.webp" },
+  "social-media": { title: "Social media marketing & management", src: "/portfolio/growth/social-media/botanical-hospitality-grid.webp" },
+  "2d-animation": { title: "2D animation & motion", src: "/portfolio/growth/2d-animation/studio-character-animation-poster.webp" },
+  "brand-identity": { title: "Brand identity", src: "/portfolio/growth/brand-identity/studio/ninth-terrace-packaging.webp" },
 };
 
 interface GrowthServicesSectionProps {
@@ -34,13 +31,18 @@ export default function GrowthServicesSection({
     <section
       id={id}
       aria-labelledby={headingId}
-      className="py-20 px-4 sm:px-10 md:px-20 bg-[#eeece7] border-y border-[#d9d9dd] scroll-mt-24 cv-auto"
+      className="py-14 sm:py-20 px-4 sm:px-10 md:px-20 bg-[#eeece7] border-y border-[#d9d9dd] scroll-mt-24 cv-auto"
     >
       <div className="max-w-7xl mx-auto">
-        <ScrollReveal className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-10 items-end mb-10 sm:mb-12">
-          <h2 id={headingId} className="lg:col-span-7 section-display text-[#17171c]">
-            Keep growing once you go live
-          </h2>
+        <ScrollReveal className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-10 items-end mb-8 sm:mb-12">
+          <div className="lg:col-span-7">
+            <span className="mono-label text-coral-ink mb-2.5 block">
+              Growth services
+            </span>
+            <h2 id={headingId} className="section-display text-3xl sm:text-5xl text-[#212121]">
+              Keep growing once you go live
+            </h2>
+          </div>
           <p className="lg:col-span-5 lg:ml-auto max-w-md text-[#616161] text-sm sm:text-base leading-relaxed">
             When your site or app is live, we can bring it traffic and keep your
             brand consistent everywhere else.
@@ -59,21 +61,21 @@ export default function GrowthServicesSection({
                 className="group block rounded-[16px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] focus-visible:ring-offset-4 focus-visible:ring-offset-[#eeece7]"
               >
                 {cover && (
-                  <span className="block aspect-[16/9] overflow-hidden rounded-[16px] bg-white">
+                  <span className="block aspect-[4/3] overflow-hidden rounded-[16px] bg-white">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={cover.src}
                       alt=""
                       loading="lazy"
                       decoding="async"
-                      className={`h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.03] ${cover.position ?? ""}`}
+                      className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-[1.02]"
                     />
                   </span>
                 )}
                 <span className="mt-5 flex items-start justify-between gap-5">
                   <span className="min-w-0">
                     <h3 className="font-display text-2xl leading-tight text-[#17171c]">
-                      {service.title}
+                      {cover?.title ?? service.title}
                     </h3>
                     <p className="mt-2 max-w-[52ch] text-sm sm:text-[15px] leading-relaxed text-[#616161]">
                       {service.cardSummary}

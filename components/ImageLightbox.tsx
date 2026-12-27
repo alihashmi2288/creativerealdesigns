@@ -13,6 +13,8 @@ export interface LightboxItem {
   category?: string;
   /** Phone screens get a narrow window instead of the wide one. */
   portrait?: boolean;
+  /** Desktop designs. Phones show them at full height and pan sideways. */
+  landscape?: boolean;
   /** Set together with onChange to step through related images. */
   gallery?: LightboxItem[];
 }
@@ -106,7 +108,9 @@ export default function ImageLightbox({ item, onClose, onChange }: ImageLightbox
           exit={{ opacity: 0 }}
           transition={{ duration: shouldReduceMotion ? 0.1 : 0.2, ease: EASE_OUT_QUINT }}
           onClick={handleClose}
-          className="fixed inset-0 z-[1000] bg-[#17171c]/82 p-4 sm:p-8 flex items-center justify-center"
+          className={`fixed inset-0 z-[1000] bg-[#17171c]/82 flex items-center justify-center ${
+            item.landscape ? "p-4 sm:p-3" : "p-4 sm:p-8"
+          }`}
         >
           <motion.div
             initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 10 }}
@@ -116,7 +120,9 @@ export default function ImageLightbox({ item, onClose, onChange }: ImageLightbox
             ref={panelRef}
             onClick={(e) => e.stopPropagation()}
             onTouchStart={(e) => {
-              touchStartX.current = e.touches.length === 1 ? e.touches[0].clientX : null;
+              // Wide designs use the swipe to pan, so they step with the buttons.
+              touchStartX.current =
+                e.touches.length === 1 && !item.landscape ? e.touches[0].clientX : null;
             }}
             onTouchEnd={(e) => {
               if (touchStartX.current === null) return;
@@ -124,12 +130,12 @@ export default function ImageLightbox({ item, onClose, onChange }: ImageLightbox
               if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
               touchStartX.current = null;
             }}
-            className={`relative w-full ${item.portrait ? "max-w-md" : "max-w-5xl"} max-h-[90vh] rounded-[16px] bg-white border border-[#d9d9dd] overflow-hidden flex flex-col`}
+            className={`relative w-full ${item.portrait ? "max-w-md" : item.landscape ? "max-w-[1440px]" : "max-w-5xl"} ${item.landscape ? "max-h-[97vh]" : "max-h-[90vh]"} rounded-[16px] bg-white border border-[#d9d9dd] overflow-hidden flex flex-col`}
           >
-            <div className="flex items-start justify-between gap-4 px-5 sm:px-6 py-4 border-b border-[#d9d9dd] bg-[#eeece7]/60">
+            <div className={`flex items-start justify-between gap-4 px-5 sm:px-6 border-b border-[#d9d9dd] bg-[#eeece7]/60 ${item.landscape ? "py-4 sm:items-center sm:py-2" : "py-4"}`}>
               <div className="min-w-0">
                 {item.category && (
-                  <span className="font-mono text-[11px] uppercase tracking-[0.04em] text-[#ff7759] block mb-0.5">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.04em] text-coral-ink block mb-0.5">
                     {item.category}
                   </span>
                 )}
@@ -137,7 +143,7 @@ export default function ImageLightbox({ item, onClose, onChange }: ImageLightbox
                   {item.title}
                 </h3>
                 {item.caption && (
-                  <p className="font-sans text-xs sm:text-sm text-[#616161] mt-0.5">
+                  <p className={`font-sans text-xs sm:text-sm text-[#616161] mt-0.5 ${gallery && item.landscape ? "sm:hidden" : ""}`}>
                     {item.caption}
                   </p>
                 )}
@@ -152,7 +158,17 @@ export default function ImageLightbox({ item, onClose, onChange }: ImageLightbox
                 <X size={16} />
               </button>
             </div>
-            <div className="p-4 sm:p-6 overflow-auto bg-[#f8f7f5] flex items-center justify-center">
+            {item.landscape && (
+              <p className="px-5 pt-3 bg-[#f8f7f5] font-sans text-xs text-[#616161] sm:hidden">
+                Swipe sideways to see the whole screen.
+              </p>
+            )}
+            <div
+              key={item.landscape ? item.src : undefined}
+              className={`overflow-auto bg-[#f8f7f5] flex items-center ${
+                item.landscape ? "p-3 sm:justify-center" : "p-4 sm:p-6 justify-center"
+              }`}
+            >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={item.src}
@@ -160,7 +176,9 @@ export default function ImageLightbox({ item, onClose, onChange }: ImageLightbox
                 className={
                   item.portrait
                     ? "h-[min(66vh,720px)] w-auto max-w-full aspect-[1206/2622] object-cover object-top rounded-[20px] border border-[#d9d9dd] bg-white"
-                    : "w-auto h-auto max-w-full max-h-[70vh] object-contain rounded-[8px] border border-[#d9d9dd] bg-white"
+                    : item.landscape
+                      ? "aspect-[16/10] h-[56dvh] w-auto max-w-none shrink-0 sm:h-auto sm:w-full sm:max-w-[calc((97vh-154px)*1.6)] rounded-[8px] border border-[#d9d9dd] bg-white"
+                      : "w-auto h-auto max-w-full max-h-[70vh] object-contain rounded-[8px] border border-[#d9d9dd] bg-white"
                 }
               />
             </div>

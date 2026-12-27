@@ -87,12 +87,12 @@ export default function GrowthServicePageView({
                 <MagneticWrap className="w-full sm:w-auto">
                   <ProposalDialog defaultPackage={service.title}>
                     <InteractiveButton effect="roll" variant="primary" size="lg" fullWidth className="sm:w-auto">
-                      Get a Quote
+                      Get a quote
                     </InteractiveButton>
                   </ProposalDialog>
                 </MagneticWrap>
                 <InteractiveButton href="#sample-work" effect="sweep" variant="outline" size="lg" fullWidth className="sm:w-auto">
-                  See the Work
+                  See the work
                 </InteractiveButton>
               </HeroEntrance>
             </div>
@@ -125,7 +125,7 @@ export default function GrowthServicePageView({
         >
           <div className="mx-auto max-w-7xl">
             <ScrollReveal className="mb-10 grid grid-cols-1 items-end gap-4 sm:mb-14 lg:grid-cols-12 lg:gap-10">
-              <h2 id="sample-work-heading" className="section-display text-[#17171c] lg:col-span-7">
+              <h2 id="sample-work-heading" className="section-display text-3xl sm:text-5xl text-[#17171c] lg:col-span-7">
                 {service.sampleWorkHeading}
               </h2>
               <p className="max-w-md text-sm leading-relaxed text-[#616161] sm:text-base lg:col-span-5 lg:ml-auto">
@@ -246,7 +246,7 @@ export default function GrowthServicePageView({
             <div className="rounded-[22px] bg-[#003c33] px-6 py-14 text-white sm:px-12 sm:py-16 lg:px-16">
               <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
                 <div className="lg:col-span-8">
-                  <h2 id="growth-cta-heading" className="section-display mb-4 max-w-2xl !text-white">
+                  <h2 id="growth-cta-heading" className="section-display text-3xl sm:text-5xl mb-4 max-w-2xl !text-white">
                     {service.ctaHeadline}
                   </h2>
                   <p className="max-w-xl text-sm leading-relaxed text-[#d9ebe6] sm:text-base">
@@ -257,7 +257,7 @@ export default function GrowthServicePageView({
                   <MagneticWrap>
                     <ProposalDialog defaultPackage={service.title}>
                       <InteractiveButton effect="roll" variant="light" size="lg">
-                        Get a Quote
+                        Get a quote
                       </InteractiveButton>
                     </ProposalDialog>
                   </MagneticWrap>

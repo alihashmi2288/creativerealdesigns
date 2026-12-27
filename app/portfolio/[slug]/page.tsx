@@ -27,7 +27,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const project = projects.find((p) => p.slug === slug);
-  if (!project) return { title: "Project Not Found" };
+  if (!project) return { title: "Project not found" };
 
   return {
     title: `${project.title} — Portfolio`,
@@ -95,7 +95,7 @@ export default async function ProjectDetail({
             className="btn-pill-outline mb-10 text-xs font-medium inline-flex items-center gap-2"
           >
             <ArrowLeft size={13} aria-hidden="true" />
-            <span>Back to Portfolio</span>
+            <span>Back to portfolio</span>
           </SoundNavLink>
 
           <header className="mb-12 sm:mb-16">
@@ -163,14 +163,14 @@ export default async function ProjectDetail({
                 aria-labelledby="highlights-heading"
                 className="p-6 sm:p-9 rounded-[14px] bg-white border border-[#d9d9dd]"
               >
-                <span className="mono-label text-xs text-[#ff7759] block mb-2">
-                  Key Highlights
+                <span className="mono-label text-xs text-coral-ink block mb-2">
+                  Key highlights
                 </span>
                 <h2
                   id="highlights-heading"
                   className="card-heading text-[#212121] mb-6"
                 >
-                  What Was Built
+                  What was built
                 </h2>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {project.deliverables.map((item) => (
@@ -194,14 +194,14 @@ export default async function ProjectDetail({
                   className="p-6 sm:p-9 rounded-[14px] bg-[#eeece7] border border-[#d9d9dd] space-y-4"
                 >
                   <div>
-                    <span className="mono-label text-xs text-[#ff7759] block mb-1">
-                      Lower Page &amp; Footer View
+                    <span className="mono-label text-xs text-coral-ink block mb-1">
+                      Lower page &amp; footer view
                     </span>
                     <h2
                       id="footer-preview-heading"
                       className="card-heading text-[#212121] text-xl sm:text-2xl"
                     >
-                      Complete Brand Finish
+                      Complete brand finish
                     </h2>
                   </div>
                   <div className="rounded-[12px] overflow-hidden border border-[#d9d9dd] bg-white">
@@ -224,7 +224,7 @@ export default async function ProjectDetail({
               {project.mobileImage && (
                 <div className="rounded-[14px] bg-[#eeece7] border border-[#d9d9dd] p-6 flex flex-col items-center">
                   <span className="mono-label text-[11px] text-[#616161] mb-4">
-                    Mobile Experience
+                    Mobile experience
                   </span>
                   <div className="w-[220px] rounded-[26px] bg-[#17171c] p-2.5 border border-[#2d2d36] shadow-[0_18px_36px_rgba(23,23,28,0.22)]">
                     <div
@@ -246,7 +246,7 @@ export default async function ProjectDetail({
 
               <div className="p-6 rounded-[14px] bg-[#eeece7] border border-[#d9d9dd] space-y-4">
                 <h3 className="feature-heading text-[#212121] text-base">
-                  Tech Stack &amp; Focus
+                  Tech stack &amp; focus
                 </h3>
                 <div className="flex flex-wrap gap-2">
                   {project.techStack.map((tech) => (
@@ -262,7 +262,7 @@ export default async function ProjectDetail({
 
               <div className="p-7 rounded-[14px] bg-[#003c33] border border-[#195d52] text-white text-center space-y-4">
                 <h3 className="feature-heading text-white">
-                  Need a Website Built Like This?
+                  Need a website built like this?
                 </h3>
                 <p className="text-[#D6E2DF] text-xs sm:text-sm font-sans leading-relaxed">
                   Book a quick free call and get a tailored scope and guideline
@@ -272,13 +272,13 @@ export default async function ProjectDetail({
                   href="/contact"
                   className="btn-white-pill w-full text-xs font-medium py-3 inline-flex items-center justify-center gap-2"
                 >
-                  <span>Book a Free Strategy Call</span>
+                  <span>Book a free call</span>
                   <ArrowRight size={13} aria-hidden="true" />
                 </SoundNavLink>
               </div>
 
               <div className="p-6 rounded-[14px] bg-[#eeece7] border border-[#d9d9dd] space-y-3">
-                <span className="mono-label text-[#ff7759] text-xs block">
+                <span className="mono-label text-coral-ink text-xs block">
                   Follow Studio Updates
                 </span>
                 <SocialIconButtonRow
@@ -289,7 +289,7 @@ export default async function ProjectDetail({
             </aside>
           </div>
 
-          {/* Prev / Next Project Navigation */}
+          {/* Prev / Next project Navigation */}
           <nav
             aria-label="Browse other portfolio projects"
             className="mt-16 pt-8 border-t border-[#d9d9dd] flex flex-col sm:flex-row justify-between gap-4"
@@ -305,7 +305,7 @@ export default async function ProjectDetail({
               />
               <div>
                 <span className="font-mono text-[11px] uppercase tracking-[0.04em] text-[#616161] block">
-                  Previous Project
+                  Previous project
                 </span>
                 <span className="font-display text-base font-medium text-[#17171c]">
                   {prevProject.title}
@@ -318,7 +318,7 @@ export default async function ProjectDetail({
             >
               <div>
                 <span className="font-mono text-[11px] uppercase tracking-[0.04em] text-[#616161] block">
-                  Next Project
+                  Next project
                 </span>
                 <span className="font-display text-base font-medium text-[#17171c]">
                   {nextProject.title}

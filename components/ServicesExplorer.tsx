@@ -61,7 +61,7 @@ const WEBSITE_CAPABILITIES = [
   {
     id: "custom-websites-card",
     tag: "Custom Code · Under-0.8s Load",
-    title: "Custom Brand Websites",
+    title: "Custom brand websites",
     icon: Code2,
     summary:
       "Hand-coded Next.js and React websites designed in Figma first, built for instant phone loading and zero monthly builder fees.",
@@ -71,7 +71,7 @@ const WEBSITE_CAPABILITIES = [
       "100% ownership of your code, domain, and design files",
     ],
     proposalValue: "Growth Engine ($1,200)",
-    ctaLabel: "Plan a Custom Website",
+    ctaLabel: "Plan a custom website",
   },
   {
     id: "cms-websites-card",
@@ -91,7 +91,7 @@ const WEBSITE_CAPABILITIES = [
   {
     id: "shopify-stores-card",
     tag: "Shopify & Online Stores",
-    title: "Shopify & E-Commerce Stores",
+    title: "Shopify & e-commerce stores",
     icon: Globe,
     summary:
       "Fast storefronts designed for phone shoppers with clean collection filters, clear product pages, and smooth mobile checkout.",
@@ -101,14 +101,14 @@ const WEBSITE_CAPABILITIES = [
       "Google Shopping and product SEO setup included at launch",
     ],
     proposalValue: "Shopify & Growth CMS Storefront ($1,200)",
-    ctaLabel: "Plan a Shopify Store",
+    ctaLabel: "Plan a Shopify store",
   },
 ];
 
 const SEO_CAPABILITIES = [
   {
     tag: "Google Foundation",
-    title: "Technical & Speed SEO",
+    title: "Technical & speed SEO",
     icon: Search,
     summary:
       "Fix crawl errors, slow mobile pages, broken redirects, and messy headings so Google and Bing index every key page cleanly.",
@@ -118,7 +118,7 @@ const SEO_CAPABILITIES = [
       "Verified tracking inside your own Search Console",
     ],
     proposalValue: "Local SEO Foundation ($350/mo)",
-    ctaLabel: "Request Technical SEO",
+    ctaLabel: "Request technical SEO",
   },
   {
     tag: "Local Demand",
@@ -132,7 +132,7 @@ const SEO_CAPABILITIES = [
       "Authority growth backed by real call and click data",
     ],
     proposalValue: "Local SEO Foundation ($350/mo)",
-    ctaLabel: "Grow Local Visibility",
+    ctaLabel: "Grow local visibility",
   },
   {
     tag: "AI Search (GEO)",
@@ -146,7 +146,7 @@ const SEO_CAPABILITIES = [
       "Consistent brand facts across your site and profiles",
     ],
     proposalValue: "Growth SEO Retainer ($750/mo)",
-    ctaLabel: "Plan Google + AI Search",
+    ctaLabel: "Plan Google + AI search",
   },
 ];
 
@@ -218,7 +218,7 @@ export default function ServicesExplorer() {
               id="services-explorer-heading"
               className="section-heading text-3xl sm:text-5xl text-[#17171c] mb-3"
             >
-              Three Core Services, One Senior Team
+              Three core services, one senior team
             </h2>
             <p className="text-[#616161] text-sm sm:text-base font-sans leading-relaxed max-w-[58ch]">
               Pick a core service below to preview what we deliver, or open its
@@ -398,7 +398,7 @@ export default function ServicesExplorer() {
               <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
                 <div className="max-w-2xl">
                   <h3 className="section-heading text-2xl sm:text-4xl text-white mb-2">
-                    Prototype First, or Build End-to-End
+                    Prototype first, or build end-to-end
                   </h3>
                   <p className="text-[#d9ebe6] text-sm sm:text-base font-sans leading-relaxed">
                     Test every screen on a real phone before writing code, then
@@ -465,7 +465,7 @@ export default function ServicesExplorer() {
                       size="md"
                       fullWidth
                     >
-                      Book a Prototype Sprint
+                      Book a prototype sprint
                     </InteractiveButton>
                   </ProposalDialog>
                 </article>
@@ -517,7 +517,7 @@ export default function ServicesExplorer() {
                       size="md"
                       fullWidth
                     >
-                      Plan Full App Build
+                      Plan full app build
                     </InteractiveButton>
                   </ProposalDialog>
                 </article>

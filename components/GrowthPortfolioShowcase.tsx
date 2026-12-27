@@ -135,14 +135,14 @@ export default function GrowthPortfolioShowcase() {
       {/* Header + Mobile-Safe Growth Discipline Switcher */}
       <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-6 pb-7 border-b border-[#d9d9dd]">
         <div className="max-w-xl">
-          <span className="mono-label text-[#ff7759] mb-2 block">
+          <span className="mono-label text-coral-ink mb-2 block">
             Growth Services Portfolio
           </span>
           <h2
             id="growth-portfolio-heading"
             className="section-heading text-3xl sm:text-4xl text-[#17171c] mb-2"
           >
-            Paid Ads, Social, Motion &amp; Brand Work
+            Paid ads, social, motion &amp; brand work
           </h2>
           <p className="text-sm sm:text-[15px] text-[#616161] font-sans leading-relaxed">
             Switch between our post-launch Growth disciplines below to inspect
@@ -238,7 +238,7 @@ export default function GrowthPortfolioShowcase() {
           size="sm"
           className="shrink-0 self-start md:self-auto"
         >
-          Explore {activeService.shortTitle} Service
+          Explore {activeService.shortTitle} service
         </InteractiveButton>
       </div>
 

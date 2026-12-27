@@ -117,7 +117,7 @@ export default function ServicesPage() {
                   id="comparison-table-heading"
                   className="section-heading text-3xl sm:text-5xl text-[#17171c]"
                 >
-                  WordPress, Shopify &amp; Wix vs. Custom Websites
+                  WordPress, Shopify &amp; Wix vs. custom websites
                 </h2>
                 <p className="text-[#616161] text-sm sm:text-base font-sans mt-2">
                   Quick comparison on speed, daily editing, and Google search.
@@ -131,7 +131,7 @@ export default function ServicesPage() {
                 size="md"
                 className="shrink-0 self-start md:self-auto"
               >
-                Compare Packages
+                Compare packages
               </InteractiveButton>
             </ScrollReveal>
 
@@ -150,7 +150,7 @@ export default function ServicesPage() {
                 id="faq-heading"
                 className="section-heading text-3xl sm:text-5xl text-[#17171c]"
               >
-                Common Questions
+                Common questions
               </h2>
             </ScrollReveal>
 
@@ -166,7 +166,7 @@ export default function ServicesPage() {
           headlineAccent="Let's map it out together."
           description="Book a free 15-minute call. We recommend the cleanest build and send a written quote in 24 hours."
           secondaryHref="/packages"
-          secondaryLabel="Compare Packages"
+          secondaryLabel="Compare packages"
         />
       </div>
     </>

@@ -23,7 +23,7 @@ export const STANDARD_DELIVERY_STEPS: ProcessStepItem[] = [
   {
     number: "Step 01",
     label: "Step 1",
-    title: "Plan & Clear Quote",
+    title: "Plan & clear quote",
     description:
       "We map your pages, user flows, and goals on a short call, then send a tailored quote and clear timeline with zero surprises.",
     checklist: [
@@ -36,7 +36,7 @@ export const STANDARD_DELIVERY_STEPS: ProcessStepItem[] = [
   {
     number: "Step 02",
     label: "Step 2",
-    title: "Design & Build",
+    title: "Design & build",
     description:
       "You review clickable Figma designs first. Once approved, we engineer your website, CMS store, or mobile app with weekly live previews.",
     checklist: [
@@ -49,7 +49,7 @@ export const STANDARD_DELIVERY_STEPS: ProcessStepItem[] = [
   {
     number: "Step 03",
     label: "Step 3",
-    title: "Go Live & Handover",
+    title: "Go live & handover",
     description:
       "We handle full launch, speed & SEO checks, or app store submission, plus a short walkthrough video so your team has 100% ownership.",
     checklist: [
@@ -72,7 +72,7 @@ interface DeliveryProcessStepsProps {
 
 export default function DeliveryProcessSteps({
   eyebrow = "How It Works",
-  heading = "Simple 3-Step Delivery Process",
+  heading = "Simple 3-step delivery process",
   description = "Clear milestones, guideline ranges (not fixed prices) finalized into tailored quotes, and direct communication with the senior team building your project.",
   headingId = "delivery-process-heading",
   children,
@@ -114,12 +114,11 @@ export default function DeliveryProcessSteps({
         </p>
       </ScrollReveal>
 
-      {/* Connected Timeline Pills Rail */}
-      <div className="relative mb-6 sm:mb-8">
-        {/* Desktop connecting track */}
+      {/* Connected timeline: labels the steps when the cards sit side by side */}
+      <div className="relative mb-8 hidden lg:block">
         <div
           aria-hidden="true"
-          className="hidden md:block absolute left-0 right-0 top-1/2 -translate-y-1/2 h-[2px] bg-[#195d52] rounded-full overflow-hidden"
+          className="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-[2px] bg-[#195d52] rounded-full overflow-hidden"
         >
           <motion.div
             style={{ transformOrigin: "left center" }}
@@ -184,7 +183,7 @@ export default function DeliveryProcessSteps({
       </div>
 
       {/* Checklist Cards */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6 items-stretch">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-3 sm:gap-6 items-stretch">
         {STANDARD_DELIVERY_STEPS.map((step, idx) => {
           const isActive = idx === activeIndex;
           return (
@@ -198,14 +197,14 @@ export default function DeliveryProcessSteps({
                   : { y: isActive ? -3 : 0 }
               }
               transition={SPRING_APPLE_FAST}
-              className={`rounded-[12px] p-6 sm:p-7 flex flex-col justify-between border transition-colors duration-200 cursor-pointer ${
+              className={`rounded-[12px] p-5 sm:p-7 flex flex-col justify-between border transition-colors duration-200 cursor-pointer ${
                 isActive
                   ? "bg-[#075247] border-[#ff7759]/80"
                   : "bg-[#064a40] border-[#195d52] hover:border-[#ffad9b]/45"
               }`}
             >
               <div>
-                <div className="flex items-center justify-between gap-2 mb-4">
+                <div className="mb-3 sm:mb-4 lg:hidden">
                   <span
                     className={`inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.04em] px-2.5 py-1 rounded-full border ${
                       isActive
@@ -221,13 +220,14 @@ export default function DeliveryProcessSteps({
                   {step.title}
                 </h3>
 
-                <p className="text-sm text-[#d9ebe6] font-sans leading-relaxed mb-6">
+                {/* Phones get the checklist only; it says the same thing in less space */}
+                <p className="hidden sm:block text-sm text-[#d9ebe6] font-sans leading-relaxed mb-6">
                   {step.description}
                 </p>
               </div>
 
               {/* Clean Checklist */}
-              <ul className="pt-5 border-t border-[#195d52] space-y-2.5">
+              <ul className="pt-3 sm:pt-5 sm:border-t border-[#195d52] space-y-2.5">
                 {step.checklist.map((item) => (
                   <li
                     key={item}

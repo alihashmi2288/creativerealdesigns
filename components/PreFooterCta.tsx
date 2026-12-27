@@ -22,24 +22,24 @@ export default function PreFooterCta({
   headlineEnd = "",
   description = "Tell us about your business goals. You will speak directly with the senior designer and developer building your website, CMS store, mobile app, or SEO roadmap, with a clear, tailored quote in 24 hours.",
   secondaryHref = "/packages",
-  secondaryLabel = "Compare Packages",
+  secondaryLabel = "Compare packages",
   defaultPackage,
   headingId = "pre-footer-cta-heading",
 }: PreFooterCtaProps) {
   return (
     <section
-      className="px-4 sm:px-8 py-20 max-w-7xl mx-auto"
+      className="w-full px-4 sm:px-10 md:px-20 py-14 sm:py-20"
       aria-labelledby={headingId}
     >
-      <ScrollScaleBand>
-        <div className="bg-[#003c33] border border-[#195d52] rounded-[22px] px-6 sm:px-12 lg:px-16 py-16 sm:py-20 text-center text-white">
+      <ScrollScaleBand className="max-w-7xl mx-auto">
+        <div className="bg-[#003c33] border border-[#195d52] rounded-[22px] px-6 sm:px-12 lg:px-16 py-12 sm:py-20 text-center text-white">
         <span className="mono-label text-xs sm:text-[14px] text-[#ffad9b] mb-4 block">
           {eyebrow}
         </span>
 
         <h2
           id={headingId}
-          className="section-display text-3xl sm:text-5xl lg:text-[3.5rem] text-white mb-5 max-w-3xl mx-auto"
+          className="section-display text-3xl sm:text-5xl text-white mb-5 max-w-3xl mx-auto"
         >
           {headlineStart}
           <span className="text-[#ff7759]">{headlineAccent}</span>
@@ -57,7 +57,7 @@ export default function PreFooterCta({
                 type="button"
                 className="btn-white-pill min-h-[48px] px-8 text-sm font-medium w-full sm:w-auto cursor-pointer"
               >
-                <span>Book a Free Strategy Call</span>
+                <span>Book a free call</span>
               </button>
             </ProposalDialog>
           </MagneticWrap>

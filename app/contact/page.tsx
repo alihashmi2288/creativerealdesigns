@@ -98,7 +98,7 @@ export default function ContactPage() {
         <section className="pt-16 pb-12 sm:pt-20 sm:pb-14 px-4 sm:px-10 md:px-20">
           <div className="max-w-3xl mx-auto text-center">
             <HeroEntrance delay={0} y={10}>
-              <span className="mono-label text-[#ff7759] mb-3 block">
+              <span className="mono-label text-coral-ink mb-3 block">
                 Start a Conversation
               </span>
             </HeroEntrance>
@@ -107,8 +107,8 @@ export default function ContactPage() {
               as="h1"
               className="product-display text-[2.25rem] sm:text-6xl text-[#17171c] mb-5"
               lines={[
-                { text: "Book a Free" },
-                { text: "Strategy Call", className: "text-[#ff7759]" },
+                { text: "Book a free" },
+                { text: "strategy call", className: "text-[#ff7759]" },
               ]}
             />
 
@@ -144,14 +144,14 @@ export default function ContactPage() {
         >
           <div className="max-w-4xl mx-auto">
             <ScrollReveal className="text-center mb-10 sm:mb-12">
-              <span className="mono-label text-[#ff7759] mb-2 block">
+              <span className="mono-label text-coral-ink mb-2 block">
                 Before You Reach Out
               </span>
               <h2
                 id="contact-faq-heading"
                 className="section-heading text-3xl sm:text-5xl text-[#17171c]"
               >
-                Common Questions Before Booking
+                Common questions before booking
               </h2>
             </ScrollReveal>
 

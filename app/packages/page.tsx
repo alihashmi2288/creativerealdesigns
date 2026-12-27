@@ -116,14 +116,14 @@ export default async function PackagesPage({
           <div className="max-w-7xl mx-auto">
             <header className="mb-14 text-center">
               <HeroEntrance delay={0} y={10}>
-                <span className="mono-label text-[#ff7759] mb-3 block">
+                <span className="mono-label text-coral-ink mb-3 block">
                   Guideline Ranges · Not Fixed Prices
                 </span>
               </HeroEntrance>
               <HeroEntrance delay={0.05} y={14}>
                 <h1 className="product-display text-[2.25rem] sm:text-6xl md:text-[4.5rem] text-[#212121] mb-6">
-                  Web, CMS, Apps &amp; SEO <br className="hidden sm:inline" />
-                  <span className="text-[#ff7759]">Growth Packages</span>
+                  Web, CMS, apps &amp; SEO <br className="hidden sm:inline" />
+                  <span className="text-[#ff7759]">growth packages</span>
                 </h1>
               </HeroEntrance>
               <HeroEntrance delay={0.1} y={12}>
@@ -160,14 +160,14 @@ export default async function PackagesPage({
               aria-labelledby="guarantees-heading"
             >
               <div className="text-center mb-10">
-                <span className="mono-label text-[#ff7759] mb-1.5 block">
+                <span className="mono-label text-coral-ink mb-1.5 block">
                   Guaranteed Standards
                 </span>
                 <h2
                   id="guarantees-heading"
                   className="card-heading text-2xl sm:text-4xl text-[#212121]"
                 >
-                  Our Triple Contractual Standards
+                  Our triple contractual standards
                 </h2>
               </div>
 
@@ -181,7 +181,7 @@ export default async function PackagesPage({
                   </div>
                   <div>
                     <h3 className="text-[#212121] font-medium font-sans text-base mb-1.5">
-                      Performance-First Engineering
+                      Performance-first engineering
                     </h3>
                     <p className="text-[#616161] text-sm font-sans leading-relaxed">
                       Load times under 0.8s on custom builds, lean optimized themes on
@@ -200,7 +200,7 @@ export default async function PackagesPage({
                   </div>
                   <div>
                     <h3 className="text-[#212121] font-medium font-sans text-base mb-1.5">
-                      100% Code, Account &amp; Design Ownership
+                      100% code, account &amp; design ownership
                     </h3>
                     <p className="text-[#616161] text-sm font-sans leading-relaxed">
                       You hold complete legal ownership of your Figma files,
@@ -219,7 +219,7 @@ export default async function PackagesPage({
                   </div>
                   <div>
                     <h3 className="text-[#212121] font-medium font-sans text-base mb-1.5">
-                      Guaranteed Turnaround &amp; Clear Milestones
+                      Guaranteed turnaround &amp; clear milestones
                     </h3>
                     <p className="text-[#616161] text-sm font-sans leading-relaxed">
                       Firm delivery deadlines and transparent stage payments tied
@@ -234,7 +234,7 @@ export default async function PackagesPage({
             {/* Add-on Services */}
             <section className="mb-20" aria-labelledby="addons-heading">
               <div className="text-center mb-12">
-                <span className="mono-label text-[#ff7759] mb-2 block">
+                <span className="mono-label text-coral-ink mb-2 block">
                   Modular Capabilities
                 </span>
                 <h2
@@ -242,8 +242,8 @@ export default async function PackagesPage({
                   className="section-heading text-3xl sm:text-5xl text-[#212121]"
                 >
                   Strategic{" "}
-                  <span className="whitespace-nowrap">Add-Ons</span>{" "}
-                  &amp; Retainers
+                  <span className="whitespace-nowrap">add-ons</span>{" "}
+                  &amp; retainers
                 </h2>
                 <p className="text-[#616161] font-sans text-sm sm:text-base max-w-xl mx-auto mt-3">
                   Enhance your web, CMS, or mobile build with ongoing care, a
@@ -317,14 +317,14 @@ export default async function PackagesPage({
               aria-labelledby="packages-faq-heading"
             >
               <div className="text-center mb-12">
-                <span className="mono-label text-[#ff7759] mb-2 block">
+                <span className="mono-label text-coral-ink mb-2 block">
                   Common Inquiries
                 </span>
                 <h2
                   id="packages-faq-heading"
                   className="section-heading text-3xl sm:text-5xl text-[#212121]"
                 >
-                  Pricing &amp; Billing FAQs
+                  Pricing &amp; billing FAQs
                 </h2>
               </div>
 
@@ -352,11 +352,11 @@ export default async function PackagesPage({
         <PreFooterCta
           headingId="packages-cta-heading"
           eyebrow="Start Your Project"
-          headlineStart="Ready to Scope Your "
-          headlineAccent="Website or Mobile App?"
-          description="Book a free strategy call with our lead designer and engineer. We will evaluate your business goals and deliver a clear, tailored proposal."
+          headlineStart="Ready to scope your "
+          headlineAccent="website or mobile app?"
+          description="Book a free call with our lead designer and engineer. We will evaluate your business goals and deliver a clear, tailored proposal."
           secondaryHref="/services"
-          secondaryLabel="View Service Details"
+          secondaryLabel="View service details"
         />
       </div>
     </>

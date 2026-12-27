@@ -54,37 +54,37 @@ const baseUrl =
 const PARTNER_REASONS: WhiteLabelReason[] = [
   {
     num: "01",
-    title: "Fully White-Label Development",
+    title: "Fully white-label development",
     description:
       "Your clients remain your clients. We work behind the scenes under your agency's brand, without promoting our own services to your customers or contacting them directly unless authorised.",
   },
   {
     num: "02",
-    title: "Competitive Wholesale Pricing",
+    title: "Competitive wholesale pricing",
     description:
       "Access agency-exclusive development rates that leave room for your own margins. Take on more projects without the expense of recruiting and maintaining an in-house development department.",
   },
   {
     num: "03",
-    title: "No In-House Hiring Required",
+    title: "No in-house hiring required",
     description:
       "Avoid the recruitment process, fixed salaries and additional operational costs associated with expanding your development team. Access technical support when you need it.",
   },
   {
     num: "04",
-    title: "Confidentiality and Client Protection",
+    title: "Confidentiality and client protection",
     description:
       "We respect your agency's relationships and business information. NDAs and confidentiality agreements can be arranged to protect your projects, processes and client details.",
   },
   {
     num: "05",
-    title: "Dedicated Project Coordination",
+    title: "Dedicated project coordination",
     description:
       "Work with a consistent point of contact for project requirements, progress updates, feedback and delivery. No unnecessary communication gaps or confusion.",
   },
   {
     num: "06",
-    title: "Reliable Project Delivery",
+    title: "Reliable project delivery",
     description:
       "We agree on project scope, milestones and delivery timelines before development begins. Our process is designed around clear expectations, regular updates and quality checks.",
   },
@@ -152,7 +152,7 @@ const PARTNERSHIP_STEPS: WhiteLabelStep[] = [
   {
     num: "01",
     shortTitle: "Requirements",
-    title: "Share Your Requirements",
+    title: "Share your requirements",
     description:
       "Send us your project brief, design files, references, functionality requirements and expected timeline.",
   },
@@ -160,21 +160,21 @@ const PARTNERSHIP_STEPS: WhiteLabelStep[] = [
     num: "02",
     shortTitle: "Wholesale Quote",
     mobileTitle: "Quote",
-    title: "Receive Your Wholesale Quote",
+    title: "Receive your wholesale quote",
     description:
       "We'll review the scope, confirm feasibility, provide a project quote and agree on the delivery schedule.",
   },
   {
     num: "03",
     shortTitle: "Development",
-    title: "We Handle Development",
+    title: "We handle development",
     description:
       "Our development process begins. You'll receive progress updates and have a dedicated point of contact throughout the project.",
   },
   {
     num: "04",
     shortTitle: "Review",
-    title: "Review and Feedback",
+    title: "Review and feedback",
     description:
       "Review the completed work, consolidate feedback and request revisions within the agreed project scope.",
   },
@@ -274,7 +274,7 @@ export default function WhiteLabelPage() {
             {/* Left: Main Partnership Declaration */}
             <div className="lg:col-span-7">
               <HeroEntrance delay={0} y={8}>
-                <p className="font-mono text-xs sm:text-[13px] uppercase tracking-[0.06em] text-[#ff7759] mb-4">
+                <p className="font-mono text-xs sm:text-[13px] uppercase tracking-[0.06em] text-coral-ink mb-4">
                   White-Label Web Development for Marketing Agencies
                 </p>
               </HeroEntrance>
@@ -284,8 +284,8 @@ export default function WhiteLabelPage() {
                 id="white-label-hero-heading"
                 className="product-display text-[2.35rem] sm:text-[3.25rem] lg:text-[3.85rem] leading-[1.06] text-[#17171c] mb-6"
                 lines={[
-                  { text: "Your Clients. Your Brand." },
-                  { text: "Our Development Team.", className: "text-[#003c33]" },
+                  { text: "Your clients. Your brand." },
+                  { text: "Our development team.", className: "text-[#003c33]" },
                 ]}
               />
 
@@ -323,7 +323,7 @@ export default function WhiteLabelPage() {
                     fullWidth
                     className="sm:w-auto"
                   >
-                    Discuss a Partnership
+                    Discuss a partnership
                   </InteractiveButton>
                 </MagneticWrap>
 
@@ -335,7 +335,7 @@ export default function WhiteLabelPage() {
                   fullWidth
                   className="sm:w-auto"
                 >
-                  Request Wholesale Pricing
+                  Request wholesale pricing
                 </InteractiveButton>
               </HeroEntrance>
             </div>
@@ -469,7 +469,7 @@ export default function WhiteLabelPage() {
                   id="behind-the-scenes-heading"
                   className="section-heading text-3xl sm:text-[2.35rem] leading-[1.14] text-[#17171c] mb-6"
                 >
-                  Your Development Partner Behind the Scenes
+                  Your development partner behind the scenes
                 </h2>
 
                 <div className="space-y-4 text-sm sm:text-[15.5px] text-[#616161] font-sans leading-relaxed mb-8">
@@ -519,7 +519,7 @@ export default function WhiteLabelPage() {
             <div className="lg:col-span-8">
               <ScrollReveal>
                 <h2 className="card-heading text-2xl sm:text-[2rem] text-[#17171c] mb-6">
-                  Why Partner With Creative Realm Designs?
+                  Why partner with Creative Realm Designs?
                 </h2>
               </ScrollReveal>
 
@@ -542,7 +542,7 @@ export default function WhiteLabelPage() {
                 id="dev-services-heading"
                 className="section-display text-3xl sm:text-5xl text-[#17171c] mb-4"
               >
-                Development Services We Provide
+                Development services we provide
               </h2>
               <p className="text-sm sm:text-base text-[#616161] font-sans leading-relaxed">
                 From straightforward business websites to more advanced digital
@@ -584,7 +584,7 @@ export default function WhiteLabelPage() {
                 id="partnership-models-heading"
                 className="section-display text-3xl sm:text-5xl text-[#17171c] mb-4"
               >
-                Flexible Partnership Models
+                Flexible partnership models
               </h2>
               <p className="text-sm sm:text-base text-[#616161] font-sans leading-relaxed">
                 We understand that every agency operates differently.
@@ -603,7 +603,7 @@ export default function WhiteLabelPage() {
                     </div>
 
                     <h3 className="card-heading text-2xl sm:text-[1.85rem] text-[#17171c] mb-3">
-                      Project-Based Partnership
+                      Project-based partnership
                     </h3>
                     <p className="text-sm sm:text-[15px] text-[#616161] font-sans leading-relaxed pb-6 mb-6 border-b border-[#eeece7]">
                       Ideal for agencies that need development support on
@@ -637,7 +637,7 @@ export default function WhiteLabelPage() {
                     size="md"
                     fullWidth
                   >
-                    Discuss a Project-Based Build
+                    Discuss a project-based build
                   </InteractiveButton>
                 </div>
               </ScrollReveal>
@@ -651,7 +651,7 @@ export default function WhiteLabelPage() {
                     </div>
 
                     <h3 className="card-heading text-2xl sm:text-[1.85rem] text-white mb-3">
-                      Ongoing Development Partnership
+                      Ongoing development partnership
                     </h3>
                     <p className="text-sm sm:text-[15px] text-[#d4e6e1] font-sans leading-relaxed pb-6 mb-6 border-b border-[#195d52]">
                       For agencies that regularly outsource website development.
@@ -685,7 +685,7 @@ export default function WhiteLabelPage() {
                     size="md"
                     fullWidth
                   >
-                    Set Up Ongoing Capacity
+                    Set up ongoing capacity
                   </InteractiveButton>
                 </div>
               </ScrollReveal>
@@ -709,7 +709,7 @@ export default function WhiteLabelPage() {
                     id="wholesale-pricing-heading"
                     className="section-heading text-3xl sm:text-[2.6rem] leading-[1.12] text-[#17171c] mb-5"
                   >
-                    Wholesale Pricing for Agency Partners
+                    Wholesale pricing for agency partners
                   </h2>
 
                   <div className="space-y-4 text-sm sm:text-base text-[#4a4a52] font-sans leading-relaxed max-w-[60ch]">
@@ -763,7 +763,7 @@ export default function WhiteLabelPage() {
                       size="lg"
                       fullWidth
                     >
-                      Request Your Agency Pricing
+                      Request your agency pricing
                     </InteractiveButton>
                   </div>
                 </div>
@@ -786,7 +786,7 @@ export default function WhiteLabelPage() {
                 id="white-label-faq-heading"
                 className="section-display text-3xl sm:text-5xl text-[#17171c]"
               >
-                Frequently Asked Questions
+                Frequently asked questions
               </h2>
             </ScrollReveal>
 
@@ -808,9 +808,9 @@ export default function WhiteLabelPage() {
               <div className="bg-[#003c33] border border-[#195d52] rounded-[22px] px-6 sm:px-12 lg:px-16 py-14 sm:py-16 lg:py-20 text-center text-white">
                 <h2
                   id="partner-cta-heading"
-                  className="section-display text-3xl sm:text-5xl lg:text-[3.5rem] text-white mb-5 max-w-3xl mx-auto"
+                  className="section-display text-3xl sm:text-5xl text-white mb-5 max-w-3xl mx-auto"
                 >
-                  Let&apos;s Build Something Together.
+                  Let&apos;s build something together.
                 </h2>
 
                 <div className="space-y-3 max-w-2xl mx-auto text-sm sm:text-base text-[#d9ebe6] font-sans leading-relaxed mb-8">
@@ -834,7 +834,7 @@ export default function WhiteLabelPage() {
                       variant="light"
                       size="lg"
                     >
-                      Become a Partner
+                      Become a partner
                     </InteractiveButton>
                   </MagneticWrap>
                 </div>

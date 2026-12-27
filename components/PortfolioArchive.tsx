@@ -29,7 +29,9 @@ import {
 } from "@/components/MotionPrimitives";
 import BeforeAfterCompare from "@/components/BeforeAfterCompare";
 import AppShowcaseCard from "@/components/AppShowcaseCard";
+import UiConceptCard from "@/components/UiConceptCard";
 import UiMockupCard from "@/components/UiMockupCard";
+import { uiConcepts } from "@/lib/ui-concepts";
 import ImageLightbox, { type LightboxItem } from "@/components/ImageLightbox";
 import { playFilterSwitch, playNavTap } from "@/lib/book-sounds";
 
@@ -37,7 +39,11 @@ type DisciplineId = "websites" | "ui-design" | "mobile-apps" | "seo";
 
 const DISCIPLINE_TABS: { id: DisciplineId; label: string; count: string }[] = [
   { id: "websites", label: "Websites", count: String(approvedWebsites.length) },
-  { id: "ui-design", label: "UI & Web Design", count: String(uiMockups.length) },
+  {
+    id: "ui-design",
+    label: "UI/UX Design",
+    count: String(uiConcepts.length + uiMockups.length),
+  },
   { id: "mobile-apps", label: "Mobile Apps", count: String(appShowcases.length) },
   {
     id: "seo",
@@ -260,7 +266,7 @@ function SeoStudyCard({
                   </span>
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white group-hover:bg-[#17171c] text-[#17171c] group-hover:text-white border border-[#17171c]/25 group-hover:border-[#17171c] text-xs font-medium font-sans transition-colors shrink-0">
                     <Maximize2 size={12} aria-hidden="true" />
-                    <span>Expand Chart</span>
+                    <span>Expand chart</span>
                   </span>
                 </div>
               </button>
@@ -430,7 +436,7 @@ export default function PortfolioArchive() {
                   Featured Client Work
                 </span>
                 <span className="font-mono text-[11px] uppercase tracking-[0.03em] text-[#616161]">
-                  Live Site
+                  Live site
                 </span>
               </div>
 
@@ -473,14 +479,14 @@ export default function PortfolioArchive() {
                   rel="noopener noreferrer"
                   className="btn-primary text-xs sm:text-sm px-6 py-3 min-h-[44px] inline-flex items-center gap-2"
                 >
-                  <span>Visit Live Website</span>
+                  <span>Visit live website</span>
                   <ArrowUpRight size={14} aria-hidden="true" />
                 </a>
                 <Link
                   href={`/portfolio/${spotlight.slug}`}
                   className="inline-flex items-center gap-1.5 px-5 py-3 min-h-[44px] rounded-full bg-white border border-[#17171c]/25 hover:border-[#17171c] text-[#17171c] text-xs sm:text-sm font-medium font-sans shadow-[0_1px_2px_rgba(23,23,28,0.06)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759]"
                 >
-                  <span>Inspect Project</span>
+                  <span>Inspect project</span>
                   <ArrowRight size={14} aria-hidden="true" />
                 </Link>
               </div>
@@ -493,14 +499,14 @@ export default function PortfolioArchive() {
       <section aria-labelledby="portfolio-archive-heading">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
           <div>
-            <span className="mono-label text-[#ff7759] mb-2 block">
+            <span className="mono-label text-coral-ink mb-2 block">
               Curated Portfolio Archive
             </span>
             <h2
               id="portfolio-archive-heading"
               className="section-heading text-3xl sm:text-5xl text-[#212121]"
             >
-              Browse by Discipline
+              Browse by discipline
             </h2>
           </div>
 
@@ -642,7 +648,7 @@ export default function PortfolioArchive() {
                     <div className="p-5 sm:p-6 flex flex-col flex-1 justify-between gap-4">
                       <div>
                         <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                          <span className="font-mono text-[11px] uppercase tracking-[0.03em] text-[#ff7759]">
+                          <span className="font-mono text-[11px] uppercase tracking-[0.03em] text-coral-ink">
                             {site.category}
                           </span>
                           <span className="font-mono text-[11px] text-[#616161]">
@@ -668,7 +674,7 @@ export default function PortfolioArchive() {
                           onClick={() => playNavTap()}
                           className="text-xs font-medium font-sans text-[#17171c] hover:text-[#ff7759] inline-flex items-center gap-1.5 transition-colors"
                         >
-                          <span>View Project Details</span>
+                          <span>View project details</span>
                           <ArrowRight size={13} aria-hidden="true" />
                         </Link>
                         <a
@@ -678,7 +684,7 @@ export default function PortfolioArchive() {
                           onClick={() => playNavTap()}
                           className="text-xs font-mono text-[#616161] hover:text-[#17171c] inline-flex items-center gap-1 transition-colors"
                         >
-                          <span>Live Site</span>
+                          <span>Live site</span>
                           <ArrowUpRight size={13} aria-hidden="true" />
                         </a>
                       </div>
@@ -689,7 +695,7 @@ export default function PortfolioArchive() {
             </motion.div>
           )}
 
-          {/* === UI & WEB DESIGN TAB === */}
+          {/* === UI/UX DESIGN TAB === */}
           {activeDiscipline === "ui-design" && (
             <motion.div
               key="ui-design"
@@ -697,51 +703,40 @@ export default function PortfolioArchive() {
               animate={{ opacity: 1, y: 0 }}
               exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
               transition={{ duration: 0.24, ease: EASE_OUT_QUINT }}
-              className="space-y-12"
+              className="space-y-16"
             >
               <div>
                 <h3 className="font-display text-2xl sm:text-3xl font-normal text-[#17171c]">
-                  Studio concepts
+                  Complete home pages
                 </h3>
                 <p className="mt-2 mb-6 max-w-xl font-sans text-sm sm:text-[15px] text-[#616161] leading-relaxed">
-                  Designs we set ourselves, for businesses we made up. This is
-                  how we work when the brief is wide open.
+                  Studio concepts for businesses we made up, each designed from
+                  the first screen to the footer. Open one to scroll the whole
+                  page.
                 </p>
-                {/* Two large, then three across. Tablets get pairs. */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-6">
-                  {uiMockups
-                    .filter((mockup) => mockup.studioConcept)
-                    .map((mockup, i) => (
-                      <UiMockupCard
-                        key={mockup.id}
-                        mockup={mockup}
-                        onOpen={setLightboxItem}
-                        className={
-                          i === 0
-                            ? "sm:col-span-2 lg:col-span-3"
-                            : i === 1
-                              ? "lg:col-span-3"
-                              : "lg:col-span-2"
-                        }
-                      />
-                    ))}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+                  {uiConcepts.map((concept, i) => (
+                    <UiConceptCard
+                      key={concept.slug}
+                      concept={concept}
+                      featured={i === 0}
+                    />
+                  ))}
                 </div>
               </div>
 
               <div>
                 <h3 className="mb-6 font-display text-2xl sm:text-3xl font-normal text-[#17171c]">
-                  Portfolio designs
+                  Apps, booking and dashboards
                 </h3>
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                  {uiMockups
-                    .filter((mockup) => !mockup.studioConcept)
-                    .map((mockup) => (
-                      <UiMockupCard
-                        key={mockup.id}
-                        mockup={mockup}
-                        onOpen={setLightboxItem}
-                      />
-                    ))}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+                  {uiMockups.map((mockup) => (
+                    <UiMockupCard
+                      key={mockup.id}
+                      mockup={mockup}
+                      onOpen={setLightboxItem}
+                    />
+                  ))}
                 </div>
               </div>
             </motion.div>
@@ -873,11 +868,11 @@ export default function PortfolioArchive() {
               {/* White-Label Analytics Proof Strip */}
               <div className="pt-4">
                 <div className="mb-6">
-                  <span className="mono-label text-[#ff7759] block mb-1.5">
+                  <span className="mono-label text-coral-ink block mb-1.5">
                     Anonymized Analytics Snapshots
                   </span>
                   <h3 className="font-display text-2xl font-normal text-[#17171c]">
-                    Search Console, Ahrefs &amp; Business Profile Proof
+                    Search Console, Ahrefs &amp; Business Profile proof
                   </h3>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -915,7 +910,7 @@ export default function PortfolioArchive() {
                         </div>
                         <span className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-full bg-[#eeece7] group-hover:bg-[#17171c] text-[#17171c] group-hover:text-white border border-[#17171c]/15 group-hover:border-[#17171c] text-xs font-medium font-sans transition-colors self-start">
                           <Maximize2 size={11} aria-hidden="true" />
-                          <span>Inspect Full Chart</span>
+                          <span>Inspect full chart</span>
                         </span>
                       </div>
                     </button>

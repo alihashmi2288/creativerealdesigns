@@ -601,14 +601,14 @@ export function MobileOneCodebaseBand() {
       <div className="max-w-7xl mx-auto">
         <div className="rounded-[22px] bg-[#17171c] border border-white/10 p-6 sm:p-10 lg:p-12 text-white grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           <div className="lg:col-span-5">
-            <div className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#ff7759] mb-2.5">
+            <div className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#ffad9b] mb-2.5">
               One Codebase · Both Stores
             </div>
             <h2
               id="one-codebase-heading"
               className="section-display text-3xl sm:text-[2.35rem] leading-[1.08] text-white mb-3.5"
             >
-              Never Pay Twice for iOS &amp; Android.
+              Never pay twice for iOS &amp; Android.
             </h2>
             <p className="text-sm sm:text-[15px] text-[#b8b8c5] font-sans leading-relaxed mb-6 max-w-[40ch]">
               One clean React Native or Flutter codebase ships smooth native
@@ -622,7 +622,7 @@ export function MobileOneCodebaseBand() {
                 size="md"
                 className="whitespace-nowrap"
               >
-                Get MVP Estimate
+                Get MVP estimate
               </InteractiveButton>
             </ProposalDialog>
           </div>
@@ -754,7 +754,7 @@ const WEBSITE_SCOPE_MODES = [
   {
     id: "both",
     label: "Design + Build",
-    title: "Complete Website End-to-End",
+    title: "Complete website end-to-end",
     summary:
       "We design your clickable Figma preview first, then build and launch it on Custom Code, WordPress, Shopify, or Wix.",
     detail: "Typical timeline: 1 to 5 weeks · Zero handoff loss",
@@ -763,7 +763,7 @@ const WEBSITE_SCOPE_MODES = [
   {
     id: "design-only",
     label: "Design Only",
-    title: "Figma UI/UX Only for Your Team",
+    title: "Figma UI/UX only for your team",
     summary:
       "Already have developers in-house? Book a focused Figma sprint and get clean desktop + mobile screens ready to code.",
     detail: "Typical timeline: 1 to 2 weeks · Full editable Figma kit",
@@ -772,7 +772,7 @@ const WEBSITE_SCOPE_MODES = [
   {
     id: "build-only",
     label: "Build Only",
-    title: "Development From Your Figma",
+    title: "Development from your Figma",
     summary:
       "Already have finished designs? Send your Figma link and we engineer it for under-1s speed and clean responsive motion.",
     detail: "Custom Next.js, WordPress, Shopify, or Wix · 100% code ownership",
@@ -782,7 +782,7 @@ const WEBSITE_SCOPE_MODES = [
 
 /**
  * Websites Page Animated Enhancement:
- * Live Performance Benchmark (98/100 Animated Gauge) + Interactive "Design Only or Build Only?" Card.
+ * Live Performance Benchmark (98/100 Animated Gauge) + Interactive "Design only or build only?" Card.
  */
 export function WebsiteBenchmarkAndScopeBand() {
   const [scopeIdx, setScopeIdx] = useState(0);
@@ -867,7 +867,7 @@ export function WebsiteBenchmarkAndScopeBand() {
       <div className="lg:col-span-7 rounded-[18px] bg-[#17171c] border border-white/10 p-6 sm:p-8 text-white flex flex-col justify-between">
         <div>
           <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-            <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#ff7759]">
+            <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#ffad9b]">
               Flexible Scope
             </span>
 
@@ -916,7 +916,7 @@ export function WebsiteBenchmarkAndScopeBand() {
           </div>
 
           <h3 className="font-display text-2xl sm:text-[30px] leading-[1.15] text-white mb-2.5">
-            Design Only or Build Only?
+            Design only or build only?
           </h3>
           <p className="text-sm sm:text-[15.5px] text-[#d4d4dc] font-sans leading-relaxed mb-4 max-w-[52ch]">
             {activeScope.summary}
@@ -935,7 +935,7 @@ export function WebsiteBenchmarkAndScopeBand() {
               type="button"
               className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-white text-[#17171c] hover:bg-[#eeece7] active:scale-[0.97] text-xs sm:text-sm font-medium font-sans transition-[background-color,transform] duration-150 cursor-pointer shrink-0 self-start sm:self-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759]"
             >
-              <span>Ask About Scope</span>
+              <span>Ask about scope</span>
               <ArrowRight size={14} aria-hidden="true" />
             </button>
           </ProposalDialog>

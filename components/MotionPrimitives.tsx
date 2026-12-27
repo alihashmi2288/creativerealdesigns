@@ -325,7 +325,7 @@ export function ScrollScaleBand({
   return (
     <motion.div
       ref={ref}
-      style={shouldReduceMotion ? undefined : { scale, opacity }}
+      style={shouldReduceMotion ? { scale: 1, opacity: 1 } : { scale, opacity }}
       className={`relative ${className}`.trim()}
     >
       {children}

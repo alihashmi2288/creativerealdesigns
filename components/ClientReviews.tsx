@@ -1,4 +1,5 @@
 import { Star } from "lucide-react";
+import ReviewCarousel from "@/components/ReviewCarousel";
 
 interface Testimonial {
   name: string;
@@ -55,7 +56,7 @@ const testimonials: Testimonial[] = [
 
 function TestimonialCard({ item }: { item: Testimonial }) {
   return (
-    <article className="w-[320px] sm:w-[370px] shrink-0 rounded-[12px] bg-[#eeece7] border border-[#d9d9dd] hover:border-[#17171c] p-6 sm:p-7 flex flex-col justify-between transition-colors duration-200 select-none">
+    <article className="rounded-[12px] bg-[#eeece7] border border-[#d9d9dd] hover:border-[#17171c] p-6 sm:p-7 flex flex-col justify-between transition-colors duration-200">
       <div>
         <div
           role="img"
@@ -93,30 +94,12 @@ function TestimonialCard({ item }: { item: Testimonial }) {
   );
 }
 
-export default function TestimonialMarquee() {
+export default function ClientReviews() {
   return (
-    <div
-      className="cr-marquee-viewport relative w-full overflow-hidden py-1"
-      role="region"
-      aria-label="Client testimonials"
-    >
-      <div className="cr-marquee-track flex items-stretch gap-5 sm:gap-6">
-        <div className="flex items-stretch gap-5 sm:gap-6 pr-5 sm:pr-6">
-          {testimonials.map((item) => (
-            <TestimonialCard key={item.name} item={item} />
-          ))}
-        </div>
-
-        {/* Seamless loop duplicate (hidden from screen readers & reduced-motion) */}
-        <div
-          className="cr-marquee-duplicate flex items-stretch gap-5 sm:gap-6 pr-5 sm:pr-6"
-          aria-hidden="true"
-        >
-          {testimonials.map((item) => (
-            <TestimonialCard key={`dup-${item.name}`} item={item} />
-          ))}
-        </div>
-      </div>
-    </div>
+    <ReviewCarousel label="Client reviews">
+      {testimonials.map((item) => (
+        <TestimonialCard key={item.name} item={item} />
+      ))}
+    </ReviewCarousel>
   );
 }

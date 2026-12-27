@@ -32,9 +32,9 @@ interface PackagesShowcaseProps {
 const categoryOrder: PackageCategoryId[] = ["custom-web", "cms", "mobile", "seo"];
 
 const MOBILE_CATEGORY_LABELS: Record<PackageCategoryId, string> = {
-  "custom-web": "Custom Web",
-  cms: "CMS & Stores",
-  mobile: "Mobile Apps",
+  "custom-web": "Custom web",
+  cms: "CMS & stores",
+  mobile: "Mobile apps",
   seo: "Google SEO",
 };
 
@@ -84,7 +84,7 @@ export default function PackagesShowcase({
   return (
     <div>
       {/* Category Pill Toggle + Regional Currency Selector */}
-      <div className="flex flex-col lg:flex-row items-center justify-center gap-3 sm:gap-4 mb-6">
+      <div className="flex flex-col xl:flex-row items-center justify-center gap-3 sm:gap-4 mb-6">
         <div
           role="tablist"
           aria-label="Select pricing category"
@@ -135,7 +135,7 @@ export default function PackagesShowcase({
       {/* Active Category Header */}
       {showCategoryHeader && (
         <div className="text-center mb-8">
-          <span className="mono-label text-[#ff7759] mb-2 block">
+          <span className="mono-label text-coral-ink mb-2 block">
             {meta.eyebrow}
           </span>
           <h2 className="section-heading text-3xl sm:text-5xl text-[#212121] mb-3">
@@ -153,6 +153,30 @@ export default function PackagesShowcase({
         are tailored after one short call.
       </p>
 
+      {/* Below desktop, one plan shows at a time instead of three stacked cards */}
+      <div
+        role="group"
+        aria-label="Plan shown"
+        className="lg:hidden mb-4 grid grid-cols-3 gap-1 rounded-[14px] bg-[#eeece7] border border-[#d9d9dd] p-1"
+      >
+        {tiers.map((pkg, idx) => (
+          <button
+            key={pkg.id}
+            type="button"
+            aria-pressed={phonePlan === idx}
+            onClick={() => {
+              if (phonePlan !== idx) playFilterSwitch(idx);
+              setPhonePlan(idx);
+            }}
+            className={`min-h-12 px-1.5 rounded-[10px] font-sans text-[13px] font-medium leading-tight cursor-pointer transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] ${
+              phonePlan === idx ? "bg-[#17171c] text-white" : "text-[#616161]"
+            }`}
+          >
+            {pkg.name}
+          </button>
+        ))}
+      </div>
+
       {/* Elevated 3-Tier Pricing Grid (Pricing 1 Architecture, Zero Nested Cards) */}
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
@@ -165,7 +189,7 @@ export default function PackagesShowcase({
             showComparison ? "mb-20" : "mb-10"
           }`}
         >
-        {tiers.map((pkg) => {
+        {tiers.map((pkg, tierIndex) => {
           const displayedDeliverables = compactDeliverables
             ? pkg.deliverables.slice(0, 5)
             : pkg.deliverables.slice(0, 6);
@@ -176,7 +200,9 @@ export default function PackagesShowcase({
               key={pkg.id}
               whileHover={shouldReduceMotion ? undefined : { y: -3 }}
               transition={SPRING_APPLE_FAST}
-              className={`p-7 sm:p-8 min-w-0 relative flex flex-col justify-between rounded-[16px] border transition-colors duration-200 ${
+              className={`p-6 sm:p-8 lg:p-6 xl:p-8 min-w-0 relative flex flex-col justify-between rounded-[16px] border transition-colors duration-200 ${
+                tierIndex === phonePlan ? "" : "max-lg:hidden"
+              } ${
                 isFeatured
                   ? "bg-[#17171c] border-[#17171c] text-white shadow-[0_18px_42px_rgba(23,23,28,0.16)]"
                   : "bg-[#f7f6f3] border-[#d9d9dd] text-[#212121] hover:border-[#17171c]"
@@ -221,7 +247,7 @@ export default function PackagesShowcase({
                 >
                   <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1 mb-2.5">
                     <span
-                      className={`text-[2.15rem] sm:text-[2.5rem] font-normal font-display tracking-[-0.03em] tabular-nums leading-none ${
+                      className={`whitespace-nowrap text-[2.15rem] sm:text-[2.5rem] lg:text-[1.75rem] xl:text-[2.5rem] font-normal font-display tracking-[-0.03em] tabular-nums leading-none ${
                         isFeatured ? "text-white" : "text-[#17171c]"
                       }`}
                     >
@@ -323,14 +349,14 @@ export default function PackagesShowcase({
                 <ProposalDialog defaultPackage={pkg.name}>
                   <button
                     type="button"
-                    aria-label={`Choose ${pkg.name}: Book a Free Strategy Call`}
+                    aria-label={`Choose ${pkg.name}: Book a free call`}
                     className={`w-full text-center py-3.5 px-6 min-h-[46px] rounded-full font-medium font-sans text-sm transition-[background-color,color,border-color,transform] duration-150 active:scale-[0.98] block cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] ${
                       isFeatured
                         ? "bg-[#ff7759] text-[#17171c] hover:bg-[#ff8c73]"
                         : "border border-[#17171c] bg-white text-[#17171c] hover:bg-[#17171c] hover:text-white"
                     }`}
                   >
-                    <span>Book a Free Strategy Call</span>
+                    <span>Book a free call</span>
                   </button>
                 </ProposalDialog>
               </div>
@@ -347,14 +373,14 @@ export default function PackagesShowcase({
           aria-labelledby="comparison-heading"
         >
           <div className="text-center mb-12">
-            <span className="mono-label text-[#ff7759] mb-2 block">
+            <span className="mono-label text-coral-ink mb-2 block">
               Side-by-Side Analysis · {meta.shortLabel}
             </span>
             <h2
               id="comparison-heading"
               className="section-heading text-3xl sm:text-5xl text-[#212121]"
             >
-              Detailed Package Comparison
+              Detailed package comparison
             </h2>
             <p className="text-[#616161] font-sans text-sm sm:text-base max-w-xl mx-auto mt-3">
               Compare every feature, platform capability, and deliverable across
@@ -366,11 +392,11 @@ export default function PackagesShowcase({
             </p>
           </div>
 
-          {/* Phones compare one plan at a time instead of scrolling sideways */}
+          {/* Phones and tablets compare one plan at a time instead of scrolling sideways */}
           <div
             role="group"
             aria-label="Plan shown in the comparison"
-            className="sm:hidden mb-3 grid grid-cols-3 gap-1 rounded-[14px] bg-[#eeece7] border border-[#d9d9dd] p-1"
+            className="lg:hidden mb-3 grid grid-cols-3 gap-1 rounded-[14px] bg-[#eeece7] border border-[#d9d9dd] p-1"
           >
             {meta.tierHeaders.map((tier, idx) => (
               <button
@@ -388,18 +414,18 @@ export default function PackagesShowcase({
           </div>
 
           <div className="overflow-x-auto rounded-[8px] border border-[#d9d9dd] bg-white">
-            <table className="w-full text-left border-collapse sm:min-w-[720px]">
+            <table className="w-full text-left border-collapse lg:min-w-[720px]">
               <thead>
                 <tr className="border-b border-[#d9d9dd] bg-[#eeece7]">
                   <th
                     scope="col"
-                    className="p-4 sm:p-5 font-mono text-xs uppercase tracking-[0.02em] font-normal text-[#616161] w-1/2 sm:w-2/5"
+                    className="p-4 sm:p-5 font-mono text-xs uppercase tracking-[0.02em] font-normal text-[#616161] w-1/2 lg:w-2/5"
                   >
                     Scope &amp; Capabilities
                   </th>
                   <th
                     scope="col"
-                    className={`p-4 sm:p-5 text-center font-mono text-xs uppercase tracking-[0.02em] font-normal text-[#212121] sm:w-1/5 ${phonePlan === 0 ? "" : "max-sm:hidden"}`}
+                    className={`p-4 sm:p-5 text-center font-mono text-xs uppercase tracking-[0.02em] font-normal text-[#212121] lg:w-1/5 ${phonePlan === 0 ? "" : "max-lg:hidden"}`}
                   >
                     {meta.tierHeaders[0].name}
                     <span className="block text-[#212121] font-sans font-medium text-sm mt-1 tabular-nums normal-case">
@@ -410,7 +436,7 @@ export default function PackagesShowcase({
                   </th>
                   <th
                     scope="col"
-                    className={`p-4 sm:p-5 text-center font-mono text-xs uppercase tracking-[0.02em] font-medium text-white sm:w-1/5 bg-[#003c33] sm:border-x border-[#195d52] ${phonePlan === 1 ? "" : "max-sm:hidden"}`}
+                    className={`p-4 sm:p-5 text-center font-mono text-xs uppercase tracking-[0.02em] font-medium text-white lg:w-1/5 bg-[#003c33] lg:border-x border-[#195d52] ${phonePlan === 1 ? "" : "max-lg:hidden"}`}
                   >
                     {meta.tierHeaders[1].name}
                     <span className="block text-white font-sans font-medium text-sm mt-1 tabular-nums normal-case">
@@ -421,7 +447,7 @@ export default function PackagesShowcase({
                   </th>
                   <th
                     scope="col"
-                    className={`p-4 sm:p-5 text-center font-mono text-xs uppercase tracking-[0.02em] font-normal text-[#212121] sm:w-1/5 ${phonePlan === 2 ? "" : "max-sm:hidden"}`}
+                    className={`p-4 sm:p-5 text-center font-mono text-xs uppercase tracking-[0.02em] font-normal text-[#212121] lg:w-1/5 ${phonePlan === 2 ? "" : "max-lg:hidden"}`}
                   >
                     {meta.tierHeaders[2].name}
                     <span className="block text-[#212121] font-sans font-medium text-sm mt-1 tabular-nums normal-case">
@@ -462,9 +488,9 @@ export default function PackagesShowcase({
                               key={meta.tierHeaders[planIdx].name}
                               className={`p-4 text-center font-sans text-sm ${
                                 planIdx === 1
-                                  ? "text-[#003c33] font-medium bg-white sm:border-x border-[#003c33]/25"
+                                  ? "text-[#003c33] font-medium bg-white lg:border-x border-[#003c33]/25"
                                   : "text-[#616161]"
-                              } ${planIdx === phonePlan ? "" : "max-sm:hidden"}`}
+                              } ${planIdx === phonePlan ? "" : "max-lg:hidden"}`}
                             >
                               <PlanValue value={value} />
                             </td>

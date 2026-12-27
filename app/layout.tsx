@@ -273,8 +273,8 @@ export default function RootLayout({
             <span className="sm:hidden">Web, CMS &amp; Mobile App slots open.</span>
             <span className="hidden sm:inline">Now accepting select custom web, CMS (WordPress, Shopify, Wix) &amp; mobile app projects.</span>
             <Link href="/contact" className="underline underline-offset-2 hover:text-[#ff7759] transition-colors font-medium shrink-0">
-              <span className="sm:hidden">Book a Free Strategy Call &rarr;</span>
-              <span className="hidden sm:inline">Book a Free Strategy Call &rarr;</span>
+              <span className="sm:hidden">Book a free call &rarr;</span>
+              <span className="hidden sm:inline">Book a free call &rarr;</span>
             </Link>
           </p>
         </aside>

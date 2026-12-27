@@ -90,7 +90,7 @@ export function WhiteLabelReasonsList({
 
             <div className="relative z-10 grid grid-cols-1 sm:grid-cols-12 gap-2.5 sm:gap-6 items-baseline">
               <div className="sm:col-span-5 flex items-baseline gap-3.5">
-                <span className="font-mono text-xs text-[#ff7759] tabular-nums shrink-0">
+                <span className="font-mono text-xs text-coral-ink tabular-nums shrink-0">
                   {reason.num}.
                 </span>
                 <h3 className="font-display text-lg sm:text-[21px] font-normal leading-[1.25] tracking-[-0.015em] text-[#17171c]">
@@ -294,7 +294,7 @@ export function WhiteLabelProcessSteps({
           id="partnership-process-heading"
           className="section-display text-3xl sm:text-5xl text-white mb-4"
         >
-          How Our Partnership Works
+          How our partnership works
         </h2>
         <p className="text-[#d9ebe6] text-sm sm:text-base font-sans leading-relaxed">
           A straightforward process designed to fit into your agency&apos;s

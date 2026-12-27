@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { projects } from "@/lib/projects";
+import { uiConceptHref, uiConcepts } from "@/lib/ui-concepts";
 import { CORE_SERVICES_PAGES } from "@/lib/core-services";
 import { getEnabledGrowthServices } from "@/lib/growth-services";
 
@@ -89,10 +90,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
+  const uiConceptRoutes: MetadataRoute.Sitemap = uiConcepts.map((concept) => ({
+    url: `${baseUrl}${uiConceptHref(concept)}`,
+    lastModified: currentDate,
+    changeFrequency: "monthly",
+    priority: 0.6,
+  }));
+
   return [
     ...staticRoutes,
     ...coreServiceRoutes,
     ...growthServiceRoutes,
     ...projectRoutes,
+    ...uiConceptRoutes,
   ];
 }

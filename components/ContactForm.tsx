@@ -101,7 +101,7 @@ export default function ContactForm() {
               <CheckCircle2 size={28} aria-hidden="true" />
             </div>
             <h2 className="card-heading text-2xl sm:text-3xl text-[#17171c] mb-3">
-              Message Received
+              Message received
             </h2>
             <p className="text-[#616161] font-sans text-sm sm:text-base max-w-md mb-8 leading-relaxed">
               Thank you for reaching out about{" "}
@@ -117,7 +117,7 @@ export default function ContactForm() {
               size="md"
               onClick={() => setSubmitted(false)}
             >
-              Send Another Message
+              Send another message
             </InteractiveButton>
           </motion.div>
         ) : (
@@ -135,7 +135,7 @@ export default function ContactForm() {
             {/* Clean Form Header */}
             <div className="pb-5 border-b border-[#eeece7]">
               <h2 className="card-heading text-2xl text-[#17171c] mb-1">
-                Tell Us About Your Project
+                Tell us about your project
               </h2>
               <p className="font-sans text-xs sm:text-sm text-[#616161]">
                 Takes under a minute. We reply personally within 24 hours.
@@ -183,7 +183,7 @@ export default function ContactForm() {
                   className="text-xs font-medium text-[#17171c] font-sans"
                 >
                   Your Name{" "}
-                  <span className="text-[#ff7759]" aria-hidden="true">
+                  <span className="text-coral-ink" aria-hidden="true">
                     *
                   </span>
                 </label>
@@ -210,7 +210,7 @@ export default function ContactForm() {
                   className="text-xs font-medium text-[#17171c] font-sans"
                 >
                   Email Address{" "}
-                  <span className="text-[#ff7759]" aria-hidden="true">
+                  <span className="text-coral-ink" aria-hidden="true">
                     *
                   </span>
                 </label>
@@ -299,7 +299,7 @@ export default function ContactForm() {
                 className="text-xs font-medium text-[#17171c] font-sans"
               >
                 How can we help?{" "}
-                <span className="text-[#ff7759]" aria-hidden="true">
+                <span className="text-coral-ink" aria-hidden="true">
                   *
                 </span>
               </label>
@@ -331,7 +331,7 @@ export default function ContactForm() {
                 fullWidth
                 disabled={isSubmitting}
               >
-                {isSubmitting ? "Sending Message..." : "Book My Free Strategy Call"}
+                {isSubmitting ? "Sending message..." : "Book my free call"}
               </InteractiveButton>
               <p className="text-center text-[#616161] text-xs font-sans mt-3">
                 Private and confidential. Your details are never shared.

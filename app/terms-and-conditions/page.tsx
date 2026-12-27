@@ -121,7 +121,7 @@ export default function TermsAndConditionsPage() {
           {/* Document Header */}
           <header className="mb-12 sm:mb-16">
             <div className="flex flex-wrap items-center gap-3 mb-3">
-              <span className="mono-label text-[#ff7759]">
+              <span className="mono-label text-coral-ink">
                 Specification // CRD-TERMS-2026-V1
               </span>
             </div>
@@ -143,7 +143,7 @@ export default function TermsAndConditionsPage() {
               </div>
               <div className="min-w-0">
                 <span className="text-[#75758a] block uppercase mb-1">Version</span>
-                <span className="text-[#ff7759] font-medium block">
+                <span className="text-coral-ink font-medium block">
                   Production · v1.0.0
                 </span>
               </div>
@@ -155,7 +155,7 @@ export default function TermsAndConditionsPage() {
                 <span className="text-[#75758a] block uppercase mb-1">Legal Contact</span>
                 <a 
                   href="mailto:hello@creativerealmdesigns.com" 
-                  className="text-[#ff7759] hover:text-[#ff7759] font-medium transition-colors break-words block"
+                  className="text-coral-ink hover:text-[#17171c] font-medium transition-colors break-words block"
                 >
                   Direct Legal Desk ↗
                 </a>
@@ -165,7 +165,7 @@ export default function TermsAndConditionsPage() {
 
           {/* Executive Summary / "Plain English" TL;DR Strip */}
           <div className="mb-14 p-6 sm:p-8 rounded-[16px] bg-[#eeece7] border border-[#d9d9dd]">
-            <span className="mono-label text-[#ff7759] block mb-3">
+            <span className="mono-label text-coral-ink block mb-3">
               Executive Summary • Plain English
             </span>
             <h2 className="card-heading text-[#17171c] mb-4">
@@ -197,7 +197,7 @@ export default function TermsAndConditionsPage() {
             <aside className="lg:col-span-4 hidden lg:block">
               <div className="sticky top-32 p-6 rounded-[8px] bg-[#eeece7] border border-[#d9d9dd] space-y-6">
                 <div className="border-b border-[#d9d9dd] pb-3">
-                  <span className="mono-label text-[#ff7759] text-xs block mb-1">
+                  <span className="mono-label text-coral-ink text-xs block mb-1">
                     Index &amp; Navigation
                   </span>
                   <h3 className="text-lg font-normal font-display text-[#17171c] tracking-tight">
@@ -227,7 +227,7 @@ export default function TermsAndConditionsPage() {
 
                 <div className="pt-4 border-t border-[#d9d9dd] space-y-2.5">
                   <div className="p-3.5 rounded-[8px] bg-white border border-[#d9d9dd] text-xs text-[#616161]">
-                    <span className="font-mono text-xs text-[#ff7759] uppercase block mb-1">Binding Agreement</span>
+                    <span className="font-mono text-xs text-coral-ink uppercase block mb-1">Binding Agreement</span>
                     Statements of Work (SOWs) govern individual project milestones and deliverables.
                   </div>
                   <a
@@ -246,7 +246,7 @@ export default function TermsAndConditionsPage() {
               {/* Section 01 */}
               <section id="introduction" className="scroll-mt-32 pb-10 border-b border-[#e5e7eb] space-y-4">
                 <div className="flex items-center gap-2">
-                  <span className="text-[#ff7759] font-mono text-xs uppercase tracking-wider font-semibold">
+                  <span className="text-coral-ink font-mono text-xs uppercase tracking-wider font-semibold">
                     Section // 01
                   </span>
                 </div>
@@ -267,7 +267,7 @@ export default function TermsAndConditionsPage() {
               {/* Section 02 */}
               <section id="studio-services" className="scroll-mt-32 pb-10 border-b border-[#e5e7eb] space-y-4">
                 <div className="flex items-center gap-2">
-                  <span className="text-[#ff7759] font-mono text-xs uppercase tracking-wider font-semibold">
+                  <span className="text-coral-ink font-mono text-xs uppercase tracking-wider font-semibold">
                     Section // 02
                   </span>
                 </div>
@@ -291,7 +291,7 @@ export default function TermsAndConditionsPage() {
               {/* Section 03 */}
               <section id="proposals-pricing" className="scroll-mt-32 pb-10 border-b border-[#e5e7eb] space-y-4">
                 <div className="flex items-center gap-2">
-                  <span className="text-[#ff7759] font-mono text-xs uppercase tracking-wider font-semibold">
+                  <span className="text-coral-ink font-mono text-xs uppercase tracking-wider font-semibold">
                     Section // 03
                   </span>
                 </div>
@@ -304,21 +304,21 @@ export default function TermsAndConditionsPage() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 my-4">
                   <div className="p-4 rounded-[8px] bg-[#eeece7] border border-[#d9d9dd]">
-                    <span className="font-mono text-xs text-[#ff7759] uppercase block mb-1">Starter Package</span>
+                    <span className="font-mono text-xs text-coral-ink uppercase block mb-1">Starter Package</span>
                     <div className="text-lg font-normal font-display text-[#17171c] mb-1 tabular-nums">
                       <RegionalPrice priceKey="pkg-starter" />
                     </div>
                     <p className="text-xs text-[#616161]">Custom 5-page business site, sub-800ms speed, 30-day technical warranty.</p>
                   </div>
                   <div className="p-4 rounded-[8px] bg-white border border-[#003c33]/30">
-                    <span className="font-mono text-xs text-[#ff7759] uppercase block mb-1">Growth Engine</span>
+                    <span className="font-mono text-xs text-coral-ink uppercase block mb-1">Growth Engine</span>
                     <div className="text-lg font-normal font-display text-[#17171c] mb-1 tabular-nums">
                       <RegionalPrice priceKey="pkg-growth" />
                     </div>
                     <p className="text-xs text-[#616161]">10-page flagship platform, regional SEO, micro-animations, 90-day warranty.</p>
                   </div>
                   <div className="p-4 rounded-[8px] bg-[#eeece7] border border-[#d9d9dd]">
-                    <span className="font-mono text-xs text-[#ff7759] uppercase block mb-1">Custom / Store Build</span>
+                    <span className="font-mono text-xs text-coral-ink uppercase block mb-1">Custom / Store Build</span>
                     <div className="text-lg font-normal font-display text-[#17171c] mb-1 tabular-nums">
                       <RegionalPrice priceKey="pkg-scale" />
                     </div>
@@ -334,7 +334,7 @@ export default function TermsAndConditionsPage() {
               {/* Section 04 */}
               <section id="milestones-billing" className="scroll-mt-32 pb-10 border-b border-[#e5e7eb] space-y-4">
                 <div className="flex items-center gap-2">
-                  <span className="text-[#ff7759] font-mono text-xs uppercase tracking-wider font-semibold">
+                  <span className="text-coral-ink font-mono text-xs uppercase tracking-wider font-semibold">
                     Section // 04
                   </span>
                 </div>
@@ -355,7 +355,7 @@ export default function TermsAndConditionsPage() {
               {/* Section 05 */}
               <section id="client-responsibilities" className="scroll-mt-32 pb-10 border-b border-[#e5e7eb] space-y-4">
                 <div className="flex items-center gap-2">
-                  <span className="text-[#ff7759] font-mono text-xs uppercase tracking-wider font-semibold">
+                  <span className="text-coral-ink font-mono text-xs uppercase tracking-wider font-semibold">
                     Section // 05
                   </span>
                 </div>
@@ -376,7 +376,7 @@ export default function TermsAndConditionsPage() {
               {/* Section 06 */}
               <section id="revisions-scope" className="scroll-mt-32 pb-10 border-b border-[#e5e7eb] space-y-4">
                 <div className="flex items-center gap-2">
-                  <span className="text-[#ff7759] font-mono text-xs uppercase tracking-wider font-semibold">
+                  <span className="text-coral-ink font-mono text-xs uppercase tracking-wider font-semibold">
                     Section // 06
                   </span>
                 </div>
@@ -394,7 +394,7 @@ export default function TermsAndConditionsPage() {
               {/* Section 07 */}
               <section id="ip-code-ownership" className="scroll-mt-32 pb-10 border-b border-[#e5e7eb] space-y-4">
                 <div className="flex items-center gap-2">
-                  <span className="text-[#ff7759] font-mono text-xs uppercase tracking-wider font-semibold">
+                  <span className="text-coral-ink font-mono text-xs uppercase tracking-wider font-semibold">
                     Section // 07
                   </span>
                 </div>
@@ -458,7 +458,7 @@ export default function TermsAndConditionsPage() {
               {/* Section 08 */}
               <section id="confidentiality-nda" className="scroll-mt-32 pb-10 border-b border-[#e5e7eb] space-y-4">
                 <div className="flex items-center gap-2">
-                  <span className="text-[#ff7759] font-mono text-xs uppercase tracking-wider font-semibold">
+                  <span className="text-coral-ink font-mono text-xs uppercase tracking-wider font-semibold">
                     Section // 08
                   </span>
                 </div>
@@ -476,7 +476,7 @@ export default function TermsAndConditionsPage() {
               {/* Section 09 */}
               <section id="technical-warranty" className="scroll-mt-32 pb-10 border-b border-[#e5e7eb] space-y-4">
                 <div className="flex items-center gap-2">
-                  <span className="text-[#ff7759] font-mono text-xs uppercase tracking-wider font-semibold">
+                  <span className="text-coral-ink font-mono text-xs uppercase tracking-wider font-semibold">
                     Section // 09
                   </span>
                 </div>
@@ -497,7 +497,7 @@ export default function TermsAndConditionsPage() {
               {/* Section 10 */}
               <section id="third-party-disclaimer" className="scroll-mt-32 pb-10 border-b border-[#e5e7eb] space-y-4">
                 <div className="flex items-center gap-2">
-                  <span className="text-[#ff7759] font-mono text-xs uppercase tracking-wider font-semibold">
+                  <span className="text-coral-ink font-mono text-xs uppercase tracking-wider font-semibold">
                     Section // 10
                   </span>
                 </div>
@@ -516,7 +516,7 @@ export default function TermsAndConditionsPage() {
               {/* Section 11 */}
               <section id="performance-seo" className="scroll-mt-32 pb-10 border-b border-[#e5e7eb] space-y-4">
                 <div className="flex items-center gap-2">
-                  <span className="text-[#ff7759] font-mono text-xs uppercase tracking-wider font-semibold">
+                  <span className="text-coral-ink font-mono text-xs uppercase tracking-wider font-semibold">
                     Section // 11
                   </span>
                 </div>
@@ -534,7 +534,7 @@ export default function TermsAndConditionsPage() {
               {/* Section 12 */}
               <section id="ai-tooling" className="scroll-mt-32 pb-10 border-b border-[#e5e7eb] space-y-4">
                 <div className="flex items-center gap-2">
-                  <span className="text-[#ff7759] font-mono text-xs uppercase tracking-wider font-semibold">
+                  <span className="text-coral-ink font-mono text-xs uppercase tracking-wider font-semibold">
                     Section // 12
                   </span>
                 </div>
@@ -552,7 +552,7 @@ export default function TermsAndConditionsPage() {
               {/* Section 13 */}
               <section id="limitation-liability" className="scroll-mt-32 pb-10 border-b border-[#e5e7eb] space-y-4">
                 <div className="flex items-center gap-2">
-                  <span className="text-[#ff7759] font-mono text-xs uppercase tracking-wider font-semibold">
+                  <span className="text-coral-ink font-mono text-xs uppercase tracking-wider font-semibold">
                     Section // 13
                   </span>
                 </div>
@@ -571,7 +571,7 @@ export default function TermsAndConditionsPage() {
               {/* Section 14 */}
               <section id="indemnification" className="scroll-mt-32 pb-10 border-b border-[#e5e7eb] space-y-4">
                 <div className="flex items-center gap-2">
-                  <span className="text-[#ff7759] font-mono text-xs uppercase tracking-wider font-semibold">
+                  <span className="text-coral-ink font-mono text-xs uppercase tracking-wider font-semibold">
                     Section // 14
                   </span>
                 </div>
@@ -586,7 +586,7 @@ export default function TermsAndConditionsPage() {
               {/* Section 15 */}
               <section id="termination" className="scroll-mt-32 pb-10 border-b border-[#e5e7eb] space-y-4">
                 <div className="flex items-center gap-2">
-                  <span className="text-[#ff7759] font-mono text-xs uppercase tracking-wider font-semibold">
+                  <span className="text-coral-ink font-mono text-xs uppercase tracking-wider font-semibold">
                     Section // 15
                   </span>
                 </div>
@@ -604,7 +604,7 @@ export default function TermsAndConditionsPage() {
               {/* Section 16 */}
               <section id="disputes-governing-law" className="scroll-mt-32 pb-10 border-b border-[#e5e7eb] space-y-4">
                 <div className="flex items-center gap-2">
-                  <span className="text-[#ff7759] font-mono text-xs uppercase tracking-wider font-semibold">
+                  <span className="text-coral-ink font-mono text-xs uppercase tracking-wider font-semibold">
                     Section // 16
                   </span>
                 </div>
@@ -627,7 +627,7 @@ export default function TermsAndConditionsPage() {
               {/* Section 17 */}
               <section id="contact-notices" className="scroll-mt-32 space-y-4">
                 <div className="flex items-center gap-2">
-                  <span className="text-[#ff7759] font-mono text-xs uppercase tracking-wider font-semibold">
+                  <span className="text-coral-ink font-mono text-xs uppercase tracking-wider font-semibold">
                     Section // 17
                   </span>
                 </div>
@@ -641,7 +641,7 @@ export default function TermsAndConditionsPage() {
                 {/* Direct Contact Panel */}
                 <div className="p-5 sm:p-10 rounded-[22px] bg-[#eeece7] border border-[#e5e7eb] mt-8">
                   <div className="flex items-center gap-2 mb-2">
-                    <span className="text-[#ff7759] font-mono text-xs uppercase tracking-widest font-semibold">
+                    <span className="text-coral-ink font-mono text-xs uppercase tracking-widest font-semibold">
                       Legal Desk
                     </span>
                   </div>
@@ -676,7 +676,7 @@ export default function TermsAndConditionsPage() {
                 <div className="pt-8 flex flex-wrap items-center justify-between gap-4">
                   <Link 
                     href="/" 
-                    className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#ff7759] font-semibold hover:text-[#ff7759] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4c6ee6] rounded-sm"
+                    className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-coral-ink font-semibold hover:text-[#ff7759] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4c6ee6] rounded-sm"
                   >
                     <ArrowLeft size={14} aria-hidden="true" />
                     <span>Return to Studio Home</span>

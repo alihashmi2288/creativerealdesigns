@@ -90,7 +90,7 @@ export default function ProposalDialog({
             className={`btn-primary ${triggerClassName}`}
             aria-label="Request a proposal"
           >
-            <span>Get a Proposal</span>
+            <span>Get a proposal</span>
           </Button>
         )}
       </DialogTrigger>
@@ -98,7 +98,7 @@ export default function ProposalDialog({
       <DialogContent className="sm:max-w-xl bg-white border border-[#d9d9dd] text-[#212121] p-6 sm:p-8 rounded-[22px]">
         <DialogHeader className="text-left space-y-2">
           <DialogTitle className="card-heading text-2xl sm:text-3xl text-[#212121] text-balance">
-            Book a Free Strategy Call
+            Book a free call
           </DialogTitle>
           <DialogDescription className="text-sm text-[#616161]">
             Tell us what you need. We reply within 24 hours with next steps and a written quote.

@@ -383,7 +383,7 @@ export default function Navbar() {
                                   }}
                                   className="group inline-flex items-center gap-1.5 text-xs font-medium text-white hover:text-[#ffad9b] transition-colors"
                                 >
-                                  <span>Explore all Core Services</span>
+                                  <span>Explore all core services</span>
                                   <ArrowRight
                                     size={13}
                                     aria-hidden="true"
@@ -400,7 +400,7 @@ export default function Navbar() {
                             >
                               <div>
                                 <div className="flex items-center justify-between gap-2 mb-4 px-2">
-                                  <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#ff7759] font-medium">
+                                  <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-coral-ink font-medium">
                                     Growth Services
                                   </span>
                                   <span className="px-2.5 py-0.5 rounded-full bg-white/8 border border-white/12 text-[#c8c8d2] font-mono text-[11px] uppercase tracking-[0.05em]">
@@ -557,10 +557,10 @@ export default function Navbar() {
           <ProposalDialog>
             <button
               type="button"
-              aria-label="Start a Project: Inquire with Creative Realm"
+              aria-label="Book a free call with Creative Realm"
               className="btn-primary hidden sm:inline-flex text-xs py-2.5 px-5 font-medium cursor-pointer"
             >
-              <span>Start a Project</span>
+              <span>Book a free call</span>
             </button>
           </ProposalDialog>
 
@@ -689,7 +689,7 @@ export default function Navbar() {
                               {/* Dark Obsidian Growth Panel */}
                               <div className="rounded-[14px] bg-[#17171c] border border-white/10 p-4 text-white">
                                 <div className="flex items-center justify-between mb-2">
-                                  <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#ff7759]">
+                                  <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-coral-ink">
                                     Growth Services
                                   </span>
                                   <span className="font-mono text-[11px] text-[#a9a9b5]">
@@ -752,7 +752,7 @@ export default function Navbar() {
                     type="button"
                     className="btn-primary w-full min-h-[44px] text-xs font-medium cursor-pointer"
                   >
-                    Start a Project
+                    Book a free call
                   </button>
                 </ProposalDialog>
 

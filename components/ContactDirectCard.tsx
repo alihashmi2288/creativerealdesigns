@@ -47,10 +47,10 @@ export default function ContactDirectCard() {
       {/* Top Header */}
       <div>
         <span className="mono-label text-[#ffad9b] mb-2 block">
-          What Happens Next
+          What happens next
         </span>
         <h2 className="card-heading text-2xl sm:text-3xl text-white mb-2">
-          Your Free 15-Min Call
+          Your free 15-minute call
         </h2>
         <p className="font-sans text-sm text-[#d9ebe6] leading-relaxed">
           You talk directly with the designer and developer who will build your

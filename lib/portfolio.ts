@@ -34,8 +34,6 @@ export interface UiMockupItem {
   summary: string;
   image: string;
   tags: string[];
-  /** Self-initiated design, not a client project. Always labelled on the page. */
-  studioConcept?: boolean;
 }
 
 export interface AppScreen {
@@ -419,6 +417,7 @@ export const homeShelfWebsites: WebsitePortfolioItem[] = HOME_SHELF_SLUGS.map(
   (slug) => approvedWebsites.find((w) => w.slug === slug)!
 ).filter(Boolean);
 
+/** Self-initiated designs, not client projects. Always labelled on the page. */
 export const uiMockups: UiMockupItem[] = [
   {
     id: "duskwell-store",
@@ -428,7 +427,6 @@ export const uiMockups: UiMockupItem[] = [
       "A product page lit by the product. Turn the dimmer down and the lamp, the wall and the page dim with it.",
     image: "/portfolio/web-design/studio/duskwell-store.webp",
     tags: ["E-commerce", "Product page", "3D render"],
-    studioConcept: true,
   },
   {
     id: "vesper-rail",
@@ -438,7 +436,6 @@ export const uiMockups: UiMockupItem[] = [
       "Book a cabin, see the bed you will sleep in, and get a knock with coffee before your stop.",
     image: "/portfolio/web-design/studio/vesper-rail.webp",
     tags: ["Mobile app", "Booking flow", "Illustration"],
-    studioConcept: true,
   },
   {
     id: "halle-nord",
@@ -448,7 +445,6 @@ export const uiMockups: UiMockupItem[] = [
       "Every seat in the hall on one screen, with the view and the sound from the one you pick.",
     image: "/portfolio/web-design/studio/halle-nord.webp",
     tags: ["Booking", "Seat map", "Responsive web"],
-    studioConcept: true,
   },
   {
     id: "slopebook",
@@ -458,44 +454,6 @@ export const uiMockups: UiMockupItem[] = [
       "A map that tells a grower which rows to pick first, and why, before the rain arrives.",
     image: "/portfolio/web-design/studio/slopebook.webp",
     tags: ["Dashboard", "Data map", "Web app"],
-    studioConcept: true,
-  },
-  {
-    id: "duskwell-app",
-    title: "Duskwell: lamp control",
-    category: "Smart home app",
-    summary:
-      "Three lighting moods, one dimmer. Each screen glows at the level the lamp is set to.",
-    image: "/portfolio/web-design/studio/duskwell-app.webp",
-    tags: ["Mobile app", "Controls", "Dark UI"],
-    studioConcept: true,
-  },
-  {
-    id: "epl-saas-dashboard",
-    title: "EPL SaaS Overview Dashboard",
-    category: "SaaS Dashboard UI",
-    summary:
-      "Clean healthcare and document-workflow analytics dashboard balancing status donut charts, filterable data tables, and calm hierarchy.",
-    image: "/portfolio/web-design/epl-saas-dashboard.webp",
-    tags: ["Dashboard UI", "Data Tables", "Design System"],
-  },
-  {
-    id: "pure-lite-branding",
-    title: "Pure Lite: Brand Identity System",
-    category: "Visual Identity & UI",
-    summary:
-      "Bold dark-mode beverage identity system spanning social templates, packaging art direction, and typography rules.",
-    image: "/portfolio/web-design/pure-lite-branding.webp",
-    tags: ["Brand Identity", "Dark Mode", "Typography"],
-  },
-  {
-    id: "pure-lite-web",
-    title: "Pure Lite: Web & Mobile Flow",
-    category: "Web Design Concept",
-    summary:
-      "Coordinated desktop and mobile commerce layout extending the Pure Lite identity into product highlights, reviews, and newsletter signup.",
-    image: "/portfolio/web-design/pure-lite-web.webp",
-    tags: ["E-Commerce UI", "Responsive Flow", "Editorial Layout"],
   },
 ];
 

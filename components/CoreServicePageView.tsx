@@ -293,8 +293,8 @@ export default function CoreServicePageView({
                 id="core-hero-heading"
                 className="product-display text-[2.35rem] sm:text-[3.35rem] lg:text-[4rem] leading-[1.03] text-white mb-4"
                 lines={[
-                  { text: "iPhone & Android Apps." },
-                  { text: "Built to Feel Native.", className: "text-[#ffad9b]" },
+                  { text: "iPhone & Android apps." },
+                  { text: "Built to feel native.", className: "text-[#ffad9b]" },
                 ]}
               />
 
@@ -737,7 +737,7 @@ export default function CoreServicePageView({
               size="md"
               className="shrink-0 self-start md:self-auto"
             >
-              View Full Portfolio
+              View full portfolio
             </InteractiveButton>
           </div>
 
@@ -828,7 +828,7 @@ export default function CoreServicePageView({
                           onClick={() => playNavTap()}
                           className="min-h-11 -my-3 text-[#17171c] hover:text-[#ff7759] inline-flex items-center gap-1 transition-colors"
                         >
-                          <span>Project Details</span>
+                          <span>Project details</span>
                           <ArrowRight size={12} aria-hidden="true" />
                         </Link>
                       ) : (
@@ -841,7 +841,7 @@ export default function CoreServicePageView({
                           rel="noopener noreferrer"
                           className="min-h-11 -my-3 text-[#003c33] hover:text-[#ff7759] inline-flex items-center gap-1 transition-colors"
                         >
-                          <span>Visit Live</span>
+                          <span>Visit live</span>
                           <ArrowUpRight size={12} aria-hidden="true" />
                         </a>
                       )}
@@ -1062,7 +1062,7 @@ export default function CoreServicePageView({
 
                     <div className="relative z-10 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-5 items-baseline">
                       <div className="sm:col-span-5 flex items-baseline gap-3">
-                        <span className="font-mono text-xs text-[#ff7759] tabular-nums shrink-0">
+                        <span className="font-mono text-xs text-coral-ink tabular-nums shrink-0">
                           {item.num}.
                         </span>
                         <h3 className="font-display text-lg font-normal leading-snug text-[#17171c]">
@@ -1091,7 +1091,7 @@ export default function CoreServicePageView({
               id="core-faq-heading"
               className="section-display text-3xl sm:text-5xl text-[#17171c]"
             >
-              Common Questions
+              Common questions
             </h2>
           </ScrollReveal>
 
@@ -1133,7 +1133,7 @@ export default function CoreServicePageView({
             <div className="bg-[#003c33] border border-[#195d52] rounded-[22px] px-6 sm:px-12 lg:px-16 py-14 sm:py-16 text-center text-white">
               <h2
                 id="core-cta-heading"
-                className="section-display text-3xl sm:text-5xl lg:text-[3.5rem] text-white mb-4 max-w-3xl mx-auto"
+                className="section-display text-3xl sm:text-5xl text-white mb-4 max-w-3xl mx-auto"
               >
                 {service.ctaHeadline}
               </h2>
@@ -1160,7 +1160,7 @@ export default function CoreServicePageView({
                   onClick={() => playNavTap()}
                   className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-sans font-medium text-[#e4f2ee] hover:text-white border border-[#195d52] hover:border-[#ffad9b]/70 transition-colors"
                 >
-                  <span>View Packages &amp; Pricing</span>
+                  <span>View packages &amp; pricing</span>
                   <ArrowRight size={14} aria-hidden="true" />
                 </Link>
               </div>

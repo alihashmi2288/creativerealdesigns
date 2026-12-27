@@ -9,14 +9,14 @@ import {
   Clock,
 } from "lucide-react";
 import HeroBackground from "@/components/HeroBackground";
-import HeroTicker from "@/components/HeroTicker";
+import HeroWork from "@/components/HeroWork";
 import ProposalDialog from "@/components/ProposalDialog";
 import PackagesShowcase from "@/components/PackagesShowcase";
 import DeliveryProcessSteps from "@/components/DeliveryProcessSteps";
 import GrowthServicesSection from "@/components/GrowthServicesSection";
 import PortfolioBookshelf from "@/components/PortfolioBookshelf";
 import PreFooterCta from "@/components/PreFooterCta";
-import TestimonialMarquee from "@/components/TestimonialMarquee";
+import ClientReviews from "@/components/ClientReviews";
 import MobileSpeedProof from "@/components/MobileSpeedProof";
 import FaqAccordion from "@/components/FaqAccordion";
 import ServiceIndexList, { type ServiceIndexItem } from "@/components/ServiceIndexList";
@@ -60,7 +60,7 @@ const homeFaqs = [
     a: "As a guideline (not fixed pricing), custom websites and WordPress, Shopify, or Wix sites start around $300, with full growth sites and online stores around $1,200 and larger custom builds at $2,500+. Mobile app design starts around $700, full iPhone & Android apps around $2,000, and advanced products at $4,000+. Every quote is tailored to your exact scope.",
   },
   {
-    q: "Should I pick WordPress / Shopify / Wix or a Custom Website?",
+    q: "Should I pick WordPress, Shopify, Wix or a custom website?",
     a: "Pick Shopify for an online store, or WordPress or Wix if you want a familiar editor to update pages yourself. Pick a Custom Website if you want maximum speed, unique features, and zero monthly builder fees. We'll recommend the honest best fit on your free call.",
   },
   {
@@ -125,18 +125,14 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
-      {/* 1. Hero Section — Architectural Curved Arcs, Capability Ticker & Dual Brand CTAs */}
+      {/* 1. Hero: headline, two actions, then real client sites in the first screen */}
       <section
-        className="relative flex items-center justify-center text-center px-4 sm:px-10 md:px-16 overflow-hidden pt-20 pb-20 sm:pt-28 sm:pb-24 min-h-[680px] sm:min-h-[760px] bg-white"
+        className="relative text-center px-4 sm:px-10 md:px-20 overflow-hidden pt-14 pb-14 sm:pt-20 sm:pb-20 bg-white"
         aria-labelledby="hero-title"
       >
         <HeroBackground />
 
-        <div className="w-full max-w-4xl min-w-0 z-10 px-1 sm:px-4">
-          <HeroEntrance delay={0} y={8} className="mb-7">
-            <HeroTicker />
-          </HeroEntrance>
-
+        <div className="relative z-10 mx-auto w-full max-w-4xl min-w-0">
           <SplitHeadlineReveal
             id="hero-title"
             as="h1"
@@ -149,7 +145,7 @@ export default function HomePage() {
           />
 
           <HeroEntrance delay={0.2} y={10}>
-            <p className="text-base sm:text-[17px] text-[#616161] max-w-[490px] mx-auto mb-9 font-normal leading-[1.5] font-sans">
+            <p className="text-base sm:text-[17px] text-[#616161] max-w-[490px] mx-auto mb-7 sm:mb-8 font-normal leading-[1.5] font-sans">
               Custom websites, Shopify &amp; WordPress stores, and iOS &amp;
               Android apps engineered to open in under a second and bring in
               booked client calls.
@@ -160,7 +156,7 @@ export default function HomePage() {
           <HeroEntrance
             delay={0.26}
             y={12}
-            className="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4"
+            className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4"
           >
             <MagneticWrap className="w-full sm:w-auto max-w-[320px]">
               <Link
@@ -168,7 +164,7 @@ export default function HomePage() {
                 prefetch={false}
                 className="inline-flex items-center justify-center w-full sm:w-auto h-[56px] px-8 rounded-full bg-[#17171c] text-white text-[15px] font-medium font-sans hover:bg-black hover:-translate-y-0.5 hover:shadow-[0_6px_22px_rgba(23,23,28,0.14)] active:scale-[0.97] transition-[background-color,transform,box-shadow] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759]"
               >
-                Explore Portfolio
+                Explore portfolio
               </Link>
             </MagneticWrap>
 
@@ -176,7 +172,7 @@ export default function HomePage() {
               <ProposalDialog>
                 <button
                   type="button"
-                  aria-label="Book a free 15-minute strategy call with Creative Realm"
+                  aria-label="Book a free call, takes 15 minutes"
                   className="group inline-flex items-center justify-center sm:justify-start gap-3 w-full sm:w-auto h-[56px] pl-2 pr-6 rounded-full bg-white border-[4px] border-[#f4f3ef] ring-1 ring-[#d9d9dd] hover:ring-[#17171c] hover:-translate-y-0.5 hover:shadow-[0_6px_22px_rgba(23,23,28,0.08)] active:scale-[0.97] transition-[transform,box-shadow] duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759]"
                 >
                   <span
@@ -201,14 +197,14 @@ export default function HomePage() {
                   </span>
                   <span className="flex flex-col items-start text-left leading-tight">
                     <span className="text-[14px] font-semibold text-[#17171c] font-sans">
-                      Chat for 15 minutes
+                      Book a free call
                     </span>
                     <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#616161] font-sans mt-0.5">
                       <span
                         className="size-2 rounded-full bg-[#003c33] shrink-0"
                         aria-hidden="true"
                       />
-                      <span>Book a free call</span>
+                      <span>Takes 15 minutes</span>
                     </span>
                   </span>
                 </button>
@@ -216,9 +212,16 @@ export default function HomePage() {
             </MagneticWrap>
           </HeroEntrance>
 
+        </div>
+
+        <div className="relative z-10 mx-auto max-w-7xl">
+          <HeroEntrance delay={0.32} y={16} className="mt-11 sm:mt-14">
+            <HeroWork />
+          </HeroEntrance>
+
           {/* High-Contrast Trust Strip (#616161 text + #212121 icons) */}
-          <HeroEntrance delay={0.36} y={10}>
-            <div className="mt-14 sm:mt-16 pt-8 border-t border-[#d9d9dd] grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-8 max-w-4xl mx-auto">
+          <HeroEntrance delay={0.4} y={10}>
+            <div className="mt-10 sm:mt-12 pt-7 sm:pt-8 border-t border-[#d9d9dd] grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-8">
             <div className="flex items-center justify-center gap-2 text-[#616161] min-w-0">
               <Gauge
                 className="text-[#212121] w-4 h-4 flex-shrink-0"
@@ -262,18 +265,23 @@ export default function HomePage() {
 
       {/* 2. What We Build — Editorial Service Index + Soft Stone Speed Proof */}
       <section
-        className="py-20 px-4 sm:px-10 md:px-20 bg-white border-t border-[#d9d9dd] cv-auto"
+        className="py-14 sm:py-20 px-4 sm:px-10 md:px-20 bg-white border-t border-[#d9d9dd] cv-auto"
         aria-labelledby="disciplines-heading"
       >
         <div className="max-w-7xl mx-auto">
-          <ScrollReveal className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-end mb-12">
-            <h2
-              id="disciplines-heading"
-              className="md:col-span-6 section-display text-3xl sm:text-5xl text-[#212121]"
-            >
-              What we build
-            </h2>
-            <p className="md:col-span-6 md:text-right text-[#616161] font-sans text-base sm:text-lg leading-relaxed">
+          <ScrollReveal className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-end mb-8 sm:mb-12">
+            <div className="md:col-span-7">
+              <span className="mono-label text-coral-ink mb-2.5 block">
+                Core services
+              </span>
+              <h2
+                id="disciplines-heading"
+                className="section-display text-3xl sm:text-5xl text-[#212121]"
+              >
+                What we build
+              </h2>
+            </div>
+            <p className="md:col-span-5 md:text-right text-[#616161] font-sans text-base sm:text-lg leading-relaxed">
               Everything you need to win customers online.
             </p>
           </ScrollReveal>
@@ -291,29 +299,29 @@ export default function HomePage() {
 
       {/* 3. Portfolio shelf: real work before the pitch */}
       <section
-        className="py-20 px-4 sm:px-10 md:px-20 bg-white border-t border-[#d9d9dd] cv-auto"
+        className="py-14 sm:py-20 px-4 sm:px-10 md:px-20 bg-white border-t border-[#d9d9dd] cv-auto"
         aria-labelledby="portfolio-teaser-heading"
       >
         <div className="max-w-7xl mx-auto">
-          <ScrollReveal className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-6">
+          <ScrollReveal className="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 sm:mb-12 gap-6">
             <div className="max-w-xl">
-              <span className="mono-label text-[#ff7759] mb-2.5 block">
+              <span className="mono-label text-coral-ink mb-2.5 block">
                 Selected Portfolio
               </span>
               <h2
                 id="portfolio-teaser-heading"
-                className="section-display text-3xl md:text-5xl text-[#212121]"
+                className="section-display text-3xl sm:text-5xl text-[#212121]"
               >
-                Explore Our Portfolio Shelf
+                Explore our portfolio shelf
               </h2>
             </div>
             <Link
               href="/portfolio"
               prefetch={false}
-              className="btn-pill-outline text-xs px-6 py-2.5 min-h-[44px] group flex items-center gap-2 font-medium"
-              aria-label="View Full Portfolio"
+              className="btn-pill-outline shrink-0 whitespace-nowrap text-xs px-6 py-2.5 min-h-[44px] group flex items-center gap-2 font-medium"
+              aria-label="View full portfolio"
             >
-              <span>View Full Portfolio</span>
+              <span>View full portfolio</span>
               <ArrowRight size={13} className="cr-arrow-nudge" aria-hidden="true" />
             </Link>
           </ScrollReveal>
@@ -333,32 +341,32 @@ export default function HomePage() {
 
       {/* 5. How It Works + Transparent Pricing in Deep Green Band (#003c33) */}
       <section
-        className="py-20 px-4 sm:px-10 md:px-20 bg-[#003c33] text-white cv-auto"
+        className="py-14 sm:py-20 px-4 sm:px-10 md:px-20 bg-[#003c33] text-white cv-auto"
         aria-labelledby="milestones-heading"
       >
         <div className="max-w-7xl mx-auto">
           <DeliveryProcessSteps
             headingId="milestones-heading"
             eyebrow="How We Work"
-            heading="From First Call to Live Launch in Three Simple Steps"
+            heading="From first call to live launch in three simple steps"
             description="No guesswork and no surprise bills. You review working progress every week until launch."
             className="!p-0 !border-0 !rounded-none"
           >
             {/* Flat White Pricing Container Inside Deep Green Band */}
             <ScrollScaleBand>
             <div
-              className="p-6 sm:p-10 rounded-[22px] bg-white text-[#212121] border border-[#195d52]"
+              className="px-4 py-8 sm:p-10 rounded-[22px] bg-white text-[#212121] border border-[#195d52]"
               aria-labelledby="pricing-heading"
             >
               <div className="text-center mb-8">
-                <span className="mono-label text-[#ff7759] mb-2 block">
+                <span className="mono-label text-coral-ink mb-2 block">
                   Transparent Pricing
                 </span>
                 <h3
                   id="pricing-heading"
                   className="section-heading text-2xl sm:text-4xl text-[#212121] mb-2"
                 >
-                  Clear Starting Prices, Tailored to Your Goals
+                  Clear starting prices, tailored to your goals
                 </h3>
                 <p className="text-[#616161] font-sans text-sm max-w-xl mx-auto">
                   Starting prices for websites, stores, apps, and SEO, shown in
@@ -400,41 +408,39 @@ export default function HomePage() {
 
       {/* 6. Client reviews, right after pricing */}
       <section
-        className="py-20 px-4 sm:px-10 md:px-20 bg-white border-b border-[#d9d9dd] cv-auto"
+        className="py-14 sm:py-20 px-4 sm:px-10 md:px-20 bg-white border-b border-[#d9d9dd] cv-auto"
         aria-labelledby="reviews-heading"
       >
         <div className="max-w-7xl mx-auto">
           <ScrollReveal>
             <div className="text-center mb-10">
-              <span className="mono-label text-[#ff7759] mb-2 block">
+              <span className="mono-label text-coral-ink mb-2 block">
                 Client Reviews
               </span>
               <h2 id="reviews-heading" className="section-heading text-3xl sm:text-5xl text-[#212121]">
-                What Our Clients Say
+                What our clients say
               </h2>
             </div>
-            <div className="w-full overflow-hidden">
-              <TestimonialMarquee />
-            </div>
+            <ClientReviews />
           </ScrollReveal>
         </div>
       </section>
 
       {/* 7. Top 4 FAQs */}
       <section
-        className="py-20 px-4 sm:px-10 md:px-20 bg-white cv-auto"
+        className="py-14 sm:py-20 px-4 sm:px-10 md:px-20 bg-white cv-auto"
         aria-labelledby="home-faq-heading"
       >
         <div className="max-w-4xl mx-auto">
-          <ScrollReveal className="text-center mb-12">
-            <span className="mono-label text-[#ff7759] mb-2 block">
+          <ScrollReveal className="text-center mb-8 sm:mb-12">
+            <span className="mono-label text-coral-ink mb-2 block">
               Quick Answers
             </span>
             <h2
               id="home-faq-heading"
               className="section-heading text-3xl sm:text-5xl text-[#212121]"
             >
-              Common Questions Before Getting Started
+              Common questions before getting started
             </h2>
           </ScrollReveal>
 
@@ -448,11 +454,11 @@ export default function HomePage() {
       <PreFooterCta
         headingId="cta-heading"
         eyebrow="Start Your Project"
-        headlineStart="Ready for a Website or App "
-        headlineAccent="That Brings In More Customers?"
-        description="Book a free strategy call. We'll listen to your goals and map out the clearest, fastest path to launch with a clear, tailored quote."
+        headlineStart="Ready for a website or app "
+        headlineAccent="that brings in more customers?"
+        description="Book a free call. We'll listen to your goals and map out the clearest, fastest path to launch with a clear, tailored quote."
         secondaryHref="/packages"
-        secondaryLabel="Compare All Packages"
+        secondaryLabel="Compare all packages"
       />
     </div>
   );

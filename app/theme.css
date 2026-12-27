@@ -17,6 +17,7 @@
   --color-muted: #93939f;
   --color-coral: #ff7759;
   --color-coral-soft: #ffad9b;
+  --color-coral-ink: #b84229; /* small coral text on light backgrounds (4.6:1 or better) */
   --color-hairline: #d9d9dd;
   --color-card-border: #f2f2f2;
   --color-focus-ring: #ff7759;
@@ -648,43 +649,36 @@
   animation: accordion-up 200ms var(--ease-out) forwards;
 }
 
-@keyframes cr-marquee {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-.cr-marquee-viewport {
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    #000000 5%,
-    #000000 95%,
-    transparent
+/* Review row: always rests on whole cards */
+.cr-snap-row {
+  --per-view: 1;
+  --gap: 16px;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc(
+    (100% - (var(--per-view) - 1) * var(--gap)) / var(--per-view)
   );
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent,
-    #000000 5%,
-    #000000 95%,
-    transparent
-  );
+  gap: var(--gap);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
 }
 
-.cr-marquee-track {
-  display: flex;
-  width: max-content;
-  will-change: transform;
-  animation: cr-marquee 48s linear infinite;
+.cr-snap-row > * {
+  scroll-snap-align: start;
 }
 
-.cr-marquee-viewport:hover .cr-marquee-track,
-.cr-marquee-viewport:focus-within .cr-marquee-track,
-.cr-marquee-track[data-paused="true"] {
-  animation-play-state: paused;
+@media (min-width: 700px) {
+  .cr-snap-row {
+    --per-view: 2;
+    --gap: 24px;
+  }
+}
+
+@media (min-width: 1100px) {
+  .cr-snap-row {
+    --per-view: 3;
+  }
 }
 
 /* GPU-only Hero & Headline Masked Entrance (zero SSR hydration drift, instant under reduced-motion) */
@@ -746,7 +740,7 @@
   }
 }
 
-/* Hero Architectural Curved Arc Waves & Capability Ticker */
+/* Hero Architectural Curved Arc Waves */
 @keyframes cr-line-pulse {
   0% {
     opacity: 0;
@@ -836,32 +830,6 @@
   }
 }
 
-.cr-hero-ticker {
-  mask-image: linear-gradient(
-    90deg,
-    transparent 0%,
-    #000000 12%,
-    #000000 88%,
-    transparent 100%
-  );
-  -webkit-mask-image: linear-gradient(
-    90deg,
-    transparent 0%,
-    #000000 12%,
-    #000000 88%,
-    transparent 100%
-  );
-}
-
-.cr-hero-ticker-track {
-  will-change: transform;
-  animation: cr-marquee 28s linear infinite;
-}
-
-.cr-hero-ticker:hover .cr-hero-ticker-track {
-  animation-play-state: paused;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -871,24 +839,6 @@
     animation: none;
     opacity: 0.35;
     transform: none;
-  }
-
-  .cr-hero-ticker-track {
-    animation: none;
-    transform: none;
-  }
-
-  .cr-marquee-viewport {
-    overflow-x: auto;
-  }
-
-  .cr-marquee-track {
-    animation: none;
-    transform: none;
-  }
-
-  .cr-marquee-duplicate {
-    display: none;
   }
 
   .cr-word-rise,
@@ -1192,8 +1142,11 @@
 .cr-cupboard-content-left {
   position: relative;
   z-index: 6;
-  padding: 68px 86px 0 64px;
-  max-width: 440px;
+  /* Same left edge as the page sections: 80px, or the 1280px container.
+     100% is one door, so half the page. */
+  --cr-footer-edge: max(80px, 100% - 640px);
+  padding: 68px 86px 0 var(--cr-footer-edge);
+  max-width: calc(376px + var(--cr-footer-edge));
 }
 
 .cr-cupboard-content-right {
@@ -1263,7 +1216,7 @@
 }
 
 .cr-deboss-word-left {
-  left: 56px;
+  left: max(72px, 100% - 648px);
 }
 
 .cr-deboss-word-right {
@@ -1436,13 +1389,13 @@
 /* Tablet & Laptop Adjustments */
 @media (max-width: 1180px) {
   .cr-cupboard-content-left {
-    padding: 56px 68px 0 36px;
+    padding: 56px 60px 0 80px;
   }
   .cr-cupboard-content-right {
     padding: 56px 32px 0 76px;
   }
   .cr-deboss-word-left {
-    left: 32px;
+    left: 74px;
   }
   .cr-deboss-word-right {
     left: 72px;
@@ -1457,7 +1410,7 @@
   }
 
   .cr-cupboard-content-left {
-    padding: 44px 44px 96px 18px;
+    padding: 44px 44px 96px 16px;
   }
 
   .cr-cupboard-content-right {
@@ -1553,7 +1506,7 @@
    links wrap onto more lines, need extra room above the vault label. */
 @media (max-width: 480px) {
   .cr-cupboard {
-    min-height: 812px;
+    min-height: 980px;
   }
 }
 

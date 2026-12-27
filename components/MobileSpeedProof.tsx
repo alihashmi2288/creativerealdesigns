@@ -90,14 +90,12 @@ export default function MobileSpeedProof() {
       100
   ); // 71%
 
-  // Human-friendly labels with zero mathematical/developer symbols
-  const humanLoadLabel =
-    progress >= 1 ? "0.8 sec" : `${frame.loadSeconds.toFixed(1)} sec`;
-  const humanScoreLabel = `${frame.phoneScore}`;
-  const humanSpeedLabel =
-    progress >= 1
-      ? "5 times"
-      : `${Math.max(1, Math.round(frame.speedMultiplier))} times`;
+  // The headline figures never count up: mid-count they would show our own
+  // sites as slow. Only the bars below animate.
+  const finalFrame = computeSpeedFrame(1);
+  const humanLoadLabel = `${SPEED_BENCHMARK.fastLoadSeconds} sec`;
+  const humanScoreLabel = `${finalFrame.phoneScore}`;
+  const humanSpeedLabel = `${Math.round(finalFrame.speedMultiplier)} times`;
 
   const fastScale = Math.max(0.015, frame.fastBarPercent / 100);
   const slowScale = Math.max(0.015, frame.slowBarPercent / 100);
@@ -112,7 +110,7 @@ export default function MobileSpeedProof() {
       {/* Top Row: Editorial Statement + Clean Hairline Figures (Zero Nested Cards) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end pb-8 sm:pb-10 border-b border-[#d9d9dd]">
         <div className="lg:col-span-7">
-          <h3 className="section-heading text-2xl sm:text-[34px] text-[#212121] mb-3.5 max-w-[26ch]">
+          <h3 className="section-heading text-2xl sm:text-4xl text-[#212121] mb-3.5 max-w-[26ch]">
             Slow websites lose half your mobile visitors before they read a word.
           </h3>
           <p className="text-[#616161] text-sm sm:text-base font-sans leading-relaxed max-w-[56ch]">
@@ -123,11 +121,11 @@ export default function MobileSpeedProof() {
         </div>
 
         {/* 3 Clean Editorial Figures separated by hairlines — zero math symbols */}
-        <div className="lg:col-span-5 grid grid-cols-3 gap-4 sm:gap-6 pt-6 lg:pt-0 border-t lg:border-t-0 border-[#d9d9dd]">
+        <div className="lg:col-span-5 grid grid-cols-[auto_auto_auto] justify-between gap-3 sm:gap-6 lg:gap-3 xl:gap-6 pt-6 lg:pt-0 border-t lg:border-t-0 border-[#d9d9dd]">
           <div className="min-w-0">
             <div
               data-testid="load-time-value"
-              className="font-display text-2xl sm:text-[28px] font-normal tracking-[-0.02em] text-[#003c33] tabular-nums leading-tight whitespace-nowrap"
+              className="font-display text-[22px] sm:text-[28px] lg:text-[22px] xl:text-[28px] font-normal tracking-[-0.02em] text-[#003c33] tabular-nums leading-tight whitespace-nowrap"
             >
               {humanLoadLabel}
             </div>
@@ -136,10 +134,10 @@ export default function MobileSpeedProof() {
             </div>
           </div>
 
-          <div className="min-w-0 border-l border-[#d9d9dd] pl-4 sm:pl-5">
+          <div className="min-w-0 border-l border-[#d9d9dd] pl-3 sm:pl-5 lg:pl-3 xl:pl-5">
             <div
               data-testid="speed-score-value"
-              className="font-display text-2xl sm:text-[28px] font-normal tracking-[-0.02em] text-[#212121] tabular-nums leading-tight whitespace-nowrap"
+              className="font-display text-[22px] sm:text-[28px] lg:text-[22px] xl:text-[28px] font-normal tracking-[-0.02em] text-[#212121] tabular-nums leading-tight whitespace-nowrap"
             >
               {humanScoreLabel}
             </div>
@@ -148,10 +146,10 @@ export default function MobileSpeedProof() {
             </div>
           </div>
 
-          <div className="min-w-0 border-l border-[#d9d9dd] pl-4 sm:pl-5">
+          <div className="min-w-0 border-l border-[#d9d9dd] pl-3 sm:pl-5 lg:pl-3 xl:pl-5">
             <div
               data-testid="speed-multiplier-value"
-              className="font-display text-2xl sm:text-[28px] font-normal tracking-[-0.02em] text-[#212121] tabular-nums leading-tight whitespace-nowrap"
+              className="font-display text-[22px] sm:text-[28px] lg:text-[22px] xl:text-[28px] font-normal tracking-[-0.02em] text-[#212121] tabular-nums leading-tight whitespace-nowrap"
             >
               {humanSpeedLabel}
             </div>

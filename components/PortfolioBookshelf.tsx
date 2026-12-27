@@ -171,7 +171,7 @@ export default function PortfolioBookshelf({ items }: PortfolioBookshelfProps) {
                   soundEnabled ? "Mute bookshelf sound" : "Enable bookshelf sound"
                 }
                 title={soundEnabled ? "Sound on" : "Sound muted"}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-[#d9d9dd] hover:border-[#17171c] text-[11px] font-mono text-[#212121] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759]"
+                className="inline-flex items-center gap-1.5 px-3 min-h-8 rounded-full bg-white border border-[#d9d9dd] hover:border-[#17171c] text-[11px] font-mono text-[#212121] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759]"
               >
                 {soundEnabled ? (
                   <Volume2 size={12} aria-hidden="true" />
@@ -188,12 +188,12 @@ export default function PortfolioBookshelf({ items }: PortfolioBookshelfProps) {
             </div>
           </div>
 
-          <div className="cr-shelf-stage relative pt-4 sm:pt-6 pb-2">
+          <div className="cr-shelf-stage @container relative pt-4 sm:pt-6 pb-2">
             <div
               role="tablist"
               aria-label="Featured portfolio project folios"
               onKeyDown={handleKeyDown}
-              className="flex items-end justify-center sm:justify-start gap-1.5 sm:gap-3 min-h-[296px] sm:min-h-[388px] px-1 sm:px-3"
+              className="flex items-end justify-center gap-[min(13px,2cqw)] min-h-[calc(min(420px,71.4cqw)+24px)]"
             >
               {items.map((project, idx) => {
                 const isSelected = idx === activeIndex;
@@ -234,8 +234,8 @@ export default function PortfolioBookshelf({ items }: PortfolioBookshelfProps) {
                     transition={SPRING_APPLE}
                     className={`relative shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] rounded-[6px] ${
                       isSelected
-                        ? "w-[186px] sm:w-[260px] h-[264px] sm:h-[364px] z-20"
-                        : "w-[30px] sm:w-[50px] h-[238px] sm:h-[316px] z-10"
+                        ? "w-[min(300px,51cqw)] h-[min(420px,71.4cqw)] z-20"
+                        : "w-[min(72px,9.6cqw)] h-[min(365px,62cqw)] z-10"
                     }`}
                     style={{
                       transformStyle: "preserve-3d",
@@ -276,6 +276,18 @@ export default function PortfolioBookshelf({ items }: PortfolioBookshelfProps) {
                           draggable={false}
                           loading="eager"
                         />
+
+                        {/* Jacket band: covers the line of text each screenshot cuts through */}
+                        <span
+                          aria-hidden="true"
+                          style={{
+                            backgroundColor: theme.spineBg,
+                            color: theme.spineFg,
+                          }}
+                          className="absolute inset-x-0 bottom-0 flex h-[13%] items-center pl-7 pr-4 text-left font-display text-[12px] sm:text-[14px] font-medium tracking-[-0.01em]"
+                        >
+                          <span className="truncate">{project.title}</span>
+                        </span>
 
                         {/* Realistic Left Hardcover Spine Hinge & Cloth Crease */}
                         <span
@@ -334,9 +346,9 @@ export default function PortfolioBookshelf({ items }: PortfolioBookshelfProps) {
 
                         <span
                           style={{ writingMode: "vertical-rl" }}
-                          className="rotate-180 font-display text-[11px] sm:text-[13px] font-medium tracking-[-0.01em] whitespace-nowrap truncate max-h-[158px] sm:max-h-[224px]"
+                          className="rotate-180 font-display text-[11px] sm:text-[13px] font-medium tracking-[-0.01em] whitespace-nowrap truncate max-h-[70%]"
                         >
-                          {project.title}
+                          {project.title.split(" / ")[0]}
                         </span>
 
                         <span
@@ -424,7 +436,7 @@ export default function PortfolioBookshelf({ items }: PortfolioBookshelfProps) {
                   prefetch={false}
                   className="btn-primary text-xs sm:text-sm px-6 py-3 min-h-[44px] inline-flex items-center gap-2"
                 >
-                  <span>View Project Details</span>
+                  <span>View project details</span>
                   <ArrowRight size={14} aria-hidden="true" />
                 </Link>
                 <a
@@ -433,7 +445,7 @@ export default function PortfolioBookshelf({ items }: PortfolioBookshelfProps) {
                   rel="noopener noreferrer"
                   className="btn-pill-outline text-xs sm:text-sm px-5 py-3 min-h-[44px] inline-flex items-center gap-1.5"
                 >
-                  <span>Visit Live Site</span>
+                  <span>Visit live site</span>
                   <ArrowUpRight size={14} aria-hidden="true" />
                 </a>
               </div>

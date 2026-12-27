@@ -108,7 +108,7 @@ export default function AboutPage() {
             <header className="mb-20 lg:mb-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
               <div className="lg:col-span-6">
                 <HeroEntrance delay={0} y={10}>
-                  <span className="mono-label text-[#ff7759] mb-3 block">
+                  <span className="mono-label text-coral-ink mb-3 block">
                     About Creative Realm Designs
                   </span>
                 </HeroEntrance>
@@ -117,7 +117,7 @@ export default function AboutPage() {
                   as="h1"
                   className="product-display text-[2.15rem] sm:text-5xl lg:text-[3.05rem] xl:text-[3.3rem] leading-[1.12] text-[#17171c] mb-5"
                   lines={[
-                    { text: "Websites, Stores & Apps" },
+                    { text: "Websites, stores & apps" },
                     {
                       text: "Built to Win Customers",
                       className: "text-[#ff7759]",
@@ -146,7 +146,7 @@ export default function AboutPage() {
                       variant="primary"
                       size="lg"
                     >
-                      Book a Free 15-Min Call
+                      Book a free call
                     </InteractiveButton>
                   </ProposalDialog>
                   <InteractiveButton
@@ -155,7 +155,7 @@ export default function AboutPage() {
                     variant="primary"
                     size="lg"
                   >
-                    See Our Work
+                    See our work
                   </InteractiveButton>
                 </HeroEntrance>
               </div>
@@ -214,14 +214,14 @@ export default function AboutPage() {
               aria-labelledby="values-heading"
             >
               <ScrollReveal className="text-center mb-10">
-                <span className="mono-label text-[#ff7759] mb-2 block">
+                <span className="mono-label text-coral-ink mb-2 block">
                   How We Work
                 </span>
                 <h2
                   id="values-heading"
                   className="section-heading text-3xl sm:text-5xl text-[#17171c]"
                 >
-                  Why Business Owners Choose Us
+                  Why business owners choose us
                 </h2>
               </ScrollReveal>
 
@@ -234,14 +234,14 @@ export default function AboutPage() {
               aria-labelledby="team-heading"
             >
               <ScrollReveal className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-                <span className="mono-label text-[#ff7759] mb-2 block">
+                <span className="mono-label text-coral-ink mb-2 block">
                   Your Project Team
                 </span>
                 <h2
                   id="team-heading"
                   className="section-heading text-3xl sm:text-5xl text-[#17171c] mb-3"
                 >
-                  Three Specialists Behind Every Project
+                  Three specialists behind every project
                 </h2>
                 <p className="text-[#616161] font-sans text-sm sm:text-base leading-relaxed">
                   Every project includes a dedicated designer, developer, and
@@ -261,7 +261,7 @@ export default function AboutPage() {
               <DeliveryProcessSteps
                 headingId="about-process-heading"
                 eyebrow="Step by Step"
-                heading="From First Call to Launch in Three Simple Steps"
+                heading="From first call to launch in three simple steps"
                 description="You know what happens at every stage, review real progress each week, and launch with full ownership."
               />
             </section>
@@ -272,14 +272,14 @@ export default function AboutPage() {
               aria-labelledby="about-faq-heading"
             >
               <ScrollReveal className="text-center mb-10">
-                <span className="mono-label text-[#ff7759] mb-2 block">
+                <span className="mono-label text-coral-ink mb-2 block">
                   Quick Answers
                 </span>
                 <h2
                   id="about-faq-heading"
                   className="section-heading text-3xl sm:text-5xl text-[#17171c]"
                 >
-                  Common Questions About Working With Us
+                  Common questions about working with us
                 </h2>
               </ScrollReveal>
 
@@ -290,7 +290,7 @@ export default function AboutPage() {
             <ScrollReveal>
               <div className="max-w-4xl mx-auto rounded-[16px] bg-[#eeece7] border border-[#d9d9dd] px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div className="text-center sm:text-left">
-                  <span className="font-mono text-[11px] uppercase tracking-[0.04em] text-[#ff7759] block">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.04em] text-coral-ink block">
                     Follow Our Studio
                   </span>
                   <span className="font-sans text-sm font-medium text-[#17171c]">
@@ -310,11 +310,11 @@ export default function AboutPage() {
         <PreFooterCta
           headingId="about-cta-heading"
           eyebrow="Get Started"
-          headlineStart="Ready for a Website "
-          headlineAccent="That Brings In Real Calls?"
+          headlineStart="Ready for a website "
+          headlineAccent="that brings in real calls?"
           description="Tell us what you want to build. We will suggest the clearest path forward and send a written quote within 24 hours."
           secondaryHref="/portfolio"
-          secondaryLabel="See Our Portfolio"
+          secondaryLabel="See our portfolio"
         />
       </div>
     </>
