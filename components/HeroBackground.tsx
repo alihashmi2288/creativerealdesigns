@@ -16,6 +16,7 @@ export default function HeroBackground() {
         }}
       />
 
+      <div className="cr-hero-arcs">
       {/* Desktop Left Curved Architectural Lines */}
       <div className="cr-hero-arcs-left">
         {sideLines.map((i) => (
@@ -59,6 +60,8 @@ export default function HeroBackground() {
             }}
           />
         ))}
+      </div>
+
       </div>
 
       {/* Progressive bottom white fade into the next section */}

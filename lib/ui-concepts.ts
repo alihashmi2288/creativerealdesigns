@@ -157,11 +157,6 @@ export const getUiConcept = (slug: string) =>
 
 export const uiConceptHref = (concept: UiConcept) => `/portfolio/ui-ux/${concept.slug}`;
 
-/** Shown in the opening screen of the homepage, in this order. */
-export const heroConcepts = ["odile-verran", "burrowe", "sunhold", "muckabout"]
-  .map(getUiConcept)
-  .filter((concept) => concept !== undefined);
-
 /** Every screen is 16:10. `index` starts at 0. */
 export const uiConceptScreenImage = (concept: UiConcept, index: number) => {
   const base = `/portfolio/ui-ux/${concept.slug}/${index + 1}`;

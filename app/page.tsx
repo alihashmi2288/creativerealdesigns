@@ -9,7 +9,7 @@ import {
   Clock,
 } from "lucide-react";
 import HeroBackground from "@/components/HeroBackground";
-import HeroWork from "@/components/HeroWork";
+import HeroGallery from "@/components/HeroGallery";
 import ProposalDialog from "@/components/ProposalDialog";
 import PackagesShowcase from "@/components/PackagesShowcase";
 import DeliveryProcessSteps from "@/components/DeliveryProcessSteps";
@@ -125,9 +125,9 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
-      {/* 1. Hero: headline, two actions, then our best designs in the first screen */}
+      {/* 1. Hero: headline, two actions, then our work on a curved 3D wall */}
       <section
-        className="relative text-center px-4 sm:px-10 md:px-20 overflow-hidden pt-14 pb-14 sm:pt-20 sm:pb-20 bg-white"
+        className="relative text-center px-4 sm:px-10 md:px-20 overflow-hidden pt-12 pb-14 sm:pt-14 sm:pb-20 bg-white"
         aria-labelledby="hero-title"
       >
         <HeroBackground />
@@ -214,11 +214,16 @@ export default function HomePage() {
 
         </div>
 
-        <div className="relative z-10 mx-auto max-w-7xl">
-          <HeroEntrance delay={0.32} y={16} className="mt-11 sm:mt-14">
-            <HeroWork />
-          </HeroEntrance>
+        {/* Edge to edge: cancels the section's side padding */}
+        <HeroEntrance
+          delay={0.32}
+          y={16}
+          className="relative z-10 mt-8 sm:mt-6 -mx-4 sm:-mx-10 md:-mx-20"
+        >
+          <HeroGallery />
+        </HeroEntrance>
 
+        <div className="relative z-10 mx-auto max-w-7xl">
           {/* High-Contrast Trust Strip (#616161 text + #212121 icons) */}
           <HeroEntrance delay={0.4} y={10}>
             <div className="mt-10 sm:mt-12 pt-7 sm:pt-8 border-t border-[#d9d9dd] grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-8">
