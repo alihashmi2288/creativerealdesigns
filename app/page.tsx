@@ -13,11 +13,11 @@ import HeroGallery from "@/components/HeroGallery";
 import ProposalDialog from "@/components/ProposalDialog";
 import PackagesShowcase from "@/components/PackagesShowcase";
 import DeliveryProcessSteps from "@/components/DeliveryProcessSteps";
-import GrowthServicesSection from "@/components/GrowthServicesSection";
 import PortfolioBookshelf from "@/components/PortfolioBookshelf";
 import PreFooterCta from "@/components/PreFooterCta";
 import ClientReviews from "@/components/ClientReviews";
 import FaqAccordion from "@/components/FaqAccordion";
+import GrowthServices from "@/components/home-sections/GrowthServices";
 import HomeServices from "@/components/home-sections/HomeServices";
 import SpeedRace from "@/components/home-sections/SpeedRace";
 import { projects } from "@/lib/projects";
@@ -282,7 +282,9 @@ export default function HomePage() {
       </section>
 
       {/* 4. Dedicated Growth Services Section (Secondary — Right After Core, Above Packages) */}
-      <GrowthServicesSection />
+      <div id="growth-services" className="scroll-mt-24">
+        <GrowthServices />
+      </div>
 
       {/* 5. How It Works + Transparent Pricing in Deep Green Band (#003c33) */}
       <section
