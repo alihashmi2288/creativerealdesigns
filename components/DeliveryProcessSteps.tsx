@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useId, useState } from "react";
+import React, { useCallback, useId, useRef, useState } from "react";
 import { Check } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import {
@@ -8,6 +8,7 @@ import {
   SPRING_APPLE_FAST,
   SPRING_SNAPPY,
 } from "@/components/MotionPrimitives";
+import ProcessLine from "@/components/ProcessLine";
 import { playDeliveryStep } from "@/lib/book-sounds";
 
 export interface ProcessStepItem {
@@ -82,23 +83,34 @@ export default function DeliveryProcessSteps({
   const pillGroupId = useId();
   const shouldReduceMotion = useReducedMotion();
 
-  const progressScale = (activeIndex + 1) / STANDARD_DELIVERY_STEPS.length;
+  // The line draws as the page scrolls and lights each step it reaches.
+  // Pointing at or choosing a step still highlights it until the line reaches the next one.
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [reached, setReached] = useState(-1);
+  const handleReach = useCallback((step: number) => {
+    setReached(step);
+    setActiveIndex(Math.max(0, step));
+  }, []);
 
   const handleStepSelect = (idx: number) => {
     setActiveIndex(idx);
     playDeliveryStep(idx, "select");
   };
 
-  const handleStepHover = (idx: number) => {
-    if (idx === activeIndex) return;
+  // Scrolling also slides cards under a resting pointer, so only real movement counts
+  const handleStepHover = (idx: number, e: React.MouseEvent) => {
+    if (idx === activeIndex || (!e.movementX && !e.movementY)) return;
     setActiveIndex(idx);
     playDeliveryStep(idx, "hover");
   };
 
   return (
     <div
-      className={`bg-[#003c33] border border-[#195d52] rounded-[22px] p-6 sm:p-10 lg:p-14 text-white ${className}`}
+      ref={rootRef}
+      className={`relative bg-[#003c33] border border-[#195d52] rounded-[22px] p-6 sm:p-10 lg:p-14 text-white ${className}`}
     >
+      <ProcessLine root={rootRef} reached={reached} onReach={handleReach} />
+
       <ScrollReveal className="max-w-2xl mx-auto text-center mb-10 sm:mb-12">
         <span className="mono-label text-xs sm:text-[14px] text-[#ffad9b] mb-3 block">
           {eyebrow}
@@ -117,35 +129,22 @@ export default function DeliveryProcessSteps({
       {/* Connected timeline: labels the steps when the cards sit side by side */}
       <div className="relative mb-8 hidden lg:block">
         <div
-          aria-hidden="true"
-          className="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-[2px] bg-[#195d52] rounded-full overflow-hidden"
-        >
-          <motion.div
-            style={{ transformOrigin: "left center" }}
-            animate={{ scaleX: progressScale }}
-            transition={
-              shouldReduceMotion ? { duration: 0 } : SPRING_SNAPPY
-            }
-            className="h-full w-full bg-[#ff7759]"
-          />
-        </div>
-
-        <div
           role="tablist"
           aria-label="Delivery process steps"
           className="relative z-10 grid grid-cols-3 gap-3 sm:gap-6"
         >
           {STANDARD_DELIVERY_STEPS.map((step, idx) => {
             const isActive = idx === activeIndex;
-            const isCompleted = idx < activeIndex;
+            const isCompleted = !isActive && idx <= reached;
             return (
               <div key={step.number} className="flex justify-start">
                 <button
                   type="button"
                   role="tab"
+                  data-line-pill=""
                   aria-selected={isActive}
                   onClick={() => handleStepSelect(idx)}
-                  onMouseEnter={() => handleStepHover(idx)}
+                  onMouseMove={(e) => handleStepHover(idx, e)}
                   className={`relative inline-flex items-center gap-2 px-4 sm:px-5 py-2 min-h-[40px] rounded-full font-sans text-xs sm:text-sm font-medium border transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] ${
                     isActive
                       ? "border-white text-[#003c33]"
@@ -182,14 +181,15 @@ export default function DeliveryProcessSteps({
         </div>
       </div>
 
-      {/* Checklist Cards */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-3 sm:gap-6 items-stretch">
+      {/* Checklist Cards: the line runs down the left of them until they sit side by side */}
+      <div className="pl-[30px] lg:pl-0 grid grid-cols-1 lg:grid-cols-3 gap-3 sm:gap-6 items-stretch">
         {STANDARD_DELIVERY_STEPS.map((step, idx) => {
           const isActive = idx === activeIndex;
           return (
             <motion.article
               key={step.number}
-              onMouseEnter={() => handleStepHover(idx)}
+              data-line-card=""
+              onMouseMove={(e) => handleStepHover(idx, e)}
               onClick={() => handleStepSelect(idx)}
               animate={
                 shouldReduceMotion
@@ -252,7 +252,11 @@ export default function DeliveryProcessSteps({
         })}
       </div>
 
-      {children && <div className="mt-12 sm:mt-16">{children}</div>}
+      {children && (
+        <div data-line-end="" className="relative z-10 mt-12 sm:mt-16">
+          {children}
+        </div>
+      )}
     </div>
   );
 }

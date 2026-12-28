@@ -17,9 +17,9 @@ import GrowthServicesSection from "@/components/GrowthServicesSection";
 import PortfolioBookshelf from "@/components/PortfolioBookshelf";
 import PreFooterCta from "@/components/PreFooterCta";
 import ClientReviews from "@/components/ClientReviews";
-import MobileSpeedProof from "@/components/MobileSpeedProof";
 import FaqAccordion from "@/components/FaqAccordion";
-import ServiceIndexList, { type ServiceIndexItem } from "@/components/ServiceIndexList";
+import HomeServices from "@/components/home-sections/HomeServices";
+import SpeedRace from "@/components/home-sections/SpeedRace";
 import { projects } from "@/lib/projects";
 import { HOME_SHELF_SLUGS } from "@/lib/portfolio";
 import {
@@ -85,37 +85,6 @@ const faqSchema = {
     },
   })),
 };
-
-const coreServices: ServiceIndexItem[] = [
-  {
-    title: "Custom websites",
-    priceKey: "service-web-development",
-    desc: "Hand-coded sites built around your brand so pages open in under a second with zero monthly builder fees.",
-    href: "/services/websites",
-    cta: "Explore Websites",
-  },
-  {
-    title: "WordPress, Shopify & Wix",
-    priceKey: "service-cms-website-design",
-    desc: "Custom-branded stores and business sites your team can edit easily, delivered with short walkthrough videos.",
-    href: "/services/websites",
-    cta: "Explore Website Builds",
-  },
-  {
-    title: "iOS & Android apps",
-    priceKey: "service-mobile-app-design",
-    desc: "Clickable phone prototypes before code, followed by full engineering and App Store / Google Play launch.",
-    href: "/services/mobile-apps",
-    cta: "Explore Mobile Apps",
-  },
-  {
-    title: "SEO & AI search (GEO)",
-    priceKey: "service-seo-services",
-    desc: "Google Search, local maps, and AI citation optimization so buyers find you on Google, ChatGPT, and Copilot.",
-    href: "/services/seo",
-    cta: "Explore SEO & AI Search",
-  },
-];
 
 export default function HomePage() {
   return (
@@ -268,39 +237,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2. What We Build — Editorial Service Index + Soft Stone Speed Proof */}
-      <section
-        className="py-14 sm:py-20 px-4 sm:px-10 md:px-20 bg-white border-t border-[#d9d9dd] cv-auto"
-        aria-labelledby="disciplines-heading"
-      >
-        <div className="max-w-7xl mx-auto">
-          <ScrollReveal className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-end mb-8 sm:mb-12">
-            <div className="md:col-span-7">
-              <span className="mono-label text-coral-ink mb-2.5 block">
-                Core services
-              </span>
-              <h2
-                id="disciplines-heading"
-                className="section-display text-3xl sm:text-5xl text-[#212121]"
-              >
-                What we build
-              </h2>
-            </div>
-            <p className="md:col-span-5 md:text-right text-[#616161] font-sans text-base sm:text-lg leading-relaxed">
-              Everything you need to win customers online.
-            </p>
-          </ScrollReveal>
-
-          <div className="mb-14">
-            <ServiceIndexList items={coreServices} />
-          </div>
-
-          {/* Animated Mobile Speed Proof Strip — Soft Stone (#eeece7) 22px Band */}
-          <ScrollReveal>
-            <MobileSpeedProof />
-          </ScrollReveal>
-        </div>
-      </section>
+      {/* 2. What we build: four working samples, then the speed race.
+          Both run edge to edge, so no padded or clipped wrapper here. */}
+      <HomeServices />
+      <SpeedRace />
 
       {/* 3. Portfolio shelf: real work before the pitch */}
       <section
