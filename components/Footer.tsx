@@ -759,6 +759,15 @@ export default function Footer() {
                     </li>
                     <li>
                       <Link
+                        href="/services/ai"
+                        prefetch={false}
+                        className="inline-block py-2 sm:py-0 leading-[1.5] hover:text-[#17171c] transition-colors duration-200"
+                      >
+                        AI Services &amp; Products
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
                         href="/white-label"
                         prefetch={false}
                         className="inline-block py-2 sm:py-0 leading-[1.5] hover:text-[#17171c] transition-colors duration-200 focus-visible:outline-none focus-visible:underline"

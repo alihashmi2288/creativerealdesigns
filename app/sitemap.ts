@@ -3,6 +3,7 @@ import { projects } from "@/lib/projects";
 import { uiConceptHref, uiConcepts } from "@/lib/ui-concepts";
 import { CORE_SERVICES_PAGES } from "@/lib/core-services";
 import { getEnabledGrowthServices } from "@/lib/growth-services";
+import { AI_PAGE_HREF } from "@/lib/ai-services";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const rawBaseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://creativerealmdesigns.com";
@@ -18,6 +19,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/services`,
+      lastModified: currentDate,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}${AI_PAGE_HREF}`,
       lastModified: currentDate,
       changeFrequency: "weekly",
       priority: 0.9,

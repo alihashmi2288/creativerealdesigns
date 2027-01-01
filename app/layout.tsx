@@ -165,7 +165,10 @@ const agencySchema = {
         "iOS & Android Mobile App Development",
         "High-Speed Web Development",
         "Google Search Engine Optimization",
-        "Figma UI/UX Design Systems"
+        "Figma UI/UX Design Systems",
+        "AI Chatbot Integration",
+        "AI Agent Development",
+        "Business Workflow Automation"
       ],
       "hasOfferCatalog": {
         "@type": "OfferCatalog",

@@ -1,3 +1,5 @@
+import { AI_PRODUCTS, AI_SERVICES, aiProductQuote } from "./ai-services";
+
 export interface ProposalOptionGroup {
   label: string;
   options: { value: string; label: string }[];
@@ -107,6 +109,17 @@ export const proposalOptionGroups: ProposalOptionGroup[] = [
         label: "Brand Identity",
       },
     ],
+  },
+  {
+    label: "AI Services",
+    options: [
+      ...AI_SERVICES.map((s) => ({ value: s.quote, label: s.title })),
+      { value: "AI Services: not sure yet", label: "AI, but not sure what yet" },
+    ],
+  },
+  {
+    label: "Your Own Version of a Product",
+    options: AI_PRODUCTS.map((p) => ({ value: aiProductQuote(p.name), label: p.name })),
   },
 ];
 

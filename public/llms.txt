@@ -14,6 +14,33 @@
 - [Custom High-Speed Web Design & Engineering](https://creativerealmdesigns.com/services#web-development): Hand-coded Next.js websites built for sub-800ms mobile speeds, 98+ Google PageSpeed scores, and 100% code ownership with zero mandatory monthly builder fees.
 - [Technical Google SEO](https://creativerealmdesigns.com/services#seo-services): Schema.org rich markup, semantic architecture, Core Web Vitals optimization, and Google Search Console setup across custom and CMS websites.
 
+## AI Services
+- [AI chatbot integration](https://creativerealmdesigns.com/services/ai#chatbots): A chatbot for your website or WhatsApp that answers from your own documents and shows where each answer came from. When it isn't sure, it hands the chat to a person.
+- [AI agents](https://creativerealmdesigns.com/services/ai#agents): A chatbot replies. An agent also checks the calendar, moves the booking and tells the customer. Works over chat, WhatsApp, email and phone.
+- [Workflow automation](https://creativerealmdesigns.com/services/ai#automation): One order often means typing the same details into several tools. We connect them, so the update happens once.
+- [ChatGPT and Claude connection](https://creativerealmdesigns.com/services/ai#assistants): Your team asks ChatGPT or Claude about live stock, orders or customers. Your server decides who can see what.
+- [AI-built app repair](https://creativerealmdesigns.com/services/ai#app-repair): Built something in Lovable, Bolt, Replit or Cursor? We secure the logins, protect the data and test it before launch.
+
+## AI Products (live demos, adapted to each client)
+- [AI Ops](https://creativerealmdesigns.com/services/ai#ai-ops): One desk for your AI receptionist, your company knowledge and the bookings they bring in.
+- [CRM](https://creativerealmdesigns.com/services/ai#crm): Follow every lead from first message to paid invoice, with WhatsApp in the same place.
+- [ERP](https://creativerealmdesigns.com/services/ai#erp): Run construction and property projects, from purchase requests to double-entry accounts.
+- [HRM](https://creativerealmdesigns.com/services/ai#hrm): Attendance, leave, payroll and payslips for the whole team, plus hiring.
+- [Booking and POS](https://creativerealmdesigns.com/services/ai#booking-pos): Take bookings online, check guests in by QR code and ring up sales at the counter.
+- [Client Portal](https://creativerealmdesigns.com/services/ai#client-portal): Give clients one place to order, approve work, send requests and pay.
+- [LMS](https://creativerealmdesigns.com/services/ai#lms): Run courses with lessons, graded quizzes and certificates under your own brand.
+- [Property OS](https://creativerealmdesigns.com/services/ai#property-os): Track units, leases, rent and post-dated cheques, with a portal for tenants.
+- [Clinic HMS](https://creativerealmdesigns.com/services/ai#clinic-hms): Move patients from the waiting room to the pharmacy with one shared record.
+- [School ERP](https://creativerealmdesigns.com/services/ai#school-erp): Admissions, timetables, exams and fees for the school, and a portal for parents.
+- [WMS Logistics](https://creativerealmdesigns.com/services/ai#wms-logistics): Know what sits in every bin, what is on the road and who signed for it.
+- [Legal Desk](https://creativerealmdesigns.com/services/ai#legal-desk): Court dates, matters, billable time and client trust money for law firms.
+
+### AI Services Pricing
+- **Prove it**: from $1,200 USD, 5 working days. One job mapped with the client's team and a working prototype on sample data.
+- **Build it**: from $3,500 USD in total. The $1,200 already paid counts toward this price.
+- **Look after it**: from $600 USD a month, optional.
+- **Ownership**: the client owns the source code, database, cloud account and AI accounts. No fee per user. Hosting and AI usage are billed directly by those providers.
+
 ## Transparent Pricing & Packages
 All published USD prices are guidelines only, not fixed prices—clients can discuss scope and decide on tailored deliverables and pricing with our senior leads.
 

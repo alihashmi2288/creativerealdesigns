@@ -18,6 +18,7 @@ import {
   WebsiteLayeredStage,
   WorkReelMarquee,
 } from "@/components/ServiceVisualStages";
+import { AI_PAGE_HREF, AI_SERVICES } from "@/lib/ai-services";
 import { playNavTap } from "@/lib/book-sounds";
 
 const GROWTH_VISUAL_CARDS = [
@@ -496,6 +497,90 @@ export default function ServicesVisualOverview() {
               </Link>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* 7. AI SERVICES */}
+      <section
+        id="ai-services"
+        className="py-16 sm:py-20 px-4 sm:px-10 md:px-20 bg-white border-b border-[#d9d9dd] scroll-mt-24 cv-auto"
+        aria-labelledby="services-ai-heading"
+      >
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <ScrollReveal className="lg:col-span-5">
+            <div className="font-mono text-xs text-coral-ink mb-2">
+              AI Services
+            </div>
+            <h2
+              id="services-ai-heading"
+              className="section-display text-3xl sm:text-5xl text-[#17171c]"
+            >
+              Hand over the repeat work
+            </h2>
+            <ul className="my-7 border-t border-[#d9d9dd]">
+              {AI_SERVICES.map((service) => (
+                <li key={service.id} className="border-b border-[#d9d9dd]">
+                  <Link
+                    href={`${AI_PAGE_HREF}#${service.id}`}
+                    prefetch={false}
+                    onClick={() => playNavTap()}
+                    className="group flex items-center justify-between gap-4 py-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759]"
+                  >
+                    <span>
+                      <span className="block font-display text-lg leading-snug text-[#17171c] group-hover:text-[#003c33] transition-colors">
+                        {service.title}
+                      </span>
+                      <span className="block text-sm text-[#616161]">
+                        {service.navDesc}
+                      </span>
+                    </span>
+                    <ArrowRight
+                      size={16}
+                      aria-hidden="true"
+                      className="shrink-0 text-[#17171c] transition-transform duration-150 group-hover:translate-x-0.5"
+                    />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <InteractiveButton
+              href={AI_PAGE_HREF}
+              effect="roll"
+              variant="primary"
+              size="md"
+            >
+              Explore AI services
+            </InteractiveButton>
+          </ScrollReveal>
+
+          <ScrollReveal delay={0.08} className="lg:col-span-7">
+            <Link
+              href={`${AI_PAGE_HREF}#products`}
+              prefetch={false}
+              onClick={() => playNavTap()}
+              className="group block rounded-[22px] bg-[#003c33] p-5 sm:p-9 text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7759] focus-visible:ring-offset-2"
+            >
+              <span className="block font-display text-2xl sm:text-3xl leading-tight tracking-[-0.02em]">
+                12 business products, live to try
+              </span>
+              <span className="block mt-2 mb-7 text-sm sm:text-[15px] leading-relaxed text-[#d9ebe6]">
+                CRM, ERP, HR, booking, clinic, school, property and more. Pick
+                one and make it yours.
+              </span>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/ai/products/crm-900.webp"
+                srcSet="/ai/products/crm-900.webp 900w, /ai/products/crm.webp 1800w"
+                sizes="(min-width: 1024px) 700px, 100vw"
+                alt="CRM dashboard with sample data"
+                width={900}
+                height={563}
+                loading="lazy"
+                decoding="async"
+                className="block w-full h-auto rounded-[12px] transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:-translate-y-1"
+              />
+            </Link>
+          </ScrollReveal>
         </div>
       </section>
 

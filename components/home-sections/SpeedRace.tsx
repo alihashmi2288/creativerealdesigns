@@ -57,7 +57,8 @@ export default function SpeedRace() {
   useEffect(() => {
     const el = race.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); run(); } }, { threshold: 0.45 });
+    // Updates can arrive in groups, so only the newest one counts
+    const io = new IntersectionObserver(es => { if (es[es.length - 1].isIntersecting) { io.disconnect(); run(); } }, { threshold: 0.45 });
     io.observe(el);
     return () => { io.disconnect(); cancelAnimationFrame(raf.current); };
   }, [run]);

@@ -78,6 +78,27 @@ Creative Realm Designs offers transparent USD baseline tiers across three core s
 
 ---
 
+## 4. AI Services & Business Products
+
+### Prove It
+- **Price**: From $1,200 USD
+- **Turnaround**: 5 Working Days
+- **Deliverables**: Map of one job with the client's team, a working prototype (or one of 12 ready products adapted) on sample data, and an estimate of monthly running costs.
+
+### Build It
+- **Price**: From $3,500 USD in total (the $1,200 already paid counts toward it)
+- **Turnaround**: Agreed in the written quote
+- **Deliverables**: Finished system connected to the client's tools, tested on real cases, approval steps and activity records, team training and full handover of code, database, cloud account and AI accounts.
+
+### Look After It (Optional)
+- **Price**: From $600 USD / month
+- **Deliverables**: Uptime and error monitoring, accuracy checks and tuning, updates when AI models change.
+
+- **Running costs**: Cloud hosting, AI usage and phone or WhatsApp fees are billed directly by those providers. No fee per user.
+- **Details and live demos**: https://creativerealmdesigns.com/services/ai
+
+---
+
 ## Strategic Add-On Services
 - **Ongoing Care & Speed Retainer**: $150 / month — Monitoring, security & CMS/code updates, weekly offsite backups, and up to 4 hours/month of updates.
 - **CMS Speed Overhaul & Migration**: $250 one-time — Bloated plugin/app cleanup, Core Web Vitals optimization, or safe CMS migration with 301 SEO redirects.

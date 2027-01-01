@@ -356,8 +356,9 @@ export default function HeroGallery() {
     window.addEventListener("pointermove", onMouse, { passive: true });
     window.addEventListener("resize", measure);
 
-    const observer = new IntersectionObserver(([entry]) => {
-      s.onScreen = entry.isIntersecting;
+    // Updates can arrive in groups, so only the newest one counts
+    const observer = new IntersectionObserver((entries) => {
+      s.onScreen = entries[entries.length - 1].isIntersecting;
       wake.current();
     });
     observer.observe(stage);

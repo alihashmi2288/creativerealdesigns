@@ -1,20 +1,25 @@
 "use client";
 
-import { useState, useEffect, useRef, useId } from "react";
+import { useState, useEffect, useLayoutEffect, useRef, useId } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   ArrowRight,
   ArrowUpRight,
+  Bot,
+  CalendarCheck,
   ChevronDown,
   Clapperboard,
   Globe,
   Megaphone,
   Menu,
+  MessageCircle,
   Palette,
   Search,
   Share2,
   Smartphone,
+  Workflow,
+  Wrench,
 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import {
@@ -38,6 +43,7 @@ import {
   getGrowthServiceHref,
   type GrowthServiceIconId,
 } from "@/lib/growth-services";
+import { AI_PAGE_HREF, AI_SERVICES, type AiService } from "@/lib/ai-services";
 import {
   playMenuOpen,
   playNavTap,
@@ -79,6 +85,19 @@ function GrowthNavIcon({ icon }: { icon: GrowthServiceIconId }) {
   }
 }
 
+const AI_ICONS: Record<AiService["id"], typeof Bot> = {
+  chatbots: MessageCircle,
+  agents: CalendarCheck,
+  automation: Workflow,
+  assistants: Bot,
+  "app-repair": Wrench,
+};
+
+function AiNavIcon({ id }: { id: AiService["id"] }) {
+  const Icon = AI_ICONS[id];
+  return <Icon size={15} strokeWidth={1.8} aria-hidden="true" />;
+}
+
 export default function Navbar() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
@@ -91,6 +110,7 @@ export default function Navbar() {
   );
 
   const dropdownRef = useRef<HTMLDivElement | null>(null);
+  const menuRef = useRef<HTMLDivElement | null>(null);
   const closeTimerRef = useRef<number | null>(null);
   const hoverOpenedAtRef = useRef<number>(0);
   const servicesMenuId = useId();
@@ -115,6 +135,25 @@ export default function Navbar() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // The three-column menu is centred on the page, not on the Services button,
+  // so it never runs off the left edge on smaller laptops.
+  useLayoutEffect(() => {
+    if (!servicesOpen) return;
+    const place = () => {
+      const anchor = dropdownRef.current;
+      const menu = menuRef.current;
+      if (!anchor || !menu) return;
+      const left =
+        (document.documentElement.clientWidth - menu.offsetWidth) / 2 -
+        anchor.getBoundingClientRect().left;
+      menu.style.left = `${left}px`;
+      menu.style.transformOrigin = `${anchor.offsetWidth / 2 - left}px top`;
+    };
+    place();
+    window.addEventListener("resize", place);
+    return () => window.removeEventListener("resize", place);
+  }, [servicesOpen]);
 
   // Close dropdown on outside click or Escape
   useEffect(() => {
@@ -197,7 +236,7 @@ export default function Navbar() {
           />
         </Link>
 
-        {/* Desktop Links + High-Contrast Dark Two-Group Services Dropdown */}
+        {/* Desktop Links + Three-Group Services Dropdown */}
         <div className="hidden lg:flex gap-1 items-center">
           {navLinks.map((link) => {
             if (link.hasDropdown) {
@@ -265,6 +304,7 @@ export default function Navbar() {
                     {servicesOpen && (
                       <motion.div
                         id={servicesMenuId}
+                        ref={menuRef}
                         initial={
                           shouldReduceMotion
                             ? { opacity: 0 }
@@ -280,24 +320,24 @@ export default function Navbar() {
                           duration: shouldReduceMotion ? 0.08 : 0.18,
                           ease: EASE_OUT_QUINT,
                         }}
-                        style={{ transformOrigin: "top center" }}
-                        className="absolute left-1/2 -translate-x-1/2 top-full pt-3.5 z-[120]"
+                        className="absolute top-full pt-3.5 z-[120]"
                       >
-                        <div className="w-[680px] max-w-[calc(100vw-48px)] rounded-[22px] bg-[#17171c] border border-white/12 shadow-[0_28px_72px_rgba(10,10,14,0.38),0_8px_20px_rgba(10,10,14,0.2)] overflow-hidden">
+                        <div className="w-[980px] max-w-[calc(100vw-48px)] rounded-[22px] bg-[#17171c] border border-white/12 shadow-[0_28px_72px_rgba(10,10,14,0.38),0_8px_20px_rgba(10,10,14,0.2)] overflow-hidden">
                           {/* Subtle Architectural Top Accent Bar */}
                           <div
                             aria-hidden="true"
-                            className="h-[2px] w-full grid grid-cols-12"
+                            className="h-[2px] w-full grid grid-cols-3"
                           >
-                            <span className="col-span-6 bg-[#ffad9b]/70" />
-                            <span className="col-span-6 bg-[#ff7759]" />
+                            <span className="bg-[#ffad9b]/70" />
+                            <span className="bg-[#ff7759]" />
+                            <span className="bg-[#ffad9b]" />
                           </div>
 
-                          <div className="grid grid-cols-12">
+                          <div className="grid grid-cols-3">
                             {/* Column 1: CORE SERVICES — Deep Forest Green Authority Canvas */}
                             <div
                               onMouseLeave={() => setHoveredCoreId(null)}
-                              className="col-span-6 p-5 sm:p-6 bg-[#003c33] border-r border-[#195d52] flex flex-col justify-between"
+                              className="p-5 bg-[#003c33] border-r border-[#195d52] flex flex-col justify-between"
                             >
                               <div>
                                 <div className="flex items-center justify-between gap-2 mb-4 px-2">
@@ -396,7 +436,7 @@ export default function Navbar() {
                             {/* Column 2: GROWTH SERVICES — Deep Obsidian Canvas */}
                             <div
                               onMouseLeave={() => setHoveredGrowthSlug(null)}
-                              className="col-span-6 p-5 sm:p-6 bg-[#17171c] flex flex-col justify-between"
+                              className="p-5 bg-[#17171c] flex flex-col justify-between"
                             >
                               <div>
                                 <div className="flex items-center justify-between gap-2 mb-4 px-2">
@@ -504,6 +544,68 @@ export default function Navbar() {
                                   className="group inline-flex items-center gap-1.5 text-xs font-medium text-[#d4d4dc] hover:text-[#ff7759] transition-colors"
                                 >
                                   <span>How Growth supports Core</span>
+                                  <ArrowRight
+                                    size={13}
+                                    aria-hidden="true"
+                                    className="transition-transform duration-150 group-hover:translate-x-0.5"
+                                  />
+                                </Link>
+                              </div>
+                            </div>
+
+                            {/* Column 3: AI SERVICES, light stone canvas */}
+                            <div className="p-5 bg-[#eeece7] flex flex-col justify-between">
+                              <div>
+                                <div className="flex items-center justify-between gap-2 mb-4 px-2">
+                                  <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#a33a24] font-medium">
+                                    AI Services
+                                  </span>
+                                  <span className="px-2.5 py-0.5 rounded-full bg-[#003c33] text-white font-mono text-[11px] uppercase tracking-[0.05em]">
+                                    Live demos
+                                  </span>
+                                </div>
+
+                                <ul className="space-y-1">
+                                  {AI_SERVICES.map((service, idx) => (
+                                    <li key={service.id}>
+                                      <Link
+                                        href={`${AI_PAGE_HREF}#${service.id}`}
+                                        prefetch={false}
+                                        onMouseEnter={() => playRowHoverTick(idx + 4)}
+                                        onClick={() => {
+                                          playNavTap();
+                                          setServicesOpen(false);
+                                        }}
+                                        className="group flex items-start gap-3 px-2.5 py-2.5 rounded-[12px] transition-colors duration-150 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#17171c]"
+                                      >
+                                        <span className="mt-0.5 size-8 rounded-[9px] flex items-center justify-center shrink-0 border border-[#d3d0c8] bg-white text-[#003c33] transition-colors duration-150 group-hover:bg-[#ff7759] group-hover:border-[#ff7759] group-hover:text-[#17171c]">
+                                          <AiNavIcon id={service.id} />
+                                        </span>
+                                        <span className="flex-1 min-w-0">
+                                          <span className="block text-[13.5px] font-medium text-[#17171c] leading-tight">
+                                            {service.title}
+                                          </span>
+                                          <span className="block text-[11.5px] text-[#55555e] leading-snug mt-0.5">
+                                            {service.navDesc}
+                                          </span>
+                                        </span>
+                                      </Link>
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+
+                              <div className="mt-4 pt-3.5 border-t border-[#d3d0c8] px-2">
+                                <Link
+                                  href={`${AI_PAGE_HREF}#products`}
+                                  prefetch={false}
+                                  onClick={() => {
+                                    playNavTap();
+                                    setServicesOpen(false);
+                                  }}
+                                  className="group inline-flex items-center gap-1.5 text-xs font-medium text-[#17171c] hover:text-[#003c33] transition-colors"
+                                >
+                                  <span>Try the 12 products</span>
                                   <ArrowRight
                                     size={13}
                                     aria-hidden="true"
@@ -714,6 +816,49 @@ export default function Navbar() {
                                       <span>{service.title}</span>
                                     </Link>
                                   ))}
+                                </div>
+                              </div>
+
+                              {/* Light AI panel */}
+                              <div className="rounded-[14px] bg-[#eeece7] border border-[#d9d9dd] p-4 text-[#17171c]">
+                                <div className="flex items-center justify-between mb-2">
+                                  <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#a33a24]">
+                                    AI Services
+                                  </span>
+                                  <span className="px-2 py-0.5 rounded-full bg-[#003c33] text-white font-mono text-[11px] uppercase">
+                                    Live demos
+                                  </span>
+                                </div>
+                                <div className="flex flex-col">
+                                  {AI_SERVICES.map((service) => (
+                                    <Link
+                                      key={service.id}
+                                      href={`${AI_PAGE_HREF}#${service.id}`}
+                                      prefetch={false}
+                                      onClick={() => {
+                                        playNavTap();
+                                        setIsOpen(false);
+                                      }}
+                                      className="py-2 text-sm hover:text-[#003c33] font-sans flex items-center gap-2.5"
+                                    >
+                                      <span className="text-[#003c33]">
+                                        <AiNavIcon id={service.id} />
+                                      </span>
+                                      <span>{service.title}</span>
+                                    </Link>
+                                  ))}
+                                  <Link
+                                    href={`${AI_PAGE_HREF}#products`}
+                                    prefetch={false}
+                                    onClick={() => {
+                                      playNavTap();
+                                      setIsOpen(false);
+                                    }}
+                                    className="mt-2 pt-2 border-t border-[#d3d0c8] py-1.5 text-xs font-medium text-[#003c33] inline-flex items-center gap-1.5"
+                                  >
+                                    <span>Try the 12 products</span>
+                                    <ArrowRight size={12} aria-hidden="true" />
+                                  </Link>
                                 </div>
                               </div>
                             </div>

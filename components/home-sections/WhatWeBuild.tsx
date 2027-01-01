@@ -35,7 +35,8 @@ function CustomWebsites({ price }: { price: string }) {
     const v = video.current;
     if (!v) return;
     if (calm()) return; // stays on the poster until the visitor presses play
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting && !held.current) v.play().catch(() => {}); else v.pause(); });
+    // Updates can arrive in groups, so only the newest one counts
+    const io = new IntersectionObserver(es => { if (es[es.length - 1].isIntersecting && !held.current) v.play().catch(() => {}); else v.pause(); });
     io.observe(v);
     return () => io.disconnect();
   }, []);
@@ -162,7 +163,7 @@ function SearchClimb({ price }: { price: string }) {
   useEffect(() => {
     const el = list.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); climb(); } }, { threshold: 0.6 });
+    const io = new IntersectionObserver(es => { if (es[es.length - 1].isIntersecting) { io.disconnect(); climb(); } }, { threshold: 0.6 });
     io.observe(el);
     return () => { io.disconnect(); timers.current.forEach(clearTimeout); };
   }, [climb]);
